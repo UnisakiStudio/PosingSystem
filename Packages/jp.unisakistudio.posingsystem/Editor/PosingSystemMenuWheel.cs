@@ -18,8 +18,6 @@ namespace jp.unisakistudio.posingsystemeditor
         private int page;
         private Vector2 down, dragPoint;
         private bool dragging;
-        private double pageHoverTime;
-        private int hoverDirection;
 
         private static GUIStyle Style(int size, Color color, bool bold = false, TextAnchor align = TextAnchor.MiddleCenter)
         {
@@ -92,14 +90,23 @@ namespace jp.unisakistudio.posingsystemeditor
             var next = new Rect(area.xMax - 37, area.y + 8, 28, 26);
             int navigate = page > 0 && previous.Contains(pointer) ? -1 :
                 page < last && (next.Contains(pointer) || hit == visible.Length + 1) ? 1 : 0;
+            bool pageDrop = dragging && (navigate != 0 || (back && page > 0));
+            int destinationPage = navigate != 0 ? page + navigate : page - 1;
             // Each event starts with a fresh projection of the saved menu. Hit-test its
             // original sectors so the preview cannot change the target under a stationary mouse.
             Entry parent = inside ? target : back && page == 0 ? folder.Parent : back || target != null ? folder : null;
             Entry before = back ? (page == 0 ? folder : items[page * 7 - 1]) : inside || target == null ? null : after ?
                 items.ElementAtOrDefault(items.IndexOf(target) + 1) : target;
             if (distance < radius * .31f && (adding || folder.Children.Count == 0)) parent = folder;
+            if (pageDrop)
+            {
+                parent = folder;
+                // The slot index is in the final order, after taking out the dragged occurrence.
+                int slot = navigate > 0 ? destinationPage * 7 : page * 7 - 1;
+                before = items.Where(item => adding || item != source).ElementAtOrDefault(slot);
+            }
             bool projected = false;
-            if (dragging && source != null && navigate == 0)
+            if (dragging && source != null)
             {
                 if (adding)
                 {
@@ -120,7 +127,7 @@ namespace jp.unisakistudio.posingsystemeditor
                 var shownLast = last;
                 var shownPage = page;
                 var entries = visible;
-                if (projected && !crossLevel)
+                if (projected && !crossLevel && !pageDrop)
                 {
                     shownLast = Math.Max(0, (items.Count - 2) / 7);
                     shownPage = Math.Min(position / 7, shownLast);
@@ -146,7 +153,7 @@ namespace jp.unisakistudio.posingsystemeditor
                     var entry = i > 0 && i <= entries.Length ? entries[i - 1] : null;
                     float start = sector * (i - .5f);
                     var direction = Direction(start + .65f);
-                    bool highlight = projected && (crossLevel ? i == hit : entry == source);
+                    bool highlight = projected && (crossLevel || pageDrop ? i == hit : entry == source);
                     bool hovered = projected ? highlight : hit == i;
                     Handles.color = hovered ? new Color(.13f,.38f,.40f) :
                         (i % 2 == 0 ? new Color(.13f,.20f,.25f) : new Color(.115f,.18f,.22f));
@@ -159,15 +166,16 @@ namespace jp.unisakistudio.posingsystemeditor
                     var pos = center + Direction(i * sector) * (radius * .685f);
                     float labelWidth = Mathf.Min(radius * .95f, count <= 1 ? radius : 2 * radius * .72f * Mathf.Sin(Mathf.PI / count) + 12);
                     var label = i == 0 ? PosingSystemLocalization.Text("戻る") : entry?.Label ?? "•••";
-                    float iconSize = Mathf.Clamp(radius * .19f, 20, 34);
-                    var iconRect = new Rect(pos.x - iconSize / 2, pos.y - iconSize * .75f, iconSize, iconSize);
+                    float iconSize = Mathf.Clamp(radius * .32f, 24, 46);
+                    var iconRect = new Rect(pos.x - iconSize / 2, pos.y - iconSize * .83f, iconSize, iconSize);
                     var icon = entry?.Icon;
                     if (icon != null) GUI.DrawTexture(iconRect, icon, ScaleMode.ScaleToFit, true);
                     else GUI.Label(iconRect, i == 0 ? "↶" : entry == null ? "•••" : entry.Folder ? "▸" : "●", Style(19, Accent, true));
-                    var caption = new Rect(pos.x - labelWidth / 2, pos.y + iconSize * .26f, labelWidth, 30);
-                    var captionStyle = Style(radius < 145 ? 10 : 12, hovered ? Color.white : Ink, true);
+                    var caption = new Rect(pos.x - labelWidth / 2, pos.y + iconSize * .17f, labelWidth, 32);
+                    var captionStyle = Style(Mathf.Clamp(Mathf.RoundToInt(radius * .13f), 12, 17), hovered ? Color.white : Ink, true);
+                    captionStyle.alignment = TextAnchor.UpperCenter;
                     captionStyle.wordWrap = true;
-                    GUI.Label(caption, new GUIContent(label, label), captionStyle);
+                    if (i == 0 || entry != null) GUI.Label(caption, new GUIContent(label, label), captionStyle);
                 }
                 Disc(center, radius * .315f, projected ? Accent : Edge);
                 Disc(center, radius * .303f, Back);
@@ -175,24 +183,13 @@ namespace jp.unisakistudio.posingsystemeditor
                 GUI.Label(middle, projected ? "#" + (position + 1) : "EX", Style(21, Accent, true));
                 Handles.color = old;
                 Handles.EndGUI();
-                string status = trashHover ? source.Label + "   →   " + PosingSystemLocalization.Text("ゴミ箱") : projected ? source.Label + "   →   " + (crossLevel ? Breadcrumb(parent) : trail) + "   ·   #" + (position + 1) :
+                string status = trashHover ? source.Label + "   →   " + PosingSystemLocalization.Text("ゴミ箱") : projected ? source.Label + "   →   " + (crossLevel ? Breadcrumb(parent) : trail) + (pageDrop ? "   ›   " + (destinationPage + 1) + "/" + (last + 1) : "") + "   ·   #" + (position + 1) :
                     dragging ? source?.Label : target?.Label;
                 GUI.Label(new Rect(area.x + 8, area.yMax - 28, area.width - 16, 26),
                     status ?? PosingSystemLocalization.Text("ドラッグで並べ替え、上の「戻る」にドロップで親メニューへ"),
                     Style(11, dragging ? Accent : Muted));
             }
 
-            if (dragging && navigate != 0)
-            {
-                if (hoverDirection != navigate) pageHoverTime = EditorApplication.timeSinceStartup;
-                if (EditorApplication.timeSinceStartup - pageHoverTime > .55)
-                {
-                    page += navigate;
-                    pageHoverTime = EditorApplication.timeSinceStartup;
-                }
-                repaint();
-            }
-            hoverDirection = navigate;
             if (e.type == EventType.ContextClick && PosingSystemMenuLayout.CanRemove(target))
             {
                 var menu = new GenericMenu();
@@ -230,8 +227,6 @@ namespace jp.unisakistudio.posingsystemeditor
                         {
                             if (adding) SaveCopy(serialized, pressed, parent.Path, before?.Path);
                             else Save(serialized, "", source.Path, parent.Path, before?.Path);
-                            folderPath = parent.Path;
-                            page = Math.Min(parent.Children.IndexOf(source) / 7, Math.Max(0, (parent.Children.Count - 2) / 7));
                         }
                     }
                     else if (!adding && target != null && target == source && target.Folder) { folderPath = target.Path; page = 0; }
