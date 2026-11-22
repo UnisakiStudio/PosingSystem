@@ -18,6 +18,12 @@ namespace jp.unisakistudio.posingsystem
         // Legacy serialized data only. All tools use the user's shared EditorPrefs language.
         [HideInInspector] public string menuLanguage = "";
         [HideInInspector] public List<string> firstLevelMenuPaths = new();
+        [Serializable]
+        public class MenuMove
+        {
+            public string item, parent, before;
+        }
+        [HideInInspector] public List<MenuMove> menuMoves = new();
         public bool isIconDisabled = false;
         public bool isIconSmall = false;
         public bool disableSleepJumpSwitch;

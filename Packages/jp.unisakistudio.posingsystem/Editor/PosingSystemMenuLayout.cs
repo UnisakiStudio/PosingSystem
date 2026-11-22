@@ -2,85 +2,98 @@ using System.Collections.Generic;
 using System.Linq;
 using jp.unisakistudio.posingsystem;
 using nadena.dev.modular_avatar.core;
-using UnityEditor;
 using UnityEngine;
 using VRC.SDK3.Avatars.ScriptableObjects;
 
 namespace jp.unisakistudio.posingsystemeditor
 {
-    internal static class PosingSystemMenuLayout
+    internal sealed class PosingSystemMenuLayout
     {
-        private static Transform Root(PosingSystem ps)
+        internal sealed class Entry
         {
-            var installers = ps.GetComponentsInChildren<ModularAvatarMenuInstaller>(true)
-                .Where(i => i.GetComponentInParent<PosingSystem>(true) == ps &&
-                    i.GetComponent<ModularAvatarMenuItem>() is ModularAvatarMenuItem item &&
-                    OwnChildren(item)).ToArray();
-            return installers.FirstOrDefault(i => ps.SubmenuRoot != null &&
-                ps.SubmenuRoot.IsChildOf(i.transform))?.transform ??
-                (installers.Length == 1 ? installers[0].transform : null);
+            internal string Path;
+            internal ModularAvatarMenuItem Menu;
+            internal Entry Parent;
+            internal bool Folder;
+            internal readonly List<Entry> Children = new();
+            internal string Label => PosingSystemLocalization.DisplayName(
+                string.IsNullOrEmpty(Menu.label) ? Menu.name : Menu.label);
         }
+
+        internal Entry Root { get; private set; }
+        private readonly Dictionary<string, Entry> byPath = new();
+        internal Entry Find(string path) => path != null && byPath.TryGetValue(path, out var item) ? item : null;
 
         private static bool OwnChildren(ModularAvatarMenuItem item) =>
             item.Control?.type == VRCExpressionsMenu.Control.ControlType.SubMenu &&
             item.MenuSource == SubmenuSource.Children && item.menuSource_otherObjectChildren == null;
 
-        private static IEnumerable<(string path, string label, Transform item)> Choices(
-            Transform parent, string pathPrefix, string labelPrefix)
+        internal static PosingSystemMenuLayout Read(PosingSystem ps, bool build = false)
         {
-            foreach (Transform child in parent)
-            {
-                var menu = child.GetComponent<ModularAvatarMenuItem>();
-                if (!child.gameObject.activeSelf || child.CompareTag("EditorOnly") ||
-                    child.GetComponent<PosingSystem>() != null || menu == null || !menu.enabled) continue;
-                var path = pathPrefix + child.name;
-                var label = labelPrefix + PosingSystemLocalization.DisplayName(
-                    string.IsNullOrEmpty(menu.label) ? child.name : menu.label);
-                yield return (path, label, child);
-                if (OwnChildren(menu))
-                    foreach (var nested in Choices(child, path + "/", label + " › "))
-                        yield return nested;
-            }
-        }
-
-        internal static void Draw(SerializedObject serialized, PosingSystem ps)
-        {
-            var root = Root(ps);
-            if (root == null) return;
-            var paths = serialized.FindProperty(nameof(PosingSystem.firstLevelMenuPaths));
-            var selected = Enumerable.Range(0, paths.arraySize)
-                .Select(i => paths.GetArrayElementAtIndex(i).stringValue).ToList();
-            foreach (var choice in Choices(root, "", ""))
-            {
-                var index = selected.IndexOf(choice.path);
-                if (EditorGUILayout.ToggleLeft(choice.label, index >= 0) == (index >= 0)) continue;
-                if (index >= 0) { paths.DeleteArrayElementAtIndex(index); selected.RemoveAt(index); }
-                else
+            var installers = ps.GetComponentsInChildren<ModularAvatarMenuInstaller>(true)
+                .Where(i => i.GetComponentInParent<PosingSystem>(true) == ps &&
+                    i.GetComponent<ModularAvatarMenuItem>() is ModularAvatarMenuItem item && OwnChildren(item)).ToArray();
+            var installer = installers.FirstOrDefault(i => ps.SubmenuRoot != null &&
+                ps.SubmenuRoot.IsChildOf(i.transform)) ?? (installers.Length == 1 ? installers[0] : null);
+            var layout = new PosingSystemMenuLayout();
+            if (installer == null) return layout;
+            layout.Root = layout.Add(installer.GetComponent<ModularAvatarMenuItem>(), "", null);
+            // Reproduce the first 3.3.0 prototype's pinned items before replaying later edits.
+            if (ps.firstLevelMenuPaths != null)
+                foreach (var path in ps.firstLevelMenuPaths.Distinct().Reverse())
                 {
-                    paths.arraySize++;
-                    paths.GetArrayElementAtIndex(paths.arraySize - 1).stringValue = choice.path;
-                    selected.Add(choice.path);
+                    var item = layout.Find(path);
+                    if (item != null) layout.Move(item, layout.Root, layout.Root.Children.FirstOrDefault(), build);
                 }
-            }
+            if (ps.menuMoves != null)
+                foreach (var move in ps.menuMoves)
+                    if (move != null) layout.Move(layout.Find(move.item), layout.Find(move.parent), layout.Find(move.before), build);
+            return layout;
         }
 
-        // Called on the build clone, after optional controls exist and before MA reads the menu.
+        private Entry Add(ModularAvatarMenuItem menu, string path, Entry parent)
+        {
+            var entry = new Entry { Menu = menu, Path = path, Parent = parent, Folder = OwnChildren(menu) };
+            // A duplicate path has no stable identity across a build clone.
+            byPath[path] = byPath.ContainsKey(path) ? null : entry;
+            parent?.Children.Add(entry);
+            if (entry.Folder)
+                foreach (Transform child in menu.transform)
+                {
+                    var item = child.GetComponent<ModularAvatarMenuItem>();
+                    if (item != null && item.enabled && child.gameObject.activeSelf && !child.CompareTag("EditorOnly") &&
+                        child.GetComponent<PosingSystem>() == null)
+                        Add(item, path.Length == 0 ? child.name : path + "/" + child.name, entry);
+                }
+            return entry;
+        }
+
+        internal bool Move(Entry item, Entry parent, Entry before, bool build = false)
+        {
+            if (item?.Parent == null || parent == null || !parent.Folder || before == item ||
+                Find(item.Path) != item || Find(parent.Path) != parent) return false;
+            for (var ancestor = parent; ancestor != null; ancestor = ancestor.Parent)
+                if (ancestor == item) return false;
+            if (before?.Parent != parent) before = null;
+            var siblings = parent.Children;
+            if (item.Parent == parent && siblings.IndexOf(item) + 1 ==
+                (before == null ? siblings.Count : siblings.IndexOf(before))) return false;
+            item.Parent.Children.Remove(item);
+            item.Parent = parent;
+            siblings.Insert(before == null ? siblings.Count : siblings.IndexOf(before), item);
+            if (build)
+            {
+                var t = item.Menu.transform;
+                t.SetParent(parent.Menu.transform, false);
+                t.SetAsLastSibling();
+                if (before != null) t.SetSiblingIndex(before.Menu.transform.GetSiblingIndex());
+            }
+            return true;
+        }
+
         internal static void Apply(PosingSystem ps)
         {
-            if (ps.firstLevelMenuPaths == null || ps.firstLevelMenuPaths.Count == 0) return;
-            var root = Root(ps);
-            if (root == null) return;
-            // Resolve all choices first so moving a submenu cannot invalidate a child's path.
-            var selected = Choices(root, "", "").ToLookup(c => c.path);
-            var position = 0;
-            foreach (var path in ps.firstLevelMenuPaths.Distinct())
-            {
-                var matches = selected[path];
-                if (matches.Count() != 1) continue;
-                var item = matches.First().item;
-                item.SetParent(root, false);
-                item.SetSiblingIndex(position++);
-            }
+            if (ps.firstLevelMenuPaths?.Count > 0 || ps.menuMoves?.Count > 0) Read(ps, true);
         }
     }
 }

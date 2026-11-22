@@ -1597,6 +1597,10 @@
       "value": "Fehlersuche schließen"
     },
     {
+      "key": "ドラッグで並べ替え、中央にドロップで上の階層へ",
+      "value": "Zum Sortieren ziehen. In der Mitte ablegen, um eine Ebene nach oben zu verschieben."
+    },
+    {
       "key": "バックアップ済み・削除する",
       "value": "Gesichert — löschen"
     },
@@ -1811,6 +1815,10 @@
     {
       "key": "ポーズ画像を更新",
       "value": "Posenvorschaubilder aktualisieren"
+    },
+    {
+      "key": "メニュー",
+      "value": "Menü"
     },
     {
       "key": "メニューに撮影モードを追加します。前へ最大3m移動したり回転したりして、自分から見える位置を調整できます。",

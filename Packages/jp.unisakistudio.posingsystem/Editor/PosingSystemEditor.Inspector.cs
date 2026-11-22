@@ -13,7 +13,7 @@ namespace jp.unisakistudio.posingsystemeditor
         private Texture2D tabBackground;
         private Color tabBackgroundColor;
         private bool drewInspectorWarning;
-        private bool menuLayoutOpen;
+        private readonly PosingSystemMenuWheel menuWheel = new();
 
         private void DrawInspectorWarning(string message)
         {
@@ -42,12 +42,8 @@ namespace jp.unisakistudio.posingsystemeditor
             using (new EditorGUILayout.VerticalScope(panel))
             {
                 if (_selectedTab == InspectorTab.Settings)
-                {
                     PosingSystemSettingsInspector.Draw(serializedObject, ps, ref breathingOpen, () => DrawBreathing(ps));
-                    menuLayoutOpen = EditorGUILayout.Foldout(menuLayoutOpen,
-                        PosingSystemLocalization.Text("ツールのメニュー直下に表示する項目"), true);
-                    if (menuLayoutOpen) PosingSystemMenuLayout.Draw(serializedObject, ps);
-                }
+                if (_selectedTab == InspectorTab.Menu) menuWheel.Draw(serializedObject, ps, Repaint);
                 var valid = ValidateAvatar(ps);
                 if (_selectedTab == InspectorTab.PoseAnimations)
                 {

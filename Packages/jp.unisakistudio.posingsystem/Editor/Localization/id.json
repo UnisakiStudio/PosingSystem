@@ -1597,6 +1597,10 @@
       "value": "Tutup pemecahan masalah"
     },
     {
+      "key": "ドラッグで並べ替え、中央にドロップで上の階層へ",
+      "value": "Seret untuk mengurutkan. Lepas di tengah untuk memindahkan satu tingkat ke atas."
+    },
+    {
       "key": "バックアップ済み・削除する",
       "value": "Sudah dicadangkan — hapus"
     },
@@ -1811,6 +1815,10 @@
     {
       "key": "ポーズ画像を更新",
       "value": "Perbarui gambar mini pose"
+    },
+    {
+      "key": "メニュー",
+      "value": "Menu"
     },
     {
       "key": "メニューに撮影モードを追加します。前へ最大3m移動したり回転したりして、自分から見える位置を調整できます。",

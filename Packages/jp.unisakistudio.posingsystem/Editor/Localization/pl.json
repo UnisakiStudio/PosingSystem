@@ -1597,6 +1597,10 @@
       "value": "Zamknij rozwiązywanie problemów"
     },
     {
+      "key": "ドラッグで並べ替え、中央にドロップで上の階層へ",
+      "value": "Przeciągnij, aby zmienić kolejność. Upuść na środku, aby przenieść poziom wyżej."
+    },
+    {
       "key": "バックアップ済み・削除する",
       "value": "Kopia gotowa — usuń"
     },
@@ -1811,6 +1815,10 @@
     {
       "key": "ポーズ画像を更新",
       "value": "Odśwież miniatury poz"
+    },
+    {
+      "key": "メニュー",
+      "value": "Menu"
     },
     {
       "key": "メニューに撮影モードを追加します。前へ最大3m移動したり回転したりして、自分から見える位置を調整できます。",

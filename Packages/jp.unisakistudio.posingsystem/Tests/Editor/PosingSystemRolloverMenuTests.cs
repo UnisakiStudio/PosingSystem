@@ -60,6 +60,29 @@ namespace jp.unisakistudio.posingsystemeditor.tests
             Assert.That(disabled.transform.parent, Is.EqualTo(group.transform));
         }
 
+        [Test]
+        public void WheelMovesCanReorderMoveIntoFoldersAndReturnToRootWithoutEditingTheSource()
+        {
+            var product = Item(root.transform, "Product");
+            product.gameObject.AddComponent<ModularAvatarMenuInstaller>();
+            product.Control.type = VRCExpressionsMenu.Control.ControlType.SubMenu;
+            product.MenuSource = SubmenuSource.Children;
+            var folder = Item(product.transform, "Settings");
+            folder.Control.type = VRCExpressionsMenu.Control.ControlType.SubMenu;
+            folder.MenuSource = SubmenuSource.Children;
+            var a = Item(product.transform, "A");
+            var b = Item(folder.transform, "B");
+            ps.menuMoves.Add(new PosingSystem.MenuMove { item = "A", parent = "Settings", before = "Settings/B" });
+            ps.menuMoves.Add(new PosingSystem.MenuMove { item = "Settings", parent = "Settings" });
+            var preview = PosingSystemMenuLayout.Read(ps);
+            Assert.That(preview.Find("Settings").Children.Select(c => c.Menu.name), Is.EqualTo(new[] { "A", "B" }));
+            Assert.That(a.transform.parent, Is.EqualTo(product.transform));
+            ps.menuMoves.Add(new PosingSystem.MenuMove { item = "Settings/B", parent = "", before = "Settings" });
+            PosingSystemMenuLayout.Apply(ps);
+            Assert.That(product.transform.GetChild(0), Is.EqualTo(b.transform));
+            Assert.That(folder.transform.GetChild(0), Is.EqualTo(a.transform));
+        }
+
         [TestCase(true, false)]
         [TestCase(false, true)]
         [TestCase(true, true)]

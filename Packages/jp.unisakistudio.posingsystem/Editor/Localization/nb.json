@@ -1597,6 +1597,10 @@
       "value": "Lukk feilsøking"
     },
     {
+      "key": "ドラッグで並べ替え、中央にドロップで上の階層へ",
+      "value": "Dra for å endre rekkefølgen. Slipp i midten for å flytte ett nivå opp."
+    },
+    {
       "key": "バックアップ済み・削除する",
       "value": "Sikkerhetskopiert — slett"
     },
@@ -1811,6 +1815,10 @@
     {
       "key": "ポーズ画像を更新",
       "value": "Oppdater positurminiatyrer"
+    },
+    {
+      "key": "メニュー",
+      "value": "Meny"
     },
     {
       "key": "メニューに撮影モードを追加します。前へ最大3m移動したり回転したりして、自分から見える位置を調整できます。",

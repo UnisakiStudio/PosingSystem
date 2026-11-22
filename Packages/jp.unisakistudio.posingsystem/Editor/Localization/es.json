@@ -1597,6 +1597,10 @@
       "value": "Cerrar solución de problemas"
     },
     {
+      "key": "ドラッグで並べ替え、中央にドロップで上の階層へ",
+      "value": "Arrastra para reordenar. Suelta en el centro para subir un nivel."
+    },
+    {
       "key": "バックアップ済み・削除する",
       "value": "Copia hecha — borrar"
     },
@@ -1811,6 +1815,10 @@
     {
       "key": "ポーズ画像を更新",
       "value": "Actualizar miniaturas de poses"
+    },
+    {
+      "key": "メニュー",
+      "value": "Menú"
     },
     {
       "key": "メニューに撮影モードを追加します。前へ最大3m移動したり回転したりして、自分から見える位置を調整できます。",

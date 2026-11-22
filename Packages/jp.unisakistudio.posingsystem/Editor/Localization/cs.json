@@ -1597,6 +1597,10 @@
       "value": "Zavřít řešení potíží"
     },
     {
+      "key": "ドラッグで並べ替え、中央にドロップで上の階層へ",
+      "value": "Přetažením změníte pořadí. Puštěním do středu přesunete položku o úroveň výš."
+    },
+    {
       "key": "バックアップ済み・削除する",
       "value": "Záloha hotová — odstranit"
     },
@@ -1811,6 +1815,10 @@
     {
       "key": "ポーズ画像を更新",
       "value": "Aktualizovat obrázky póz"
+    },
+    {
+      "key": "メニュー",
+      "value": "Nabídka"
     },
     {
       "key": "メニューに撮影モードを追加します。前へ最大3m移動したり回転したりして、自分から見える位置を調整できます。",

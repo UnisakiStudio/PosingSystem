@@ -59,6 +59,7 @@ namespace jp.unisakistudio.posingsystemeditor
             Settings,
             PoseAnimations,
             AvatarSpecific,
+            Menu,
         }
 
         private static readonly string[] InspectorTabLabels =
@@ -66,6 +67,7 @@ namespace jp.unisakistudio.posingsystemeditor
             "機能",
             "ポーズ一覧",
             "アバター調整",
+            "メニュー",
         };
 
         private InspectorTab _selectedTab = InspectorTab.Settings;

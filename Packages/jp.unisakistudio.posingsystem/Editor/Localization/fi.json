@@ -1597,6 +1597,10 @@
       "value": "Sulje vianmääritys"
     },
     {
+      "key": "ドラッグで並べ替え、中央にドロップで上の階層へ",
+      "value": "Järjestä vetämällä. Siirrä tasoa ylemmäs pudottamalla keskelle."
+    },
+    {
       "key": "バックアップ済み・削除する",
       "value": "Varmuuskopio tehty — poista"
     },
@@ -1811,6 +1815,10 @@
     {
       "key": "ポーズ画像を更新",
       "value": "Päivitä asentojen pikkukuvat"
+    },
+    {
+      "key": "メニュー",
+      "value": "Valikko"
     },
     {
       "key": "メニューに撮影モードを追加します。前へ最大3m移動したり回転したりして、自分から見える位置を調整できます。",
