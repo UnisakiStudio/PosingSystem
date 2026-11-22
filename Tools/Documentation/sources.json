@@ -53,7 +53,7 @@
       "product": "PosingSystem",
       "kind": "readme",
       "source": "PosingSystem/Packages/jp.unisakistudio.posingsystem/README.md",
-      "source_sha256": "cfa8fdcb2f2390fe54ad5be8e41cb098ebd385545f6e6960561fba077d79bb53",
+      "source_sha256": "d6da1291eb3ad8ec34827cb49b3876a5dbfcb4b0ed357e2f911797ab3e04a1c1",
       "blocks": [
         "400f9d61ba8fe81c",
         "3384667be43ce486",
@@ -75,9 +75,10 @@
         "868cf18738a90d19",
         "b7314ce3548dc2e7",
         "6ef562436dd6f663",
-        "db11f5b7a2a1a0d7",
+        "5bfb8c5efe06528c",
         "3c03db36ebfa6a46",
         "ef7802d53ffe53c1",
+        "9b1a62fc83e2131b",
         "953ac2385dc6fc80",
         "7abe60caa96b545e",
         "bddece415aadd3f2",
@@ -145,9 +146,11 @@
       "product": "PosingSystem",
       "kind": "changelog",
       "source": "PosingSystem/Packages/jp.unisakistudio.posingsystem/CHANGELOG.md",
-      "source_sha256": "1cad1ea3f060424bd5aaa900ae9c5cbf45019a0c9e85fda1f0c278bca5e7dd8a",
+      "source_sha256": "d1bc1e6f9c938a01c266bbef0554192259dbf7b97d8c5f216cd06250a37e54f3",
       "blocks": [
         "3e9e4ae5e303de21",
+        "e1f0fb6da4abc41a",
+        "005ded07bff7c30b",
         "8466863269dc2e8e",
         "545755f8035c08c9",
         "79fec8d04d3cf763",
@@ -223,7 +226,7 @@
       "product": "PosingSystem",
       "kind": "guide",
       "source": "PosingSystem/Packages/jp.unisakistudio.posingsystem/Documentation~/UserGuide.en.md",
-      "source_sha256": "e9e595df05c8bd82e3bb2ad7545909a9f8bbd6d7ff25fb458d89d504f605e820",
+      "source_sha256": "4fb50d2c0a098c9749303a738fafb43d79ea46f5fdf97872749eecd03847c815",
       "blocks": [
         "2bae13658c19ab69",
         "52425937959f927e",
@@ -231,6 +234,8 @@
         "3dad11475dca2a2e",
         "d767800351bcbf7b",
         "3f9604cf6da66cae",
+        "c2a90ecda8f4934a",
+        "b17f3bc7942d5b78",
         "08512c6e6adcdc3e",
         "0637127174ccc9da",
         "463ce37a6d02f440",
@@ -898,9 +903,9 @@
         "PosingSystem/readme"
       ]
     },
-    "db11f5b7a2a1a0d7": {
+    "5bfb8c5efe06528c": {
       "language": "ja",
-      "text": "| タブ | 設定する内容 |\n| --- | --- |\n| 機能 | ゲーム内メニューに追加する項目、便利機能、アイコン画像、ExpressionParametersの使用量 |\n| ポーズ一覧 | ポーズの選択・追加・順番変更、Sceneでのプレビュー、ポーズごとの詳細、アニメーション調整 |\n| アバター調整 | 体格に合わせた補正、膝の補正、元の姿勢や自作モーションの取り込み、プリセット |",
+      "text": "| タブ | 設定する内容 |\n| --- | --- |\n| 機能 | ゲーム内メニューに追加する項目、便利機能、アイコン画像、ExpressionParametersの使用量 |\n| ポーズ一覧 | ポーズの選択・追加・順番変更、Sceneでのプレビュー、ポーズごとの詳細、アニメーション調整 |\n| アバター調整 | 体格に合わせた補正、膝の補正、元の姿勢や自作モーションの取り込み、プリセット |\n| メニュー | 円形メニューの編集とフォルダの作成 |",
       "invariant": false,
       "contexts": [
         "PosingSystem/readme"
@@ -917,6 +922,14 @@
     "ef7802d53ffe53c1": {
       "language": "ja",
       "text": "上部の「ヘルプ・変更履歴」から、使い方・お問い合わせ・変更履歴を開けます。変更履歴は商品とゆにさきポーズシステムを切り替えて読めます。",
+      "invariant": false,
+      "contexts": [
+        "PosingSystem/readme"
+      ]
+    },
+    "9b1a62fc83e2131b": {
+      "language": "ja",
+      "text": "候補から円にドラッグすると、同じ操作を複数の場所に置けます。無効な機能は初回の追加時に有効になります。フォルダ名を入力して「+」を押し、好きな項目を入れてください。姿勢選択を開くと、タイプごとに有効な姿勢が並びます。元のタイプの外に置いた姿勢は、ゲーム内でその項目を開き、中の姿勢を選びます。",
       "invariant": false,
       "contexts": [
         "PosingSystem/readme"
@@ -1422,6 +1435,22 @@
         "PosingSystem/changelog",
         "KawaiiPosing/changelog",
         "CoolPosing/changelog"
+      ]
+    },
+    "e1f0fb6da4abc41a": {
+      "language": "ja",
+      "text": "## [3.3.0] - 未リリース",
+      "invariant": false,
+      "contexts": [
+        "PosingSystem/changelog"
+      ]
+    },
+    "005ded07bff7c30b": {
+      "language": "ja",
+      "text": "- 円形メニューの編集とフォルダの作成",
+      "invariant": false,
+      "contexts": [
+        "PosingSystem/changelog"
       ]
     },
     "8466863269dc2e8e": {
@@ -2035,6 +2064,22 @@
     "3f9604cf6da66cae": {
       "language": "en",
       "text": "Select a scene avatar with a VRC Avatar Descriptor in the Hierarchy, then choose\n**Unisaki Studio > Add Kawaii Posing** or **Add Cool Posing**. Apply a matching avatar\npreset when offered. The tool Inspector has **Features**, **Poses**, and **Avatar Setup**\ntabs. Choose the poses and optional controls you want, adjust the fit, then upload normally.\nUse **Update prebuild** after changing settings if you use cached prebuild data.",
+      "invariant": false,
+      "contexts": [
+        "PosingSystem/guide"
+      ]
+    },
+    "c2a90ecda8f4934a": {
+      "language": "en",
+      "text": "## Edit the radial menu and create folders",
+      "invariant": false,
+      "contexts": [
+        "PosingSystem/guide"
+      ]
+    },
+    "b17f3bc7942d5b78": {
+      "language": "en",
+      "text": "Drag from the library onto the wheel to place the same control in several locations. Adding a disabled feature turns it on. Enter a folder name, press + and drag items into it. Open the pose selector to browse enabled poses by type. To use a pose placed outside its original type, open its entry in the game menu and select the pose inside.",
       "invariant": false,
       "contexts": [
         "PosingSystem/guide"
@@ -3965,5 +4010,5 @@
       ]
     }
   },
-  "source_sha256": "5316df5b41ed37478566ac8a6502242637857f7eef9dd4e881aa5b316b3c301f"
+  "source_sha256": "ee8cf457545a1cb771be61e2043a26b941bd6e8c80058c187b370801de65f4cf"
 }

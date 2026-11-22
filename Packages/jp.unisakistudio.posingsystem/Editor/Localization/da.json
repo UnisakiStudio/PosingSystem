@@ -1625,6 +1625,10 @@
       "value": "Gendanner værdierne gemt i filen."
     },
     {
+      "key": "フォルダ名",
+      "value": "Mappenavn"
+    },
+    {
       "key": "プリセット",
       "value": "Forudindstillinger"
     },
@@ -1831,6 +1835,10 @@
     {
       "key": "メニュー追加",
       "value": "Menufunktioner"
+    },
+    {
+      "key": "メニュー項目をドラッグして追加",
+      "value": "Træk menupunkter ind for at tilføje dem"
     },
     {
       "key": "ユーザー作成",

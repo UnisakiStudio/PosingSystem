@@ -1625,6 +1625,10 @@
       "value": "Obnoví hodnoty uložené v souboru."
     },
     {
+      "key": "フォルダ名",
+      "value": "Název složky"
+    },
+    {
       "key": "プリセット",
       "value": "Předvolby"
     },
@@ -1831,6 +1835,10 @@
     {
       "key": "メニュー追加",
       "value": "Funkce nabídky"
+    },
+    {
+      "key": "メニュー項目をドラッグして追加",
+      "value": "Přidat položky nabídky přetažením"
     },
     {
       "key": "ユーザー作成",

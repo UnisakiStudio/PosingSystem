@@ -20,6 +20,10 @@ compatibile quando proposto. L’Inspector ha le schede **Funzioni**, **Pose** e
 Scegli pose e comandi facoltativi, adatta la posizione e carica normalmente.
 Usa **Aggiorna precalcolo** dopo le modifiche se riutilizzi dati precalcolati.
 
+## Modifica del menu radiale e creazione di cartelle
+
+Trascina le voci dall’elenco sulla ruota per inserire lo stesso comando in più punti. Aggiungere una funzione disattivata la attiva. Inserisci un nome per la cartella, premi + e trascina le voci al suo interno. Il selettore delle pose mostra le pose attive per tipo. Per usare una posa collocata fuori dal suo tipo originale, apri la relativa voce nel menu di gioco e seleziona la posa al suo interno.
+
 ## Manuali dettagliati
 
 Apri **Guida** nell’Inspector del prodotto acquistato per leggere la guida offline nella lingua scelta.

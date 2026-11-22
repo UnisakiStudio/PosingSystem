@@ -46,10 +46,13 @@ Selecciona 「可愛いポーズ」, 「カッコいいポーズ」 o el objeto 
 | Funciones | Entradas del menú del juego, funciones prácticas, iconos y consumo de ExpressionParameters |
 | Poses | Selección, adición y orden de poses, vista previa en Scene, detalles y ajuste de animación |
 | Configuración del avatar | Correcciones de proporciones y rodillas, importación de poses originales o movimientos propios y preajustes |
+| Menú | Editar el menú radial y crear carpetas |
 
 Las opciones con detalles disponen de un enlace para abrir sus ajustes debajo de la entrada. La respiración también se configura en «Funciones».
 
 Desde «Ayuda / Cambios», arriba, puedes abrir el manual, la asistencia y el historial. Puedes alternar el historial del producto y el de Unisaki Posing System.
+
+Arrastra elementos de la lista a la rueda para colocar el mismo control en varios sitios. Al añadir una función desactivada, se activa. Escribe un nombre de carpeta, pulsa + y arrastra elementos a ella. Abre el selector de poses para ver las poses activas por tipo. Para usar una pose situada fuera de su tipo original, abre su entrada en el menú del juego y selecciona la pose que contiene.
 
 ## Funciones y consumo de ExpressionParameters
 

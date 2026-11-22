@@ -7,7 +7,7 @@ using Entry = jp.unisakistudio.posingsystemeditor.PosingSystemMenuLayout.Entry;
 
 namespace jp.unisakistudio.posingsystemeditor
 {
-    internal sealed class PosingSystemMenuWheel
+    internal sealed partial class PosingSystemMenuWheel
     {
         private static readonly Color Back = new(.055f, .09f, .12f);
         private static readonly Color Edge = new(.19f, .32f, .37f);
@@ -48,6 +48,8 @@ namespace jp.unisakistudio.posingsystemeditor
             var folder = layout.Find(folderPath) ?? layout.Root;
             if (folder == null) return;
             folderPath = folder.Path;
+            int control = GUIUtility.GetControlID(FocusType.Passive);
+            DrawPalette(serialized, layout, folder, control);
             var items = folder.Children;
             var last = Math.Max(0, (items.Count - 2) / 7);
             page = Mathf.Clamp(page, 0, last);
@@ -68,7 +70,7 @@ namespace jp.unisakistudio.posingsystemeditor
                 Mathf.Min(slots - 1, Mathf.FloorToInt(angle / step)) : -1;
             var target = hit > 0 && hit <= visible.Length ? visible[hit - 1] : null;
             bool back = hit == 0;
-            var source = layout.Find(pressed);
+            var source = adding ? layout.Source(pressed) : layout.Find(pressed);
             bool inside = dragging && target != null && target.Folder && distance < radius * .80f;
             bool after = Mathf.Repeat(angle, step) > step / 2;
             var previous = new Rect(area.xMax - 78, area.y + 8, 28, 26);
@@ -80,7 +82,17 @@ namespace jp.unisakistudio.posingsystemeditor
             Entry parent = inside ? target : back && page == 0 ? folder.Parent : back || target != null ? folder : null;
             Entry before = back ? (page == 0 ? folder : items[page * 7 - 1]) : inside || target == null ? null : after ?
                 items.ElementAtOrDefault(items.IndexOf(target) + 1) : target;
-            bool projected = dragging && navigate == 0 && layout.Move(source, parent, before);
+            if (distance < radius * .31f && (adding || folder.Children.Count == 0)) parent = folder;
+            bool projected = false;
+            if (dragging && source != null && navigate == 0)
+            {
+                if (adding)
+                {
+                    var preview = layout.Place("@preview", source, null, parent, before);
+                    if (preview != null) { source = preview; projected = true; }
+                }
+                else projected = layout.Move(source, parent, before);
+            }
             if (e.type == EventType.Repaint)
             {
                 EditorGUI.DrawRect(area, Back);
@@ -127,7 +139,7 @@ namespace jp.unisakistudio.posingsystemeditor
                     var label = i == 0 ? PosingSystemLocalization.Text("戻る") : entry?.Label ?? "•••";
                     float iconSize = Mathf.Clamp(radius * .19f, 20, 34);
                     var iconRect = new Rect(pos.x - iconSize / 2, pos.y - iconSize * .75f, iconSize, iconSize);
-                    var icon = entry?.Menu.Control?.icon;
+                    var icon = entry?.Icon;
                     if (icon != null) GUI.DrawTexture(iconRect, icon, ScaleMode.ScaleToFit, true);
                     else GUI.Label(iconRect, i == 0 ? "↶" : entry == null ? "•••" : entry.Folder ? "▸" : "●", Style(19, Accent, true));
                     var caption = new Rect(pos.x - labelWidth / 2, pos.y + iconSize * .26f, labelWidth, 30);
@@ -148,7 +160,6 @@ namespace jp.unisakistudio.posingsystemeditor
                     Style(11, dragging ? Accent : Muted));
             }
 
-            int control = GUIUtility.GetControlID(FocusType.Passive);
             if (dragging && navigate != 0)
             {
                 if (hoverDirection != navigate) pageHoverTime = EditorApplication.timeSinceStartup;
@@ -160,6 +171,18 @@ namespace jp.unisakistudio.posingsystemeditor
                 repaint();
             }
             hoverDirection = navigate;
+            if (e.type == EventType.ContextClick && PosingSystemMenuLayout.CanRemove(target))
+            {
+                var menu = new GenericMenu();
+                menu.AddItem(new GUIContent(PosingSystemLocalization.Text("削除")), false, () =>
+                {
+                    serialized.Update();
+                    Save(serialized, PosingSystemMenuLayout.Remove, target.Path);
+                    PosingSystemEditorChangeUtility.Apply(serialized);
+                    repaint();
+                });
+                menu.ShowAsContext(); e.Use();
+            }
             if (e.type == EventType.MouseDown && e.button == 0 && area.Contains(e.mousePosition))
             {
                 if (navigate != 0) page += navigate;
@@ -182,17 +205,13 @@ namespace jp.unisakistudio.posingsystemeditor
                     {
                         if (projected)
                         {
-                            var moves = serialized.FindProperty(nameof(PosingSystem.menuMoves));
-                            moves.arraySize++;
-                            var move = moves.GetArrayElementAtIndex(moves.arraySize - 1);
-                            move.FindPropertyRelative("item").stringValue = source.Path;
-                            move.FindPropertyRelative("parent").stringValue = parent.Path;
-                            move.FindPropertyRelative("before").stringValue = before?.Path ?? "";
+                            if (adding) SaveCopy(serialized, pressed, parent.Path, before?.Path);
+                            else Save(serialized, "", source.Path, parent.Path, before?.Path);
                             folderPath = parent.Path;
                             page = Math.Min(parent.Children.IndexOf(source) / 7, Math.Max(0, (parent.Children.Count - 2) / 7));
                         }
                     }
-                    else if (target != null && target == source && target.Folder) { folderPath = target.Path; page = 0; }
+                    else if (!adding && target != null && target == source && target.Folder) { folderPath = target.Path; page = 0; }
                     Cancel(); e.Use(); repaint();
                 }
                 else if (e.type == EventType.KeyDown && e.keyCode == KeyCode.Escape) { Cancel(); e.Use(); repaint(); }
@@ -205,6 +224,7 @@ namespace jp.unisakistudio.posingsystemeditor
             GUIUtility.hotControl = 0;
             dragging = false;
             pressed = null;
+            adding = false;
         }
     }
 }

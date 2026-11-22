@@ -1625,6 +1625,10 @@
       "value": "Restores the values saved in the file."
     },
     {
+      "key": "フォルダ名",
+      "value": "Folder name"
+    },
+    {
       "key": "プリセット",
       "value": "Presets"
     },
@@ -1831,6 +1835,10 @@
     {
       "key": "メニュー追加",
       "value": "Menu features"
+    },
+    {
+      "key": "メニュー項目をドラッグして追加",
+      "value": "Drag menu items to add them"
     },
     {
       "key": "ユーザー作成",

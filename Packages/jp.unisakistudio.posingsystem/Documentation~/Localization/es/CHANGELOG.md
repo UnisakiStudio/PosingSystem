@@ -1,5 +1,9 @@
 # Historial de cambios
 
+## [3.3.0] - Sin publicar
+
+- Editar el menú radial y crear carpetas
+
 ## [3.2.0] - 2026-11-22
 
 ### Añadido

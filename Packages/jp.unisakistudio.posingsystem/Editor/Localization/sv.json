@@ -1625,6 +1625,10 @@
       "value": "Återställer värdena som sparats i filen."
     },
     {
+      "key": "フォルダ名",
+      "value": "Mappnamn"
+    },
+    {
       "key": "プリセット",
       "value": "Förinställningar"
     },
@@ -1831,6 +1835,10 @@
     {
       "key": "メニュー追加",
       "value": "Menyfunktioner"
+    },
+    {
+      "key": "メニュー項目をドラッグして追加",
+      "value": "Dra menyalternativ för att lägga till dem"
     },
     {
       "key": "ユーザー作成",

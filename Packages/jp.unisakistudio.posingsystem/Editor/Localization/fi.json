@@ -1625,6 +1625,10 @@
       "value": "Palauttaa tiedostoon tallennetut arvot."
     },
     {
+      "key": "フォルダ名",
+      "value": "Kansion nimi"
+    },
+    {
       "key": "プリセット",
       "value": "Esiasetukset"
     },
@@ -1831,6 +1835,10 @@
     {
       "key": "メニュー追加",
       "value": "Valikkotoiminnot"
+    },
+    {
+      "key": "メニュー項目をドラッグして追加",
+      "value": "Lisää valikkokohteita vetämällä"
     },
     {
       "key": "ユーザー作成",

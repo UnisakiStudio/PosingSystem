@@ -1,5 +1,9 @@
 # Wijzigingsgeschiedenis
 
+## [3.3.0] - Nog niet uitgebracht
+
+- Het radiale menu bewerken en mappen maken
+
 ## [3.2.0] - 2026-11-22
 
 ### Toegevoegd

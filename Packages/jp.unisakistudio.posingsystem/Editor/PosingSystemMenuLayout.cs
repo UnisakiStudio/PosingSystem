@@ -7,20 +7,28 @@ using VRC.SDK3.Avatars.ScriptableObjects;
 
 namespace jp.unisakistudio.posingsystemeditor
 {
-    internal sealed class PosingSystemMenuLayout
+    internal sealed partial class PosingSystemMenuLayout
     {
         internal sealed class Entry
         {
             internal string Path;
             internal ModularAvatarMenuItem Menu;
             internal Entry Parent;
+            internal Component InstallTarget;
+            internal Transform Mount => InstallTarget != null ? InstallTarget.transform : Menu.transform;
             internal bool Folder;
+            internal string Name, Category;
+            internal bool CustomName, Added;
+            internal Texture2D Image;
+            internal Texture2D Icon => Menu != null ? Menu.Control?.icon : Image;
             internal readonly List<Entry> Children = new();
-            internal string Label => PosingSystemLocalization.DisplayName(
-                string.IsNullOrEmpty(Menu.label) ? Menu.name : Menu.label);
+            internal string Label => CustomName ? Name : PosingSystemLocalization.DisplayName(Name);
         }
 
         internal Entry Root { get; private set; }
+        private PosingSystem system;
+        private Transform poseContainer;
+        private bool building;
         private readonly Dictionary<string, Entry> byPath = new();
         internal Entry Find(string path) => path != null && byPath.TryGetValue(path, out var item) ? item : null;
 
@@ -35,8 +43,11 @@ namespace jp.unisakistudio.posingsystemeditor
                     i.GetComponent<ModularAvatarMenuItem>() is ModularAvatarMenuItem item && OwnChildren(item)).ToArray();
             var installer = installers.FirstOrDefault(i => ps.SubmenuRoot != null &&
                 ps.SubmenuRoot.IsChildOf(i.transform)) ?? (installers.Length == 1 ? installers[0] : null);
-            var layout = new PosingSystemMenuLayout();
+            var layout = new PosingSystemMenuLayout { system = ps, building = build, poseContainer = ps.SubmenuRoot };
             if (installer == null) return layout;
+            if (layout.poseContainer == null)
+                layout.poseContainer = ps.GetComponentsInChildren<ModularAvatarMenuGroup>(true)
+                    .FirstOrDefault(g => g.name == "姿勢メニュー")?.transform;
             layout.Root = layout.Add(installer.GetComponent<ModularAvatarMenuItem>(), "", null);
             // Reproduce the first 3.3.0 prototype's pinned items before replaying later edits.
             if (ps.firstLevelMenuPaths != null)
@@ -47,23 +58,45 @@ namespace jp.unisakistudio.posingsystemeditor
                 }
             if (ps.menuMoves != null)
                 foreach (var move in ps.menuMoves)
-                    if (move != null) layout.Move(layout.Find(move.item), layout.Find(move.parent), layout.Find(move.before), build);
+                    if (move != null) layout.Replay(move);
+            if (build) layout.PreservePoseContext();
             return layout;
         }
 
         private Entry Add(ModularAvatarMenuItem menu, string path, Entry parent)
         {
-            var entry = new Entry { Menu = menu, Path = path, Parent = parent, Folder = OwnChildren(menu) };
+            var entry = new Entry { Menu = menu, Path = path, Parent = parent, Folder = OwnChildren(menu),
+                Name = string.IsNullOrEmpty(menu.label) ? menu.name : menu.label };
             // A duplicate path has no stable identity across a build clone.
             byPath[path] = byPath.ContainsKey(path) ? null : entry;
             parent?.Children.Add(entry);
             if (entry.Folder)
                 foreach (Transform child in menu.transform)
                 {
+                    if (child == poseContainer && child.gameObject.activeSelf && !child.CompareTag("EditorOnly"))
+                    {
+                        AddPoses(entry);
+                        continue;
+                    }
                     var item = child.GetComponent<ModularAvatarMenuItem>();
+                    Component target = null;
+                    if (item == null)
+                    {
+                        // MA's install target is internal. Its serialized installer identifies
+                        // the control while the target itself determines its position.
+                        target = child.GetComponent("ModularAvatarMenuInstallTarget");
+                        var installer = target == null ? null : new UnityEditor.SerializedObject(target)
+                            .FindProperty("installer")?.objectReferenceValue as ModularAvatarMenuInstaller;
+                        if (installer != null && installer.enabled && installer.gameObject.activeInHierarchy &&
+                            !installer.CompareTag("EditorOnly") && installer.GetComponentInParent<PosingSystem>(true) == system)
+                        {
+                            var installed = installer.GetComponent<ModularAvatarMenuItem>();
+                            if (installed != null && !OwnChildren(installed)) item = installed;
+                        }
+                    }
                     if (item != null && item.enabled && child.gameObject.activeSelf && !child.CompareTag("EditorOnly") &&
                         child.GetComponent<PosingSystem>() == null)
-                        Add(item, path.Length == 0 ? child.name : path + "/" + child.name, entry);
+                        Add(item, path.Length == 0 ? child.name : path + "/" + child.name, entry).InstallTarget = target;
                 }
             return entry;
         }
@@ -83,17 +116,22 @@ namespace jp.unisakistudio.posingsystemeditor
             siblings.Insert(before == null ? siblings.Count : siblings.IndexOf(before), item);
             if (build)
             {
-                var t = item.Menu.transform;
-                t.SetParent(parent.Menu.transform, false);
+                var t = item.Mount;
+                var container = parent.Menu.transform;
+                if (poseContainer != null && before?.Menu != null && before.Mount.parent == poseContainer && poseContainer.parent == container)
+                    container = poseContainer;
+                t.SetParent(container, false);
                 t.SetAsLastSibling();
-                if (before != null) t.SetSiblingIndex(before.Menu.transform.GetSiblingIndex());
+                if (before != null) t.SetSiblingIndex(before.Mount.GetSiblingIndex());
             }
             return true;
         }
 
-        internal static void Apply(PosingSystem ps)
+        internal static HashSet<ModularAvatarMenuItem> Apply(PosingSystem ps)
         {
-            if (ps.firstLevelMenuPaths?.Count > 0 || ps.menuMoves?.Count > 0) Read(ps, true);
+            if (!(ps.firstLevelMenuPaths?.Count > 0 || ps.menuMoves?.Count > 0)) return null;
+            return new HashSet<ModularAvatarMenuItem>(Read(ps, true).byPath.Values
+                .Where(e => e?.CustomName == true && e.Menu != null).Select(e => e.Menu));
         }
     }
 }

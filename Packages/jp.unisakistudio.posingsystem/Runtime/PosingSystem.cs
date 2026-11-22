@@ -22,6 +22,8 @@ namespace jp.unisakistudio.posingsystem
         public class MenuMove
         {
             public string item, parent, before;
+            // An empty operation is a move from the first 3.3.0 editor.
+            public string operation, source, folderName;
         }
         [HideInInspector] public List<MenuMove> menuMoves = new();
         public bool isIconDisabled = false;

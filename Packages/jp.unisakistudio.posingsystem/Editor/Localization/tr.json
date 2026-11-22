@@ -1625,6 +1625,10 @@
       "value": "Dosyada kayıtlı değerleri geri yükler."
     },
     {
+      "key": "フォルダ名",
+      "value": "Klasör adı"
+    },
+    {
       "key": "プリセット",
       "value": "Ön ayarlar"
     },
@@ -1831,6 +1835,10 @@
     {
       "key": "メニュー追加",
       "value": "Menü özellikleri"
+    },
+    {
+      "key": "メニュー項目をドラッグして追加",
+      "value": "Eklemek için menü öğelerini sürükleyin"
     },
     {
       "key": "ユーザー作成",

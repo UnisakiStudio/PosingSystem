@@ -1625,6 +1625,10 @@
       "value": "Przywraca wartości zapisane w pliku."
     },
     {
+      "key": "フォルダ名",
+      "value": "Nazwa folderu"
+    },
+    {
       "key": "プリセット",
       "value": "Presety"
     },
@@ -1831,6 +1835,10 @@
     {
       "key": "メニュー追加",
       "value": "Funkcje menu"
+    },
+    {
+      "key": "メニュー項目をドラッグして追加",
+      "value": "Przeciągnij elementy menu, aby je dodać"
     },
     {
       "key": "ユーザー作成",

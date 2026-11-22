@@ -1625,6 +1625,10 @@
       "value": "Khôi phục giá trị đã lưu trong tệp."
     },
     {
+      "key": "フォルダ名",
+      "value": "Tên thư mục"
+    },
+    {
       "key": "プリセット",
       "value": "Thiết lập sẵn"
     },
@@ -1831,6 +1835,10 @@
     {
       "key": "メニュー追加",
       "value": "Tính năng menu"
+    },
+    {
+      "key": "メニュー項目をドラッグして追加",
+      "value": "Kéo các mục menu để thêm"
     },
     {
       "key": "ユーザー作成",

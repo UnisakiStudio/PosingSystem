@@ -1625,6 +1625,10 @@
       "value": "Memulihkan nilai yang disimpan dalam berkas."
     },
     {
+      "key": "フォルダ名",
+      "value": "Nama folder"
+    },
+    {
       "key": "プリセット",
       "value": "Prasetel"
     },
@@ -1831,6 +1835,10 @@
     {
       "key": "メニュー追加",
       "value": "Fitur menu"
+    },
+    {
+      "key": "メニュー項目をドラッグして追加",
+      "value": "Seret item menu untuk menambahkannya"
     },
     {
       "key": "ユーザー作成",

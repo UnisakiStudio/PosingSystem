@@ -1,5 +1,9 @@
 # Riwayat perubahan
 
+## [3.3.0] - Belum dirilis
+
+- Mengedit menu radial dan membuat folder
+
 ## [3.2.0] - 2026-11-22
 
 ### Ditambahkan

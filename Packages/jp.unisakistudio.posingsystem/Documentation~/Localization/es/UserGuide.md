@@ -20,6 +20,10 @@ compatible cuando se ofrezca. El Inspector tiene **Funciones**, **Poses** y **Co
 Elige poses y controles opcionales, ajusta su encaje y sube normalmente.
 Usa **Actualizar precálculo** tras modificar ajustes si reutilizas datos precalculados.
 
+## Editar el menú radial y crear carpetas
+
+Arrastra elementos de la lista a la rueda para colocar el mismo control en varios sitios. Al añadir una función desactivada, se activa. Escribe un nombre de carpeta, pulsa + y arrastra elementos a ella. Abre el selector de poses para ver las poses activas por tipo. Para usar una pose situada fuera de su tipo original, abre su entrada en el menú del juego y selecciona la pose que contiene.
+
 ## Manuales detallados
 
 Abre **Manual** en el Inspector del producto comprado para leer su guía sin conexión en el idioma elegido.

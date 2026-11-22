@@ -1,5 +1,9 @@
 # Değişiklik geçmişi
 
+## [3.3.0] - Henüz yayımlanmadı
+
+- Dairesel menüyü düzenleme ve klasör oluşturma
+
 ## [3.2.0] - 2026-11-22
 
 ### Eklenenler

@@ -20,6 +20,10 @@ compatível oferecida. O Inspector tem **Funções**, **Poses** e **Configuraç�
 Escolha poses e opções, ajuste o encaixe e envie normalmente.
 Use **Atualizar pré-cálculo** após mudar configurações se reutilizar dados.
 
+## Editar o menu radial e criar pastas
+
+Arraste itens da lista para a roda para colocar o mesmo controle em vários locais. Adicionar uma função desativada a ativa. Digite o nome da pasta, pressione + e arraste itens para dentro dela. Abra a seleção de poses para ver as poses ativas por tipo. Para usar uma pose fora de seu tipo original, abra a entrada no menu do jogo e selecione a pose dentro dela.
+
 ## Manuais detalhados
 
 Abra **Manual** no Inspector do produto comprado para ler offline no idioma escolhido.

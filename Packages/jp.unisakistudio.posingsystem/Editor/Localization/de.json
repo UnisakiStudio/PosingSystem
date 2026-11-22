@@ -1625,6 +1625,10 @@
       "value": "Stellt die in der Datei gespeicherten Werte wieder her."
     },
     {
+      "key": "フォルダ名",
+      "value": "Ordnername"
+    },
+    {
       "key": "プリセット",
       "value": "Voreinstellungen"
     },
@@ -1831,6 +1835,10 @@
     {
       "key": "メニュー追加",
       "value": "Menüfunktionen"
+    },
+    {
+      "key": "メニュー項目をドラッグして追加",
+      "value": "Menüeinträge zum Hinzufügen ziehen"
     },
     {
       "key": "ユーザー作成",

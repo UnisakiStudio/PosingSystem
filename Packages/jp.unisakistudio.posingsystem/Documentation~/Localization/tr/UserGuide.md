@@ -10,6 +10,10 @@ Aracın Inspector’ının üstündeki **Language / 言語** alanını seçin. T
 
 Hierarchy’de VRC Avatar Descriptor içeren sahne avatarını seçin ve **Unisaki Studio > Kawaii Posing Ekle** veya **Cool Posing Ekle** komutunu kullanın. Uyumlu avatar ön ayarı sunulursa başlangıç uyumu için uygulayın. Inspector’da **Özellikler**, **Pozlar** ve **Avatar Kurulumu** sekmeleri vardır. İstediğiniz pozları ve isteğe bağlı kontrolleri seçin, uyumu ayarlayın, ardından normal şekilde yükleyin. Ön oluşturma önbelleğini kullanıyorsanız ayar değişince **Ön oluşturmayı güncelle**yi kullanın.
 
+## Dairesel menüyü düzenleme ve klasör oluşturma
+
+Aynı denetimi birden fazla yere koymak için listeden çarka sürükleyin. Kapalı bir özelliği eklemek onu etkinleştirir. Klasör adı girip + düğmesine basın ve öğeleri içine sürükleyin. Etkin pozları türlerine göre görmek için poz seçiciyi açın. Asıl türünün dışına yerleştirdiğiniz bir pozu kullanmak için oyun menüsünde o öğeyi açıp içindeki pozu seçin.
+
 ## Ayrıntılı kılavuzlar
 
 Satın aldığınız ürünün Inspector’ındaki **Kılavuz** ile seçili dilin çevrimdışı kılavuzunu açın. Ürünün `Documentation~/UserGuide.en.html` dosyası; kurulum, avatara uydurma, VRChat kontrolleri, poz düzenleme, parametre belleği, güncelleme ve sorun giderme konularını içerir. Standart poz adları görüntüleme için çevrilir; özel adlar, avatar adları, varlık dosya adları, kayıtlı nesne adları ve parametre kimlikleri özgün yazımlarını korur. Otuz dil seçilebilir. Inspector, kurulum iletişimleri, standart poz adları ve oluşturulan menüler her dil için eksiksiz görüntüleme kataloglarına sahiptir. Her seçilebilir dil için çevrimdışı belge sağlanır.

@@ -1,5 +1,9 @@
 # Ändringshistorik
 
+## [3.3.0] - Inte utgiven
+
+- Redigera cirkelmenyn och skapa mappar
+
 ## [3.2.0] - 2026-11-22
 
 ### Tillagt

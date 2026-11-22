@@ -1625,6 +1625,10 @@
       "value": "Restaura os valores guardados no arquivo."
     },
     {
+      "key": "フォルダ名",
+      "value": "Nome da pasta"
+    },
+    {
       "key": "プリセット",
       "value": "Predefinições"
     },
@@ -1831,6 +1835,10 @@
     {
       "key": "メニュー追加",
       "value": "Funções do menu"
+    },
+    {
+      "key": "メニュー項目をドラッグして追加",
+      "value": "Arraste itens do menu para adicioná-los"
     },
     {
       "key": "ユーザー作成",

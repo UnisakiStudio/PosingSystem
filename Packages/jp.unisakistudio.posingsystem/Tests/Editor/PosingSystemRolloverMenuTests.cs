@@ -83,6 +83,58 @@ namespace jp.unisakistudio.posingsystemeditor.tests
             Assert.That(folder.transform.GetChild(0), Is.EqualTo(a.transform));
         }
 
+        [Test]
+        public void MultiplePlacementsKeepIndependentIdsAndNeverRemoveAnOriginalWithItsFolder()
+        {
+            var product = Item(root.transform, "Product");
+            product.gameObject.AddComponent<ModularAvatarMenuInstaller>();
+            product.Control.type = VRCExpressionsMenu.Control.ControlType.SubMenu;
+            product.MenuSource = SubmenuSource.Children;
+            var feet = Item(product.transform, "Feet");
+            feet.Control.parameter.name = "LocomotionLock";
+            feet.Control.value = 1;
+            var ordinary = Item(product.transform, "Original");
+            ps.menuMoves.Add(new PosingSystem.MenuMove { operation = "folder", item = "@box", parent = "", folderName = "Favorites" });
+            ps.menuMoves.Add(new PosingSystem.MenuMove { operation = "copy", item = "@first", source = "Feet", parent = "@box" });
+            ps.menuMoves.Add(new PosingSystem.MenuMove { operation = "copy", item = "@second", source = "Feet", parent = "@box" });
+            ps.menuMoves.Add(new PosingSystem.MenuMove { operation = "remove", item = "@first" });
+            ps.menuMoves.Add(new PosingSystem.MenuMove { item = "Original", parent = "@box" });
+            ps.menuMoves.Add(new PosingSystem.MenuMove { operation = "remove", item = "@box" });
+            var projection = PosingSystemMenuLayout.Read(ps);
+            Assert.That(projection.Find("@box").Children.Select(c => c.Path), Is.EqualTo(new[] { "@second", "Original" }));
+            Assert.That(ordinary.transform.parent, Is.EqualTo(product.transform));
+            PosingSystemMenuLayout.Apply(ps);
+            var group = product.transform.Find("Favorites");
+            Assert.That(ordinary.transform.parent, Is.EqualTo(group));
+            var alias = group.GetChild(0).GetComponent<ModularAvatarMenuItem>();
+            Assert.That(alias, Is.Not.EqualTo(feet));
+            Assert.That(alias.Control.parameter.name, Is.EqualTo(feet.Control.parameter.name));
+            Assert.That(alias.Control.value, Is.EqualTo(feet.Control.value));
+            Assert.That(feet.transform.parent, Is.EqualTo(product.transform));
+        }
+
+        [Test]
+        public void PaletteUsesFeatureTabSettingsAndEnablesBothBreathingSwitchesOnlyAtDrop()
+        {
+            var serialized = new SerializedObject(ps);
+            serialized.FindProperty("features.breathing").boolValue = false;
+            serialized.FindProperty("additiveBreathing.enabled").boolValue = false;
+            serialized.ApplyModifiedPropertiesWithoutUndo();
+            foreach (var setting in PosingSystemSettingsInspector.MenuAdditions)
+            {
+                var key = PosingSystemMenuLayout.FeatureId(setting.Path);
+                serialized.FindProperty(setting.Path).boolValue = false;
+                PosingSystemMenuWheel.SaveCopy(serialized, key, "", null);
+                Assert.That(serialized.FindProperty(setting.Path).boolValue, Is.True);
+                serialized.ApplyModifiedPropertiesWithoutUndo();
+                Assert.That(ps.menuMoves.Last().operation, Is.EqualTo(PosingSystemMenuLayout.Activate));
+                PosingSystemMenuWheel.SaveCopy(serialized, key, "", null);
+                serialized.ApplyModifiedPropertiesWithoutUndo();
+                Assert.That(ps.menuMoves.Last().operation, Is.EqualTo(PosingSystemMenuLayout.Copy));
+            }
+            Assert.That(ps.features.breathing && ps.additiveBreathing.enabled, Is.True);
+        }
+
         [TestCase(true, false)]
         [TestCase(false, true)]
         [TestCase(true, true)]

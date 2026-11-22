@@ -10,7 +10,7 @@ namespace jp.unisakistudio.posingsystemeditor
     // Call only on the NDMF build clone, after optional menus are synchronized and before MA.
     internal static class PosingSystemMenuLocalization
     {
-        internal static void Apply(PosingSystem ps, IAssetSaver saver = null)
+        internal static void Apply(PosingSystem ps, IAssetSaver saver = null, HashSet<ModularAvatarMenuItem> customLabels = null)
         {
             var language = PosingSystemLocalization.ResolveLanguage(ps);
             if (language == "ja") return;
@@ -21,7 +21,7 @@ namespace jp.unisakistudio.posingsystemeditor
                 // Keep GameObject.name unchanged: generation, icon assignment and old-product
                 // detection still use those identities. MA may prefer its separate label field.
                 var displayName = string.IsNullOrEmpty(item.label) ? item.gameObject.name : item.label;
-                item.label = Translate(language, displayName);
+                item.label = customLabels?.Contains(item) == true ? displayName : Translate(language, displayName);
                 item.Control.name = item.label;
                 TranslateLabels(item.Control, language);
                 item.Control.subMenu = CloneMenu(item.Control.subMenu, language, copies, saver);

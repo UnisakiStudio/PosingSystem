@@ -1,5 +1,9 @@
 # Historique des modifications
 
+## [3.3.0] - À paraître
+
+- Modifier le menu radial et créer des dossiers
+
 ## [3.2.0] - 2026-11-22
 
 ### Ajouts

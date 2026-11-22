@@ -68,6 +68,7 @@ namespace jp.unisakistudio.posingsystemeditor
         };
 
         private static GUIStyle titleStyle, descriptionStyle, badgeStyle, summaryStyle, groupStyle;
+        internal static Setting[] MenuAdditions => Groups[0].Settings;
         private static bool stylesAreDark;
         private static Color Accent => EditorGUIUtility.isProSkin
             ? new Color(.40f, .69f, 1f) : new Color(.13f, .36f, .64f);

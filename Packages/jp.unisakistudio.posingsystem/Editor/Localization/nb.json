@@ -1625,6 +1625,10 @@
       "value": "Gjenoppretter verdiene som er lagret i filen."
     },
     {
+      "key": "フォルダ名",
+      "value": "Mappenavn"
+    },
+    {
       "key": "プリセット",
       "value": "Forhåndsinnstillinger"
     },
@@ -1831,6 +1835,10 @@
     {
       "key": "メニュー追加",
       "value": "Menyfunksjoner"
+    },
+    {
+      "key": "メニュー項目をドラッグして追加",
+      "value": "Dra inn menyelementer for å legge dem til"
     },
     {
       "key": "ユーザー作成",

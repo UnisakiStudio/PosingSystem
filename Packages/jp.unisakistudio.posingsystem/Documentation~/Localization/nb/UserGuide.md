@@ -10,6 +10,10 @@ Velg **Language / 言語** øverst i Inspector. Ett valg styrer Inspector og gen
 
 Velg en sceneavatar med VRC Avatar Descriptor i Hierarchy og velg **Unisaki Studio > Legg til Kawaii Posing** eller **Legg til Cool Posing**. Bruk passende avatarforhåndsinnstilling når tilbudt. Inspector har **Funksjoner**, **Positurer** og **Avataroppsett**. Velg positurer og tilvalg, juster passform og last opp normalt. Bruk **Oppdater forhåndsbygget** etter endringer ved bruk av bufrede forhåndsbyggdata.
 
+## Rediger den sirkulære menyen og opprett mapper
+
+Dra elementer fra listen til hjulet for å plassere samme kontroll flere steder. En deaktivert funksjon aktiveres når du legger den til. Skriv inn et mappenavn, trykk på + og dra elementene inn i mappen. Åpne positurvelgeren for å se aktive positurer etter type. Hvis en positur ligger utenfor sin opprinnelige type, åpner du oppføringen i spillmenyen og velger posituren der.
+
 ## Detaljerte veiledninger
 
 Åpne **Brukerveiledning** i produktets Inspector for offlineveiledning på valgt språk. Produktets `Documentation~/UserGuide.en.html` dekker installasjon, tilpasning, VRChat-betjening, redigering, parameterminne, oppdatering og feilsøking. Standardnavn oversettes ved visning; egne navn, avatarnavn, assetfilnavn, lagrede objektnavn og parameteridentifikatorer beholder stavemåten. Tretti språk kan velges. Inspector, installasjonsdialoger, standardnavn og genererte menyer har komplette kataloger for alle valg. Offlinedokumentasjon finnes på hvert språk.

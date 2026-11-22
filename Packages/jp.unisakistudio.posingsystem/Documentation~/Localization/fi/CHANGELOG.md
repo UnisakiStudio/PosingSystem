@@ -1,5 +1,9 @@
 # Muutosloki
 
+## [3.3.0] - Julkaisematon
+
+- Ympyrävalikon muokkaaminen ja kansioiden luominen
+
 ## [3.2.0] - 2026-11-22
 
 ### Lisätty

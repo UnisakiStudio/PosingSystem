@@ -46,10 +46,13 @@ Selecteer 「可愛いポーズ」, 「カッコいいポーズ」 of het bijbeh
 | Functies | Spelmenu’s, gemaksfuncties, pictogrammen en ExpressionParameters-verbruik |
 | Poses | Selectie, toevoegen, volgorde, Scene-voorbeeld, details en animatieaanpassing |
 | Avatarinstellingen | Lichaams- en kniecorrecties, oorspronkelijke/eigen bewegingen en voorinstellingen |
+| Menu | Het radiale menu bewerken en mappen maken |
 
 Met de koppeling voor instellingen open je details onder de betreffende optie. Ademhaling staat ook onder Functies.
 
 Hulp / Wijzigingen bovenaan opent handleiding, ondersteuning en geschiedenis. Je kunt wisselen tussen de geschiedenis van het product en Unisaki Posing System.
+
+Sleep items uit de lijst naar het wiel om dezelfde bediening op meerdere plaatsen te zetten. Een uitgeschakelde functie wordt ingeschakeld zodra je deze toevoegt. Voer een mapnaam in, druk op + en sleep er items in. Open de posekiezer om ingeschakelde poses per type te bekijken. Staat een pose buiten het oorspronkelijke type, open dan het bijbehorende item in het spelmenu en kies de pose daarin.
 
 ## Functies en ExpressionParameters-verbruik
 

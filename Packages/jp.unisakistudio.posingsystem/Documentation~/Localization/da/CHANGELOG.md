@@ -1,5 +1,9 @@
 # Ændringshistorik
 
+## [3.3.0] - Ikke udgivet
+
+- Rediger den cirkulære menu, og opret mapper
+
 ## [3.2.0] - 2026-11-22
 
 ### Tilføjet

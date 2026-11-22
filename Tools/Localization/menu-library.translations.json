@@ -1,0 +1,118 @@
+{
+  "en": {
+    "メニュー項目をドラッグして追加": "Drag menu items to add them",
+    "フォルダ名": "Folder name"
+  },
+  "ar": {
+    "メニュー項目をドラッグして追加": "اسحب عناصر القائمة لإضافتها",
+    "フォルダ名": "اسم المجلد"
+  },
+  "bn": {
+    "メニュー項目をドラッグして追加": "মেনু আইটেম যোগ করতে টেনে আনুন",
+    "フォルダ名": "ফোল্ডারের নাম"
+  },
+  "cs": {
+    "メニュー項目をドラッグして追加": "Přidat položky nabídky přetažením",
+    "フォルダ名": "Název složky"
+  },
+  "da": {
+    "メニュー項目をドラッグして追加": "Træk menupunkter ind for at tilføje dem",
+    "フォルダ名": "Mappenavn"
+  },
+  "de": {
+    "メニュー項目をドラッグして追加": "Menüeinträge zum Hinzufügen ziehen",
+    "フォルダ名": "Ordnername"
+  },
+  "es": {
+    "メニュー項目をドラッグして追加": "Arrastra elementos del menú para añadirlos",
+    "フォルダ名": "Nombre de la carpeta"
+  },
+  "fi": {
+    "メニュー項目をドラッグして追加": "Lisää valikkokohteita vetämällä",
+    "フォルダ名": "Kansion nimi"
+  },
+  "fr": {
+    "メニュー項目をドラッグして追加": "Glissez les éléments du menu pour les ajouter",
+    "フォルダ名": "Nom du dossier"
+  },
+  "he": {
+    "メニュー項目をドラッグして追加": "גררו פריטי תפריט כדי להוסיף אותם",
+    "フォルダ名": "שם התיקייה"
+  },
+  "hi": {
+    "メニュー項目をドラッグして追加": "मेन्यू आइटम जोड़ने के लिए खींचें",
+    "フォルダ名": "फ़ोल्डर का नाम"
+  },
+  "id": {
+    "メニュー項目をドラッグして追加": "Seret item menu untuk menambahkannya",
+    "フォルダ名": "Nama folder"
+  },
+  "it": {
+    "メニュー項目をドラッグして追加": "Trascina le voci di menu per aggiungerle",
+    "フォルダ名": "Nome cartella"
+  },
+  "ko": {
+    "メニュー項目をドラッグして追加": "메뉴 항목을 드래그하여 추가",
+    "フォルダ名": "폴더 이름"
+  },
+  "nb": {
+    "メニュー項目をドラッグして追加": "Dra inn menyelementer for å legge dem til",
+    "フォルダ名": "Mappenavn"
+  },
+  "nl": {
+    "メニュー項目をドラッグして追加": "Sleep menu-items om ze toe te voegen",
+    "フォルダ名": "Mapnaam"
+  },
+  "pl": {
+    "メニュー項目をドラッグして追加": "Przeciągnij elementy menu, aby je dodać",
+    "フォルダ名": "Nazwa folderu"
+  },
+  "pt": {
+    "メニュー項目をドラッグして追加": "Arraste itens do menu para os adicionar",
+    "フォルダ名": "Nome da pasta"
+  },
+  "pt-BR": {
+    "メニュー項目をドラッグして追加": "Arraste itens do menu para adicioná-los",
+    "フォルダ名": "Nome da pasta"
+  },
+  "ru": {
+    "メニュー項目をドラッグして追加": "Перетащите пункты меню для добавления",
+    "フォルダ名": "Имя папки"
+  },
+  "sv": {
+    "メニュー項目をドラッグして追加": "Dra menyalternativ för att lägga till dem",
+    "フォルダ名": "Mappnamn"
+  },
+  "ta": {
+    "メニュー項目をドラッグして追加": "மெனு உருப்படிகளைச் சேர்க்க இழுக்கவும்",
+    "フォルダ名": "கோப்புறையின் பெயர்"
+  },
+  "te": {
+    "メニュー項目をドラッグして追加": "మెనూ అంశాలను జోడించడానికి లాగండి",
+    "フォルダ名": "ఫోల్డర్ పేరు"
+  },
+  "th": {
+    "メニュー項目をドラッグして追加": "ลากรายการเมนูเพื่อเพิ่ม",
+    "フォルダ名": "ชื่อโฟลเดอร์"
+  },
+  "tr": {
+    "メニュー項目をドラッグして追加": "Eklemek için menü öğelerini sürükleyin",
+    "フォルダ名": "Klasör adı"
+  },
+  "uk": {
+    "メニュー項目をドラッグして追加": "Перетягніть пункти меню, щоб додати їх",
+    "フォルダ名": "Назва папки"
+  },
+  "vi": {
+    "メニュー項目をドラッグして追加": "Kéo các mục menu để thêm",
+    "フォルダ名": "Tên thư mục"
+  },
+  "zh-Hans": {
+    "メニュー項目をドラッグして追加": "拖动以添加菜单项",
+    "フォルダ名": "文件夹名称"
+  },
+  "zh-Hant": {
+    "メニュー項目をドラッグして追加": "拖曳以新增選單項目",
+    "フォルダ名": "資料夾名稱"
+  }
+}

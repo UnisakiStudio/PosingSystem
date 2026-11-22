@@ -46,10 +46,13 @@ Ayarları açmak için Hierarchy’de avatarın içindeki 可愛いポーズ (Ka
 | Özellikler | Oyun menüsü öğeleri, kolaylıklar, simgeler ve ExpressionParameters kullanımı |
 | Pozlar | Poz seçimi, ekleme ve sıralama, Scene önizlemesi, poz ayrıntıları ve animasyon ayarlama |
 | Avatar Kurulumu | Vücut oranlarına ve dizlere yönelik düzeltmeler, özgün pozları ve kendi hareketlerinizi içe aktarma, ön ayarlar |
+| Menü | Dairesel menüyü düzenleme ve klasör oluşturma |
 
 Ek ayarları olan bir öğede Ayarları aç’a basınca alanlar altında açılır. Nefes ayarları da Özellikler’dedir.
 
 Üstteki yardım ve değişiklik geçmişi panelinden kılavuzu, desteği ve geçmişi açabilirsiniz. Geçmiş görünümü ürün ile Unisaki Posing System arasında değiştirilebilir.
+
+Aynı denetimi birden fazla yere koymak için listeden çarka sürükleyin. Kapalı bir özelliği eklemek onu etkinleştirir. Klasör adı girip + düğmesine basın ve öğeleri içine sürükleyin. Etkin pozları türlerine göre görmek için poz seçiciyi açın. Asıl türünün dışına yerleştirdiğiniz bir pozu kullanmak için oyun menüsünde o öğeyi açıp içindeki pozu seçin.
 
 ## Özellikler ve ExpressionParameters kullanımı
 

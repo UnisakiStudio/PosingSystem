@@ -20,6 +20,10 @@ preset when offered. The tool Inspector has **Features**, **Poses**, and **Avata
 tabs. Choose the poses and optional controls you want, adjust the fit, then upload normally.
 Use **Update prebuild** after changing settings if you use cached prebuild data.
 
+## Edit the radial menu and create folders
+
+Drag from the library onto the wheel to place the same control in several locations. Adding a disabled feature turns it on. Enter a folder name, press + and drag items into it. Open the pose selector to browse enabled poses by type. To use a pose placed outside its original type, open its entry in the game menu and select the pose inside.
+
 ## Detailed manuals
 
 Open **Manual** on the purchased product's Inspector for its offline guide in the selected language.

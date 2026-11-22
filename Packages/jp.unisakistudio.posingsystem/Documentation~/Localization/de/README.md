@@ -46,10 +46,13 @@ Wähle in der Hierarchy 「可愛いポーズ」, 「カッコいいポーズ」
 | Funktionen | Einträge im Spielmenü, Komfortfunktionen, Icons und ExpressionParameters-Verbrauch |
 | Posen | Auswahl, Hinzufügen und Reihenfolge der Posen, Scene-Vorschau, Details und Animationsanpassung |
 | Avatareinrichtung | Körper- und Kniekorrekturen, Übernahme ursprünglicher oder eigener Bewegungen und Voreinstellungen |
+| Menü | Radialmenü bearbeiten und Ordner erstellen |
 
 Bei Einträgen mit weiteren Optionen öffnet der Einstellungslink die Felder direkt darunter. Auch die Atmung wird unter „Funktionen“ eingestellt.
 
 Über „Hilfe / Änderungen“ oben öffnest du Anleitung, Support und Änderungsverlauf. Dort kannst du zwischen dem Verlauf des Produkts und des gemeinsamen Unisaki Posing System wechseln.
+
+Ziehe Einträge aus der Liste auf das Rad, um dieselbe Funktion an mehreren Stellen zu platzieren. Beim Hinzufügen wird eine ausgeschaltete Funktion aktiviert. Gib einen Ordnernamen ein, drücke + und ziehe Einträge hinein. Die Posenauswahl zeigt die aktivierten Posen nach Typ. Öffne bei einer Pose außerhalb ihres ursprünglichen Typs den Eintrag im Spielmenü und wähle die darin enthaltene Pose.
 
 ## Funktionen und ExpressionParameters-Verbrauch
 

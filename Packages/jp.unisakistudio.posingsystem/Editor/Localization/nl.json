@@ -1625,6 +1625,10 @@
       "value": "Herstelt de in het bestand opgeslagen waarden."
     },
     {
+      "key": "フォルダ名",
+      "value": "Mapnaam"
+    },
+    {
       "key": "プリセット",
       "value": "Voorinstellingen"
     },
@@ -1831,6 +1835,10 @@
     {
       "key": "メニュー追加",
       "value": "Menufuncties"
+    },
+    {
+      "key": "メニュー項目をドラッグして追加",
+      "value": "Sleep menu-items om ze toe te voegen"
     },
     {
       "key": "ユーザー作成",

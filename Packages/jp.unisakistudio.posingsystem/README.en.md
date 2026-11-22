@@ -46,10 +46,13 @@ In the Hierarchy, select the tool object inside the avatar, such as 可愛いポ
 | Features | In-game menu features, convenience features, icon images and ExpressionParameters usage |
 | Poses | Select, add and reorder poses; preview in the Scene; pose details and animation adjustment |
 | Avatar Setup | Body-specific correction, knee correction, original/custom motion imports and presets |
+| Menu | Edit the radial menu and create folders |
 
 For items with detailed settings, click Open settings to expand the controls below. Breathing settings are also under Features.
 
 Use Help / Changelog at the top to open the manual, support or changelog. Switch between the product and Unisaki Posing System when reading the changelog.
+
+Drag from the library onto the wheel to place the same control in several locations. Adding a disabled feature turns it on. Enter a folder name, press + and drag items into it. Open the pose selector to browse enabled poses by type. To use a pose placed outside its original type, open its entry in the game menu and select the pose inside.
 
 ## Features and ExpressionParameters usage
 

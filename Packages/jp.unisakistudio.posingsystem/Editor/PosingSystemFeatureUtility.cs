@@ -457,9 +457,9 @@ namespace jp.unisakistudio.posingsystemeditor
             setting == "features.breathingControl" || setting == "features.rollover" ||
             setting == "features.footHeight" || setting == "features.floating" || setting == "features.photography";
 
-        public static Texture2D GetFeatureMenuIcon(PosingSystem ps, string setting)
+        internal static bool MatchesMenuFeature(ModularAvatarMenuItem item, string setting)
         {
-            if (ps == null || !IsMenuFeatureSetting(setting)) return null;
+            if (item == null || !IsMenuFeatureSetting(setting)) return false;
             var parameter = setting switch {
                 "features.mirror" => "USSPS_Mirror", "features.fingerGestureControl" => "USSPS_FingerGestureDisable_Menu",
                 "features.breathingControl" => "USSPS_Breathing", "features.rollover" => RollActive,
@@ -467,9 +467,14 @@ namespace jp.unisakistudio.posingsystemeditor
             };
             // Read the prefab's existing menu reference, including disabled/EditorOnly items.
             // Never cache by setting name: Kawaii, Cool and customized objects can use different art.
-            var item = ps.GetComponentsInChildren<ModularAvatarMenuItem>(true).FirstOrDefault(m =>
-                parameter != null ? UsesParameter(m, parameter) :
-                m.name == PhotoMenuName || m.name == LegacyPhotoMenuName || m.name == LegacyPhotoAssistanceMenuName);
+            return parameter != null ? UsesParameter(item, parameter) :
+                item.name == PhotoMenuName || item.name == LegacyPhotoMenuName || item.name == LegacyPhotoAssistanceMenuName;
+        }
+
+        public static Texture2D GetFeatureMenuIcon(PosingSystem ps, string setting)
+        {
+            if (ps == null || !IsMenuFeatureSetting(setting)) return null;
+            var item = ps.GetComponentsInChildren<ModularAvatarMenuItem>(true).FirstOrDefault(m => MatchesMenuFeature(m, setting));
             var existingIcon = item != null ? item.Control?.icon : null;
             if (existingIcon != null) return existingIcon;
             // These menus are created on demand. Use exactly the same default as generation.

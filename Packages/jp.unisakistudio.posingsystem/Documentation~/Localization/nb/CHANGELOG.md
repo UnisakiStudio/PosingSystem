@@ -1,5 +1,9 @@
 # Endringslogg
 
+## [3.3.0] - Ikke utgitt
+
+- Rediger den sirkulære menyen og opprett mapper
+
 ## [3.2.0] - 2026-11-22
 
 ### Lagt til

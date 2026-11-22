@@ -20,6 +20,10 @@ Avatarvoreinstellung an, falls angeboten. Der Inspector hat **Funktionen**, **Po
 Wähle Posen und optionale Bedienelemente, passe den Sitz an und lade normal hoch.
 Verwende nach Änderungen **Vorberechnung aktualisieren**, wenn du vorberechnete Daten nutzt.
 
+## Radialmenü bearbeiten und Ordner erstellen
+
+Ziehe Einträge aus der Liste auf das Rad, um dieselbe Funktion an mehreren Stellen zu platzieren. Beim Hinzufügen wird eine ausgeschaltete Funktion aktiviert. Gib einen Ordnernamen ein, drücke + und ziehe Einträge hinein. Die Posenauswahl zeigt die aktivierten Posen nach Typ. Öffne bei einer Pose außerhalb ihres ursprünglichen Typs den Eintrag im Spielmenü und wähle die darin enthaltene Pose.
+
 ## Ausführliche Anleitungen
 
 Öffne **Anleitung** im Inspector des gekauften Produkts für die Offline-Anleitung in deiner Sprache.

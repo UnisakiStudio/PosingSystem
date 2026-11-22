@@ -46,10 +46,13 @@ Välj 「可愛いポーズ」, 「カッコいいポーズ」 eller motsvarande
 | Funktioner | Spelmenyer, praktiska funktioner, ikoner och ExpressionParameters-förbrukning |
 | Poser | Val, tillägg, ordning, Scene-förhandsvisning, detaljer och animationsjustering |
 | Avatarinställningar | Kropps-/knäkorrigeringar, ursprungliga/egna rörelser och förinställningar |
+| Meny | Redigera cirkelmenyn och skapa mappar |
 
 Öppna inställningslänken för att visa detaljer under funktionen. Andning finns också under Funktioner.
 
 Hjälp / Ändringar överst öppnar handbok, support och historik. Växla mellan produktens och det gemensamma systemets ändringar.
+
+Dra objekt från listan till hjulet för att lägga samma kontroll på flera platser. En avstängd funktion aktiveras när du lägger till den. Ange ett mappnamn, tryck på + och dra in objekt. Öppna posväljaren för att se aktiverade poser efter typ. Om en pose ligger utanför sin ursprungliga typ öppnar du posten i spelmenyn och väljer posen där.
 
 ## Funktioner och ExpressionParameters-förbrukning
 

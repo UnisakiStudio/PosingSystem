@@ -10,6 +10,10 @@ Valitse **Language / 言語** työkalun Inspectorin yläosasta. Sama valinta kos
 
 Valitse Hierarchysta kohtauksen avatar, jolla on VRC Avatar Descriptor, ja valitse **Unisaki Studio > Lisää Kawaii Posing** tai **Lisää Cool Posing**. Käytä sopivaa avatarin esiasetusta, kun sitä tarjotaan. Työkalun Inspectorissa ovat **Toiminnot**-, **Asennot**- ja **Avatarin asetukset** -välilehdet. Valitse haluamasi asennot ja lisäohjaimet, säädä sopivuus ja lataa tavalliseen tapaan. Jos käytät esikoontivälimuistia, käytä **Päivitä esikoonti** -toimintoa asetusmuutosten jälkeen.
 
+## Ympyrävalikon muokkaaminen ja kansioiden luominen
+
+Vedä kohteita luettelosta kehälle, kun haluat saman toiminnon useaan paikkaan. Käytöstä poistettu toiminto otetaan käyttöön, kun lisäät sen. Anna kansiolle nimi, paina + ja vedä kohteet kansioon. Avaa asennonvalitsin nähdäksesi käytössä olevat asennot tyypeittäin. Jos asento on alkuperäisen tyyppinsä ulkopuolella, avaa sen kohta pelivalikossa ja valitse sen sisällä oleva asento.
+
 ## Yksityiskohtaiset käyttöohjeet
 
 Avaa ostetun tuotteen Inspectorista **Käyttöohje**, jolloin offline-ohje avautuu valitulla kielellä. Tuotteen `Documentation~/UserGuide.en.html` sisältää asennuksen, avatariin sovittamisen, VRChat-ohjaimet, asentojen muokkauksen, parametrimuistin, päivityksen ja vianmäärityksen. Vakioasentojen nimet käännetään näyttöä varten. Omat nimet, avatarien nimet, resurssien tiedostonimet, tallennettujen objektien nimet ja parametrien tunnisteet säilyvät alkuperäisessä kirjoitusasussaan. Valittavissa on 30 kieltä. Inspectorin, asennusikkunoiden, vakioasentojen nimien ja luotujen valikoiden näyttöluettelot ovat täydelliset jokaisella valittavalla kielellä. Offline-ohjeet toimitetaan jokaiselle valittavalle kielelle.
