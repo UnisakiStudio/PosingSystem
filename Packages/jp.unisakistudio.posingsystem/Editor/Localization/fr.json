@@ -1505,6 +1505,10 @@
       "value": "Erreurs de compilation (5 premières au maximum)"
     },
     {
+      "key": "ゴミ箱",
+      "value": "Corbeille"
+    },
+    {
       "key": "シーンを保存・バックアップしてから、ALCOM / VCCで商品本体と「ゆにさきポーズシステム」を再取得してください。入れ直しても直らない場合は、Inspector上部の「ヘルプ・変更履歴」から公式マニュアル・お問い合わせをご確認ください。調整済みのオブジェクトやGeneratedResourcesは削除しないでください。",
       "value": "Enregistrez et sauvegardez la scène, puis téléchargez à nouveau le produit et Unisaki Posing System avec ALCOM / VCC. Si le problème persiste, ouvrez Aide / Historique en haut de l'Inspector pour consulter le manuel et l'assistance. Conservez vos objets ajustés et GeneratedResources."
     },
@@ -1623,6 +1627,10 @@
     {
       "key": "ファイルに保存されている値に戻します。",
       "value": "Restaure les valeurs enregistrées dans le fichier."
+    },
+    {
+      "key": "フォルダを新規作成",
+      "value": "Nouveau dossier"
     },
     {
       "key": "フォルダ名",

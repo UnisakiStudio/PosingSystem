@@ -1505,6 +1505,10 @@
       "value": "Lỗi biên dịch (tối đa 5 lỗi đầu)"
     },
     {
+      "key": "ゴミ箱",
+      "value": "Thùng rác"
+    },
+    {
       "key": "シーンを保存・バックアップしてから、ALCOM / VCCで商品本体と「ゆにさきポーズシステム」を再取得してください。入れ直しても直らない場合は、Inspector上部の「ヘルプ・変更履歴」から公式マニュアル・お問い合わせをご確認ください。調整済みのオブジェクトやGeneratedResourcesは削除しないでください。",
       "value": "Lưu và sao lưu cảnh, rồi tải lại sản phẩm cùng Unisaki Posing System qua ALCOM / VCC. Nếu vẫn lỗi, mở trợ giúp và thay đổi ở đầu Inspector để xem hướng dẫn và hỗ trợ. Giữ lại các đối tượng đã chỉnh và GeneratedResources."
     },
@@ -1623,6 +1627,10 @@
     {
       "key": "ファイルに保存されている値に戻します。",
       "value": "Khôi phục giá trị đã lưu trong tệp."
+    },
+    {
+      "key": "フォルダを新規作成",
+      "value": "Thư mục mới"
     },
     {
       "key": "フォルダ名",

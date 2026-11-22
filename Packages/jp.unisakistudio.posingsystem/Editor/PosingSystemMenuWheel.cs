@@ -49,16 +49,30 @@ namespace jp.unisakistudio.posingsystemeditor
             if (folder == null) return;
             folderPath = folder.Path;
             int control = GUIUtility.GetControlID(FocusType.Passive);
-            DrawPalette(serialized, layout, folder, control);
+
             var items = folder.Children;
             var last = Math.Max(0, (items.Count - 2) / 7);
             page = Mathf.Clamp(page, 0, last);
             var visible = items.Skip(page * 7).Take(page < last ? 7 : 8).ToArray();
             int slots = 1 + visible.Length + (page < last ? 1 : 0);
-            var width = EditorGUIUtility.currentViewWidth;
-            var area = GUILayoutUtility.GetRect(0, Mathf.Clamp(width - 28, 245, 375) + 95, GUILayout.ExpandWidth(true));
-            var center = new Vector2(area.center.x, area.y + (area.height - 95) / 2 + 48);
-            float radius = Mathf.Min((area.width - 20) / 2, (area.height - 95) / 2);
+            var panel = GUILayoutUtility.GetRect(0, 318, GUILayout.ExpandWidth(true));
+            float left = Mathf.Min(290, panel.width * .56f);
+            var area = new Rect(panel.x, panel.y, left, panel.height - 33);
+            var actions = new Rect(area.x, area.yMax + 3, left, 30);
+            var create = new Rect(actions.x, actions.y, left * .65f - 2, actions.height);
+            var trash = new Rect(create.xMax + 4, actions.y, left - create.width - 4, actions.height);
+            var palette = new Rect(area.xMax + 6, panel.y, Mathf.Max(1, panel.width - left - 6), panel.height);
+            DrawPalette(palette, ps, layout, control);
+            if (GUI.Button(create, PosingSystemLocalization.Text("フォルダを新規作成")))
+                PopupWindow.Show(create, new FolderPopup(name =>
+                {
+                    serialized.Update();
+                    Save(serialized, PosingSystemMenuLayout.Folder, NewId(), folder.Path, name: name);
+                    PosingSystemEditorChangeUtility.Apply(serialized);
+                    repaint();
+                }));
+            var center = new Vector2(area.center.x, area.center.y);
+            float radius = Mathf.Min((area.width - 8) / 2, (area.height - 62) / 2);
             if (radius < 5) return;
             var e = Event.current;
             var pointer = dragging && e.type == EventType.Repaint ? dragPoint : e.mousePosition;
@@ -71,6 +85,7 @@ namespace jp.unisakistudio.posingsystemeditor
             var target = hit > 0 && hit <= visible.Length ? visible[hit - 1] : null;
             bool back = hit == 0;
             var source = adding ? layout.Source(pressed) : layout.Find(pressed);
+            bool trashHover = dragging && !adding && source?.Parent != null && trash.Contains(pointer);
             bool inside = dragging && target != null && target.Folder && distance < radius * .80f;
             bool after = Mathf.Repeat(angle, step) > step / 2;
             var previous = new Rect(area.xMax - 78, area.y + 8, 28, 26);
@@ -95,18 +110,25 @@ namespace jp.unisakistudio.posingsystemeditor
             }
             if (e.type == EventType.Repaint)
             {
+                EditorGUI.DrawRect(trash, trashHover ? new Color(.62f, .18f, .19f) : Back);
+                GUI.Label(trash, PosingSystemLocalization.Text("ゴミ箱"), Style(12, trashHover ? Color.white : Muted, true));
                 EditorGUI.DrawRect(area, Back);
                 EditorGUI.DrawRect(new Rect(area.x, area.y, area.width, 2), Accent);
-                var shown = projected ? parent : folder;
-                int position = projected ? shown.Children.IndexOf(source) : -1;
-                int shownLast = Math.Max(0, (shown.Children.Count - 2) / 7);
-                int shownPage = projected ? Math.Min(position / 7, shownLast) : page;
-                var entries = shown.Children.Skip(shownPage * 7).Take(shownPage < shownLast ? 7 : 8).ToArray();
+                bool crossLevel = projected && parent != folder;
+                int position = projected ? parent.Children.IndexOf(source) : -1;
+                // Keep the original sectors under the cursor when a drop would leave this folder.
+                var shownLast = last;
+                var shownPage = page;
+                var entries = visible;
+                if (projected && !crossLevel)
+                {
+                    shownLast = Math.Max(0, (items.Count - 2) / 7);
+                    shownPage = Math.Min(position / 7, shownLast);
+                    entries = items.Skip(shownPage * 7).Take(shownPage < shownLast ? 7 : 8).ToArray();
+                }
                 int count = 1 + entries.Length + (shownPage < shownLast ? 1 : 0);
                 float sector = 360f / count;
-                string trail = "Expression Menu";
-                for (var node = shown; node.Parent != null; node = node.Parent)
-                    trail = trail.Insert("Expression Menu".Length, "  ›  " + node.Label);
+                var trail = Breadcrumb(folder);
                 GUI.Label(new Rect(area.x + 14, area.y + 8, area.width - (shownLast > 0 ? 105 : 26), 27),
                     trail, Style(15, Ink, true, TextAnchor.MiddleLeft));
                 if (shownLast > 0)
@@ -124,7 +146,7 @@ namespace jp.unisakistudio.posingsystemeditor
                     var entry = i > 0 && i <= entries.Length ? entries[i - 1] : null;
                     float start = sector * (i - .5f);
                     var direction = Direction(start + .65f);
-                    bool highlight = projected && entry == source;
+                    bool highlight = projected && (crossLevel ? i == hit : entry == source);
                     bool hovered = projected ? highlight : hit == i;
                     Handles.color = hovered ? new Color(.13f,.38f,.40f) :
                         (i % 2 == 0 ? new Color(.13f,.20f,.25f) : new Color(.115f,.18f,.22f));
@@ -153,9 +175,9 @@ namespace jp.unisakistudio.posingsystemeditor
                 GUI.Label(middle, projected ? "#" + (position + 1) : "EX", Style(21, Accent, true));
                 Handles.color = old;
                 Handles.EndGUI();
-                string status = projected ? source.Label + "   →   " + trail + "   ·   #" + (position + 1) :
+                string status = trashHover ? source.Label + "   →   " + PosingSystemLocalization.Text("ゴミ箱") : projected ? source.Label + "   →   " + (crossLevel ? Breadcrumb(parent) : trail) + "   ·   #" + (position + 1) :
                     dragging ? source?.Label : target?.Label;
-                GUI.Label(new Rect(area.x + 8, area.yMax - 39, area.width - 16, 33),
+                GUI.Label(new Rect(area.x + 8, area.yMax - 28, area.width - 16, 26),
                     status ?? PosingSystemLocalization.Text("ドラッグで並べ替え、上の「戻る」にドロップで親メニューへ"),
                     Style(11, dragging ? Accent : Muted));
             }
@@ -203,7 +225,8 @@ namespace jp.unisakistudio.posingsystemeditor
                 {
                     if (dragging && source != null)
                     {
-                        if (projected)
+                        if (trashHover) Save(serialized, PosingSystemMenuLayout.Trash, source.Path);
+                        else if (projected)
                         {
                             if (adding) SaveCopy(serialized, pressed, parent.Path, before?.Path);
                             else Save(serialized, "", source.Path, parent.Path, before?.Path);
@@ -217,6 +240,14 @@ namespace jp.unisakistudio.posingsystemeditor
                 else if (e.type == EventType.KeyDown && e.keyCode == KeyCode.Escape) { Cancel(); e.Use(); repaint(); }
             }
             if (e.type == EventType.MouseMove) repaint();
+        }
+
+        private static string Breadcrumb(Entry folder)
+        {
+            string trail = "Expression Menu";
+            for (var node = folder; node.Parent != null; node = node.Parent)
+                trail = trail.Insert("Expression Menu".Length, "  ›  " + node.Label);
+            return trail;
         }
 
         private void Cancel()

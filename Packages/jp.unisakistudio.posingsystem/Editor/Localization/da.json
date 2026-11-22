@@ -1505,6 +1505,10 @@
       "value": "Kompileringsfejl (op til de første 5)"
     },
     {
+      "key": "ゴミ箱",
+      "value": "Papirkurv"
+    },
+    {
       "key": "シーンを保存・バックアップしてから、ALCOM / VCCで商品本体と「ゆにさきポーズシステム」を再取得してください。入れ直しても直らない場合は、Inspector上部の「ヘルプ・変更履歴」から公式マニュアル・お問い合わせをご確認ください。調整済みのオブジェクトやGeneratedResourcesは削除しないでください。",
       "value": "Gem og sikkerhedskopiér scenen. Hent derefter produktet og Unisaki Posing System igen med ALCOM / VCC. Fortsætter problemet, åbn Hjælp / Ændringer øverst i Inspector for vejledning og support. Behold dine justerede objekter og GeneratedResources."
     },
@@ -1623,6 +1627,10 @@
     {
       "key": "ファイルに保存されている値に戻します。",
       "value": "Gendanner værdierne gemt i filen."
+    },
+    {
+      "key": "フォルダを新規作成",
+      "value": "Ny mappe"
     },
     {
       "key": "フォルダ名",

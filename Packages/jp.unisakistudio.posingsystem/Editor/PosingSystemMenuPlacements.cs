@@ -11,13 +11,14 @@ namespace jp.unisakistudio.posingsystemeditor
 {
     internal sealed partial class PosingSystemMenuLayout
     {
-        internal const string Copy = "copy", Folder = "folder", Remove = "remove", Activate = "activate";
+        internal const string Copy = "copy", Folder = "folder", Remove = "remove", Activate = "activate", Trash = "trash";
+        private readonly Dictionary<string, Entry> hiddenOriginals = new();
         private const string FeaturePrefix = "@feature/";
         internal static string FeatureId(string setting) => FeaturePrefix + setting;
         internal static string GroupId(string group) => "@group/" + Uri.EscapeDataString(group ?? "");
         internal static string PoseId(string group, string parameter, string name) =>
             GroupId(group) + "/" + Uri.EscapeDataString(parameter ?? "") + "/" + Uri.EscapeDataString(name ?? "");
-        internal IEnumerable<Entry> Originals => byPath.Values.Where(e => e != null && !e.Added && e.Parent != null);
+        internal IEnumerable<Entry> Originals => byPath.Values.Where(e => e != null && !e.Added && e.Parent != null).Concat(hiddenOriginals.Values);
 
         private void AddPoses(Entry parent)
         {
@@ -56,7 +57,7 @@ namespace jp.unisakistudio.posingsystemeditor
 
         internal Entry Source(string key)
         {
-            if (key == null || !key.StartsWith(FeaturePrefix, StringComparison.Ordinal)) return Find(key);
+            if (key == null || !key.StartsWith(FeaturePrefix, StringComparison.Ordinal)) return Find(key) ?? (key != null && hiddenOriginals.TryGetValue(key, out var original) ? original : null);
             var path = key.Substring(FeaturePrefix.Length);
             var setting = PosingSystemSettingsInspector.MenuAdditions.FirstOrDefault(s => s.Path == path);
             if (setting == null) return null;
@@ -85,6 +86,17 @@ namespace jp.unisakistudio.posingsystemeditor
                     var activated = Source(edit.source);
                     if (activated?.Parent != null) Move(activated, parent, before, building);
                     break;
+                case Trash:
+                    var discarded = Find(edit.item);
+                    if (discarded?.Parent != null)
+                    {
+                        discarded.Parent.Children.Remove(discarded);
+                        // Preserve source controls for later copies, including MA installer references.
+                        // Outside the menu hierarchy they contribute no visible placement.
+                        if (building) discarded.Mount.SetParent(system.transform, false);
+                        Forget(discarded, true);
+                    }
+                    break;
                 case Remove:
                     var removed = Find(edit.item);
                     if (CanRemove(removed))
@@ -100,10 +112,11 @@ namespace jp.unisakistudio.posingsystemeditor
             }
         }
 
-        private void Forget(Entry entry)
+        private void Forget(Entry entry, bool archive = false)
         {
+            if (archive && !entry.Added) hiddenOriginals[entry.Path] = entry;
             byPath.Remove(entry.Path);
-            foreach (var child in entry.Children) Forget(child);
+            foreach (var child in entry.Children) Forget(child, archive);
         }
 
         internal static bool CanRemove(Entry entry) =>
@@ -161,7 +174,7 @@ namespace jp.unisakistudio.posingsystemeditor
         {
             foreach (var pose in byPath.Values.Where(e => e?.Category != null && e.Menu != null))
             {
-                var group = Find(pose.Category)?.Menu;
+                var group = Source(pose.Category)?.Menu;
                 if (group == null) continue;
                 // A VRChat submenu sets its parameter while open. Outside its original type,
                 // retain that contract with a one-pose submenu before the normal toggle.

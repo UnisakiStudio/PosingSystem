@@ -10,10 +10,10 @@ namespace jp.unisakistudio.posingsystemeditor
 {
     internal sealed partial class PosingSystemMenuWheel
     {
-        private bool adding, paletteOpen = true;
+        private bool adding;
         private int paletteTab;
         private Vector2 paletteScroll;
-        private string query = "", folderName = "";
+        private string query = "";
 
         private static string NewId() => "@placed/" + Guid.NewGuid().ToString("N");
 
@@ -53,22 +53,34 @@ namespace jp.unisakistudio.posingsystemeditor
             Save(serialized, operation, NewId(), parent, before, source);
         }
 
-        private void DrawPalette(SerializedObject serialized, PosingSystemMenuLayout layout, Entry folder, int control)
+        private sealed class FolderPopup : PopupWindowContent
         {
-            paletteOpen = EditorGUILayout.Foldout(paletteOpen, PosingSystemLocalization.Text("メニュー項目をドラッグして追加"), true);
-            if (!paletteOpen) return;
-            using (new EditorGUILayout.HorizontalScope())
+            private readonly Action<string> create;
+            private string name = "";
+            private bool focus = true;
+            internal FolderPopup(Action<string> create) { this.create = create; }
+            public override Vector2 GetWindowSize() => new Vector2(228, 82);
+            public override void OnGUI(Rect rect)
             {
-                folderName = EditorGUILayout.TextField(new GUIContent(PosingSystemLocalization.Text("フォルダ名")), folderName);
-                using (new EditorGUI.DisabledScope(string.IsNullOrWhiteSpace(folderName)))
-                    if (GUILayout.Button("+", GUILayout.Width(32)))
+                GUI.Label(new Rect(8, 4, 212, 18), PosingSystemLocalization.Text("フォルダ名"));
+                GUI.SetNextControlName("MenuFolderName");
+                name = EditorGUI.TextField(new Rect(8, 24, 212, 20), name);
+                if (focus) { EditorGUI.FocusTextInControl("MenuFolderName"); focus = false; }
+                using (new EditorGUI.DisabledScope(string.IsNullOrWhiteSpace(name)))
+                    if (GUI.Button(new Rect(8, 50, 212, 24), "+   " + PosingSystemLocalization.Text("フォルダを新規作成")) ||
+                        (!string.IsNullOrWhiteSpace(name) && Event.current.type == EventType.KeyDown &&
+                         Event.current.keyCode == KeyCode.Return))
                     {
-                        Save(serialized, PosingSystemMenuLayout.Folder, NewId(), folder.Path, name: folderName.Trim());
-                        folderName = "";
-                        GUI.FocusControl(null);
+                        create(name.Trim());
+                        editorWindow.Close();
                     }
             }
-            int tab = GUILayout.Toolbar(paletteTab, new[] { PosingSystemLocalization.Text("メニュー"), PosingSystemLocalization.Text("ポーズ一覧") });
+        }
+
+        private void DrawPalette(Rect area, PosingSystem ps, PosingSystemMenuLayout layout, int control)
+        {
+            int tab = GUI.Toolbar(new Rect(area.x, area.y, area.width, 23), paletteTab,
+                new[] { PosingSystemLocalization.Text("メニュー"), PosingSystemLocalization.Text("ポーズ一覧") });
             if (tab != paletteTab)
             {
                 paletteScroll = Vector2.zero;
@@ -76,16 +88,19 @@ namespace jp.unisakistudio.posingsystemeditor
                 query = "";
                 GUI.FocusControl(null);
             }
-            query = EditorGUILayout.TextField(PosingSystemLocalization.Text("検索"), query);
+            var search = new Rect(area.x, area.y + 28, area.width, 20);
+            query = EditorGUI.TextField(search, query, EditorStyles.toolbarSearchField);
             var evt = Event.current;
             var rows = Candidates(layout).Where(r => string.IsNullOrWhiteSpace(query) ||
                 r.label.IndexOf(query.Trim(), StringComparison.CurrentCultureIgnoreCase) >= 0).ToArray();
             string pick = null;
-            paletteScroll = EditorGUILayout.BeginScrollView(paletteScroll, GUILayout.Height(105));
-            // Lay out one block so scrolling a large pose library only paints its visible rows.
-            var block = GUILayoutUtility.GetRect(0, rows.Length * 22, GUILayout.ExpandWidth(true));
-            var first = Mathf.Max(0, (int)(paletteScroll.y / 22) - 1);
-            for (int i = first; i < Math.Min(rows.Length, first + 8); i++)
+            var viewport = new Rect(area.x, search.yMax + 5, area.width, area.yMax - search.yMax - 5);
+            bool overList = viewport.Contains(evt.mousePosition);
+            var block = new Rect(0, 0, Mathf.Max(1, viewport.width - 17), rows.Length * 22);
+            paletteScroll = GUI.BeginScrollView(viewport, paletteScroll, block);
+            var first = Mathf.Max(0, (int)(paletteScroll.y / 22));
+            int end = Math.Min(rows.Length, first + Mathf.CeilToInt(viewport.height / 22) + 1);
+            for (int i = first; i < end; i++)
             {
                 var row = new Rect(block.x, block.y + i * 22, block.width, 22);
                 var data = rows[i];
@@ -97,15 +112,15 @@ namespace jp.unisakistudio.posingsystemeditor
                         for (int x = 0; x < 2; x++)
                             EditorGUI.DrawRect(new Rect(row.x + 6 + x * 4, row.center.y - 5 + y * 4, 2, 2), grip);
                     var icon = data.feature == null ? data.icon :
-                        PosingSystemFeatureUtility.GetFeatureMenuIcon((PosingSystem)serialized.targetObject, data.feature);
+                        PosingSystemFeatureUtility.GetFeatureMenuIcon(ps, data.feature);
                     if (icon != null) GUI.DrawTexture(new Rect(row.x + 22, row.y + 2, 18, 18), icon, ScaleMode.ScaleToFit);
                     PosingSystemTextGUI.Label(new Rect(row.x + 46, row.y, row.width - 46, 22), data.label, EditorStyles.label);
                 }
                 if (evt.type == EventType.MouseDown && evt.button == 0 && row.Contains(evt.mousePosition))
                     pick = data.id;
             }
-            EditorGUILayout.EndScrollView();
-            if (pick != null && GUILayoutUtility.GetLastRect().Contains(evt.mousePosition))
+            GUI.EndScrollView();
+            if (pick != null && overList)
             {
                 pressed = pick;
                 adding = dragging = true;

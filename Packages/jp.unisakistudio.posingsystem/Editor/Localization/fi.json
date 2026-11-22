@@ -1505,6 +1505,10 @@
       "value": "Käännösvirheet (enintään 5 ensimmäistä)"
     },
     {
+      "key": "ゴミ箱",
+      "value": "Roskakori"
+    },
+    {
       "key": "シーンを保存・バックアップしてから、ALCOM / VCCで商品本体と「ゆにさきポーズシステム」を再取得してください。入れ直しても直らない場合は、Inspector上部の「ヘルプ・変更履歴」から公式マニュアル・お問い合わせをご確認ください。調整済みのオブジェクトやGeneratedResourcesは削除しないでください。",
       "value": "Tallenna scene ja ota siitä varmuuskopio. Lataa tuote ja Unisaki Posing System sitten uudelleen ALCOM / VCC:llä. Jos ongelma jatkuu, avaa Inspectorin yläreunan Ohje / Muutokset, josta löydät käyttöohjeen ja tuen. Säilytä muokatut objektit ja GeneratedResources."
     },
@@ -1623,6 +1627,10 @@
     {
       "key": "ファイルに保存されている値に戻します。",
       "value": "Palauttaa tiedostoon tallennetut arvot."
+    },
+    {
+      "key": "フォルダを新規作成",
+      "value": "Uusi kansio"
     },
     {
       "key": "フォルダ名",

@@ -135,6 +135,31 @@ namespace jp.unisakistudio.posingsystemeditor.tests
             Assert.That(ps.features.breathing && ps.additiveBreathing.enabled, Is.True);
         }
 
+        [Test]
+        public void TrashingAFolderKeepsOtherPlacementsAndLetsThePaletteRestoreItsOriginals()
+        {
+            var product = Item(root.transform, "Product");
+            product.gameObject.AddComponent<ModularAvatarMenuInstaller>();
+            product.Control.type = VRCExpressionsMenu.Control.ControlType.SubMenu;
+            product.MenuSource = SubmenuSource.Children;
+            var feet = Item(product.transform, "Feet");
+            feet.Control.parameter.name = "LocomotionLock";
+            ps.menuMoves.Add(new PosingSystem.MenuMove { operation = "folder", item = "@box", parent = "", folderName = "Box" });
+            ps.menuMoves.Add(new PosingSystem.MenuMove { operation = "copy", item = "@first", source = "Feet", parent = "" });
+            ps.menuMoves.Add(new PosingSystem.MenuMove { item = "Feet", parent = "@box" });
+            ps.menuMoves.Add(new PosingSystem.MenuMove { operation = "trash", item = "@box" });
+            ps.menuMoves.Add(new PosingSystem.MenuMove { operation = "copy", item = "@restored", source = "Feet", parent = "" });
+            var layout = PosingSystemMenuLayout.Read(ps);
+            Assert.That(layout.Find("@box"), Is.Null);
+            Assert.That(layout.Find("Feet"), Is.Null);
+            Assert.That(layout.Originals.Count(e => e.Path == "Feet"), Is.EqualTo(1));
+            Assert.That(layout.Root.Children.Select(e => e.Path), Is.EqualTo(new[] { "@first", "@restored" }));
+            Assert.That(feet.transform.parent, Is.EqualTo(product.transform));
+            PosingSystemMenuLayout.Apply(ps);
+            Assert.That(product.transform.childCount, Is.EqualTo(2));
+            foreach (Transform child in product.transform)
+                Assert.That(child.GetComponent<ModularAvatarMenuItem>().Control.parameter.name, Is.EqualTo("LocomotionLock"));
+        }
         [TestCase(true, false)]
         [TestCase(false, true)]
         [TestCase(true, true)]

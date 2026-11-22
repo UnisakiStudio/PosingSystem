@@ -1505,6 +1505,10 @@
       "value": "Kesalahan kompilasi (hingga 5 pertama)"
     },
     {
+      "key": "ゴミ箱",
+      "value": "Tempat sampah"
+    },
+    {
       "key": "シーンを保存・バックアップしてから、ALCOM / VCCで商品本体と「ゆにさきポーズシステム」を再取得してください。入れ直しても直らない場合は、Inspector上部の「ヘルプ・変更履歴」から公式マニュアル・お問い合わせをご確認ください。調整済みのオブジェクトやGeneratedResourcesは削除しないでください。",
       "value": "Simpan dan cadangkan adegan, lalu unduh kembali produk serta Unisaki Posing System melalui ALCOM / VCC. Jika masalah berlanjut, buka bantuan dan perubahan di bagian atas Inspector untuk panduan serta dukungan. Pertahankan objek yang telah disesuaikan dan GeneratedResources."
     },
@@ -1623,6 +1627,10 @@
     {
       "key": "ファイルに保存されている値に戻します。",
       "value": "Memulihkan nilai yang disimpan dalam berkas."
+    },
+    {
+      "key": "フォルダを新規作成",
+      "value": "Folder baru"
     },
     {
       "key": "フォルダ名",

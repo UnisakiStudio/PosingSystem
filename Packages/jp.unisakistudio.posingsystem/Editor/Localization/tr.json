@@ -1505,6 +1505,10 @@
       "value": "Derleme hataları (ilk 5'e kadar)"
     },
     {
+      "key": "ゴミ箱",
+      "value": "Çöp kutusu"
+    },
+    {
       "key": "シーンを保存・バックアップしてから、ALCOM / VCCで商品本体と「ゆにさきポーズシステム」を再取得してください。入れ直しても直らない場合は、Inspector上部の「ヘルプ・変更履歴」から公式マニュアル・お問い合わせをご確認ください。調整済みのオブジェクトやGeneratedResourcesは削除しないでください。",
       "value": "Sahneyi kaydedip yedekleyin, ardından ürünü ve Unisaki Posing System'i ALCOM / VCC ile yeniden indirin. Sorun sürerse kılavuz ve destek için Inspector'ın üstündeki yardım ve değişiklikleri açın. Düzenlediğiniz nesneleri ve GeneratedResources'u koruyun."
     },
@@ -1623,6 +1627,10 @@
     {
       "key": "ファイルに保存されている値に戻します。",
       "value": "Dosyada kayıtlı değerleri geri yükler."
+    },
+    {
+      "key": "フォルダを新規作成",
+      "value": "Yeni klasör"
     },
     {
       "key": "フォルダ名",
