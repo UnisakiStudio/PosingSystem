@@ -1549,6 +1549,10 @@
       "value": "Animasi kosong yang disertakan dengan alat tidak ditemukan."
     },
     {
+      "key": "ツールのメニュー直下に表示する項目",
+      "value": "Item yang ditampilkan di tingkat teratas menu alat"
+    },
+    {
       "key": "ツールのルートにMA Parametersがありません。",
       "value": "Akar alat tidak memiliki komponen MA Parameters."
     },

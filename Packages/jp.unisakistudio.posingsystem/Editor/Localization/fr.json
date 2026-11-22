@@ -1549,6 +1549,10 @@
       "value": "L’animation vide fournie avec l’outil est introuvable."
     },
     {
+      "key": "ツールのメニュー直下に表示する項目",
+      "value": "Éléments à afficher au premier niveau du menu de l’outil"
+    },
+    {
       "key": "ツールのルートにMA Parametersがありません。",
       "value": "La racine de l'outil n'a pas de composant MA Parameters."
     },

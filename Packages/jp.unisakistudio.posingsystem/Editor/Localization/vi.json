@@ -1549,6 +1549,10 @@
       "value": "Không tìm thấy hoạt ảnh trống đi kèm công cụ."
     },
     {
+      "key": "ツールのメニュー直下に表示する項目",
+      "value": "Các mục hiển thị ở cấp đầu tiên của menu công cụ"
+    },
+    {
       "key": "ツールのルートにMA Parametersがありません。",
       "value": "Đối tượng gốc của công cụ không có thành phần MA Parameters."
     },

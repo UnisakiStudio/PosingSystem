@@ -1549,6 +1549,10 @@
       "value": "Den tomma animationen som ingår i verktyget hittades inte."
     },
     {
+      "key": "ツールのメニュー直下に表示する項目",
+      "value": "Alternativ som visas på verktygsmenyns översta nivå"
+    },
+    {
       "key": "ツールのルートにMA Parametersがありません。",
       "value": "Verktygets rot saknar komponenten MA Parameters."
     },

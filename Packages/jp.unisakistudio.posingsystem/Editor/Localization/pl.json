@@ -1549,6 +1549,10 @@
       "value": "Nie znaleziono pustej animacji dołączonej do narzędzia."
     },
     {
+      "key": "ツールのメニュー直下に表示する項目",
+      "value": "Elementy wyświetlane na pierwszym poziomie menu narzędzia"
+    },
+    {
       "key": "ツールのルートにMA Parametersがありません。",
       "value": "Główny obiekt narzędzia nie ma komponentu MA Parameters."
     },

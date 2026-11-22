@@ -1549,6 +1549,10 @@
       "value": "Não foi encontrada a animação vazia incluída na ferramenta."
     },
     {
+      "key": "ツールのメニュー直下に表示する項目",
+      "value": "Itens a mostrar no primeiro nível do menu da ferramenta"
+    },
+    {
       "key": "ツールのルートにMA Parametersがありません。",
       "value": "A raiz da ferramenta não tem o componente MA Parameters."
     },

@@ -212,6 +212,7 @@ namespace jp.unisakistudio.posingsystemeditor
                     {
                         using var languageScope = PosingSystemLocalization.ForInspector(posingSystem);
                         PosingSystemFeatureUtility.Synchronize(posingSystem);
+                        PosingSystemMenuLayout.Apply(posingSystem);
                         PosingSystemMenuLocalization.Apply(posingSystem, ctx.AssetSaver);
                     }
                 });

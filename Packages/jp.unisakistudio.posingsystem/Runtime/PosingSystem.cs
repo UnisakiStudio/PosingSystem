@@ -17,6 +17,7 @@ namespace jp.unisakistudio.posingsystem
         // One language for the Inspector and upload menu. Empty uses the last user choice.
         // Legacy serialized data only. All tools use the user's shared EditorPrefs language.
         [HideInInspector] public string menuLanguage = "";
+        [HideInInspector] public List<string> firstLevelMenuPaths = new();
         public bool isIconDisabled = false;
         public bool isIconSmall = false;
         public bool disableSleepJumpSwitch;

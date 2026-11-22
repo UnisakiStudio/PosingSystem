@@ -1549,6 +1549,10 @@
       "value": "The empty animation included with the tool could not be found."
     },
     {
+      "key": "ツールのメニュー直下に表示する項目",
+      "value": "Items to show at the top level of the tool menu"
+    },
+    {
       "key": "ツールのルートにMA Parametersがありません。",
       "value": "The tool root has no MA Parameters component."
     },

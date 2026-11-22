@@ -1549,6 +1549,10 @@
       "value": "De lege animatie die bij de tool hoort, is niet gevonden."
     },
     {
+      "key": "ツールのメニュー直下に表示する項目",
+      "value": "Items op het hoogste niveau van het gereedschapsmenu"
+    },
+    {
       "key": "ツールのルートにMA Parametersがありません。",
       "value": "Het hoofdobject van het gereedschap heeft geen MA Parameters-component."
     },

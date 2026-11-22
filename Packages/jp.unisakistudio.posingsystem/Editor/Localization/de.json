@@ -1549,6 +1549,10 @@
       "value": "Die mit dem Werkzeug gelieferte leere Animation wurde nicht gefunden."
     },
     {
+      "key": "ツールのメニュー直下に表示する項目",
+      "value": "Einträge auf der obersten Ebene des Werkzeugmenüs"
+    },
+    {
       "key": "ツールのルートにMA Parametersがありません。",
       "value": "Die Werkzeugwurzel hat keine MA Parameters-Komponente."
     },

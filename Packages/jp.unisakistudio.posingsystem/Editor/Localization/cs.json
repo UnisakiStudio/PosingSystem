@@ -1549,6 +1549,10 @@
       "value": "Prázdná animace dodávaná s nástrojem nebyla nalezena."
     },
     {
+      "key": "ツールのメニュー直下に表示する項目",
+      "value": "Položky na první úrovni nabídky nástroje"
+    },
+    {
       "key": "ツールのルートにMA Parametersがありません。",
       "value": "Kořen nástroje nemá komponentu MA Parameters."
     },

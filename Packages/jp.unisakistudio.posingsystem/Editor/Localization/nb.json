@@ -1549,6 +1549,10 @@
       "value": "Den tomme animasjonen som følger med verktøyet, ble ikke funnet."
     },
     {
+      "key": "ツールのメニュー直下に表示する項目",
+      "value": "Elementer som vises på øverste nivå i verktøymenyen"
+    },
+    {
       "key": "ツールのルートにMA Parametersがありません。",
       "value": "Verktøyets rotobjekt har ingen MA Parameters-komponent."
     },

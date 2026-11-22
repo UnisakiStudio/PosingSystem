@@ -1549,6 +1549,10 @@
       "value": "Araçla birlikte verilen boş animasyon bulunamadı."
     },
     {
+      "key": "ツールのメニュー直下に表示する項目",
+      "value": "Araç menüsünün ilk düzeyinde gösterilecek öğeler"
+    },
+    {
       "key": "ツールのルートにMA Parametersがありません。",
       "value": "Aracın kökünde MA Parameters bileşeni yok."
     },

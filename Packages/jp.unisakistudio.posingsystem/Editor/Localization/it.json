@@ -1549,6 +1549,10 @@
       "value": "Impossibile trovare l’animazione vuota inclusa nello strumento."
     },
     {
+      "key": "ツールのメニュー直下に表示する項目",
+      "value": "Voci da mostrare al primo livello del menu dello strumento"
+    },
+    {
       "key": "ツールのルートにMA Parametersがありません。",
       "value": "La radice dello strumento non ha un componente MA Parameters."
     },

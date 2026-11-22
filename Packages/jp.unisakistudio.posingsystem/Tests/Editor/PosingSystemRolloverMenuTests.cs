@@ -36,6 +36,30 @@ namespace jp.unisakistudio.posingsystemeditor.tests
             return item;
         }
 
+        [Test]
+        public void MenuLayoutPromotesSelectedControlsInOrderAndSkipsDisabledControls()
+        {
+            var product = Item(root.transform, "Product");
+            product.gameObject.AddComponent<ModularAvatarMenuInstaller>();
+            product.Control.type = VRCExpressionsMenu.Control.ControlType.SubMenu;
+            product.MenuSource = SubmenuSource.Children;
+            var group = Item(product.transform, "Settings");
+            group.Control.type = VRCExpressionsMenu.Control.ControlType.SubMenu;
+            group.MenuSource = SubmenuSource.Children;
+            var mirror = Item(group.transform, "Mirror");
+            var feet = Item(product.transform, "Lock feet");
+            var disabled = Item(group.transform, "Disabled");
+            disabled.tag = "EditorOnly";
+
+            PosingSystemMenuLayout.Apply(ps);
+            Assert.That(mirror.transform.parent, Is.EqualTo(group.transform));
+            ps.firstLevelMenuPaths.AddRange(new[] { "Settings/Disabled", "Lock feet", "Settings/Mirror", "Missing" });
+            PosingSystemMenuLayout.Apply(ps);
+            Assert.That(product.transform.GetChild(0), Is.EqualTo(feet.transform));
+            Assert.That(product.transform.GetChild(1), Is.EqualTo(mirror.transform));
+            Assert.That(disabled.transform.parent, Is.EqualTo(group.transform));
+        }
+
         [TestCase(true, false)]
         [TestCase(false, true)]
         [TestCase(true, true)]

@@ -1549,6 +1549,10 @@
       "value": "Työkalun mukana toimitettua tyhjää animaatiota ei löytynyt."
     },
     {
+      "key": "ツールのメニュー直下に表示する項目",
+      "value": "Työkalun valikon ylimmällä tasolla näytettävät kohteet"
+    },
+    {
       "key": "ツールのルートにMA Parametersがありません。",
       "value": "Työkalun juuriobjektilta puuttuu MA Parameters -komponentti."
     },
