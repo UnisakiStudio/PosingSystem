@@ -32,6 +32,24 @@ namespace jp.unisakistudio.posingsystemeditor
             edit.FindPropertyRelative("folderName").stringValue = name;
         }
 
+        internal static void SaveDeletion(SerializedObject serialized, PosingSystemMenuLayout layout, Entry item, string operation)
+        {
+            foreach (var setting in PosingSystemSettingsInspector.MenuAdditions)
+            {
+                if (PosingSystemMenuLayout.ContainsFeature(item, setting.Path) &&
+                    !PosingSystemMenuLayout.ContainsFeature(layout.Root, setting.Path, item))
+                    serialized.FindProperty(setting.Path).boolValue = false;
+            }
+            Save(serialized, operation, item.Path);
+        }
+
+        internal static void RestoreFeature(SerializedObject serialized, string setting)
+        {
+            var ps = (PosingSystem)serialized.targetObject;
+            if (ps.menuMoves == null || !ps.menuMoves.Any(edit => edit?.operation == PosingSystemMenuLayout.Trash ||
+                edit?.operation == PosingSystemMenuLayout.Remove)) return;
+            Save(serialized, PosingSystemMenuLayout.Restore, NewId(), source: PosingSystemMenuLayout.FeatureId(setting));
+        }
         internal static void SaveCopy(SerializedObject serialized, string source, string parent, string before)
         {
             var operation = PosingSystemMenuLayout.Copy;

@@ -160,6 +160,50 @@ namespace jp.unisakistudio.posingsystemeditor.tests
             foreach (Transform child in product.transform)
                 Assert.That(child.GetComponent<ModularAvatarMenuItem>().Control.parameter.name, Is.EqualTo("LocomotionLock"));
         }
+        [Test]
+        public void LastFeaturePlacementDisablesTheCardAndReenablingRestoresOnePlacement()
+        {
+            var product = Item(root.transform, "Product");
+            product.gameObject.AddComponent<ModularAvatarMenuInstaller>();
+            product.Control.type = VRCExpressionsMenu.Control.ControlType.SubMenu;
+            product.MenuSource = SubmenuSource.Children;
+            var group = Item(product.transform, "Settings");
+            group.Control.type = VRCExpressionsMenu.Control.ControlType.SubMenu;
+            group.MenuSource = SubmenuSource.Children;
+            var mirror = Item(group.transform, "Mirror");
+            mirror.Control.parameter.name = "USSPS_Mirror";
+            ps.features.mirror = true;
+            ps.menuMoves.Add(new PosingSystem.MenuMove { operation = "folder", item = "@box", folderName = "Favorites", parent = "" });
+            ps.menuMoves.Add(new PosingSystem.MenuMove { operation = "copy", item = "@copy", source = "Settings/Mirror", parent = "@box" });
+            var serialized = new SerializedObject(ps);
+            void Trash(string path)
+            {
+                var layout = PosingSystemMenuLayout.Read(ps);
+                serialized.Update();
+                PosingSystemMenuWheel.SaveDeletion(serialized, layout, layout.Find(path), PosingSystemMenuLayout.Trash);
+                serialized.ApplyModifiedPropertiesWithoutUndo();
+            }
+            const string feature = "features.mirror";
+            Trash("Settings/Mirror");
+            Assert.That(ps.features.mirror, Is.True);
+            Trash("@box");
+            Assert.That(ps.features.mirror, Is.False);
+            serialized.Update();
+            serialized.FindProperty(feature).boolValue = true;
+            PosingSystemMenuWheel.RestoreFeature(serialized, feature);
+            serialized.ApplyModifiedPropertiesWithoutUndo();
+            var restored = PosingSystemMenuLayout.Read(ps).Find("Settings").Children.Single();
+            Assert.That(restored.Name, Is.EqualTo("Mirror"));
+            Trash(restored.Path);
+            Assert.That(ps.features.mirror, Is.False);
+            serialized.Update();
+            PosingSystemMenuWheel.SaveCopy(serialized, PosingSystemMenuLayout.FeatureId(feature), "", null);
+            serialized.ApplyModifiedPropertiesWithoutUndo();
+            Assert.That(ps.features.mirror, Is.True);
+            PosingSystemMenuLayout.Apply(ps);
+            Assert.That(product.transform.Cast<Transform>().Count(t => t.name == "Mirror"), Is.EqualTo(1));
+            Assert.That(group.transform.childCount, Is.Zero);
+        }
         [TestCase(true, false)]
         [TestCase(false, true)]
         [TestCase(true, true)]

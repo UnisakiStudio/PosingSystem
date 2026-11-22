@@ -11,7 +11,7 @@ namespace jp.unisakistudio.posingsystemeditor
 {
     internal sealed partial class PosingSystemMenuLayout
     {
-        internal const string Copy = "copy", Folder = "folder", Remove = "remove", Activate = "activate", Trash = "trash";
+        internal const string Copy = "copy", Folder = "folder", Remove = "remove", Activate = "activate", Trash = "trash", Restore = "restore";
         private readonly Dictionary<string, Entry> hiddenOriginals = new();
         private const string FeaturePrefix = "@feature/";
         internal static string FeatureId(string setting) => FeaturePrefix + setting;
@@ -68,6 +68,15 @@ namespace jp.unisakistudio.posingsystemeditor
                 Image = PosingSystemFeatureUtility.GetFeatureMenuIcon(system, path) };
         }
 
+        internal static bool ContainsFeature(Entry entry, string setting, Entry excluded = null)
+        {
+            if (entry == null || entry == excluded) return false;
+            if (PosingSystemFeatureUtility.MatchesMenuFeature(entry.OriginalMenu, setting)) return true;
+            foreach (var child in entry.Children)
+                if (ContainsFeature(child, setting, excluded)) return true;
+            return false;
+        }
+
         private void Replay(PosingSystem.MenuMove edit)
         {
             var parent = Find(edit.parent);
@@ -84,7 +93,22 @@ namespace jp.unisakistudio.posingsystemeditor
                     break;
                 case Activate:
                     var activated = Source(edit.source);
-                    if (activated?.Parent != null) Move(activated, parent, before, building);
+                    if (activated?.Parent != null)
+                    {
+                        if (Find(activated.Path) == activated) Move(activated, parent, before, building);
+                        else Place(edit.item, activated, null, parent, before);
+                    }
+                    break;
+                case Restore:
+                    if (edit.source == null || !edit.source.StartsWith(FeaturePrefix, StringComparison.Ordinal)) break;
+                    var original = Source(edit.source);
+                    if (original?.DefaultParent != null &&
+                        !ContainsFeature(Root, edit.source.Substring(FeaturePrefix.Length)))
+                    {
+                        var home = original.DefaultParent;
+                        while (home != null && Find(home.Path) != home) home = home.DefaultParent;
+                        Place(edit.item, original, null, home ?? Root, null);
+                    }
                     break;
                 case Trash:
                     var discarded = Find(edit.item);
@@ -139,7 +163,7 @@ namespace jp.unisakistudio.posingsystemeditor
         {
             var entry = new Entry { Path = id, Name = source?.Name ?? folderName, Folder = source?.Folder ?? true,
                 CustomName = source?.CustomName ?? true, Category = source?.Category, Image = source?.Icon,
-                Added = true, Parent = parent };
+                OriginalMenu = source?.OriginalMenu, Added = true, Parent = parent };
             if (building)
             {
                 var obj = new GameObject(entry.Name);

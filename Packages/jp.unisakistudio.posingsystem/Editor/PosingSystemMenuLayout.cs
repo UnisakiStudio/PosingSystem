@@ -13,7 +13,8 @@ namespace jp.unisakistudio.posingsystemeditor
         {
             internal string Path;
             internal ModularAvatarMenuItem Menu;
-            internal Entry Parent;
+            internal Entry Parent, DefaultParent;
+            internal ModularAvatarMenuItem OriginalMenu;
             internal Component InstallTarget;
             internal Transform Mount => InstallTarget != null ? InstallTarget.transform : Menu.transform;
             internal bool Folder;
@@ -65,7 +66,7 @@ namespace jp.unisakistudio.posingsystemeditor
 
         private Entry Add(ModularAvatarMenuItem menu, string path, Entry parent)
         {
-            var entry = new Entry { Menu = menu, Path = path, Parent = parent, Folder = OwnChildren(menu),
+            var entry = new Entry { Menu = menu, OriginalMenu = menu, Path = path, Parent = parent, DefaultParent = parent, Folder = OwnChildren(menu),
                 Name = string.IsNullOrEmpty(menu.label) ? menu.name : menu.label };
             // A duplicate path has no stable identity across a build clone.
             byPath[path] = byPath.ContainsKey(path) ? null : entry;

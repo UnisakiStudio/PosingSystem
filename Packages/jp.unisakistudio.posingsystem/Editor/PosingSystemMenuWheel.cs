@@ -197,8 +197,11 @@ namespace jp.unisakistudio.posingsystemeditor
                 menu.AddItem(new GUIContent(PosingSystemLocalization.Text("削除")), false, () =>
                 {
                     serialized.Update();
-                    Save(serialized, PosingSystemMenuLayout.Remove, target.Path);
-                    PosingSystemEditorChangeUtility.Apply(serialized);
+                    var current = PosingSystemMenuLayout.Read(ps);
+                    var placement = current.Find(target.Path);
+                    if (!PosingSystemMenuLayout.CanRemove(placement)) return;
+                    SaveDeletion(serialized, current, placement, PosingSystemMenuLayout.Remove);
+                    if (PosingSystemEditorChangeUtility.Apply(serialized)) PosingSystemFeatureUtility.Synchronize(ps, true);
                     repaint();
                 });
                 menu.ShowAsContext(); e.Use();
@@ -248,7 +251,7 @@ namespace jp.unisakistudio.posingsystemeditor
                 {
                     if (dragging && source != null)
                     {
-                        if (trashHover) Save(serialized, PosingSystemMenuLayout.Trash, source.Path);
+                        if (trashHover) SaveDeletion(serialized, layout, source, PosingSystemMenuLayout.Trash);
                         else if (projected)
                         {
                             if (adding) SaveCopy(serialized, pressed, parent.Path, before?.Path);
