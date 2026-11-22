@@ -18,6 +18,7 @@ namespace jp.unisakistudio.posingsystemeditor
         private int page;
         private Vector2 down, dragPoint;
         private bool dragging;
+        private int navigationPress;
 
         private static GUIStyle Style(int size, Color color, bool bold = false, TextAnchor align = TextAnchor.MiddleCenter)
         {
@@ -125,24 +126,24 @@ namespace jp.unisakistudio.posingsystemeditor
                 int position = projected ? parent.Children.IndexOf(source) : -1;
                 // Keep the original sectors under the cursor when a drop would leave this folder.
                 var shownLast = last;
-                var shownPage = page;
+
                 var entries = visible;
                 if (projected && !crossLevel && !pageDrop)
                 {
                     shownLast = Math.Max(0, (items.Count - 2) / 7);
-                    shownPage = Math.Min(position / 7, shownLast);
-                    entries = items.Skip(shownPage * 7).Take(shownPage < shownLast ? 7 : 8).ToArray();
+
+                    entries = items.Skip(page * 7).Take(page < shownLast ? 7 : 8).ToArray();
                 }
-                int count = 1 + entries.Length + (shownPage < shownLast ? 1 : 0);
+                int count = 1 + entries.Length + (page < shownLast ? 1 : 0);
                 float sector = 360f / count;
                 var trail = Breadcrumb(folder);
                 GUI.Label(new Rect(area.x + 14, area.y + 8, area.width - (shownLast > 0 ? 105 : 26), 27),
                     trail, Style(15, Ink, true, TextAnchor.MiddleLeft));
                 if (shownLast > 0)
                 {
-                    GUI.Label(previous, "‹", Style(21, shownPage > 0 ? Accent : Edge));
-                    GUI.Label(new Rect(previous.x + 20, previous.y, 29, 26), (shownPage + 1) + "/" + (shownLast + 1), Style(10, Muted));
-                    GUI.Label(next, "›", Style(21, shownPage < shownLast ? Accent : Edge));
+                    GUI.Label(previous, "‹", Style(21, page > 0 ? Accent : Edge));
+                    GUI.Label(new Rect(previous.x + 20, previous.y, 29, 26), (page + 1) + "/" + (shownLast + 1), Style(10, Muted));
+                    GUI.Label(next, "›", Style(21, page < shownLast ? Accent : Edge));
                 }
                 Handles.BeginGUI();
                 var old = Handles.color;
@@ -202,13 +203,38 @@ namespace jp.unisakistudio.posingsystemeditor
                 });
                 menu.ShowAsContext(); e.Use();
             }
-            if (e.type == EventType.MouseDown && e.button == 0 && area.Contains(e.mousePosition))
+            // Navigation requires a complete click on the same button. A release belonging
+            // to an item drag must never open the page underneath it.
+            int navigation = navigate != 0 ? navigate : back && page > 0 ? -1 :
+                back && folder.Parent != null ? -2 : 0;
+            if (!dragging && GUIUtility.hotControl == 0 && e.type == EventType.MouseDown &&
+                e.button == 0 && area.Contains(e.mousePosition))
             {
-                if (navigate != 0) page += navigate;
-                else if (back && page > 0) page--;
-                else if (back && folder.Parent != null) { folderPath = folder.Parent.Path; page = 0; }
+                if (navigation != 0)
+                {
+                    navigationPress = navigation;
+                    down = e.mousePosition;
+                    GUIUtility.hotControl = control;
+                }
                 else if (target != null) { pressed = target.Path; down = e.mousePosition; GUIUtility.hotControl = control; }
                 e.Use(); repaint();
+            }
+            else if (GUIUtility.hotControl == control && navigationPress != 0)
+            {
+                if (e.type == EventType.MouseDrag && (e.mousePosition - down).sqrMagnitude > 16)
+                {
+                    Cancel(); e.Use();
+                }
+                else if (e.type == EventType.MouseUp && e.button == 0)
+                {
+                    if (navigationPress == navigation)
+                    {
+                        if (navigation == -2) { folderPath = folder.Parent.Path; page = 0; }
+                        else page += navigation;
+                    }
+                    Cancel(); e.Use(); repaint();
+                }
+                else if (e.type == EventType.KeyDown && e.keyCode == KeyCode.Escape) { Cancel(); e.Use(); }
             }
             else if (GUIUtility.hotControl == control && pressed != null)
             {
@@ -249,6 +275,7 @@ namespace jp.unisakistudio.posingsystemeditor
         {
             GUIUtility.hotControl = 0;
             dragging = false;
+            navigationPress = 0;
             pressed = null;
             adding = false;
         }
