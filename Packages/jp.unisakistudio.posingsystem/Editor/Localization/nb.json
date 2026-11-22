@@ -1597,8 +1597,8 @@
       "value": "Lukk feilsøking"
     },
     {
-      "key": "ドラッグで並べ替え、中央にドロップで上の階層へ",
-      "value": "Dra for å endre rekkefølgen. Slipp i midten for å flytte ett nivå opp."
+      "key": "ドラッグで並べ替え、上の「戻る」にドロップで親メニューへ",
+      "value": "Dra for å endre rekkefølgen. Slipp på Tilbake øverst for å flytte til overordnet meny."
     },
     {
       "key": "バックアップ済み・削除する",

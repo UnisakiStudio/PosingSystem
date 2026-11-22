@@ -1597,8 +1597,8 @@
       "value": "Fehlersuche schließen"
     },
     {
-      "key": "ドラッグで並べ替え、中央にドロップで上の階層へ",
-      "value": "Zum Sortieren ziehen. In der Mitte ablegen, um eine Ebene nach oben zu verschieben."
+      "key": "ドラッグで並べ替え、上の「戻る」にドロップで親メニューへ",
+      "value": "Zum Sortieren ziehen. Oben auf „Zurück“ ablegen, um ins übergeordnete Menü zu verschieben."
     },
     {
       "key": "バックアップ済み・削除する",

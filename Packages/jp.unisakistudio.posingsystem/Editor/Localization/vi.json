@@ -1597,8 +1597,8 @@
       "value": "Đóng khắc phục sự cố"
     },
     {
-      "key": "ドラッグで並べ替え、中央にドロップで上の階層へ",
-      "value": "Kéo để sắp xếp. Thả vào giữa để chuyển lên một cấp."
+      "key": "ドラッグで並べ替え、上の「戻る」にドロップで親メニューへ",
+      "value": "Kéo để sắp xếp. Thả vào nút Quay lại ở trên để chuyển sang menu cấp trên."
     },
     {
       "key": "バックアップ済み・削除する",

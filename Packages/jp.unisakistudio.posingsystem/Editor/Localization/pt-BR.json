@@ -1597,8 +1597,8 @@
       "value": "Fechar solução de problemas"
     },
     {
-      "key": "ドラッグで並べ替え、中央にドロップで上の階層へ",
-      "value": "Arraste para reordenar. Solte no centro para mover um nível acima."
+      "key": "ドラッグで並べ替え、上の「戻る」にドロップで親メニューへ",
+      "value": "Arraste para reordenar. Solte em Voltar, no topo, para mover ao menu superior."
     },
     {
       "key": "バックアップ済み・削除する",

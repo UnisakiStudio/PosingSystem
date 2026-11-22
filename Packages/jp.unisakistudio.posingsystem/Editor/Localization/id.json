@@ -1597,8 +1597,8 @@
       "value": "Tutup pemecahan masalah"
     },
     {
-      "key": "ドラッグで並べ替え、中央にドロップで上の階層へ",
-      "value": "Seret untuk mengurutkan. Lepas di tengah untuk memindahkan satu tingkat ke atas."
+      "key": "ドラッグで並べ替え、上の「戻る」にドロップで親メニューへ",
+      "value": "Seret untuk mengurutkan. Lepas pada Kembali di atas untuk memindahkan ke menu induk."
     },
     {
       "key": "バックアップ済み・削除する",

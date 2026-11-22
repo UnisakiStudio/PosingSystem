@@ -1597,8 +1597,8 @@
       "value": "Sulje vianmääritys"
     },
     {
-      "key": "ドラッグで並べ替え、中央にドロップで上の階層へ",
-      "value": "Järjestä vetämällä. Siirrä tasoa ylemmäs pudottamalla keskelle."
+      "key": "ドラッグで並べ替え、上の「戻る」にドロップで親メニューへ",
+      "value": "Järjestä vetämällä. Siirrä ylempään valikkoon pudottamalla ylhäällä olevaan paluupainikkeeseen."
     },
     {
       "key": "バックアップ済み・削除する",

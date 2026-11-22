@@ -1597,8 +1597,8 @@
       "value": "Chiudi risoluzione problemi"
     },
     {
-      "key": "ドラッグで並べ替え、中央にドロップで上の階層へ",
-      "value": "Trascina per riordinare. Rilascia al centro per spostare al livello superiore."
+      "key": "ドラッグで並べ替え、上の「戻る」にドロップで親メニューへ",
+      "value": "Trascina per riordinare. Rilascia su Indietro in alto per spostare nel menu superiore."
     },
     {
       "key": "バックアップ済み・削除する",

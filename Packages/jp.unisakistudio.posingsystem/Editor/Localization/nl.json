@@ -1597,8 +1597,8 @@
       "value": "Probleemoplossing sluiten"
     },
     {
-      "key": "ドラッグで並べ替え、中央にドロップで上の階層へ",
-      "value": "Sleep om te sorteren. Zet in het midden neer om een niveau omhoog te verplaatsen."
+      "key": "ドラッグで並べ替え、上の「戻る」にドロップで親メニューへ",
+      "value": "Sleep om te sorteren. Zet bovenaan op Terug neer om naar het bovenliggende menu te verplaatsen."
     },
     {
       "key": "バックアップ済み・削除する",

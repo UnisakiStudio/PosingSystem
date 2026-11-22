@@ -1597,8 +1597,8 @@
       "value": "Fermer le dépannage"
     },
     {
-      "key": "ドラッグで並べ替え、中央にドロップで上の階層へ",
-      "value": "Glissez pour réordonner. Déposez au centre pour remonter d’un niveau."
+      "key": "ドラッグで並べ替え、上の「戻る」にドロップで親メニューへ",
+      "value": "Glissez pour réordonner. Déposez sur Retour, en haut, pour déplacer vers le menu parent."
     },
     {
       "key": "バックアップ済み・削除する",

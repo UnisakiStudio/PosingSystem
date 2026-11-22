@@ -1597,8 +1597,8 @@
       "value": "Zavřít řešení potíží"
     },
     {
-      "key": "ドラッグで並べ替え、中央にドロップで上の階層へ",
-      "value": "Přetažením změníte pořadí. Puštěním do středu přesunete položku o úroveň výš."
+      "key": "ドラッグで並べ替え、上の「戻る」にドロップで親メニューへ",
+      "value": "Přetažením změníte pořadí. Puštěním na Zpět nahoře přesunete položku do nadřazené nabídky."
     },
     {
       "key": "バックアップ済み・削除する",

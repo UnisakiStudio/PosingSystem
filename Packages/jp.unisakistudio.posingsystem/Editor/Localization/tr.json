@@ -1597,8 +1597,8 @@
       "value": "Sorun gidermeyi kapat"
     },
     {
-      "key": "ドラッグで並べ替え、中央にドロップで上の階層へ",
-      "value": "Sıralamak için sürükleyin. Bir üst düzeye taşımak için ortaya bırakın."
+      "key": "ドラッグで並べ替え、上の「戻る」にドロップで親メニューへ",
+      "value": "Sıralamak için sürükleyin. Üst menüye taşımak için üstteki Geri düğmesine bırakın."
     },
     {
       "key": "バックアップ済み・削除する",

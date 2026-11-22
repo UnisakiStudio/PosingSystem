@@ -1597,8 +1597,8 @@
       "value": "Stäng felsökning"
     },
     {
-      "key": "ドラッグで並べ替え、中央にドロップで上の階層へ",
-      "value": "Dra för att ändra ordningen. Släpp i mitten för att flytta en nivå upp."
+      "key": "ドラッグで並べ替え、上の「戻る」にドロップで親メニューへ",
+      "value": "Dra för att ändra ordningen. Släpp på Tillbaka högst upp för att flytta till överordnad meny."
     },
     {
       "key": "バックアップ済み・削除する",

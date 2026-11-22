@@ -1597,8 +1597,8 @@
       "value": "Zamknij rozwiązywanie problemów"
     },
     {
-      "key": "ドラッグで並べ替え、中央にドロップで上の階層へ",
-      "value": "Przeciągnij, aby zmienić kolejność. Upuść na środku, aby przenieść poziom wyżej."
+      "key": "ドラッグで並べ替え、上の「戻る」にドロップで親メニューへ",
+      "value": "Przeciągnij, aby zmienić kolejność. Upuść na przycisku powrotu u góry, aby przenieść do menu nadrzędnego."
     },
     {
       "key": "バックアップ済み・削除する",

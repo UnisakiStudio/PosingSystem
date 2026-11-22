@@ -1597,8 +1597,8 @@
       "value": "Luk fejlfinding"
     },
     {
-      "key": "ドラッグで並べ替え、中央にドロップで上の階層へ",
-      "value": "Træk for at ændre rækkefølgen. Slip i midten for at flytte et niveau op."
+      "key": "ドラッグで並べ替え、上の「戻る」にドロップで親メニューへ",
+      "value": "Træk for at ændre rækkefølgen. Slip på Tilbage øverst for at flytte til den overordnede menu."
     },
     {
       "key": "バックアップ済み・削除する",

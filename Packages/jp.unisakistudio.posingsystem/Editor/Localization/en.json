@@ -1597,8 +1597,8 @@
       "value": "Close troubleshooting"
     },
     {
-      "key": "ドラッグで並べ替え、中央にドロップで上の階層へ",
-      "value": "Drag to reorder. Drop in the center to move up one level."
+      "key": "ドラッグで並べ替え、上の「戻る」にドロップで親メニューへ",
+      "value": "Drag to reorder. Drop on Back at the top to move to the parent menu."
     },
     {
       "key": "バックアップ済み・削除する",
