@@ -23,6 +23,13 @@ namespace jp.unisakistudio.posingsystemeditor
             internal Texture2D Image;
             internal Texture2D Icon => Menu != null ? Menu.Control?.icon : Image;
             internal readonly List<Entry> Children = new();
+            internal IEnumerable<Entry> Subtree()
+            {
+                yield return this;
+                foreach (var child in Children)
+                    foreach (var descendant in child.Subtree())
+                        yield return descendant;
+            }
             internal string Label => CustomName ? Name : PosingSystemLocalization.DisplayName(Name);
         }
 

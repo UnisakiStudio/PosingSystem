@@ -37,6 +37,70 @@ namespace jp.unisakistudio.posingsystemeditor.tests
         }
 
         [Test]
+        public void NewPoseAppearsInATrashedPoseTypeInPreviewAndBuild()
+        {
+            var product = Item(root.transform, "Product");
+            product.gameObject.AddComponent<ModularAvatarMenuInstaller>();
+            product.Control.type = VRCExpressionsMenu.Control.ControlType.SubMenu;
+            product.MenuSource = SubmenuSource.Children;
+            ps.SubmenuRoot = new GameObject("Pose menus").transform;
+            ps.SubmenuRoot.SetParent(product.transform, false);
+            var group = Item(ps.SubmenuRoot, "Standing");
+            group.Control.type = VRCExpressionsMenu.Control.ControlType.SubMenu;
+            group.Control.parameter.name = "USSPS_LastMenu";
+            group.MenuSource = SubmenuSource.Children;
+            var layer = new PosingSystem.LayerDefine("", "", "Pose", 0, "Standing", new());
+            ps.defines.Add(layer);
+            ModularAvatarMenuItem AddPose(string name, int value)
+            {
+                layer.animations.Add(new PosingSystem.AnimationDefine { displayName = name, enabled = true, typeParameterValue = value });
+                var toggle = Item(group.transform, name);
+                toggle.Control.parameter.name = "Pose";
+                toggle.Control.value = value;
+                return toggle;
+            }
+            var oldPose = AddPose("Old", 1);
+            var key = PosingSystemMenuLayout.GroupId("Standing");
+            var layout = PosingSystemMenuLayout.Read(ps);
+            var serialized = new SerializedObject(ps);
+            PosingSystemMenuWheel.SaveDeletion(serialized, layout, layout.Find(key), PosingSystemMenuLayout.Trash);
+            serialized.ApplyModifiedPropertiesWithoutUndo();
+            var newPose = AddPose("New", 2);
+            Assert.That(PosingSystemMenuLayout.Read(ps).Find(key).Children.Single().Name, Is.EqualTo("New"));
+            PosingSystemMenuLayout.Apply(ps);
+            Assert.That(newPose.transform.parent, Is.EqualTo(group.transform));
+            Assert.That(group.transform.IsChildOf(product.transform), Is.True);
+            Assert.That(oldPose.transform.IsChildOf(product.transform), Is.False);
+        }
+
+        [Test]
+        public void UpdatedProductKeepsNewItemsInsidePreviouslyTrashedFolders()
+        {
+            var product = Item(root.transform, "Product");
+            product.gameObject.AddComponent<ModularAvatarMenuInstaller>();
+            var group = Item(product.transform, "Settings");
+            var nested = Item(group.transform, "Nested");
+            foreach (var menu in new[] { product, group, nested })
+            {
+                menu.Control.type = VRCExpressionsMenu.Control.ControlType.SubMenu;
+                menu.MenuSource = SubmenuSource.Children;
+            }
+            var oldItem = Item(nested.transform, "Old");
+            var serialized = new SerializedObject(ps);
+            var layout = PosingSystemMenuLayout.Read(ps);
+            PosingSystemMenuWheel.SaveDeletion(serialized, layout, layout.Find("Settings"), PosingSystemMenuLayout.Trash);
+            serialized.ApplyModifiedPropertiesWithoutUndo();
+            Assert.That(PosingSystemMenuLayout.Read(ps).Find("Settings"), Is.Null);
+
+            var addition = Item(nested.transform, "New");
+            layout = PosingSystemMenuLayout.Read(ps);
+            Assert.That(layout.Find("Settings/Nested").Children.Single().Menu, Is.EqualTo(addition));
+            PosingSystemMenuLayout.Apply(ps);
+            Assert.That(addition.transform.IsChildOf(product.transform), Is.True);
+            Assert.That(oldItem.transform.IsChildOf(product.transform), Is.False);
+        }
+
+        [Test]
         public void MenuLayoutPromotesSelectedControlsInOrderAndSkipsDisabledControls()
         {
             var product = Item(root.transform, "Product");

@@ -111,29 +111,38 @@ namespace jp.unisakistudio.posingsystemeditor
                     }
                     break;
                 case Trash:
-                    var discarded = Find(edit.item);
-                    if (discarded?.Parent != null)
-                    {
-                        discarded.Parent.Children.Remove(discarded);
-                        // Preserve source controls for later copies, including MA installer references.
-                        // Outside the menu hierarchy they contribute no visible placement.
-                        if (building) discarded.Mount.SetParent(system.transform, false);
-                        Forget(discarded, true);
-                    }
-                    break;
                 case Remove:
-                    var removed = Find(edit.item);
-                    if (CanRemove(removed))
+                    var discarded = Find(edit.item);
+                    bool archive = edit.operation == Trash;
+                    if (discarded?.Parent != null && (archive || CanRemove(discarded)))
                     {
-                        removed.Parent.Children.Remove(removed);
-                        Forget(removed);
-                        if (building && removed.Menu != null) UnityEngine.Object.DestroyImmediate(removed.Mount.gameObject);
+                        var paths = edit.deletedPaths?.Length > 0 ? new HashSet<string>(edit.deletedPaths) : null;
+                        DeleteRecorded(discarded, paths, archive);
                     }
                     break;
                 default:
                     Move(Find(edit.item), parent, before, building);
                     break;
             }
+        }
+
+        private void DeleteRecorded(Entry entry, HashSet<string> paths, bool archive)
+        {
+            if (paths != null)
+            {
+                if (!paths.Contains(entry.Path)) return;
+                // Retain the original folder chain (including pose type controls) for later additions.
+                if (entry.Subtree().Any(child => !paths.Contains(child.Path)))
+                {
+                    foreach (var child in entry.Children.ToArray()) DeleteRecorded(child, paths, archive);
+                    return;
+                }
+            }
+            entry.Parent.Children.Remove(entry);
+            Forget(entry, archive);
+            if (!building) return;
+            if (archive) entry.Mount.SetParent(system.transform, false);
+            else UnityEngine.Object.DestroyImmediate(entry.Mount.gameObject);
         }
 
         private void Forget(Entry entry, bool archive = false)

@@ -18,7 +18,7 @@ namespace jp.unisakistudio.posingsystemeditor
         private static string NewId() => "@placed/" + Guid.NewGuid().ToString("N");
 
         private static void Save(SerializedObject serialized, string operation, string item, string parent = "",
-            string before = "", string source = "", string name = "")
+            string before = "", string source = "", string name = "", Entry deletedFolder = null)
         {
             var list = serialized.FindProperty(nameof(PosingSystem.menuMoves));
             list.arraySize++;
@@ -30,6 +30,11 @@ namespace jp.unisakistudio.posingsystemeditor
             edit.FindPropertyRelative("before").stringValue = before ?? "";
             edit.FindPropertyRelative("source").stringValue = source;
             edit.FindPropertyRelative("folderName").stringValue = name;
+            var paths = edit.FindPropertyRelative("deletedPaths");
+            var entries = deletedFolder?.Subtree().ToArray() ?? Array.Empty<Entry>();
+            paths.arraySize = entries.Length;
+            for (int i = 0; i < entries.Length; i++)
+                paths.GetArrayElementAtIndex(i).stringValue = entries[i].Path;
         }
 
         internal static void SaveDeletion(SerializedObject serialized, PosingSystemMenuLayout layout, Entry item, string operation)
@@ -40,7 +45,7 @@ namespace jp.unisakistudio.posingsystemeditor
                     !PosingSystemMenuLayout.ContainsFeature(layout.Root, setting.Path, item))
                     serialized.FindProperty(setting.Path).boolValue = false;
             }
-            Save(serialized, operation, item.Path);
+            Save(serialized, operation, item.Path, deletedFolder: item.Folder ? item : null);
         }
 
         internal static void RestoreFeature(SerializedObject serialized, string setting)
