@@ -56,13 +56,13 @@ namespace jp.unisakistudio.posingsystemeditor
             int slots = 1 + visible.Length + (page < last ? 1 : 0);
             var panel = GUILayoutUtility.GetRect(0, 318, GUILayout.ExpandWidth(true));
             float left = Mathf.Min(290, panel.width * .56f);
-            var area = new Rect(panel.x, panel.y, left, panel.height - 33);
-            var actions = new Rect(area.x, area.yMax + 3, left, 30);
-            var create = new Rect(actions.x, actions.y, left * .65f - 2, actions.height);
-            var trash = new Rect(create.xMax + 4, actions.y, left - create.width - 4, actions.height);
+            var area = panel;
+            area.width = left;
+            var create = new Rect(area.x + 8, area.yMax - 39, 44, 32);
+            var trash = new Rect(area.xMax - 42, area.yMax - 40, 34, 34);
             var palette = new Rect(area.xMax + 6, panel.y, Mathf.Max(1, panel.width - left - 6), panel.height);
             DrawPalette(palette, ps, layout, control);
-            if (GUI.Button(create, PosingSystemLocalization.Text("フォルダを新規作成")))
+            if (GUI.Button(create, new GUIContent("", PosingSystemLocalization.Text("フォルダを新規作成")), GUIStyle.none))
                 PopupWindow.Show(create, new FolderPopup(name =>
                 {
                     serialized.Update();
@@ -70,8 +70,8 @@ namespace jp.unisakistudio.posingsystemeditor
                     PosingSystemEditorChangeUtility.Apply(serialized);
                     repaint();
                 }));
-            var center = new Vector2(area.center.x, area.center.y);
-            float radius = Mathf.Min((area.width - 8) / 2, (area.height - 62) / 2);
+            var center = new Vector2(area.center.x, area.y + (area.height - 39) / 2);
+            float radius = Mathf.Min((area.width - 8) / 2, (area.height - 101) / 2);
             if (radius < 5) return;
             var e = Event.current;
             var pointer = dragging && e.type == EventType.Repaint ? dragPoint : e.mousePosition;
@@ -84,7 +84,8 @@ namespace jp.unisakistudio.posingsystemeditor
             var target = hit > 0 && hit <= visible.Length ? visible[hit - 1] : null;
             bool back = hit == 0;
             var source = adding ? layout.Source(pressed) : layout.Find(pressed);
-            bool trashHover = dragging && !adding && source?.Parent != null && trash.Contains(pointer);
+            bool canTrash = dragging && !adding && source?.Parent != null;
+            bool trashHover = canTrash && (pointer - trash.center).sqrMagnitude <= trash.width * trash.width / 4;
             bool inside = dragging && target != null && target.Folder && distance < radius * .80f;
             bool after = Mathf.Repeat(angle, step) > step / 2;
             var previous = new Rect(area.xMax - 78, area.y + 8, 28, 26);
@@ -118,8 +119,6 @@ namespace jp.unisakistudio.posingsystemeditor
             }
             if (e.type == EventType.Repaint)
             {
-                EditorGUI.DrawRect(trash, trashHover ? new Color(.62f, .18f, .19f) : Back);
-                GUI.Label(trash, PosingSystemLocalization.Text("ゴミ箱"), Style(12, trashHover ? Color.white : Muted, true));
                 EditorGUI.DrawRect(area, Back);
                 EditorGUI.DrawRect(new Rect(area.x, area.y, area.width, 2), Accent);
                 bool crossLevel = projected && parent != folder;
@@ -182,15 +181,17 @@ namespace jp.unisakistudio.posingsystemeditor
                 Disc(center, radius * .303f, Back);
                 var middle = new Rect(center.x - radius * .28f, center.y - 17, radius * .56f, 34);
                 GUI.Label(middle, projected ? "#" + (position + 1) : "EX", Style(21, Accent, true));
+                DrawCornerActions(create, trash, !dragging && create.Contains(pointer), canTrash, trashHover);
                 Handles.color = old;
                 Handles.EndGUI();
                 string status = trashHover ? source.Label + "   →   " + PosingSystemLocalization.Text("ゴミ箱") : projected ? source.Label + "   →   " + (crossLevel ? Breadcrumb(parent) : trail) + (pageDrop ? "   ›   " + (destinationPage + 1) + "/" + (last + 1) : "") + "   ·   #" + (position + 1) :
                     dragging ? source?.Label : target?.Label;
-                GUI.Label(new Rect(area.x + 8, area.yMax - 28, area.width - 16, 26),
+                GUI.Label(new Rect(area.x + 8, area.yMax - 64, area.width - 16, 26),
                     status ?? PosingSystemLocalization.Text("ドラッグで並べ替え、上の「戻る」にドロップで親メニューへ"),
                     Style(11, dragging ? Accent : Muted));
             }
 
+            GUI.Label(trash, new GUIContent("", PosingSystemLocalization.Text("ゴミ箱")), GUIStyle.none);
             if (e.type == EventType.ContextClick && PosingSystemMenuLayout.CanRemove(target))
             {
                 var menu = new GenericMenu();
@@ -264,6 +265,39 @@ namespace jp.unisakistudio.posingsystemeditor
                 else if (e.type == EventType.KeyDown && e.keyCode == KeyCode.Escape) { Cancel(); e.Use(); repaint(); }
             }
             if (e.type == EventType.MouseMove) repaint();
+        }
+
+        private static void DrawCornerActions(Rect create, Rect trash, bool folderHover, bool canTrash, bool trashHover)
+        {
+            Vector2 c = create.center;
+            // A pill-shaped button and a circular drop target have distinct silhouettes.
+            Color fill = folderHover ? Edge : new Color(.12f, .21f, .25f);
+            for (int inset = 0; inset <= 1; inset++)
+            {
+                float r = create.height / 2 - inset;
+                Color color = inset == 0 ? (folderHover ? Accent : Muted) : fill;
+                float halfBar = (create.width - create.height) / 2;
+                Disc(c - Vector2.right * halfBar, r, color);
+                Disc(c + Vector2.right * halfBar, r, color);
+                EditorGUI.DrawRect(new Rect(c.x - halfBar, c.y - r, 2 * halfBar, 2 * r), color);
+            }
+            Handles.color = Ink;
+            Handles.DrawAAPolyLine(2.5f, c + new Vector2(1, 6), c + new Vector2(-10, 6),
+                c + new Vector2(-10, -7), c + new Vector2(-4, -7), c + new Vector2(-1, -4),
+                c + new Vector2(7, -4), c + new Vector2(7, -1));
+            Handles.color = Accent;
+            Handles.DrawAAPolyLine(3, c + new Vector2(3, 4), c + new Vector2(12, 4));
+            Handles.DrawAAPolyLine(3, c + new Vector2(7.5f, -.5f), c + new Vector2(7.5f, 8.5f));
+
+            c = trash.center;
+            Color rim = canTrash ? new Color(1, .55f, .52f) : Muted;
+            Disc(c, trash.width / 2, rim);
+            Disc(c, trash.width / 2 - (canTrash ? 2 : 1), trashHover ? new Color(.60f, .17f, .18f) : Back);
+            Handles.color = trashHover ? Color.white : rim;
+            Handles.DrawAAPolyLine(2.5f, c + new Vector2(-8, -5), c + new Vector2(8, -5));
+            Handles.DrawAAPolyLine(2.5f, c + new Vector2(-3, -8), c + new Vector2(3, -8));
+            Handles.DrawAAPolyLine(2.5f, c + new Vector2(-6, -2), c + new Vector2(-5, 7),
+                c + new Vector2(5, 7), c + new Vector2(6, -2));
         }
 
         private static string Breadcrumb(Entry folder)
