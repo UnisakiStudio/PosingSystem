@@ -1,5 +1,11 @@
 # Endringslogg
 
+## [3.3.0] - Ikke utgitt
+
+- Rediger den sirkulære menyen og opprett mapper
+
+- Samme element kan plasseres i flere menyer. Når du drar den siste kopien til papirkurven, slås den tilhørende funksjonen av. Slå den på igjen på funksjonsfanen for å gjenopprette elementet.
+
 ## [3.2.1] - 2026-11-25
 
 - Automatisk retningsjustering av sideposen ved generering av snuing er fjernet. Orienteringen fra kildeanimasjonen beholdes. Oppdater eksisterende forhåndsbygg.

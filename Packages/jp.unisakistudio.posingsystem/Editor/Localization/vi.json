@@ -1505,6 +1505,10 @@
       "value": "Lỗi biên dịch (tối đa 5 lỗi đầu)"
     },
     {
+      "key": "ゴミ箱",
+      "value": "Thùng rác"
+    },
+    {
       "key": "シーンを保存・バックアップしてから、ALCOM / VCCで商品本体と「ゆにさきポーズシステム」を再取得してください。入れ直しても直らない場合は、Inspector上部の「ヘルプ・変更履歴」から公式マニュアル・お問い合わせをご確認ください。調整済みのオブジェクトやGeneratedResourcesは削除しないでください。",
       "value": "Lưu và sao lưu cảnh, rồi tải lại sản phẩm cùng Unisaki Posing System qua ALCOM / VCC. Nếu vẫn lỗi, mở trợ giúp và thay đổi ở đầu Inspector để xem hướng dẫn và hỗ trợ. Giữ lại các đối tượng đã chỉnh và GeneratedResources."
     },
@@ -1547,6 +1551,10 @@
     {
       "key": "ツールに同梱される空アニメーションが見つかりません。",
       "value": "Không tìm thấy hoạt ảnh trống đi kèm công cụ."
+    },
+    {
+      "key": "ツールのメニュー直下に表示する項目",
+      "value": "Các mục hiển thị ở cấp đầu tiên của menu công cụ"
     },
     {
       "key": "ツールのルートにMA Parametersがありません。",
@@ -1593,6 +1601,10 @@
       "value": "Đóng khắc phục sự cố"
     },
     {
+      "key": "ドラッグで並べ替え、上の「戻る」にドロップで親メニューへ",
+      "value": "Kéo để sắp xếp. Thả vào nút Quay lại ở trên để chuyển sang menu cấp trên."
+    },
+    {
       "key": "バックアップ済み・削除する",
       "value": "Đã sao lưu — xóa"
     },
@@ -1615,6 +1627,14 @@
     {
       "key": "ファイルに保存されている値に戻します。",
       "value": "Khôi phục giá trị đã lưu trong tệp."
+    },
+    {
+      "key": "フォルダを新規作成",
+      "value": "Thư mục mới"
+    },
+    {
+      "key": "フォルダ名",
+      "value": "Tên thư mục"
     },
     {
       "key": "プリセット",
@@ -1809,6 +1829,10 @@
       "value": "Cập nhật ảnh thu nhỏ tư thế"
     },
     {
+      "key": "メニュー",
+      "value": "Menu"
+    },
+    {
       "key": "メニューに撮影モードを追加します。前へ最大3m移動したり回転したりして、自分から見える位置を調整できます。",
       "value": "Thêm chế độ chụp để tiến tối đa 3 m và xoay cho dễ nhìn bản thân."
     },
@@ -1819,6 +1843,10 @@
     {
       "key": "メニュー追加",
       "value": "Tính năng menu"
+    },
+    {
+      "key": "メニュー項目をドラッグして追加",
+      "value": "Kéo các mục menu để thêm"
     },
     {
       "key": "ユーザー作成",

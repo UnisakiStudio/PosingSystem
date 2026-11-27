@@ -46,10 +46,15 @@ Vælg ”可愛いポーズ”, ”カッコいいポーズ” eller det tilsvar
 | Funktioner | Spilmenuer, praktiske funktioner, ikoner og ExpressionParameters-forbrug |
 | Positurer | Valg, tilføjelse og rækkefølge, Scene-forhåndsvisning, detaljer og animationsjustering |
 | Avataropsætning | Tilpasning til kropsbygning, knækorrektion, import af oprindelige/egne bevægelser og forudindstillinger |
+| Menu | Rediger den cirkulære menu, og opret mapper |
 
 ”Åbn indstillinger” åbner detaljer under det aktuelle punkt. Vejrtrækning konfigureres også under ”Funktioner”.
 
 Via hjælp/ændringshistorik øverst åbner du vejledning, support og ændringshistorik. Du kan skifte mellem produktets og Unisaki Posing Systems historik.
+
+Træk punkter fra listen til hjulet for at placere den samme kontrol flere steder. En deaktiveret funktion aktiveres, når du tilføjer den. Skriv et mappenavn, tryk på +, og træk punkter ind i mappen. Åbn positurvælgeren for at se aktive positurer efter type. Hvis en positur ligger uden for sin oprindelige type, skal du åbne dens punkt i spilmenuen og vælge posituren der.
+
+Samme element kan placeres i flere menuer. Trækker du den sidste kopi til papirkurven, slås den tilknyttede funktion fra. Slå den til igen på fanen med funktioner for at gendanne elementet.
 
 ## Funktioner og ExpressionParameters-forbrug
 

@@ -36,6 +36,174 @@ namespace jp.unisakistudio.posingsystemeditor.tests
             return item;
         }
 
+        [Test]
+        public void MenuLayoutPromotesSelectedControlsInOrderAndSkipsDisabledControls()
+        {
+            var product = Item(root.transform, "Product");
+            product.gameObject.AddComponent<ModularAvatarMenuInstaller>();
+            product.Control.type = VRCExpressionsMenu.Control.ControlType.SubMenu;
+            product.MenuSource = SubmenuSource.Children;
+            var group = Item(product.transform, "Settings");
+            group.Control.type = VRCExpressionsMenu.Control.ControlType.SubMenu;
+            group.MenuSource = SubmenuSource.Children;
+            var mirror = Item(group.transform, "Mirror");
+            var feet = Item(product.transform, "Lock feet");
+            var disabled = Item(group.transform, "Disabled");
+            disabled.tag = "EditorOnly";
+
+            PosingSystemMenuLayout.Apply(ps);
+            Assert.That(mirror.transform.parent, Is.EqualTo(group.transform));
+            ps.firstLevelMenuPaths.AddRange(new[] { "Settings/Disabled", "Lock feet", "Settings/Mirror", "Missing" });
+            PosingSystemMenuLayout.Apply(ps);
+            Assert.That(product.transform.GetChild(0), Is.EqualTo(feet.transform));
+            Assert.That(product.transform.GetChild(1), Is.EqualTo(mirror.transform));
+            Assert.That(disabled.transform.parent, Is.EqualTo(group.transform));
+        }
+
+        [Test]
+        public void WheelMovesCanReorderMoveIntoFoldersAndReturnToRootWithoutEditingTheSource()
+        {
+            var product = Item(root.transform, "Product");
+            product.gameObject.AddComponent<ModularAvatarMenuInstaller>();
+            product.Control.type = VRCExpressionsMenu.Control.ControlType.SubMenu;
+            product.MenuSource = SubmenuSource.Children;
+            var folder = Item(product.transform, "Settings");
+            folder.Control.type = VRCExpressionsMenu.Control.ControlType.SubMenu;
+            folder.MenuSource = SubmenuSource.Children;
+            var a = Item(product.transform, "A");
+            var b = Item(folder.transform, "B");
+            ps.menuMoves.Add(new PosingSystem.MenuMove { item = "A", parent = "Settings", before = "Settings/B" });
+            ps.menuMoves.Add(new PosingSystem.MenuMove { item = "Settings", parent = "Settings" });
+            var preview = PosingSystemMenuLayout.Read(ps);
+            Assert.That(preview.Find("Settings").Children.Select(c => c.Menu.name), Is.EqualTo(new[] { "A", "B" }));
+            Assert.That(a.transform.parent, Is.EqualTo(product.transform));
+            ps.menuMoves.Add(new PosingSystem.MenuMove { item = "Settings/B", parent = "", before = "Settings" });
+            PosingSystemMenuLayout.Apply(ps);
+            Assert.That(product.transform.GetChild(0), Is.EqualTo(b.transform));
+            Assert.That(folder.transform.GetChild(0), Is.EqualTo(a.transform));
+        }
+
+        [Test]
+        public void MultiplePlacementsKeepIndependentIdsAndNeverRemoveAnOriginalWithItsFolder()
+        {
+            var product = Item(root.transform, "Product");
+            product.gameObject.AddComponent<ModularAvatarMenuInstaller>();
+            product.Control.type = VRCExpressionsMenu.Control.ControlType.SubMenu;
+            product.MenuSource = SubmenuSource.Children;
+            var feet = Item(product.transform, "Feet");
+            feet.Control.parameter.name = "LocomotionLock";
+            feet.Control.value = 1;
+            var ordinary = Item(product.transform, "Original");
+            ps.menuMoves.Add(new PosingSystem.MenuMove { operation = "folder", item = "@box", parent = "", folderName = "Favorites" });
+            ps.menuMoves.Add(new PosingSystem.MenuMove { operation = "copy", item = "@first", source = "Feet", parent = "@box" });
+            ps.menuMoves.Add(new PosingSystem.MenuMove { operation = "copy", item = "@second", source = "Feet", parent = "@box" });
+            ps.menuMoves.Add(new PosingSystem.MenuMove { operation = "remove", item = "@first" });
+            ps.menuMoves.Add(new PosingSystem.MenuMove { item = "Original", parent = "@box" });
+            ps.menuMoves.Add(new PosingSystem.MenuMove { operation = "remove", item = "@box" });
+            var projection = PosingSystemMenuLayout.Read(ps);
+            Assert.That(projection.Find("@box").Children.Select(c => c.Path), Is.EqualTo(new[] { "@second", "Original" }));
+            Assert.That(ordinary.transform.parent, Is.EqualTo(product.transform));
+            PosingSystemMenuLayout.Apply(ps);
+            var group = product.transform.Find("Favorites");
+            Assert.That(ordinary.transform.parent, Is.EqualTo(group));
+            var alias = group.GetChild(0).GetComponent<ModularAvatarMenuItem>();
+            Assert.That(alias, Is.Not.EqualTo(feet));
+            Assert.That(alias.Control.parameter.name, Is.EqualTo(feet.Control.parameter.name));
+            Assert.That(alias.Control.value, Is.EqualTo(feet.Control.value));
+            Assert.That(feet.transform.parent, Is.EqualTo(product.transform));
+        }
+
+        [Test]
+        public void PaletteUsesFeatureTabSettingsAndEnablesBothBreathingSwitchesOnlyAtDrop()
+        {
+            var serialized = new SerializedObject(ps);
+            serialized.FindProperty("features.breathing").boolValue = false;
+            serialized.FindProperty("additiveBreathing.enabled").boolValue = false;
+            serialized.ApplyModifiedPropertiesWithoutUndo();
+            foreach (var setting in PosingSystemSettingsInspector.MenuAdditions)
+            {
+                var key = PosingSystemMenuLayout.FeatureId(setting.Path);
+                serialized.FindProperty(setting.Path).boolValue = false;
+                PosingSystemMenuWheel.SaveCopy(serialized, key, "", null);
+                Assert.That(serialized.FindProperty(setting.Path).boolValue, Is.True);
+                serialized.ApplyModifiedPropertiesWithoutUndo();
+                Assert.That(ps.menuMoves.Last().operation, Is.EqualTo(PosingSystemMenuLayout.Activate));
+                PosingSystemMenuWheel.SaveCopy(serialized, key, "", null);
+                serialized.ApplyModifiedPropertiesWithoutUndo();
+                Assert.That(ps.menuMoves.Last().operation, Is.EqualTo(PosingSystemMenuLayout.Copy));
+            }
+            Assert.That(ps.features.breathing && ps.additiveBreathing.enabled, Is.True);
+        }
+
+        [Test]
+        public void TrashingAFolderKeepsOtherPlacementsAndLetsThePaletteRestoreItsOriginals()
+        {
+            var product = Item(root.transform, "Product");
+            product.gameObject.AddComponent<ModularAvatarMenuInstaller>();
+            product.Control.type = VRCExpressionsMenu.Control.ControlType.SubMenu;
+            product.MenuSource = SubmenuSource.Children;
+            var feet = Item(product.transform, "Feet");
+            feet.Control.parameter.name = "LocomotionLock";
+            ps.menuMoves.Add(new PosingSystem.MenuMove { operation = "folder", item = "@box", parent = "", folderName = "Box" });
+            ps.menuMoves.Add(new PosingSystem.MenuMove { operation = "copy", item = "@first", source = "Feet", parent = "" });
+            ps.menuMoves.Add(new PosingSystem.MenuMove { item = "Feet", parent = "@box" });
+            ps.menuMoves.Add(new PosingSystem.MenuMove { operation = "trash", item = "@box" });
+            ps.menuMoves.Add(new PosingSystem.MenuMove { operation = "copy", item = "@restored", source = "Feet", parent = "" });
+            var layout = PosingSystemMenuLayout.Read(ps);
+            Assert.That(layout.Find("@box"), Is.Null);
+            Assert.That(layout.Find("Feet"), Is.Null);
+            Assert.That(layout.Originals.Count(e => e.Path == "Feet"), Is.EqualTo(1));
+            Assert.That(layout.Root.Children.Select(e => e.Path), Is.EqualTo(new[] { "@first", "@restored" }));
+            Assert.That(feet.transform.parent, Is.EqualTo(product.transform));
+            PosingSystemMenuLayout.Apply(ps);
+            Assert.That(product.transform.childCount, Is.EqualTo(2));
+            foreach (Transform child in product.transform)
+                Assert.That(child.GetComponent<ModularAvatarMenuItem>().Control.parameter.name, Is.EqualTo("LocomotionLock"));
+        }
+        [Test]
+        public void LastFeaturePlacementDisablesTheCardAndReenablingRestoresOnePlacement()
+        {
+            var product = Item(root.transform, "Product");
+            product.gameObject.AddComponent<ModularAvatarMenuInstaller>();
+            product.Control.type = VRCExpressionsMenu.Control.ControlType.SubMenu;
+            product.MenuSource = SubmenuSource.Children;
+            var group = Item(product.transform, "Settings");
+            group.Control.type = VRCExpressionsMenu.Control.ControlType.SubMenu;
+            group.MenuSource = SubmenuSource.Children;
+            var mirror = Item(group.transform, "Mirror");
+            mirror.Control.parameter.name = "USSPS_Mirror";
+            ps.features.mirror = true;
+            ps.menuMoves.Add(new PosingSystem.MenuMove { operation = "folder", item = "@box", folderName = "Favorites", parent = "" });
+            ps.menuMoves.Add(new PosingSystem.MenuMove { operation = "copy", item = "@copy", source = "Settings/Mirror", parent = "@box" });
+            var serialized = new SerializedObject(ps);
+            void Trash(string path)
+            {
+                var layout = PosingSystemMenuLayout.Read(ps);
+                serialized.Update();
+                PosingSystemMenuWheel.SaveDeletion(serialized, layout, layout.Find(path), PosingSystemMenuLayout.Trash);
+                serialized.ApplyModifiedPropertiesWithoutUndo();
+            }
+            const string feature = "features.mirror";
+            Trash("Settings/Mirror");
+            Assert.That(ps.features.mirror, Is.True);
+            Trash("@box");
+            Assert.That(ps.features.mirror, Is.False);
+            serialized.Update();
+            serialized.FindProperty(feature).boolValue = true;
+            PosingSystemMenuWheel.RestoreFeature(serialized, feature);
+            serialized.ApplyModifiedPropertiesWithoutUndo();
+            var restored = PosingSystemMenuLayout.Read(ps).Find("Settings").Children.Single();
+            Assert.That(restored.Name, Is.EqualTo("Mirror"));
+            Trash(restored.Path);
+            Assert.That(ps.features.mirror, Is.False);
+            serialized.Update();
+            PosingSystemMenuWheel.SaveCopy(serialized, PosingSystemMenuLayout.FeatureId(feature), "", null);
+            serialized.ApplyModifiedPropertiesWithoutUndo();
+            Assert.That(ps.features.mirror, Is.True);
+            PosingSystemMenuLayout.Apply(ps);
+            Assert.That(product.transform.Cast<Transform>().Count(t => t.name == "Mirror"), Is.EqualTo(1));
+            Assert.That(group.transform.childCount, Is.Zero);
+        }
         [TestCase(true, false)]
         [TestCase(false, true)]
         [TestCase(true, true)]

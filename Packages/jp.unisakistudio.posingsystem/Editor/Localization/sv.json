@@ -1505,6 +1505,10 @@
       "value": "Kompileringsfel (upp till de första 5)"
     },
     {
+      "key": "ゴミ箱",
+      "value": "Papperskorg"
+    },
+    {
       "key": "シーンを保存・バックアップしてから、ALCOM / VCCで商品本体と「ゆにさきポーズシステム」を再取得してください。入れ直しても直らない場合は、Inspector上部の「ヘルプ・変更履歴」から公式マニュアル・お問い合わせをご確認ください。調整済みのオブジェクトやGeneratedResourcesは削除しないでください。",
       "value": "Spara och säkerhetskopiera scenen. Hämta sedan produkten och Unisaki Posing System igen med ALCOM / VCC. Om problemet kvarstår, öppna Hjälp / Ändringar högst upp i Inspector för handbok och support. Behåll dina justerade objekt och GeneratedResources."
     },
@@ -1547,6 +1551,10 @@
     {
       "key": "ツールに同梱される空アニメーションが見つかりません。",
       "value": "Den tomma animationen som ingår i verktyget hittades inte."
+    },
+    {
+      "key": "ツールのメニュー直下に表示する項目",
+      "value": "Alternativ som visas på verktygsmenyns översta nivå"
     },
     {
       "key": "ツールのルートにMA Parametersがありません。",
@@ -1593,6 +1601,10 @@
       "value": "Stäng felsökning"
     },
     {
+      "key": "ドラッグで並べ替え、上の「戻る」にドロップで親メニューへ",
+      "value": "Dra för att ändra ordningen. Släpp på Tillbaka högst upp för att flytta till överordnad meny."
+    },
+    {
       "key": "バックアップ済み・削除する",
       "value": "Säkerhetskopierat — radera"
     },
@@ -1615,6 +1627,14 @@
     {
       "key": "ファイルに保存されている値に戻します。",
       "value": "Återställer värdena som sparats i filen."
+    },
+    {
+      "key": "フォルダを新規作成",
+      "value": "Ny mapp"
+    },
+    {
+      "key": "フォルダ名",
+      "value": "Mappnamn"
     },
     {
       "key": "プリセット",
@@ -1809,6 +1829,10 @@
       "value": "Uppdatera poseminiatyrer"
     },
     {
+      "key": "メニュー",
+      "value": "Meny"
+    },
+    {
       "key": "メニューに撮影モードを追加します。前へ最大3m移動したり回転したりして、自分から見える位置を調整できます。",
       "value": "Lägger till Fotoläge för att flytta högst 3 m framåt och rotera för en bättre vy av dig själv."
     },
@@ -1819,6 +1843,10 @@
     {
       "key": "メニュー追加",
       "value": "Menyfunktioner"
+    },
+    {
+      "key": "メニュー項目をドラッグして追加",
+      "value": "Dra menyalternativ för att lägga till dem"
     },
     {
       "key": "ユーザー作成",

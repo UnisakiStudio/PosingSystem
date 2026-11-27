@@ -20,6 +20,12 @@ avatar yang sesuai jika ditawarkan. Inspector alat memiliki tab **Fitur**, **Pos
 Pilih pose dan kontrol opsional yang diinginkan, sesuaikan kecocokannya, lalu unggah seperti biasa.
 Gunakan **Perbarui prabuild** setelah mengubah pengaturan jika Anda memakai cache data prabuild.
 
+## Mengedit menu radial dan membuat folder
+
+Seret item dari daftar ke roda untuk menempatkan kontrol yang sama di beberapa lokasi. Fitur yang dinonaktifkan akan aktif saat ditambahkan. Masukkan nama folder, tekan +, lalu seret item ke dalamnya. Buka pemilih pose untuk melihat pose aktif menurut jenisnya. Untuk memakai pose di luar jenis asalnya, buka entri tersebut di menu dalam game dan pilih pose di dalamnya.
+
+Item yang sama dapat ditempatkan di beberapa menu. Menyeret salinan terakhir ke tempat sampah akan menonaktifkan fitur terkait. Aktifkan kembali fitur tersebut di tab fitur untuk memulihkan item.
+
 ## Panduan lengkap
 
 Buka **Panduan** di Inspector produk yang dibeli untuk panduan luring dalam bahasa terpilih.

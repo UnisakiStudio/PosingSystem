@@ -46,10 +46,15 @@ Chọn “可愛いポーズ” (Kawaii Posing), “カッコいいポーズ” 
 | Tính năng | Mục thêm vào menu trò chơi, tiện ích, ảnh biểu tượng và mức dùng ExpressionParameters |
 | Tư thế | Chọn, thêm, đổi thứ tự tư thế, xem trước trong Scene, chi tiết từng tư thế và hiệu chỉnh hoạt ảnh |
 | Thiết lập avatar | Hiệu chỉnh theo vóc dáng, đầu gối, nhập tư thế gốc hoặc chuyển động riêng và thiết lập sẵn |
+| Menu | Chỉnh sửa menu hình tròn và tạo thư mục |
 
 Với mục có thiết lập chi tiết, nhấn “Mở thiết lập” để mở phần thiết lập bên dưới. Thiết lập thở cũng nằm trong “Tính năng”.
 
 Mở hướng dẫn, liên hệ hỗ trợ và lịch sử thay đổi từ “Trợ giúp / lịch sử thay đổi” ở trên cùng. Bạn có thể chuyển giữa lịch sử của sản phẩm và Unisaki Posing System.
+
+Kéo mục từ danh sách vào vòng tròn để đặt cùng một điều khiển ở nhiều nơi. Khi thêm một tính năng đang tắt, tính năng đó sẽ được bật. Nhập tên thư mục, nhấn + rồi kéo các mục vào đó. Mở phần chọn tư thế để xem các tư thế đang bật theo loại. Với tư thế nằm ngoài loại ban đầu, hãy mở mục tương ứng trong menu của trò chơi rồi chọn tư thế bên trong.
+
+Bạn có thể đặt cùng một mục trong nhiều menu. Kéo bản cuối cùng vào thùng rác sẽ tắt tính năng tương ứng. Bật lại tính năng trong thẻ tính năng để khôi phục mục.
 
 ## Tính năng và mức dùng ExpressionParameters
 

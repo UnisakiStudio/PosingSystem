@@ -1,5 +1,11 @@
 # Ändringshistorik
 
+## [3.3.0] - Inte utgiven
+
+- Redigera cirkelmenyn och skapa mappar
+
+- Samma objekt kan placeras i flera menyer. Om du drar den sista kopian till papperskorgen stängs motsvarande funktion av. Slå på den igen på funktionsfliken för att återställa objektet.
+
 ## [3.2.1] - 2026-11-25
 
 - Den automatiska riktningsjusteringen av sidoposen vid generering av vändningar har tagits bort. Orienteringen från källanimationen bevaras. Uppdatera befintliga förberäkningar.

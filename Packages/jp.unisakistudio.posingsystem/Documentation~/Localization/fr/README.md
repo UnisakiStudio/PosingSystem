@@ -46,10 +46,15 @@ Dans la Hierarchy, sélectionnez 「可愛いポーズ」, 「カッコいいポ
 | Fonctions | Éléments ajoutés au menu du jeu, fonctions pratiques, icônes et consommation des ExpressionParameters |
 | Poses | Choix, ajout et ordre des poses, aperçu dans la Scene, détails de chaque pose et ajustement de l’animation |
 | Configuration de l'avatar | Corrections adaptées à la morphologie, correction des genoux, importation des poses d’origine ou de mouvements personnels et préréglages |
+| Menu | Modifier le menu radial et créer des dossiers |
 
 Pour les fonctions proposant des réglages détaillés, cliquez sur le lien d’ouverture des réglages : les champs apparaissent en dessous. Les réglages de respiration se trouvent aussi dans « Fonctions ».
 
 La section d’aide et d’historique en haut permet d’ouvrir le guide, l’assistance et les modifications. Vous pouvez alterner entre l’historique du produit et celui de Unisaki Posing System.
+
+Faites glisser les éléments de la liste vers la roue pour placer une même commande à plusieurs endroits. L’ajout d’une fonction désactivée l’active. Saisissez un nom de dossier, appuyez sur + et glissez-y vos éléments. Le sélecteur de poses affiche les poses actives par type. Pour utiliser une pose placée hors de son type d’origine, ouvrez son entrée dans le jeu et sélectionnez la pose qu’elle contient.
+
+Un même élément peut figurer dans plusieurs menus. Mettre sa dernière copie à la corbeille désactive la fonction associée. Réactivez-la dans l’onglet des fonctionnalités pour restaurer l’élément.
 
 ## Fonctions et consommation des ExpressionParameters
 

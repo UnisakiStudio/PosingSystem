@@ -68,6 +68,7 @@ namespace jp.unisakistudio.posingsystemeditor
         };
 
         private static GUIStyle titleStyle, descriptionStyle, badgeStyle, summaryStyle, groupStyle;
+        internal static Setting[] MenuAdditions => Groups[0].Settings;
         private static bool stylesAreDark;
         private static Color Accent => EditorGUIUtility.isProSkin
             ? new Color(.40f, .69f, 1f) : new Color(.13f, .36f, .64f);
@@ -148,6 +149,8 @@ namespace jp.unisakistudio.posingsystemeditor
                         dependencyMissing ? (bool?)false : forced ? (bool?)true : android && setting.Path == "isIconDisabled" ? (bool?)false :
                         isBreathing ? before && serialized.FindProperty("additiveBreathing.enabled").boolValue : (bool?)null, label,
                         setting.SharedHead ? PosingSystemFeatureUtility.SharedHeadFeatureToggleBits(ps, setting.Path == "features.rollover") : setting.Bits, ps);
+                    if (!before && property.boolValue && PosingSystemFeatureUtility.IsMenuFeatureSetting(setting.Path))
+                        PosingSystemMenuWheel.RestoreFeature(serialized, setting.Path);
                     if (clicked) PosingSystemEditorChangeUtility.EndTextEditing();
                     if (isBreathing)
                     {

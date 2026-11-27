@@ -1505,6 +1505,10 @@
       "value": "Compilatiefouten (maximaal de eerste 5)"
     },
     {
+      "key": "ゴミ箱",
+      "value": "Prullenbak"
+    },
+    {
       "key": "シーンを保存・バックアップしてから、ALCOM / VCCで商品本体と「ゆにさきポーズシステム」を再取得してください。入れ直しても直らない場合は、Inspector上部の「ヘルプ・変更履歴」から公式マニュアル・お問い合わせをご確認ください。調整済みのオブジェクトやGeneratedResourcesは削除しないでください。",
       "value": "Sla de scène op en maak een reservekopie. Download daarna het product en Unisaki Posing System opnieuw met ALCOM / VCC. Blijft het probleem bestaan, open dan Hulp / Wijzigingen bovenaan de Inspector voor de handleiding en ondersteuning. Bewaar je aangepaste objecten en GeneratedResources."
     },
@@ -1547,6 +1551,10 @@
     {
       "key": "ツールに同梱される空アニメーションが見つかりません。",
       "value": "De lege animatie die bij de tool hoort, is niet gevonden."
+    },
+    {
+      "key": "ツールのメニュー直下に表示する項目",
+      "value": "Items op het hoogste niveau van het gereedschapsmenu"
     },
     {
       "key": "ツールのルートにMA Parametersがありません。",
@@ -1593,6 +1601,10 @@
       "value": "Probleemoplossing sluiten"
     },
     {
+      "key": "ドラッグで並べ替え、上の「戻る」にドロップで親メニューへ",
+      "value": "Sleep om te sorteren. Zet bovenaan op Terug neer om naar het bovenliggende menu te verplaatsen."
+    },
+    {
       "key": "バックアップ済み・削除する",
       "value": "Reservekopie gemaakt — wissen"
     },
@@ -1615,6 +1627,14 @@
     {
       "key": "ファイルに保存されている値に戻します。",
       "value": "Herstelt de in het bestand opgeslagen waarden."
+    },
+    {
+      "key": "フォルダを新規作成",
+      "value": "Nieuwe map"
+    },
+    {
+      "key": "フォルダ名",
+      "value": "Mapnaam"
     },
     {
       "key": "プリセット",
@@ -1809,6 +1829,10 @@
       "value": "Poseminiaturen bijwerken"
     },
     {
+      "key": "メニュー",
+      "value": "Menu"
+    },
+    {
       "key": "メニューに撮影モードを追加します。前へ最大3m移動したり回転したりして、自分から見える位置を調整できます。",
       "value": "Voegt Fotomodus toe om maximaal 3 m vooruit te bewegen en te draaien voor een beter zicht op jezelf."
     },
@@ -1819,6 +1843,10 @@
     {
       "key": "メニュー追加",
       "value": "Menufuncties"
+    },
+    {
+      "key": "メニュー項目をドラッグして追加",
+      "value": "Sleep menu-items om ze toe te voegen"
     },
     {
       "key": "ユーザー作成",

@@ -46,10 +46,15 @@ Velg «可愛いポーズ», «カッコいいポーズ» eller tilsvarende obje
 | Funksjoner | Spillmenyer, praktiske funksjoner, ikoner og ExpressionParameters-forbruk |
 | Positurer | Valg, tillegg, rekkefølge, forhåndsvisning i Scene, detaljer og animasjonsjustering |
 | Avataroppsett | Korrigering for kroppsbygning, knær, import av opprinnelige/egne bevegelser og forhåndsinnstillinger |
+| Meny | Rediger den sirkulære menyen og opprett mapper |
 
 «Åpne innstillinger» viser detaljer under det aktuelle valget. Pusteinnstillinger finnes også under Funksjoner.
 
 «Hjelp / Endringer» øverst åpner brukerveiledning, kontakt og endringslogg. Du kan bytte mellom produktets og Unisaki Posing Systems historikk.
+
+Dra elementer fra listen til hjulet for å plassere samme kontroll flere steder. En deaktivert funksjon aktiveres når du legger den til. Skriv inn et mappenavn, trykk på + og dra elementene inn i mappen. Åpne positurvelgeren for å se aktive positurer etter type. Hvis en positur ligger utenfor sin opprinnelige type, åpner du oppføringen i spillmenyen og velger posituren der.
+
+Samme element kan plasseres i flere menyer. Når du drar den siste kopien til papirkurven, slås den tilhørende funksjonen av. Slå den på igjen på funksjonsfanen for å gjenopprette elementet.
 
 ## Funksjoner og ExpressionParameters-forbruk
 

@@ -1,5 +1,11 @@
 # Historique des modifications
 
+## [3.3.0] - À paraître
+
+- Modifier le menu radial et créer des dossiers
+
+- Un même élément peut figurer dans plusieurs menus. Mettre sa dernière copie à la corbeille désactive la fonction associée. Réactivez-la dans l’onglet des fonctionnalités pour restaurer l’élément.
+
 ## [3.2.1] - 2026-11-25
 
 - La génération des mouvements de retournement ne réoriente plus automatiquement la pose sur le côté : elle conserve l’orientation définie dans l’animation source. Mettez à jour les précalculs existants.

@@ -1,5 +1,11 @@
 # Historia zmian
 
+## [3.3.0] - Jeszcze niewydane
+
+- Edycja menu kołowego i tworzenie folderów
+
+- Ten sam element można umieścić w kilku menu. Przeniesienie ostatniej kopii do kosza wyłącza powiązaną funkcję. Włącz ją ponownie na karcie funkcji, aby przywrócić element.
+
 ## [3.2.1] - 2026-11-25
 
 - Usunięto automatyczne wyrównywanie kierunku pozycji na boku podczas generowania ruchu obracania się w leżeniu, zachowując orientację ustawioną w animacji źródłowej. Zaktualizuj dane budowania wstępnego.

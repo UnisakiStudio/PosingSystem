@@ -1,5 +1,11 @@
 # Wijzigingsgeschiedenis
 
+## [3.3.0] - Nog niet uitgebracht
+
+- Het radiale menu bewerken en mappen maken
+
+- Je kunt hetzelfde item in meerdere menu’s plaatsen. Sleep je het laatste exemplaar naar de prullenbak, dan wordt de bijbehorende functie uitgeschakeld. Schakel deze weer in op het tabblad met functies om het item terug te zetten.
+
 ## [3.2.1] - 2026-11-25
 
 - Bij het genereren van omdraaibewegingen wordt de richting van de zijpose niet meer automatisch uitgelijnd. De oriëntatie uit de bronanimatie blijft behouden. Werk bestaande voorberekeningen bij.

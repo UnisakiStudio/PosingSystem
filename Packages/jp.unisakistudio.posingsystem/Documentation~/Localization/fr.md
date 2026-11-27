@@ -20,6 +20,12 @@ compatible lorsqu’il est proposé. L’Inspector comporte les onglets **Foncti
 Choisissez les poses et commandes facultatives, ajustez-les à l’avatar, puis envoyez-le normalement.
 Utilisez **Actualiser le précalcul** après une modification si vous réutilisez des données précalculées.
 
+## Modifier le menu radial et créer des dossiers
+
+Faites glisser les éléments de la liste vers la roue pour placer une même commande à plusieurs endroits. L’ajout d’une fonction désactivée l’active. Saisissez un nom de dossier, appuyez sur + et glissez-y vos éléments. Le sélecteur de poses affiche les poses actives par type. Pour utiliser une pose placée hors de son type d’origine, ouvrez son entrée dans le jeu et sélectionnez la pose qu’elle contient.
+
+Un même élément peut figurer dans plusieurs menus. Mettre sa dernière copie à la corbeille désactive la fonction associée. Réactivez-la dans l’onglet des fonctionnalités pour restaurer l’élément.
+
 ## Manuels détaillés
 
 Ouvrez le **Guide** dans l’Inspector du produit acheté pour consulter son guide hors ligne dans la langue choisie.

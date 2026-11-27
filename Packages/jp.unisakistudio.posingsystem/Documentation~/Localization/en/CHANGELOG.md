@@ -1,5 +1,11 @@
 # Changelog
 
+## [3.3.0] - Unreleased
+
+- Edit the radial menu and create folders
+
+- You can place the same item in several menus. Dropping its last copy in the trash turns the corresponding feature off. Turn it back on in the Features tab to restore the item.
+
 ## [3.2.1] - 2026-11-25
 
 - Removed automatic heading alignment of the side pose when generating roll-over motions, preserving the orientation authored in the source animation. Update existing prebuilds.

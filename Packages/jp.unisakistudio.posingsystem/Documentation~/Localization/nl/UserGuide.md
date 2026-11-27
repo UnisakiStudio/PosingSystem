@@ -20,6 +20,12 @@ passende voorinstelling toe. De Inspector heeft **Functies**, **Poses** en **Ava
 Kies poses/opties, pas de aansluiting aan en upload normaal.
 Gebruik **Voorberekening bijwerken** na wijzigingen als je opgeslagen data gebruikt.
 
+## Het radiale menu bewerken en mappen maken
+
+Sleep items uit de lijst naar het wiel om dezelfde bediening op meerdere plaatsen te zetten. Een uitgeschakelde functie wordt ingeschakeld zodra je deze toevoegt. Voer een mapnaam in, druk op + en sleep er items in. Open de posekiezer om ingeschakelde poses per type te bekijken. Staat een pose buiten het oorspronkelijke type, open dan het bijbehorende item in het spelmenu en kies de pose daarin.
+
+Je kunt hetzelfde item in meerdere menu’s plaatsen. Sleep je het laatste exemplaar naar de prullenbak, dan wordt de bijbehorende functie uitgeschakeld. Schakel deze weer in op het tabblad met functies om het item terug te zetten.
+
 ## Uitgebreide handleidingen
 
 Open **Handleiding** in de product-Inspector voor offline uitleg in de gekozen taal.

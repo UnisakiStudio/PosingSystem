@@ -1505,6 +1505,10 @@
       "value": "Käännösvirheet (enintään 5 ensimmäistä)"
     },
     {
+      "key": "ゴミ箱",
+      "value": "Roskakori"
+    },
+    {
       "key": "シーンを保存・バックアップしてから、ALCOM / VCCで商品本体と「ゆにさきポーズシステム」を再取得してください。入れ直しても直らない場合は、Inspector上部の「ヘルプ・変更履歴」から公式マニュアル・お問い合わせをご確認ください。調整済みのオブジェクトやGeneratedResourcesは削除しないでください。",
       "value": "Tallenna scene ja ota siitä varmuuskopio. Lataa tuote ja Unisaki Posing System sitten uudelleen ALCOM / VCC:llä. Jos ongelma jatkuu, avaa Inspectorin yläreunan Ohje / Muutokset, josta löydät käyttöohjeen ja tuen. Säilytä muokatut objektit ja GeneratedResources."
     },
@@ -1547,6 +1551,10 @@
     {
       "key": "ツールに同梱される空アニメーションが見つかりません。",
       "value": "Työkalun mukana toimitettua tyhjää animaatiota ei löytynyt."
+    },
+    {
+      "key": "ツールのメニュー直下に表示する項目",
+      "value": "Työkalun valikon ylimmällä tasolla näytettävät kohteet"
     },
     {
       "key": "ツールのルートにMA Parametersがありません。",
@@ -1593,6 +1601,10 @@
       "value": "Sulje vianmääritys"
     },
     {
+      "key": "ドラッグで並べ替え、上の「戻る」にドロップで親メニューへ",
+      "value": "Järjestä vetämällä. Siirrä ylempään valikkoon pudottamalla ylhäällä olevaan paluupainikkeeseen."
+    },
+    {
       "key": "バックアップ済み・削除する",
       "value": "Varmuuskopio tehty — poista"
     },
@@ -1615,6 +1627,14 @@
     {
       "key": "ファイルに保存されている値に戻します。",
       "value": "Palauttaa tiedostoon tallennetut arvot."
+    },
+    {
+      "key": "フォルダを新規作成",
+      "value": "Uusi kansio"
+    },
+    {
+      "key": "フォルダ名",
+      "value": "Kansion nimi"
     },
     {
       "key": "プリセット",
@@ -1809,6 +1829,10 @@
       "value": "Päivitä asentojen pikkukuvat"
     },
     {
+      "key": "メニュー",
+      "value": "Valikko"
+    },
+    {
       "key": "メニューに撮影モードを追加します。前へ最大3m移動したり回転したりして、自分から見える位置を調整できます。",
       "value": "Lisää Kuvatilan, jossa voit siirtyä enintään 3 m eteenpäin ja kiertyä nähdäksesi itsesi paremmin."
     },
@@ -1819,6 +1843,10 @@
     {
       "key": "メニュー追加",
       "value": "Valikkotoiminnot"
+    },
+    {
+      "key": "メニュー項目をドラッグして追加",
+      "value": "Lisää valikkokohteita vetämällä"
     },
     {
       "key": "ユーザー作成",

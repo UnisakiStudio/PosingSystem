@@ -1,5 +1,11 @@
 # Cronologia delle modifiche
 
+## [3.3.0] - Non ancora pubblicata
+
+- Modifica del menu radiale e creazione di cartelle
+
+- Puoi inserire la stessa voce in più menu. Se trascini l’ultima copia nel cestino, la funzione corrispondente si disattiva. Riattivala nella scheda delle funzioni per ripristinare la voce.
+
 ## [3.2.1] - 2026-11-25
 
 - Rimosso l’allineamento automatico della direzione della posa laterale durante la generazione dei movimenti per girarsi, mantenendo l’orientamento impostato nell’animazione originale. Aggiornare il precalcolo esistente.

@@ -212,7 +212,8 @@ namespace jp.unisakistudio.posingsystemeditor
                     {
                         using var languageScope = PosingSystemLocalization.ForInspector(posingSystem);
                         PosingSystemFeatureUtility.Synchronize(posingSystem);
-                        PosingSystemMenuLocalization.Apply(posingSystem, ctx.AssetSaver);
+                        var customLabels = PosingSystemMenuLayout.Apply(posingSystem);
+                        PosingSystemMenuLocalization.Apply(posingSystem, ctx.AssetSaver, customLabels);
                     }
                 });
 
@@ -3782,7 +3783,15 @@ namespace jp.unisakistudio.posingsystemeditor
 
             var defineParamNames = posingSystem.defines.Select(define => define.paramName);
             var checkedSubMenus = new HashSet<int>();
-            var controlHash = new Dictionary<(string paramName, int value), VRC.SDK3.Avatars.ScriptableObjects.VRCExpressionsMenu.Control>();
+            var controlHash = new Dictionary<(string paramName, int value), HashSet<VRC.SDK3.Avatars.ScriptableObjects.VRCExpressionsMenu.Control>>();
+            void RegisterIcon(VRC.SDK3.Avatars.ScriptableObjects.VRCExpressionsMenu.Control key,
+                VRC.SDK3.Avatars.ScriptableObjects.VRCExpressionsMenu.Control target)
+            {
+                if (key?.parameter?.name == null || !defineParamNames.Contains(key.parameter.name)) return;
+                var id = (key.parameter.name, (int)key.value);
+                if (!controlHash.TryGetValue(id, out var controls)) controlHash.Add(id, controls = new());
+                controls.Add(target);
+            }
 
             // メニューから本システムのメニューアイテムを探す
             void deepSearchControl(VRC.SDK3.Avatars.ScriptableObjects.VRCExpressionsMenu.Control control)
@@ -3794,6 +3803,9 @@ namespace jp.unisakistudio.posingsystemeditor
                         return;
                     }
                     int subMenuInstanceId = control.subMenu.GetInstanceID();
+                    if (control.parameter?.name == "USSPS_LastMenu" && control.subMenu.controls.Count == 1 &&
+                        control.subMenu.controls[0].name == control.name)
+                        RegisterIcon(control.subMenu.controls[0], control);
                     if (checkedSubMenus.Contains(subMenuInstanceId))
                     {
                         return;
@@ -3818,7 +3830,7 @@ namespace jp.unisakistudio.posingsystemeditor
                         return;
                     }
 
-                    controlHash[(control.parameter.name, (int)control.value)] = control;
+                    RegisterIcon(control, control);
                 }
             }
 
@@ -3832,7 +3844,7 @@ namespace jp.unisakistudio.posingsystemeditor
 
             foreach (var menuItem in posingSystem.GetActiveAvatarChildren<ModularAvatarMenuItem>())
             {
-                controlHash[(menuItem.Control.parameter.name, (int)menuItem.Control.value)] = menuItem.Control;
+                RegisterIcon(menuItem.Control, menuItem.Control);
             }
 
 
@@ -3841,11 +3853,9 @@ namespace jp.unisakistudio.posingsystemeditor
                 for (int j = 0; j < posingSystem.defines[i].animations.Count; j++)
                 {
                     var animation = posingSystem.defines[i].animations[j];
-                    if (controlHash.ContainsKey((posingSystem.defines[i].paramName, animation.typeParameterValue)))
-                    {
-                        controlHash[(posingSystem.defines[i].paramName, animation.typeParameterValue)].icon =
+                    if (controlHash.TryGetValue((posingSystem.defines[i].paramName, animation.typeParameterValue), out var controls))
+                        foreach (var control in controls) control.icon =
                             animation.isCustomIcon && !animation.isRollover ? animation.icon : animation.previewImage;
-                    }
                 }
             }
         }

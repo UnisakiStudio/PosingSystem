@@ -1,0 +1,286 @@
+using System;
+using System.Linq;
+using jp.unisakistudio.posingsystem;
+using UnityEditor;
+using UnityEngine;
+using Entry = jp.unisakistudio.posingsystemeditor.PosingSystemMenuLayout.Entry;
+
+namespace jp.unisakistudio.posingsystemeditor
+{
+    internal sealed partial class PosingSystemMenuWheel
+    {
+        private static readonly Color Back = new(.055f, .09f, .12f);
+        private static readonly Color Edge = new(.19f, .32f, .37f);
+        private static readonly Color Accent = new(.35f, .92f, .83f);
+        private static readonly Color Muted = new(.60f, .73f, .76f);
+        private static readonly Color Ink = new(.93f, .98f, .98f);
+        private string folderPath = "", pressed;
+        private int page;
+        private Vector2 down, dragPoint;
+        private bool dragging;
+        private int navigationPress;
+
+        private static GUIStyle Style(int size, Color color, bool bold = false, TextAnchor align = TextAnchor.MiddleCenter)
+        {
+            var style = new GUIStyle(EditorStyles.label) { alignment = align, fontSize = size,
+                fontStyle = bold ? FontStyle.Bold : FontStyle.Normal, clipping = TextClipping.Clip,
+                padding = new RectOffset() };
+            style.normal.textColor = color;
+            return style;
+        }
+
+        private static Vector2 Direction(float degrees)
+        {
+            float a = degrees * Mathf.Deg2Rad;
+            return new Vector2(Mathf.Sin(a), -Mathf.Cos(a));
+        }
+
+        private static void Disc(Vector2 at, float radius, Color color)
+        {
+            Handles.color = color;
+            Handles.DrawSolidDisc(at, Vector3.forward, radius);
+        }
+
+        internal void Draw(SerializedObject serialized, PosingSystem ps, Action repaint)
+        {
+            var layout = PosingSystemMenuLayout.Read(ps);
+            var folder = layout.Find(folderPath) ?? layout.Root;
+            if (folder == null) return;
+            folderPath = folder.Path;
+            int control = GUIUtility.GetControlID(FocusType.Passive);
+
+            var items = folder.Children;
+            var last = Math.Max(0, (items.Count - 2) / 7);
+            page = Mathf.Clamp(page, 0, last);
+            var visible = items.Skip(page * 7).Take(page < last ? 7 : 8).ToArray();
+            int slots = 1 + visible.Length + (page < last ? 1 : 0);
+            var panel = GUILayoutUtility.GetRect(0, 318, GUILayout.ExpandWidth(true));
+            float left = Mathf.Min(290, panel.width * .56f);
+            var area = new Rect(panel.x, panel.y, left, panel.height - 33);
+            var actions = new Rect(area.x, area.yMax + 3, left, 30);
+            var create = new Rect(actions.x, actions.y, left * .65f - 2, actions.height);
+            var trash = new Rect(create.xMax + 4, actions.y, left - create.width - 4, actions.height);
+            var palette = new Rect(area.xMax + 6, panel.y, Mathf.Max(1, panel.width - left - 6), panel.height);
+            DrawPalette(palette, ps, layout, control);
+            if (GUI.Button(create, PosingSystemLocalization.Text("フォルダを新規作成")))
+                PopupWindow.Show(create, new FolderPopup(name =>
+                {
+                    serialized.Update();
+                    Save(serialized, PosingSystemMenuLayout.Folder, NewId(), folder.Path, name: name);
+                    PosingSystemEditorChangeUtility.Apply(serialized);
+                    repaint();
+                }));
+            var center = new Vector2(area.center.x, area.center.y);
+            float radius = Mathf.Min((area.width - 8) / 2, (area.height - 62) / 2);
+            if (radius < 5) return;
+            var e = Event.current;
+            var pointer = dragging && e.type == EventType.Repaint ? dragPoint : e.mousePosition;
+            var offset = pointer - center;
+            float distance = offset.magnitude;
+            float step = 360f / Mathf.Max(1, slots);
+            float angle = Mathf.Repeat(Mathf.Atan2(offset.x, -offset.y) * Mathf.Rad2Deg + step / 2, 360);
+            int hit = slots > 0 && distance >= radius * .31f && distance <= radius ?
+                Mathf.Min(slots - 1, Mathf.FloorToInt(angle / step)) : -1;
+            var target = hit > 0 && hit <= visible.Length ? visible[hit - 1] : null;
+            bool back = hit == 0;
+            var source = adding ? layout.Source(pressed) : layout.Find(pressed);
+            bool trashHover = dragging && !adding && source?.Parent != null && trash.Contains(pointer);
+            bool inside = dragging && target != null && target.Folder && distance < radius * .80f;
+            bool after = Mathf.Repeat(angle, step) > step / 2;
+            var previous = new Rect(area.xMax - 78, area.y + 8, 28, 26);
+            var next = new Rect(area.xMax - 37, area.y + 8, 28, 26);
+            int navigate = page > 0 && previous.Contains(pointer) ? -1 :
+                page < last && (next.Contains(pointer) || hit == visible.Length + 1) ? 1 : 0;
+            bool pageDrop = dragging && (navigate != 0 || (back && page > 0));
+            int destinationPage = navigate != 0 ? page + navigate : page - 1;
+            // Each event starts with a fresh projection of the saved menu. Hit-test its
+            // original sectors so the preview cannot change the target under a stationary mouse.
+            Entry parent = inside ? target : back && page == 0 ? folder.Parent : back || target != null ? folder : null;
+            Entry before = back ? (page == 0 ? folder : items[page * 7 - 1]) : inside || target == null ? null : after ?
+                items.ElementAtOrDefault(items.IndexOf(target) + 1) : target;
+            if (distance < radius * .31f && (adding || folder.Children.Count == 0)) parent = folder;
+            if (pageDrop)
+            {
+                parent = folder;
+                // The slot index is in the final order, after taking out the dragged occurrence.
+                int slot = navigate > 0 ? destinationPage * 7 : page * 7 - 1;
+                before = items.Where(item => adding || item != source).ElementAtOrDefault(slot);
+            }
+            bool projected = false;
+            if (dragging && source != null)
+            {
+                if (adding)
+                {
+                    var preview = layout.Place("@preview", source, null, parent, before);
+                    if (preview != null) { source = preview; projected = true; }
+                }
+                else projected = layout.Move(source, parent, before);
+            }
+            if (e.type == EventType.Repaint)
+            {
+                EditorGUI.DrawRect(trash, trashHover ? new Color(.62f, .18f, .19f) : Back);
+                GUI.Label(trash, PosingSystemLocalization.Text("ゴミ箱"), Style(12, trashHover ? Color.white : Muted, true));
+                EditorGUI.DrawRect(area, Back);
+                EditorGUI.DrawRect(new Rect(area.x, area.y, area.width, 2), Accent);
+                bool crossLevel = projected && parent != folder;
+                int position = projected ? parent.Children.IndexOf(source) : -1;
+                // Keep the original sectors under the cursor when a drop would leave this folder.
+                var shownLast = last;
+
+                var entries = visible;
+                if (projected && !crossLevel && !pageDrop)
+                {
+                    shownLast = Math.Max(0, (items.Count - 2) / 7);
+
+                    entries = items.Skip(page * 7).Take(page < shownLast ? 7 : 8).ToArray();
+                }
+                int count = 1 + entries.Length + (page < shownLast ? 1 : 0);
+                float sector = 360f / count;
+                var trail = Breadcrumb(folder);
+                GUI.Label(new Rect(area.x + 14, area.y + 8, area.width - (shownLast > 0 ? 105 : 26), 27),
+                    trail, Style(15, Ink, true, TextAnchor.MiddleLeft));
+                if (shownLast > 0)
+                {
+                    GUI.Label(previous, "‹", Style(21, page > 0 ? Accent : Edge));
+                    GUI.Label(new Rect(previous.x + 20, previous.y, 29, 26), (page + 1) + "/" + (shownLast + 1), Style(10, Muted));
+                    GUI.Label(next, "›", Style(21, page < shownLast ? Accent : Edge));
+                }
+                Handles.BeginGUI();
+                var old = Handles.color;
+                Disc(center, radius + 2, Edge);
+                Disc(center, radius, Back);
+                for (int i = 0; i < count; i++)
+                {
+                    var entry = i > 0 && i <= entries.Length ? entries[i - 1] : null;
+                    float start = sector * (i - .5f);
+                    var direction = Direction(start + .65f);
+                    bool highlight = projected && (crossLevel || pageDrop ? i == hit : entry == source);
+                    bool hovered = projected ? highlight : hit == i;
+                    Handles.color = hovered ? new Color(.13f,.38f,.40f) :
+                        (i % 2 == 0 ? new Color(.13f,.20f,.25f) : new Color(.115f,.18f,.22f));
+                    Handles.DrawSolidArc(center, Vector3.forward, direction, sector - 1.3f, radius - 2);
+                    if (highlight)
+                    {
+                        Handles.color = Accent;
+                        Handles.DrawWireArc(center, Vector3.forward, direction, sector - 1.3f, radius - 4, 3);
+                    }
+                    var pos = center + Direction(i * sector) * (radius * .685f);
+                    float labelWidth = Mathf.Min(radius * .95f, count <= 1 ? radius : 2 * radius * .72f * Mathf.Sin(Mathf.PI / count) + 12);
+                    var label = i == 0 ? PosingSystemLocalization.Text("戻る") : entry?.Label ?? "•••";
+                    float iconSize = Mathf.Clamp(radius * .32f, 24, 46);
+                    var iconRect = new Rect(pos.x - iconSize / 2, pos.y - iconSize * .83f, iconSize, iconSize);
+                    var icon = entry?.Icon;
+                    if (icon != null) GUI.DrawTexture(iconRect, icon, ScaleMode.ScaleToFit, true);
+                    else GUI.Label(iconRect, i == 0 ? "↶" : entry == null ? "•••" : entry.Folder ? "▸" : "●", Style(19, Accent, true));
+                    var caption = new Rect(pos.x - labelWidth / 2, pos.y + iconSize * .17f, labelWidth, 32);
+                    var captionStyle = Style(Mathf.Clamp(Mathf.RoundToInt(radius * .13f), 12, 17), hovered ? Color.white : Ink, true);
+                    captionStyle.alignment = TextAnchor.UpperCenter;
+                    captionStyle.wordWrap = true;
+                    if (i == 0 || entry != null) GUI.Label(caption, new GUIContent(label, label), captionStyle);
+                }
+                Disc(center, radius * .315f, projected ? Accent : Edge);
+                Disc(center, radius * .303f, Back);
+                var middle = new Rect(center.x - radius * .28f, center.y - 17, radius * .56f, 34);
+                GUI.Label(middle, projected ? "#" + (position + 1) : "EX", Style(21, Accent, true));
+                Handles.color = old;
+                Handles.EndGUI();
+                string status = trashHover ? source.Label + "   →   " + PosingSystemLocalization.Text("ゴミ箱") : projected ? source.Label + "   →   " + (crossLevel ? Breadcrumb(parent) : trail) + (pageDrop ? "   ›   " + (destinationPage + 1) + "/" + (last + 1) : "") + "   ·   #" + (position + 1) :
+                    dragging ? source?.Label : target?.Label;
+                GUI.Label(new Rect(area.x + 8, area.yMax - 28, area.width - 16, 26),
+                    status ?? PosingSystemLocalization.Text("ドラッグで並べ替え、上の「戻る」にドロップで親メニューへ"),
+                    Style(11, dragging ? Accent : Muted));
+            }
+
+            if (e.type == EventType.ContextClick && PosingSystemMenuLayout.CanRemove(target))
+            {
+                var menu = new GenericMenu();
+                menu.AddItem(new GUIContent(PosingSystemLocalization.Text("削除")), false, () =>
+                {
+                    serialized.Update();
+                    var current = PosingSystemMenuLayout.Read(ps);
+                    var placement = current.Find(target.Path);
+                    if (!PosingSystemMenuLayout.CanRemove(placement)) return;
+                    SaveDeletion(serialized, current, placement, PosingSystemMenuLayout.Remove);
+                    if (PosingSystemEditorChangeUtility.Apply(serialized)) PosingSystemFeatureUtility.Synchronize(ps, true);
+                    repaint();
+                });
+                menu.ShowAsContext(); e.Use();
+            }
+            // Navigation requires a complete click on the same button. A release belonging
+            // to an item drag must never open the page underneath it.
+            int navigation = navigate != 0 ? navigate : back && page > 0 ? -1 :
+                back && folder.Parent != null ? -2 : 0;
+            if (!dragging && GUIUtility.hotControl == 0 && e.type == EventType.MouseDown &&
+                e.button == 0 && area.Contains(e.mousePosition))
+            {
+                if (navigation != 0)
+                {
+                    navigationPress = navigation;
+                    down = e.mousePosition;
+                    GUIUtility.hotControl = control;
+                }
+                else if (target != null) { pressed = target.Path; down = e.mousePosition; GUIUtility.hotControl = control; }
+                e.Use(); repaint();
+            }
+            else if (GUIUtility.hotControl == control && navigationPress != 0)
+            {
+                if (e.type == EventType.MouseDrag && (e.mousePosition - down).sqrMagnitude > 16)
+                {
+                    Cancel(); e.Use();
+                }
+                else if (e.type == EventType.MouseUp && e.button == 0)
+                {
+                    if (navigationPress == navigation)
+                    {
+                        if (navigation == -2) { folderPath = folder.Parent.Path; page = 0; }
+                        else page += navigation;
+                    }
+                    Cancel(); e.Use(); repaint();
+                }
+                else if (e.type == EventType.KeyDown && e.keyCode == KeyCode.Escape) { Cancel(); e.Use(); }
+            }
+            else if (GUIUtility.hotControl == control && pressed != null)
+            {
+                if (e.type == EventType.MouseDrag)
+                {
+                    dragPoint = e.mousePosition;
+                    dragging |= (e.mousePosition - down).sqrMagnitude > 16;
+                    e.Use(); repaint();
+                }
+                else if (e.type == EventType.MouseUp)
+                {
+                    if (dragging && source != null)
+                    {
+                        if (trashHover) SaveDeletion(serialized, layout, source, PosingSystemMenuLayout.Trash);
+                        else if (projected)
+                        {
+                            if (adding) SaveCopy(serialized, pressed, parent.Path, before?.Path);
+                            else Save(serialized, "", source.Path, parent.Path, before?.Path);
+                        }
+                    }
+                    else if (!adding && target != null && target == source && target.Folder) { folderPath = target.Path; page = 0; }
+                    Cancel(); e.Use(); repaint();
+                }
+                else if (e.type == EventType.KeyDown && e.keyCode == KeyCode.Escape) { Cancel(); e.Use(); repaint(); }
+            }
+            if (e.type == EventType.MouseMove) repaint();
+        }
+
+        private static string Breadcrumb(Entry folder)
+        {
+            string trail = "Expression Menu";
+            for (var node = folder; node.Parent != null; node = node.Parent)
+                trail = trail.Insert("Expression Menu".Length, "  ›  " + node.Label);
+            return trail;
+        }
+
+        private void Cancel()
+        {
+            GUIUtility.hotControl = 0;
+            dragging = false;
+            navigationPress = 0;
+            pressed = null;
+            adding = false;
+        }
+    }
+}

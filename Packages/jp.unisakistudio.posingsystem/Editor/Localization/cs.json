@@ -1505,6 +1505,10 @@
       "value": "Chyby kompilace (až prvních 5)"
     },
     {
+      "key": "ゴミ箱",
+      "value": "Koš"
+    },
+    {
       "key": "シーンを保存・バックアップしてから、ALCOM / VCCで商品本体と「ゆにさきポーズシステム」を再取得してください。入れ直しても直らない場合は、Inspector上部の「ヘルプ・変更履歴」から公式マニュアル・お問い合わせをご確認ください。調整済みのオブジェクトやGeneratedResourcesは削除しないでください。",
       "value": "Uložte a zazálohujte scénu a poté znovu stáhněte produkt a Unisaki Posing System pomocí ALCOM / VCC. Pokud problém trvá, otevřete nápovědu a změny nahoře v Inspector pro příručku a podporu. Zachovejte upravené objekty a GeneratedResources."
     },
@@ -1547,6 +1551,10 @@
     {
       "key": "ツールに同梱される空アニメーションが見つかりません。",
       "value": "Prázdná animace dodávaná s nástrojem nebyla nalezena."
+    },
+    {
+      "key": "ツールのメニュー直下に表示する項目",
+      "value": "Položky na první úrovni nabídky nástroje"
     },
     {
       "key": "ツールのルートにMA Parametersがありません。",
@@ -1593,6 +1601,10 @@
       "value": "Zavřít řešení potíží"
     },
     {
+      "key": "ドラッグで並べ替え、上の「戻る」にドロップで親メニューへ",
+      "value": "Přetažením změníte pořadí. Puštěním na Zpět nahoře přesunete položku do nadřazené nabídky."
+    },
+    {
       "key": "バックアップ済み・削除する",
       "value": "Záloha hotová — odstranit"
     },
@@ -1615,6 +1627,14 @@
     {
       "key": "ファイルに保存されている値に戻します。",
       "value": "Obnoví hodnoty uložené v souboru."
+    },
+    {
+      "key": "フォルダを新規作成",
+      "value": "Nová složka"
+    },
+    {
+      "key": "フォルダ名",
+      "value": "Název složky"
     },
     {
       "key": "プリセット",
@@ -1809,6 +1829,10 @@
       "value": "Aktualizovat obrázky póz"
     },
     {
+      "key": "メニュー",
+      "value": "Nabídka"
+    },
+    {
       "key": "メニューに撮影モードを追加します。前へ最大3m移動したり回転したりして、自分から見える位置を調整できます。",
       "value": "Přidá režim focení pro posun až o 3 m vpřed a otáčení pro lepší pohled na sebe."
     },
@@ -1819,6 +1843,10 @@
     {
       "key": "メニュー追加",
       "value": "Funkce nabídky"
+    },
+    {
+      "key": "メニュー項目をドラッグして追加",
+      "value": "Přidat položky nabídky přetažením"
     },
     {
       "key": "ユーザー作成",

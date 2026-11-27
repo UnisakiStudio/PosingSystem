@@ -1505,6 +1505,10 @@
       "value": "Erreurs de compilation (5 premières au maximum)"
     },
     {
+      "key": "ゴミ箱",
+      "value": "Corbeille"
+    },
+    {
       "key": "シーンを保存・バックアップしてから、ALCOM / VCCで商品本体と「ゆにさきポーズシステム」を再取得してください。入れ直しても直らない場合は、Inspector上部の「ヘルプ・変更履歴」から公式マニュアル・お問い合わせをご確認ください。調整済みのオブジェクトやGeneratedResourcesは削除しないでください。",
       "value": "Enregistrez et sauvegardez la scène, puis téléchargez à nouveau le produit et Unisaki Posing System avec ALCOM / VCC. Si le problème persiste, ouvrez Aide / Historique en haut de l'Inspector pour consulter le manuel et l'assistance. Conservez vos objets ajustés et GeneratedResources."
     },
@@ -1547,6 +1551,10 @@
     {
       "key": "ツールに同梱される空アニメーションが見つかりません。",
       "value": "L’animation vide fournie avec l’outil est introuvable."
+    },
+    {
+      "key": "ツールのメニュー直下に表示する項目",
+      "value": "Éléments à afficher au premier niveau du menu de l’outil"
     },
     {
       "key": "ツールのルートにMA Parametersがありません。",
@@ -1593,6 +1601,10 @@
       "value": "Fermer le dépannage"
     },
     {
+      "key": "ドラッグで並べ替え、上の「戻る」にドロップで親メニューへ",
+      "value": "Glissez pour réordonner. Déposez sur Retour, en haut, pour déplacer vers le menu parent."
+    },
+    {
       "key": "バックアップ済み・削除する",
       "value": "Sauvegarde effectuée — supprimer"
     },
@@ -1615,6 +1627,14 @@
     {
       "key": "ファイルに保存されている値に戻します。",
       "value": "Restaure les valeurs enregistrées dans le fichier."
+    },
+    {
+      "key": "フォルダを新規作成",
+      "value": "Nouveau dossier"
+    },
+    {
+      "key": "フォルダ名",
+      "value": "Nom du dossier"
     },
     {
       "key": "プリセット",
@@ -1809,6 +1829,10 @@
       "value": "Actualiser les vignettes des poses"
     },
     {
+      "key": "メニュー",
+      "value": "Menu"
+    },
+    {
       "key": "メニューに撮影モードを追加します。前へ最大3m移動したり回転したりして、自分から見える位置を調整できます。",
       "value": "Ajoute le Mode photo pour avancer de 3 m maximum et tourner afin de mieux vous voir."
     },
@@ -1819,6 +1843,10 @@
     {
       "key": "メニュー追加",
       "value": "Fonctions du menu"
+    },
+    {
+      "key": "メニュー項目をドラッグして追加",
+      "value": "Glissez les éléments du menu pour les ajouter"
     },
     {
       "key": "ユーザー作成",

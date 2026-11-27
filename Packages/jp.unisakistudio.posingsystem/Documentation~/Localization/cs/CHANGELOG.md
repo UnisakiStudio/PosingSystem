@@ -1,5 +1,11 @@
 # Historie změn
 
+## [3.3.0] - Dosud nevydáno
+
+- Úprava kruhové nabídky a vytváření složek
+
+- Stejnou položku můžete umístit do více nabídek. Přetažením poslední kopie do koše vypnete příslušnou funkci. Znovu ji zapněte na kartě funkcí a položka se obnoví.
+
 ## [3.2.1] - 2026-11-25
 
 - Při generování přetáčení bylo odstraněno automatické zarovnávání směru polohy na boku. Zachovává se orientace nastavená ve zdrojové animaci. Znovu proveďte předgenerování.

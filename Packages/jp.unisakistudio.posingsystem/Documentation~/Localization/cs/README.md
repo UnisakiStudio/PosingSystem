@@ -46,10 +46,15 @@ Vyberte v Hierarchy 可愛いポーズ (Kawaii Posing), カッコいいポーズ
 | Funkce | Položky herní nabídky, usnadnění, ikony a spotřeba ExpressionParameters |
 | Pózy | Výběr, přidávání a pořadí póz, náhled v Scene, podrobnosti póz a úprava animací |
 | Nastavení avatara | Korekce tělesných proporcí a kolen, import původních póz a vlastních pohybů, předvolby |
+| Nabídka | Úprava kruhové nabídky a vytváření složek |
 
 Pokud má položka další nastavení, stiskněte Otevřít nastavení a pole se rozbalí pod ní. Nastavení dýchání je také ve Funkcích.
 
 Horní panel nápovědy a historie změn otevírá návod, podporu a historii změn. Historii lze přepínat mezi produktem a Unisaki Posing System.
+
+Přetažením položek ze seznamu na kruh umístíte stejný ovládací prvek na více míst. Přidáním vypnuté funkce ji zapnete. Zadejte název složky, stiskněte + a přetáhněte do ní položky. Ve výběru póz najdete zapnuté pózy podle typu. Pokud je póza mimo svůj původní typ, otevřete její položku v nabídce hry a vyberte pózu uvnitř.
+
+Stejnou položku můžete umístit do více nabídek. Přetažením poslední kopie do koše vypnete příslušnou funkci. Znovu ji zapněte na kartě funkcí a položka se obnoví.
 
 ## Funkce a spotřeba ExpressionParameters
 

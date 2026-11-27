@@ -20,6 +20,12 @@ khớp avatar nếu được đề nghị. Inspector có các thẻ **Tính năn
 Chọn tư thế và điều khiển tùy chọn muốn dùng, chỉnh cho vừa rồi tải lên như thường.
 Dùng **Cập nhật dữ liệu tạo trước** sau thay đổi nếu bạn dùng cache dữ liệu tạo trước.
 
+## Chỉnh sửa menu hình tròn và tạo thư mục
+
+Kéo mục từ danh sách vào vòng tròn để đặt cùng một điều khiển ở nhiều nơi. Khi thêm một tính năng đang tắt, tính năng đó sẽ được bật. Nhập tên thư mục, nhấn + rồi kéo các mục vào đó. Mở phần chọn tư thế để xem các tư thế đang bật theo loại. Với tư thế nằm ngoài loại ban đầu, hãy mở mục tương ứng trong menu của trò chơi rồi chọn tư thế bên trong.
+
+Bạn có thể đặt cùng một mục trong nhiều menu. Kéo bản cuối cùng vào thùng rác sẽ tắt tính năng tương ứng. Bật lại tính năng trong thẻ tính năng để khôi phục mục.
+
 ## Hướng dẫn chi tiết
 
 Mở **Hướng dẫn** trên Inspector của sản phẩm đã mua để đọc ngoại tuyến bằng ngôn ngữ đã chọn.

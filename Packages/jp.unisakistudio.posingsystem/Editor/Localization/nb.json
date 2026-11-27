@@ -1505,6 +1505,10 @@
       "value": "Kompileringsfeil (opptil de første 5)"
     },
     {
+      "key": "ゴミ箱",
+      "value": "Papirkurv"
+    },
+    {
       "key": "シーンを保存・バックアップしてから、ALCOM / VCCで商品本体と「ゆにさきポーズシステム」を再取得してください。入れ直しても直らない場合は、Inspector上部の「ヘルプ・変更履歴」から公式マニュアル・お問い合わせをご確認ください。調整済みのオブジェクトやGeneratedResourcesは削除しないでください。",
       "value": "Lagre scenen og ta en sikkerhetskopi. Last deretter ned produktet og Unisaki Posing System på nytt med ALCOM / VCC. Hvis problemet vedvarer, åpne Hjelp / Endringslogg øverst i Inspector for brukerveiledning og støtte. Behold justerte objekter og GeneratedResources."
     },
@@ -1547,6 +1551,10 @@
     {
       "key": "ツールに同梱される空アニメーションが見つかりません。",
       "value": "Den tomme animasjonen som følger med verktøyet, ble ikke funnet."
+    },
+    {
+      "key": "ツールのメニュー直下に表示する項目",
+      "value": "Elementer som vises på øverste nivå i verktøymenyen"
     },
     {
       "key": "ツールのルートにMA Parametersがありません。",
@@ -1593,6 +1601,10 @@
       "value": "Lukk feilsøking"
     },
     {
+      "key": "ドラッグで並べ替え、上の「戻る」にドロップで親メニューへ",
+      "value": "Dra for å endre rekkefølgen. Slipp på Tilbake øverst for å flytte til overordnet meny."
+    },
+    {
       "key": "バックアップ済み・削除する",
       "value": "Sikkerhetskopiert — slett"
     },
@@ -1615,6 +1627,14 @@
     {
       "key": "ファイルに保存されている値に戻します。",
       "value": "Gjenoppretter verdiene som er lagret i filen."
+    },
+    {
+      "key": "フォルダを新規作成",
+      "value": "Ny mappe"
+    },
+    {
+      "key": "フォルダ名",
+      "value": "Mappenavn"
     },
     {
       "key": "プリセット",
@@ -1809,6 +1829,10 @@
       "value": "Oppdater positurminiatyrer"
     },
     {
+      "key": "メニュー",
+      "value": "Meny"
+    },
+    {
       "key": "メニューに撮影モードを追加します。前へ最大3m移動したり回転したりして、自分から見える位置を調整できます。",
       "value": "Legger til Fotomodus for å flytte deg opptil 3 m framover og rotere, slik at du ser deg selv bedre."
     },
@@ -1819,6 +1843,10 @@
     {
       "key": "メニュー追加",
       "value": "Menyfunksjoner"
+    },
+    {
+      "key": "メニュー項目をドラッグして追加",
+      "value": "Dra inn menyelementer for å legge dem til"
     },
     {
       "key": "ユーザー作成",

@@ -1,5 +1,11 @@
 # Histórico de alterações
 
+## [3.3.0] - Por lançar
+
+- Editar o menu radial e criar pastas
+
+- Pode colocar o mesmo item em vários menus. Ao arrastar a última cópia para o lixo, a função correspondente é desativada. Volte a ativá-la no separador de funções para repor o item.
+
 ## [3.2.1] - 2026-11-25
 
 - Foi removido o alinhamento automático da orientação da pose lateral ao gerar movimentos para virar deitado, preservando a orientação definida na animação original. Atualize os pré-cálculos existentes.

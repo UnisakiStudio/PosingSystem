@@ -46,10 +46,15 @@ Pilih objek 可愛いポーズ (Kawaii Posing), カッコいいポーズ (Cool P
 | Fitur | Item menu gim, kemudahan, ikon, dan penggunaan ExpressionParameters |
 | Pose | Pemilihan, penambahan, dan urutan pose, pratinjau Scene, detail pose, serta penyesuaian animasi |
 | Pengaturan Avatar | Koreksi proporsi tubuh dan lutut, impor pose asli/gerakan sendiri, serta prasetel |
+| Menu | Mengedit menu radial dan membuat folder |
 
 Jika sebuah item memiliki pengaturan terperinci, tekan Buka pengaturan untuk membuka bidang di bawahnya. Pengaturan napas juga ada di Fitur.
 
 Panel bantuan dan riwayat perubahan di atas membuka panduan, dukungan, serta riwayat perubahan. Anda dapat beralih antara riwayat produk dan Unisaki Posing System.
+
+Seret item dari daftar ke roda untuk menempatkan kontrol yang sama di beberapa lokasi. Fitur yang dinonaktifkan akan aktif saat ditambahkan. Masukkan nama folder, tekan +, lalu seret item ke dalamnya. Buka pemilih pose untuk melihat pose aktif menurut jenisnya. Untuk memakai pose di luar jenis asalnya, buka entri tersebut di menu dalam game dan pilih pose di dalamnya.
+
+Item yang sama dapat ditempatkan di beberapa menu. Menyeret salinan terakhir ke tempat sampah akan menonaktifkan fitur terkait. Aktifkan kembali fitur tersebut di tab fitur untuk memulihkan item.
 
 ## Fitur dan penggunaan ExpressionParameters
 

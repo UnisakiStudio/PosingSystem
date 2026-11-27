@@ -1,5 +1,11 @@
 # Historial de cambios
 
+## [3.3.0] - Sin publicar
+
+- Editar el menú radial y crear carpetas
+
+- Puedes colocar el mismo elemento en varios menús. Al llevar su última copia a la papelera se desactiva la función correspondiente. Vuelve a activarla en la pestaña de funciones para recuperar el elemento.
+
 ## [3.2.1] - 2026-11-25
 
 - Se eliminó la alineación automática de la orientación de la pose lateral al generar movimientos para darse vuelta, conservando la orientación ajustada en la animación original. Actualiza los precálculos existentes.

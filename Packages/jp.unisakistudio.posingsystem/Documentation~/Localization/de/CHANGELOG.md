@@ -1,5 +1,11 @@
 # Änderungsverlauf
 
+## [3.3.0] - Unveröffentlicht
+
+- Radialmenü bearbeiten und Ordner erstellen
+
+- Ein Eintrag kann in mehreren Menüs stehen. Ziehst du das letzte Exemplar in den Papierkorb, wird die zugehörige Funktion deaktiviert. Aktiviere sie im Funktionsreiter erneut, um den Eintrag wiederherzustellen.
+
 ## [3.2.1] - 2026-11-25
 
 - Die automatische Ausrichtung der Seitenpose beim Erzeugen von Bewegungen zum Umdrehen wurde entfernt. Die in der Quellanimation eingestellte Orientierung bleibt erhalten. Vorhandene Vorberechnungen bitte aktualisieren.

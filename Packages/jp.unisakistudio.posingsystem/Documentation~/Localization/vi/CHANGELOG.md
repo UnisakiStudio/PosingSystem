@@ -1,5 +1,11 @@
 # Lịch sử thay đổi
 
+## [3.3.0] - Chưa phát hành
+
+- Chỉnh sửa menu hình tròn và tạo thư mục
+
+- Bạn có thể đặt cùng một mục trong nhiều menu. Kéo bản cuối cùng vào thùng rác sẽ tắt tính năng tương ứng. Bật lại tính năng trong thẻ tính năng để khôi phục mục.
+
 ## [3.2.1] - 2026-11-25
 
 - Đã bỏ việc tự động căn hướng tư thế nằm nghiêng khi tạo chuyển động lật người, giữ nguyên hướng đã chỉnh trong hoạt ảnh gốc. Hãy cập nhật dữ liệu tạo trước hiện có.

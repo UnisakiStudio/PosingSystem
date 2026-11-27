@@ -1,5 +1,11 @@
 # Değişiklik geçmişi
 
+## [3.3.0] - Henüz yayımlanmadı
+
+- Dairesel menüyü düzenleme ve klasör oluşturma
+
+- Aynı öğeyi birden fazla menüye yerleştirebilirsiniz. Son kopyayı çöp kutusuna sürüklemek ilgili özelliği kapatır. Öğeyi geri getirmek için özellikler sekmesinde özelliği yeniden açın.
+
 ## [3.2.1] - 2026-11-25
 
 - Yatarken dönme hareketleri oluşturulurken yan pozun yönünü otomatik hizalama kaldırıldı; kaynak animasyonda ayarlanan yön korunur. Mevcut ön oluşturma verilerini güncelleyin.

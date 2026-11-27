@@ -10,6 +10,12 @@ Vyberte **Language / 言語** nahoře v Inspectoru nástroje. Jedna volba říd�
 
 Vyberte v Hierarchy avatara ve scéně s VRC Avatar Descriptor a zvolte **Unisaki Studio > Přidat Kawaii Posing** nebo **Přidat Cool Posing**. Pokud se nabídne vhodná předvolba avatara, použijte ji pro počáteční přizpůsobení. Inspector nástroje má karty **Funkce**, **Pózy** a **Nastavení avatara**. Vyberte požadované pózy a volitelné ovladače, upravte je a avatara běžně nahrajte. Používáte-li uložená data předgenerování, po změně nastavení zvolte **Aktualizovat předgenerování**.
 
+## Úprava kruhové nabídky a vytváření složek
+
+Přetažením položek ze seznamu na kruh umístíte stejný ovládací prvek na více míst. Přidáním vypnuté funkce ji zapnete. Zadejte název složky, stiskněte + a přetáhněte do ní položky. Ve výběru póz najdete zapnuté pózy podle typu. Pokud je póza mimo svůj původní typ, otevřete její položku v nabídce hry a vyberte pózu uvnitř.
+
+Stejnou položku můžete umístit do více nabídek. Přetažením poslední kopie do koše vypnete příslušnou funkci. Znovu ji zapněte na kartě funkcí a položka se obnoví.
+
 ## Podrobné návody
 
 Otevřete **Návod** v Inspectoru zakoupeného produktu pro offline příručku ve zvoleném jazyce. `Documentation~/UserGuide.en.html` produktu popisuje instalaci, přizpůsobení avatara, ovládání VRChat, úpravy póz, paměť parametrů, aktualizaci a řešení problémů. Standardní názvy póz se překládají pro zobrazení. Vlastní názvy, jména avatarů, názvy souborů prostředků, uložená jména objektů a identifikátory parametrů zachovávají původní zápis. Lze vybrat 30 jazyků. Přiložený Inspector, instalační dialogy, názvy standardních póz a vytvářené nabídky mají úplné zobrazovací katalogy pro každou volbu. Offline dokumentace je poskytována pro každý volitelný jazyk.

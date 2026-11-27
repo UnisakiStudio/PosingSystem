@@ -53,7 +53,7 @@
       "product": "PosingSystem",
       "kind": "readme",
       "source": "PosingSystem/Packages/jp.unisakistudio.posingsystem/README.md",
-      "source_sha256": "205635910ab28dd50c2fbd635981318bd68a2ba142fe90c08def64c285d590ee",
+      "source_sha256": "015a540e11bbac417159911408bacf2e7798d36f30bd8d8494fa32696eaf8136",
       "blocks": [
         "400f9d61ba8fe81c",
         "3384667be43ce486",
@@ -75,9 +75,11 @@
         "868cf18738a90d19",
         "b7314ce3548dc2e7",
         "6ef562436dd6f663",
-        "db11f5b7a2a1a0d7",
+        "5bfb8c5efe06528c",
         "3c03db36ebfa6a46",
         "ef7802d53ffe53c1",
+        "9b1a62fc83e2131b",
+        "6d76b02ae8ca131e",
         "953ac2385dc6fc80",
         "7abe60caa96b545e",
         "8d390e4737ac0a57",
@@ -145,9 +147,12 @@
       "product": "PosingSystem",
       "kind": "changelog",
       "source": "PosingSystem/Packages/jp.unisakistudio.posingsystem/CHANGELOG.md",
-      "source_sha256": "73016bc67c8b84a2a6db19562b92baa01d582bb2cda8a0f8f402a2e2691edf33",
+      "source_sha256": "3d46c35b0448e30301b8026addfcd88870c1e8b7a38e2364d12f493326ebda12",
       "blocks": [
         "3e9e4ae5e303de21",
+        "e1f0fb6da4abc41a",
+        "005ded07bff7c30b",
+        "338429053d70b34c",
         "844d8d0675906c7d",
         "486e627c853d3243",
         "0ba805870ac4d114",
@@ -227,7 +232,7 @@
       "product": "PosingSystem",
       "kind": "guide",
       "source": "PosingSystem/Packages/jp.unisakistudio.posingsystem/Documentation~/UserGuide.en.md",
-      "source_sha256": "80f0d145196dd5922f88ddabd8ce360fc3347a39345ff8e7c1b47eb4c4f3ed4b",
+      "source_sha256": "5de876d0f9bee43e0048676862001c8116ef1ff6f8bca62a993d2870e4866830",
       "blocks": [
         "54ba99ce038cb59a",
         "52425937959f927e",
@@ -235,6 +240,9 @@
         "3dad11475dca2a2e",
         "d767800351bcbf7b",
         "3f9604cf6da66cae",
+        "c2a90ecda8f4934a",
+        "b17f3bc7942d5b78",
+        "31f770a260285722",
         "08512c6e6adcdc3e",
         "0637127174ccc9da",
         "463ce37a6d02f440",
@@ -904,9 +912,9 @@
         "PosingSystem/readme"
       ]
     },
-    "db11f5b7a2a1a0d7": {
+    "5bfb8c5efe06528c": {
       "language": "ja",
-      "text": "| タブ | 設定する内容 |\n| --- | --- |\n| 機能 | ゲーム内メニューに追加する項目、便利機能、アイコン画像、ExpressionParametersの使用量 |\n| ポーズ一覧 | ポーズの選択・追加・順番変更、Sceneでのプレビュー、ポーズごとの詳細、アニメーション調整 |\n| アバター調整 | 体格に合わせた補正、膝の補正、元の姿勢や自作モーションの取り込み、プリセット |",
+      "text": "| タブ | 設定する内容 |\n| --- | --- |\n| 機能 | ゲーム内メニューに追加する項目、便利機能、アイコン画像、ExpressionParametersの使用量 |\n| ポーズ一覧 | ポーズの選択・追加・順番変更、Sceneでのプレビュー、ポーズごとの詳細、アニメーション調整 |\n| アバター調整 | 体格に合わせた補正、膝の補正、元の姿勢や自作モーションの取り込み、プリセット |\n| メニュー | 円形メニューの編集とフォルダの作成 |",
       "invariant": false,
       "contexts": [
         "PosingSystem/readme"
@@ -923,6 +931,22 @@
     "ef7802d53ffe53c1": {
       "language": "ja",
       "text": "上部の「ヘルプ・変更履歴」から、使い方・お問い合わせ・変更履歴を開けます。変更履歴は商品とゆにさきポーズシステムを切り替えて読めます。",
+      "invariant": false,
+      "contexts": [
+        "PosingSystem/readme"
+      ]
+    },
+    "9b1a62fc83e2131b": {
+      "language": "ja",
+      "text": "候補から円にドラッグすると、同じ操作を複数の場所に置けます。無効な機能は初回の追加時に有効になります。フォルダ名を入力して「+」を押し、好きな項目を入れてください。姿勢選択を開くと、タイプごとに有効な姿勢が並びます。元のタイプの外に置いた姿勢は、ゲーム内でその項目を開き、中の姿勢を選びます。",
+      "invariant": false,
+      "contexts": [
+        "PosingSystem/readme"
+      ]
+    },
+    "6d76b02ae8ca131e": {
+      "language": "ja",
+      "text": "同じ項目を複数の場所に置けます。最後の1つをゴミ箱に入れると対応する機能がオフになり、機能タブでオンに戻すとメニューに復活します。",
       "invariant": false,
       "contexts": [
         "PosingSystem/readme"
@@ -1428,6 +1452,30 @@
         "PosingSystem/changelog",
         "KawaiiPosing/changelog",
         "CoolPosing/changelog"
+      ]
+    },
+    "e1f0fb6da4abc41a": {
+      "language": "ja",
+      "text": "## [3.3.0] - 未リリース",
+      "invariant": false,
+      "contexts": [
+        "PosingSystem/changelog"
+      ]
+    },
+    "005ded07bff7c30b": {
+      "language": "ja",
+      "text": "- 円形メニューの編集とフォルダの作成",
+      "invariant": false,
+      "contexts": [
+        "PosingSystem/changelog"
+      ]
+    },
+    "338429053d70b34c": {
+      "language": "ja",
+      "text": "- 同じ項目を複数の場所に置けます。最後の1つをゴミ箱に入れると対応する機能がオフになり、機能タブでオンに戻すとメニューに復活します。",
+      "invariant": false,
+      "contexts": [
+        "PosingSystem/changelog"
       ]
     },
     "844d8d0675906c7d": {
@@ -2073,6 +2121,30 @@
     "3f9604cf6da66cae": {
       "language": "en",
       "text": "Select a scene avatar with a VRC Avatar Descriptor in the Hierarchy, then choose\n**Unisaki Studio > Add Kawaii Posing** or **Add Cool Posing**. Apply a matching avatar\npreset when offered. The tool Inspector has **Features**, **Poses**, and **Avatar Setup**\ntabs. Choose the poses and optional controls you want, adjust the fit, then upload normally.\nUse **Update prebuild** after changing settings if you use cached prebuild data.",
+      "invariant": false,
+      "contexts": [
+        "PosingSystem/guide"
+      ]
+    },
+    "c2a90ecda8f4934a": {
+      "language": "en",
+      "text": "## Edit the radial menu and create folders",
+      "invariant": false,
+      "contexts": [
+        "PosingSystem/guide"
+      ]
+    },
+    "b17f3bc7942d5b78": {
+      "language": "en",
+      "text": "Drag from the library onto the wheel to place the same control in several locations. Adding a disabled feature turns it on. Enter a folder name, press + and drag items into it. Open the pose selector to browse enabled poses by type. To use a pose placed outside its original type, open its entry in the game menu and select the pose inside.",
+      "invariant": false,
+      "contexts": [
+        "PosingSystem/guide"
+      ]
+    },
+    "31f770a260285722": {
+      "language": "en",
+      "text": "You can place the same item in several menus. Dropping its last copy in the trash turns the corresponding feature off. Turn it back on in the Features tab to restore the item.",
       "invariant": false,
       "contexts": [
         "PosingSystem/guide"
@@ -4019,5 +4091,5 @@
       ]
     }
   },
-  "source_sha256": "3a6b82d3decf89534351949a61183be2ec843ffbd28c98f938a41725fa3fca81"
+  "source_sha256": "d5422b93977550d8817e3373009dca6685a2e8079d188f3d308dd4b1f66ab009"
 }

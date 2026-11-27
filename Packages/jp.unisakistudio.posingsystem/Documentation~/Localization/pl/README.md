@@ -46,10 +46,15 @@ Wybierz w Hierarchy „可愛いポーズ (Kawaii Posing)”, „カッコいい
 | Funkcje | Pozycje menu w grze, udogodnienia, ikony i zużycie ExpressionParameters |
 | Pozy | Wybór, dodawanie i kolejność póz, podgląd w Scene, szczegóły póz i dostosowywanie animacji |
 | Konfiguracja awatara | Korekcja proporcji ciała i kolan, import oryginalnych póz i własnych ruchów, presety |
+| Menu | Edycja menu kołowego i tworzenie folderów |
 
 Jeśli pozycja ma dodatkowe ustawienia, naciśnij „Otwórz ustawienia”: pola pojawią się pod nią. Ustawienia oddechu również są we Funkcjach.
 
 Górny panel pomocy i historii zmian otwiera instrukcję, wsparcie i historię zmian. Historię można przełączać między produktem a Unisaki Posing System.
+
+Przeciągnij element z listy na koło, aby umieścić tę samą funkcję w kilku miejscach. Dodanie wyłączonej funkcji ją włącza. Wpisz nazwę folderu, naciśnij + i przeciągnij do niego elementy. Otwórz wybór póz, aby zobaczyć aktywne pozy według typu. Aby użyć pozy umieszczonej poza pierwotnym typem, otwórz jej pozycję w menu gry i wybierz pozę w środku.
+
+Ten sam element można umieścić w kilku menu. Przeniesienie ostatniej kopii do kosza wyłącza powiązaną funkcję. Włącz ją ponownie na karcie funkcji, aby przywrócić element.
 
 ## Funkcje i zużycie ExpressionParameters
 

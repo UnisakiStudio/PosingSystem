@@ -1,5 +1,11 @@
 # Muutosloki
 
+## [3.3.0] - Julkaisematon
+
+- Ympyrävalikon muokkaaminen ja kansioiden luominen
+
+- Saman kohteen voi sijoittaa useaan valikkoon. Viimeisen kopion vetäminen roskakoriin poistaa vastaavan toiminnon käytöstä. Palauta kohde ottamalla toiminto uudelleen käyttöön toimintojen välilehdellä.
+
 ## [3.2.1] - 2026-11-25
 
 - Kylkiasennon automaattinen suunnan kohdistus poistettiin kääntymisliikkeiden luonnista, jotta lähdeanimaatiossa asetettu suunta säilyy. Suorita esikoonti uudelleen.

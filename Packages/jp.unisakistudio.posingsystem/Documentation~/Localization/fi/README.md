@@ -46,10 +46,15 @@ Valitse Hierarchysta avatarin sisältä esimerkiksi ”可愛いポーズ (Kawai
 | Toiminnot | Pelivalikon kohteet, lisätoiminnot, kuvakkeet ja ExpressionParameters-muistinkulutus |
 | Asennot | Asentojen valinta, lisääminen ja järjestäminen, esikatselu Scenessä, asentokohtaiset tiedot ja animaatioiden muokkaus |
 | Avatarin asetukset | Vartalon mittasuhteiden ja polvien korjaukset, alkuperäisten asentojen ja omien liikkeiden tuonti sekä esiasetukset |
+| Valikko | Ympyrävalikon muokkaaminen ja kansioiden luominen |
 
 Jos toiminnolla on lisäasetuksia, avaa sen alapuolelle asetuskentät avaamalla asetukset. Myös hengityksen asetukset löytyvät Toiminnot-välilehdestä.
 
 Yläosan ohje- ja muutoslokkipaneelista voit avata käyttöohjeet, tuen ja muutoslokin. Voit vaihtaa tuotteen ja Unisaki Posing Systemin muutoslokien välillä.
+
+Vedä kohteita luettelosta kehälle, kun haluat saman toiminnon useaan paikkaan. Käytöstä poistettu toiminto otetaan käyttöön, kun lisäät sen. Anna kansiolle nimi, paina + ja vedä kohteet kansioon. Avaa asennonvalitsin nähdäksesi käytössä olevat asennot tyypeittäin. Jos asento on alkuperäisen tyyppinsä ulkopuolella, avaa sen kohta pelivalikossa ja valitse sen sisällä oleva asento.
+
+Saman kohteen voi sijoittaa useaan valikkoon. Viimeisen kopion vetäminen roskakoriin poistaa vastaavan toiminnon käytöstä. Palauta kohde ottamalla toiminto uudelleen käyttöön toimintojen välilehdellä.
 
 ## Toiminnot ja ExpressionParameters-muistinkulutus
 

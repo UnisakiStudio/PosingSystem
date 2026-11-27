@@ -10,6 +10,12 @@ Wybierz **Language / 言語** u góry Inspectora narzędzia. Jeden wybór steruj
 
 Wybierz w Hierarchy awatara sceny z VRC Avatar Descriptor i użyj **Unisaki Studio > Dodaj Kawaii Posing** lub **Dodaj Cool Posing**. Jeśli oferowany jest zgodny preset awatara, zastosuj go na początek. Inspector ma karty **Funkcje**, **Pozy** i **Konfiguracja awatara**. Wybierz potrzebne pozy i opcjonalne sterowanie, dopasuj je i prześlij normalnie. Jeśli korzystasz z danych budowania wstępnego, po zmianie ustawień użyj **Aktualizuj budowanie wstępne**.
 
+## Edycja menu kołowego i tworzenie folderów
+
+Przeciągnij element z listy na koło, aby umieścić tę samą funkcję w kilku miejscach. Dodanie wyłączonej funkcji ją włącza. Wpisz nazwę folderu, naciśnij + i przeciągnij do niego elementy. Otwórz wybór póz, aby zobaczyć aktywne pozy według typu. Aby użyć pozy umieszczonej poza pierwotnym typem, otwórz jej pozycję w menu gry i wybierz pozę w środku.
+
+Ten sam element można umieścić w kilku menu. Przeniesienie ostatniej kopii do kosza wyłącza powiązaną funkcję. Włącz ją ponownie na karcie funkcji, aby przywrócić element.
+
 ## Szczegółowe instrukcje
 
 Otwórz **Instrukcję** w Inspectorze zakupionego produktu, aby wyświetlić instrukcję offline w wybranym języku. `Documentation~/UserGuide.en.html` produktu obejmuje instalację, dopasowanie awatara, sterowanie VRChat, edycję poz, pamięć parametrów, aktualizację i rozwiązywanie problemów. Standardowe nazwy poz są tłumaczone do wyświetlania. Własne nazwy, nazwy awatarów, nazwy plików zasobów, zapisane nazwy obiektów i identyfikatory parametrów zachowują oryginalną pisownię. Można wybrać 30 języków. Dołączony Inspector, okna instalacji, standardowe nazwy poz i generowane menu mają pełne katalogi tekstów dla każdego wyboru. Dokumentacja offline jest dostarczana w każdym wybieranym języku.

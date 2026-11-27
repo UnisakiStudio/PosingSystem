@@ -1,5 +1,11 @@
 # Ændringshistorik
 
+## [3.3.0] - Ikke udgivet
+
+- Rediger den cirkulære menu, og opret mapper
+
+- Samme element kan placeres i flere menuer. Trækker du den sidste kopi til papirkurven, slås den tilknyttede funktion fra. Slå den til igen på fanen med funktioner for at gendanne elementet.
+
 ## [3.2.1] - 2026-11-25
 
 - Den automatiske retningsjustering af sideposen ved generering af vendinger er fjernet. Orienteringen fra kildeanimationen bevares. Opdater eksisterende forberegninger.

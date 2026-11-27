@@ -1,5 +1,11 @@
 # Riwayat perubahan
 
+## [3.3.0] - Belum dirilis
+
+- Mengedit menu radial dan membuat folder
+
+- Item yang sama dapat ditempatkan di beberapa menu. Menyeret salinan terakhir ke tempat sampah akan menonaktifkan fitur terkait. Aktifkan kembali fitur tersebut di tab fitur untuk memulihkan item.
+
 ## [3.2.1] - 2026-11-25
 
 - Penyelarasan arah otomatis pada pose menyamping saat membuat gerakan berguling telah dihapus, sehingga orientasi yang diatur dalam animasi sumber tetap dipertahankan. Perbarui hasil prabuild yang ada.
