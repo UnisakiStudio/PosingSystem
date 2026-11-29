@@ -339,5 +339,3 @@ VRChat client checks of viewpoint behavior and replaced default motions remain i
 - Released the VPM/VCC-compatible version.
 - Changed the tool display name shown for errors #1.
 - Added terms of use #5.
-
-🌐 [日本語 · English · Français · Italiano · 简体中文 · 繁體中文 · 한국어 · ไทย · Deutsch · Español · Português · Português (Brasil) · Русский · Українська · Polski · Nederlands · Svenska · Dansk · Suomi · Norsk · Čeština · Türkçe · Bahasa Indonesia · Tiếng Việt · हिन्दी · বাংলা · தமிழ் · తెలుగు · العربية · עברית](Documentation~/Localization/index.md)

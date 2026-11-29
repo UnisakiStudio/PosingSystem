@@ -27,6 +27,10 @@ def check(root=ROOT):
         if not generated.is_file() or digest(generated.read_text(encoding='utf-8-sig').replace('\r\n','\n'))!=expected:
             errors.append('Generated documentation missing or changed: '+relative)
     for locale in EXPECTED:
+        if manifest['product'] == 'PosingSystem':
+            relative=(path.parent/locale/'CHANGELOG.md').relative_to(root).as_posix()
+            if relative not in manifest['files']: errors.append('Missing changelog: '+relative)
+            continue
         for name in ('README','CHANGELOG','UserGuide'):
             for extension in ('md','html'):
                 relative=(path.parent/locale/(name+'.'+extension)).relative_to(root).as_posix()

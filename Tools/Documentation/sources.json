@@ -33,116 +33,6 @@
     "he"
   ],
   "documents": {
-    "PosingSystem/repository": {
-      "product": "PosingSystem",
-      "kind": "repository",
-      "source": "PosingSystem/README.md",
-      "source_sha256": "4d4d4625c01a84f034c3989b8422776a7c97cf4660c3399c4b199f1cdd821287",
-      "blocks": [
-        "400f9d61ba8fe81c",
-        "7d2464280b86943d",
-        "8d1a87061e3c580f",
-        "ea2dce3a4072081a",
-        "c040aee682c09a53",
-        "5deb981a6d80df41",
-        "b333e3f69aa43084",
-        "88d9253fa14db58d"
-      ]
-    },
-    "PosingSystem/readme": {
-      "product": "PosingSystem",
-      "kind": "readme",
-      "source": "PosingSystem/Packages/jp.unisakistudio.posingsystem/README.md",
-      "source_sha256": "d0d9b2a40853363ca80827ceecf47fd870ad49a262744726d0c09c229bda1678",
-      "blocks": [
-        "400f9d61ba8fe81c",
-        "3384667be43ce486",
-        "76dbd9866a70f7cd",
-        "dddcc5e2fa2e62d6",
-        "f057ec94623ab83e",
-        "e949435434fc5e4d",
-        "ef58b910342a4f74",
-        "ca655f870ce7db19",
-        "3240210502334b10",
-        "29b7574e70527eea",
-        "0eb826cefdff818a",
-        "caba74ab13c2ed6e",
-        "f73cfc195c4430f5",
-        "f17d9b4ec4265b39",
-        "dbd7b45178aa8abe",
-        "bd5e80df85691664",
-        "810eb63597d533a4",
-        "868cf18738a90d19",
-        "b7314ce3548dc2e7",
-        "6ef562436dd6f663",
-        "5bfb8c5efe06528c",
-        "3c03db36ebfa6a46",
-        "ef7802d53ffe53c1",
-        "9b1a62fc83e2131b",
-        "6d76b02ae8ca131e",
-        "953ac2385dc6fc80",
-        "7abe60caa96b545e",
-        "8d390e4737ac0a57",
-        "9ca5cb40626e16ca",
-        "7496dd3b030e5bc0",
-        "9606e00d3187d305",
-        "4e2acdd51f81bc24",
-        "8ce73c604a564659",
-        "9bcdf69a52e1b232",
-        "2579d2e4e1d5ded1",
-        "769f88ffabb12209",
-        "2d309b91454d5538",
-        "1e2828b934ad2d60",
-        "1b90aa9d1fa69a30",
-        "81f470a45fcbcdc8",
-        "3bf87336a1832ccd",
-        "106dc56595373d52",
-        "ce8d6b30dc0f88ec",
-        "1aeced6549aa7ed2",
-        "fc8c30d978b98027",
-        "7378ada9fd45ff21",
-        "035eb41021567955",
-        "73d6b9fa21a58416",
-        "edd1b2ff7c7133d3",
-        "ebc17b91aa6199bd",
-        "bcd2fffdde5b82e8",
-        "a5ac9813282e3d14",
-        "b23ef4c10cebd6f6",
-        "972ae159d42c5165",
-        "a3b85fa920925ea4",
-        "27562d3eaa2e3c50",
-        "678ba0d2101fa329",
-        "7c14e655c29a3ace",
-        "a026d8bf14122ea5",
-        "650b99fac5995dcc",
-        "3c79f05aae20a26e",
-        "f1b4cb7aa3381e0d",
-        "fd662974ae23df47",
-        "cdaa337a7b96a497",
-        "96491da66613749b",
-        "d50fef0dce536f27",
-        "a6a7c99cb75f58bc",
-        "49ada2ae37af40ea",
-        "446593edb3966c9b",
-        "4a5b5b615ce12e70",
-        "e3e06f99b48bdc04",
-        "64e90697af81f8c9",
-        "6e04bd642c205db8",
-        "0c801e40c7f213c8",
-        "13047efed776d740",
-        "f517692ddf9c2c61",
-        "aaf3a878e9816116",
-        "bc8b80681785c165",
-        "62dafc8edf1a6c2c",
-        "fb6cd08fc751a6dd",
-        "25f02b6adf903f3e",
-        "3f86d01d52453bac",
-        "f29d73b590b61596",
-        "02ed399a8dfddbfe",
-        "5a741fefa8413484",
-        "e8ae46c0808b3167"
-      ]
-    },
     "PosingSystem/changelog": {
       "product": "PosingSystem",
       "kind": "changelog",
@@ -226,29 +116,6 @@
         "6146926a3f068ec4",
         "aefc40a42c6322fa",
         "1b6a2ca0b8e6c8c6"
-      ]
-    },
-    "PosingSystem/guide": {
-      "product": "PosingSystem",
-      "kind": "guide",
-      "source": "PosingSystem/Packages/jp.unisakistudio.posingsystem/Documentation~/UserGuide.en.md",
-      "source_sha256": "00c3d09b9423040f2b6e5d4e94293a730104f7685ac9998d140614e9520f3c0c",
-      "blocks": [
-        "5f0ad48ccdf14df9",
-        "52425937959f927e",
-        "e10754d0edc79b73",
-        "3dad11475dca2a2e",
-        "d767800351bcbf7b",
-        "3f9604cf6da66cae",
-        "c2a90ecda8f4934a",
-        "b17f3bc7942d5b78",
-        "31f770a260285722",
-        "08512c6e6adcdc3e",
-        "0637127174ccc9da",
-        "463ce37a6d02f440",
-        "1bd2d4011bf793c4",
-        "6a97756f3327245d",
-        "2c019172cdf9086e"
       ]
     },
     "KawaiiPosing/repository": {
@@ -679,39 +546,13 @@
     }
   },
   "blocks": {
-    "400f9d61ba8fe81c": {
-      "language": "ja",
-      "text": "# ゆにさきポーズシステム",
-      "invariant": false,
-      "contexts": [
-        "PosingSystem/repository",
-        "PosingSystem/readme"
-      ]
-    },
-    "7d2464280b86943d": {
-      "language": "ja",
-      "text": "ゆにさきスタジオのポーズツールで使う共通システムのソースコードとリソースです。",
-      "invariant": false,
-      "contexts": [
-        "PosingSystem/repository"
-      ]
-    },
     "8d1a87061e3c580f": {
       "language": "ja",
       "text": "## 使い方・変更履歴",
       "invariant": false,
       "contexts": [
-        "PosingSystem/repository",
         "KawaiiPosing/repository",
         "CoolPosing/repository"
-      ]
-    },
-    "ea2dce3a4072081a": {
-      "language": "ja",
-      "text": "- [README：導入・更新・設定方法](Packages/jp.unisakistudio.posingsystem/README.md)\n- [変更履歴](Packages/jp.unisakistudio.posingsystem/CHANGELOG.md)\n- [BOOTH商品ページ](https://yunisaki.booth.pm/items/5479202)",
-      "invariant": false,
-      "contexts": [
-        "PosingSystem/repository"
       ]
     },
     "c040aee682c09a53": {
@@ -719,7 +560,6 @@
       "text": "導入済みのバージョンは、Unityでポーズツールを選んだときのInspector上部で確認できます。使い方はパッケージ内のREADMEにまとめています。",
       "invariant": false,
       "contexts": [
-        "PosingSystem/repository",
         "KawaiiPosing/repository",
         "CoolPosing/repository"
       ]
@@ -729,7 +569,6 @@
       "text": "## このリポジトリと利用規約",
       "invariant": false,
       "contexts": [
-        "PosingSystem/repository",
         "KawaiiPosing/repository",
         "CoolPosing/repository"
       ]
@@ -739,25 +578,8 @@
       "text": "本リポジトリのソースコード、リソースはオープンソースではありません。利用にはBOOTHでの商品購入と利用規約への同意が必要です。",
       "invariant": false,
       "contexts": [
-        "PosingSystem/repository",
         "KawaiiPosing/repository",
         "CoolPosing/repository"
-      ]
-    },
-    "88d9253fa14db58d": {
-      "language": "ja",
-      "text": "[利用規約](Packages/jp.unisakistudio.posingsystem/ゆにさきポーズシステム利用規約（日本語版）.pdf)",
-      "invariant": false,
-      "contexts": [
-        "PosingSystem/repository"
-      ]
-    },
-    "3384667be43ce486": {
-      "language": "ja",
-      "text": "「可愛いポーズツール」「カッコいいポーズツール」などで使う共通のポーズシステムです。Modular AvatarとNDMFを使用し、アバターのアップロード時に必要なメニューやアニメーションを生成します。",
-      "invariant": false,
-      "contexts": [
-        "PosingSystem/readme"
       ]
     },
     "dddcc5e2fa2e62d6": {
@@ -765,7 +587,6 @@
       "text": "## 表示言語とオフライン文書",
       "invariant": false,
       "contexts": [
-        "PosingSystem/readme",
         "KawaiiPosing/readme",
         "CoolPosing/readme"
       ]
@@ -775,7 +596,6 @@
       "text": "Inspector最上部の「Language / 言語」で表示言語を選びます。一つの選択がInspectorと生成するVRChatメニューの両方に適用されます。ゲーム内の表示を変更するにはアバターを再アップロードしてください。",
       "invariant": false,
       "contexts": [
-        "PosingSystem/readme",
         "KawaiiPosing/readme",
         "CoolPosing/readme"
       ]
@@ -785,7 +605,6 @@
       "text": "未選択の場合はパソコンの言語を使い、対応していない言語では英語を使います。Windows・macOS・Linuxに対応します。最後に選んだ言語はEditorPrefsに保存し、このパソコンの同じOSユーザーの別プロジェクトでも使用します。すべてのポーズツールとアバターで同じ言語を使用します。どのツールのInspectorで変更しても共通で反映され、アバターごとの言語指定は使用しません。他のパソコンには同期しません。ライセンスの保存方法は変更しません。 言語ボタンは言語が未選択の場合の最初の導入確認だけに表示されます。以後の言語変更はInspectorで行います。",
       "invariant": false,
       "contexts": [
-        "PosingSystem/readme",
         "KawaiiPosing/readme",
         "CoolPosing/readme"
       ]
@@ -795,505 +614,8 @@
       "text": "README・変更履歴・使い方は同梱の[言語一覧](Documentation~/Localization/index.html)から選べます。Inspectorの「使い方」と「変更履歴」も選択言語に従います。元の利用規約と参照翻訳は従来どおり別に用意しています。",
       "invariant": false,
       "contexts": [
-        "PosingSystem/readme",
         "KawaiiPosing/readme",
         "CoolPosing/readme"
-      ]
-    },
-    "ca655f870ce7db19": {
-      "language": "ja",
-      "text": "## デスクトップモードの姿勢切り替え",
-      "invariant": false,
-      "contexts": [
-        "PosingSystem/readme"
-      ]
-    },
-    "3240210502334b10": {
-      "language": "ja",
-      "text": "デスクトップモードで立ち・中腰・座りを切り替えたとき、指定ポーズが反映されるまでの遅延を短縮しました。通常のビルドとプレビルドで有効になり、専用コマンドや追加設定は不要です。VRモードや特殊な状態では従来の処理を維持します。旧版のプレビルドは更新してからアップロードしてください。",
-      "invariant": false,
-      "contexts": [
-        "PosingSystem/readme"
-      ]
-    },
-    "29b7574e70527eea": {
-      "language": "ja",
-      "text": "## 導入とバージョンアップ",
-      "invariant": false,
-      "contexts": [
-        "PosingSystem/readme"
-      ]
-    },
-    "0eb826cefdff818a": {
-      "language": "ja",
-      "text": "各商品の購入ファイルと導入手順に従い、VCCまたはALCOMからポーズツールを追加してください。このシステムはポーズツールの依存パッケージとして導入されます。",
-      "invariant": false,
-      "contexts": [
-        "PosingSystem/readme"
-      ]
-    },
-    "f73cfc195c4430f5": {
-      "language": "ja",
-      "text": "- Unity 2022.3のVRChatアバタープロジェクト\n- VRChat Avatars SDK 3.10.4以上\n- Modular Avatar 1.16.2以上の1.x系\n- NDMF（Non-Destructive Modular Framework）1.14.8以上の1.x系",
-      "invariant": false,
-      "contexts": [
-        "PosingSystem/readme"
-      ]
-    },
-    "bd5e80df85691664": {
-      "language": "ja",
-      "text": "### 8bit版を使っていた方へ",
-      "invariant": false,
-      "contexts": [
-        "PosingSystem/readme"
-      ]
-    },
-    "810eb63597d533a4": {
-      "language": "ja",
-      "text": "新規追加は通常のPrefabに統一しました。「機能」で不要な項目をオフにすると、使用量を抑えられます。姿勢選択だけなら基本の使用量は8 bitです。",
-      "invariant": false,
-      "contexts": [
-        "PosingSystem/readme"
-      ]
-    },
-    "868cf18738a90d19": {
-      "language": "ja",
-      "text": "旧8bit版Prefabは、配置済みのアバターやプリセットの参照を保つため、各商品の「Editor/Legacy」に残しています。既存の8bit版を使うために、Prefabを削除したり置き換えたりする必要はありません。Unityの新規追加メニューから8bit版を選ぶ手順は廃止しています。",
-      "invariant": false,
-      "contexts": [
-        "PosingSystem/readme"
-      ]
-    },
-    "b7314ce3548dc2e7": {
-      "language": "ja",
-      "text": "## 設定画面の見方",
-      "invariant": false,
-      "contexts": [
-        "PosingSystem/readme"
-      ]
-    },
-    "6ef562436dd6f663": {
-      "language": "ja",
-      "text": "Hierarchyでアバター内の「可愛いポーズ」「カッコいいポーズ」などを選ぶと設定できます。",
-      "invariant": false,
-      "contexts": [
-        "PosingSystem/readme"
-      ]
-    },
-    "5bfb8c5efe06528c": {
-      "language": "ja",
-      "text": "| タブ | 設定する内容 |\n| --- | --- |\n| 機能 | ゲーム内メニューに追加する項目、便利機能、アイコン画像、ExpressionParametersの使用量 |\n| ポーズ一覧 | ポーズの選択・追加・順番変更、Sceneでのプレビュー、ポーズごとの詳細、アニメーション調整 |\n| アバター調整 | 体格に合わせた補正、膝の補正、元の姿勢や自作モーションの取り込み、プリセット |\n| メニュー | 円形メニューの編集とフォルダの作成 |",
-      "invariant": false,
-      "contexts": [
-        "PosingSystem/readme"
-      ]
-    },
-    "3c03db36ebfa6a46": {
-      "language": "ja",
-      "text": "詳しい設定がある項目は「設定を開く」を押すと、その下に設定欄が開きます。呼吸の設定も「機能」にあります。",
-      "invariant": false,
-      "contexts": [
-        "PosingSystem/readme"
-      ]
-    },
-    "ef7802d53ffe53c1": {
-      "language": "ja",
-      "text": "上部の「ヘルプ・変更履歴」から、使い方・お問い合わせ・変更履歴を開けます。変更履歴は商品とゆにさきポーズシステムを切り替えて読めます。",
-      "invariant": false,
-      "contexts": [
-        "PosingSystem/readme"
-      ]
-    },
-    "9b1a62fc83e2131b": {
-      "language": "ja",
-      "text": "候補から円にドラッグすると、同じ操作を複数の場所に置けます。無効な機能は初回の追加時に有効になります。フォルダ名を入力して「+」を押し、好きな項目を入れてください。姿勢選択を開くと、タイプごとに有効な姿勢が並びます。元のタイプの外に置いた姿勢は、ゲーム内でその項目を開き、中の姿勢を選びます。",
-      "invariant": false,
-      "contexts": [
-        "PosingSystem/readme"
-      ]
-    },
-    "6d76b02ae8ca131e": {
-      "language": "ja",
-      "text": "同じ項目を複数の場所に置けます。最後の1つをゴミ箱に入れると対応する機能がオフになり、機能タブでオンに戻すとメニューに復活します。",
-      "invariant": false,
-      "contexts": [
-        "PosingSystem/readme"
-      ]
-    },
-    "953ac2385dc6fc80": {
-      "language": "ja",
-      "text": "## 機能とExpressionParametersの使用量",
-      "invariant": false,
-      "contexts": [
-        "PosingSystem/readme"
-      ]
-    },
-    "7abe60caa96b545e": {
-      "language": "ja",
-      "text": "「機能」の「メニュー追加」で選んだ項目がゲーム内メニューに表示されます。たとえば「左右反転」を選ぶと、ゲーム内で反転を切り替えられるようになります。Inspectorで選んだだけで、常に全ポーズが反転する設定ではありません。",
-      "invariant": false,
-      "contexts": [
-        "PosingSystem/readme"
-      ]
-    },
-    "8d390e4737ac0a57": {
-      "language": "ja",
-      "text": "| 機能 | 追加で使うbit数 |\n| --- | ---: |\n| 左右反転 | 1 bit |\n| ジェスチャー無効 | 1 bit |\n| 呼吸の動きをつける | 0 bit |\n| 呼吸（ゲーム内でのON/OFF） | 1 bit |\n| 足の高さ | 0 bit |\n| 床の高さ | 0 bit |\n| 撮影モード（自分の画面だけ） | 0 bit |\n| 撮影モードを同期する | 16 bit |\n| 撮影モード中は頭を非表示にしない | 0 bit |\n| VRChat標準の揺れを止める | 0 bit |\n| 首の向きの違いによる姿勢崩れを抑制 | 1 bit |\n| 寝返り | 1 bit |",
-      "invariant": false,
-      "contexts": [
-        "PosingSystem/readme"
-      ]
-    },
-    "9ca5cb40626e16ca": {
-      "language": "ja",
-      "text": "頭の傾きは各クライアントで計算します。同期するのは寝返りの有効状態だけです。首固定を解除すると、寝返りは元の設定に戻ります。",
-      "invariant": false,
-      "contexts": [
-        "PosingSystem/readme"
-      ]
-    },
-    "7496dd3b030e5bc0": {
-      "language": "ja",
-      "text": "表示する合計は、そのアバターに導入したポーズツールの分です。衣装やほかのギミックを含むアバター全体の合計ではありません。複数のポーズツールを併用したときも共通の設定は重複して数えません。姿勢数が基本の番号範囲を超える構成では、姿勢選択にも追加のbitが必要になります。",
-      "invariant": false,
-      "contexts": [
-        "PosingSystem/readme"
-      ]
-    },
-    "9606e00d3187d305": {
-      "language": "ja",
-      "text": "### 足の高さと床の高さ",
-      "invariant": false,
-      "contexts": [
-        "PosingSystem/readme"
-      ]
-    },
-    "4e2acdd51f81bc24": {
-      "language": "ja",
-      "text": "- 「足の高さ」：頭の位置を保ちながら、足側の高さを調整します。足を床やベッドに合わせたいときに使います。\n- 「床の高さ」：頭を含む身体全体を上下へ移動します。50%が元の高さ、0%が3m下、100%が3m上です。初期値は50%です。",
-      "invariant": false,
-      "contexts": [
-        "PosingSystem/readme"
-      ]
-    },
-    "8ce73c604a564659": {
-      "language": "ja",
-      "text": "どちらもゲーム内の「設定」にあり、「床の高さ」は「足の高さ」の次に並びます。「床の高さ」を中央から動かすと上下へ移動し、50%付近へ戻すと元の高さへ戻って補正を終了します。別の浮遊ON/OFFスイッチはありません。視点の補正は浮遊開始時と床の高さの操作中に行います。",
-      "invariant": false,
-      "contexts": [
-        "PosingSystem/readme"
-      ]
-    },
-    "9bcdf69a52e1b232": {
-      "language": "ja",
-      "text": "足の高さは、通常のアニメーションでは高さ調整のために全身の動きを重複して生成しない方式に変更しました。生成するアニメーションのデータ量を抑えられますが、アバター全体の容量が一律で3分の1になるわけではありません。",
-      "invariant": false,
-      "contexts": [
-        "PosingSystem/readme"
-      ]
-    },
-    "2579d2e4e1d5ded1": {
-      "language": "ja",
-      "text": "### 撮影モード",
-      "invariant": false,
-      "contexts": [
-        "PosingSystem/readme"
-      ]
-    },
-    "769f88ffabb12209": {
-      "language": "ja",
-      "text": "1. 「機能 > メニュー追加 > 撮影モード」をオンにします。\n2. VRChatで「撮影モード」を開き、「姿勢選択」でポーズを選びます。\n3. 「距離」で前方へ最大3mまで移動し、「向き」で回転させます。距離を0より大きくすると、アバターはこちらを向きます。\n4. 必要に応じて「足固定」をオンにします。開始時には足固定を強制しないため、固定前に位置を調整できます。「ジェスチャー無効」をメニューに追加している場合は、同じ画面で手の形も切り替えられます。\n5. 「撮影モードを終了」で距離と向きを戻し、足固定を解除します。",
-      "invariant": false,
-      "contexts": [
-        "PosingSystem/readme"
-      ]
-    },
-    "2d309b91454d5538": {
-      "language": "ja",
-      "text": "撮影モードの移動・回転は、自分の画面だけで使う場合は0 bitです。他の人にも位置と向きを見せたい場合は「便利機能 > 撮影モードを同期する」をオンにします。距離と向きに合計16 bitを使用します。",
-      "invariant": false,
-      "contexts": [
-        "PosingSystem/readme"
-      ]
-    },
-    "1e2828b934ad2d60": {
-      "language": "ja",
-      "text": "近くにいる自分のアバターの頭が見えなくなる場合は、「便利機能 > 撮影モード中は頭を非表示にしない」をオンにしてください。撮影中の自分の画面だけに適用し、終了すると通常の表示へ戻ります。",
-      "invariant": false,
-      "contexts": [
-        "PosingSystem/readme"
-      ]
-    },
-    "1b90aa9d1fa69a30": {
-      "language": "ja",
-      "text": "### ジャンプで寝姿勢を切り替える",
-      "invariant": false,
-      "contexts": [
-        "PosingSystem/readme"
-      ]
-    },
-    "81f470a45fcbcdc8": {
-      "language": "ja",
-      "text": "仰向けとうつ伏せの両方を選ぶと、その場でジャンプして切り替えられます。片方だけを選んだ場合はその姿勢を保ちます。ジャンプで切り替えたくない場合は、Unityの「機能 → 便利機能」で「ジャンプで寝姿勢を切り替える」をオフにしてください。同期パラメーターの追加消費は0 bitです。複数のポーズツールを使うアバターでは、いずれかでオフにするとアバター全体に適用されます。",
-      "invariant": false,
-      "contexts": [
-        "PosingSystem/readme"
-      ]
-    },
-    "3bf87336a1832ccd": {
-      "language": "ja",
-      "text": "### 寝返り",
-      "invariant": false,
-      "contexts": [
-        "PosingSystem/readme"
-      ]
-    },
-    "106dc56595373d52": {
-      "language": "ja",
-      "text": "対応する寝姿勢で、頭を左右に傾けると身体も滑らかに寝返りします。すべての寝姿勢が自動で対応する機能ではありません。",
-      "invariant": false,
-      "contexts": [
-        "PosingSystem/readme"
-      ]
-    },
-    "ce8d6b30dc0f88ec": {
-      "language": "ja",
-      "text": "1. 「機能 > メニュー追加 > 寝返り」をオンにします。\n2. 「ポーズ一覧」で使いたい寝姿勢の「詳細」を開き、「寝返りを使う」をオンにします。\n3. 「寝返り時の横向き」に横向きのアニメーションを設定します。元の姿勢と横向きの姿勢から、左右への寝返りを作成します。必要に応じて「接地補正の強さ」を調整してください。\n4. VRChatで対応する姿勢を選び、「寝返り」をオンにします。首固定は解除して使用してください。",
-      "invariant": false,
-      "contexts": [
-        "PosingSystem/readme"
-      ]
-    },
-    "1aeced6549aa7ed2": {
-      "language": "ja",
-      "text": "寝返りを使うポーズでは、頭の傾きでアニメーションの再生位置を決めるため、通常のMotionTime設定は使えなくなります。完成済みの寝返りアニメーションを使う場合は、通常のアニメーション欄へ指定して「寝返り時の横向き」を空にします。再生位置0が左、0.5が仰向け、1が右になるアニメーションを用意してください。",
-      "invariant": false,
-      "contexts": [
-        "PosingSystem/readme"
-      ]
-    },
-    "fc8c30d978b98027": {
-      "language": "ja",
-      "text": "### 呼吸と標準の揺れ",
-      "invariant": false,
-      "contexts": [
-        "PosingSystem/readme"
-      ]
-    },
-    "7378ada9fd45ff21": {
-      "language": "ja",
-      "text": "「機能 > 便利機能 > 呼吸の動きをつける」で、胸などが呼吸に合わせて動くようになります。「設定を開く」から、姿勢の分類ごとに「なし・弱・中・強・急・カスタム」を選べます。「急」は動きの速い呼吸です。「カスタム」では自分で用意した呼吸アニメーションを指定できます。",
-      "invariant": false,
-      "contexts": [
-        "PosingSystem/readme"
-      ]
-    },
-    "035eb41021567955": {
-      "language": "ja",
-      "text": "呼吸の動きだけなら0 bitです。VRChatで呼吸を止めたり再開したりする場合は、「メニュー追加 > 呼吸」もオンにしてください。ON/OFFの同期に1 bitを使用します。強さを変えてもbit数は増えません。",
-      "invariant": false,
-      "contexts": [
-        "PosingSystem/readme"
-      ]
-    },
-    "73d6b9fa21a58416": {
-      "language": "ja",
-      "text": "胸に合わせて首・肩・腕なども動かし、頭や手の移動を抑えています。完全な位置固定ではないため、体型やポーズに合わせて強さを選んでください。",
-      "invariant": false,
-      "contexts": [
-        "PosingSystem/readme"
-      ]
-    },
-    "edd1b2ff7c7133d3": {
-      "language": "ja",
-      "text": "「便利機能 > VRChat標準の揺れを止める」は、VRChatが標準で付ける待機中の身体の揺れを抑える設定です。初期値はオフで、ポーズツール独自の呼吸やほかのカスタム動作を維持します。呼吸の動きを使わない場合も選択でき、bit数は増えません。標準の待機動作以外が原因の揺れは、この設定では止まりません。",
-      "invariant": false,
-      "contexts": [
-        "PosingSystem/readme"
-      ]
-    },
-    "ebc17b91aa6199bd": {
-      "language": "ja",
-      "text": "複数のポーズツールを併用している場合、いずれかで標準の揺れを止めるとアバター全体に適用されます。元に戻す場合は、すべてのツールでこの設定をオフにして再アップロードしてください。",
-      "invariant": false,
-      "contexts": [
-        "PosingSystem/readme"
-      ]
-    },
-    "bcd2fffdde5b82e8": {
-      "language": "ja",
-      "text": "### 首の向きの違いによる姿勢崩れを抑制",
-      "invariant": false,
-      "contexts": [
-        "PosingSystem/readme"
-      ]
-    },
-    "a5ac9813282e3d14": {
-      "language": "ja",
-      "text": "元のポーズと首の向きが違うことで、首固定を解除したときに姿勢が崩れる場合に使います。「機能 > 便利機能」にあり、ゲーム内に専用メニューは追加されません。首固定中は元のポーズの向きを使います。仰向け寝は元の上向きを保つため、補正対象から除いています。",
-      "invariant": false,
-      "contexts": [
-        "PosingSystem/readme"
-      ]
-    },
-    "b23ef4c10cebd6f6": {
-      "language": "ja",
-      "text": "### メニューのアイコン画像",
-      "invariant": false,
-      "contexts": [
-        "PosingSystem/readme"
-      ]
-    },
-    "972ae159d42c5165": {
-      "language": "ja",
-      "text": "- 「ポーズアイコン生成」：アバターが各ポーズを取った画像を生成し、メニューに表示します。ポーズを見分けやすくなりますが、画像生成の分だけビルドに時間がかかります。\n- 「アイコン画像の容量を減らす」：画像の解像度を下げ、アバターの容量を抑えます。",
-      "invariant": false,
-      "contexts": [
-        "PosingSystem/readme"
-      ]
-    },
-    "a3b85fa920925ea4": {
-      "language": "ja",
-      "text": "Android向けのビルドではポーズアイコンを生成しません。衣装などを変更した後は「アイコンを撮り直す」を使用してください。ポーズ一覧用の画像は「ポーズ画像を更新」で更新します。時間のかかる処理なので、確認ダイアログを読んでから実行してください。",
-      "invariant": false,
-      "contexts": [
-        "PosingSystem/readme"
-      ]
-    },
-    "27562d3eaa2e3c50": {
-      "language": "ja",
-      "text": "## ポーズの追加・並べ替え・プレビュー",
-      "invariant": false,
-      "contexts": [
-        "PosingSystem/readme"
-      ]
-    },
-    "678ba0d2101fa329": {
-      "language": "ja",
-      "text": "「ポーズ一覧」の左側で姿勢の分類を選びます。一番上の虫眼鏡のタブでは、分類をまたいでポーズ名を検索できます。「詳細」を開くとアニメーション、アイコン、MotionTimeなどをまとめて設定できます。",
-      "invariant": false,
-      "contexts": [
-        "PosingSystem/readme"
-      ]
-    },
-    "7c14e655c29a3ace": {
-      "language": "ja",
-      "text": "複数のアニメーションは、追加欄へドラッグ＆ドロップするか、Projectで選択して「Projectで選択中のクリップを読み込む」を押してまとめて追加できます。同じクリップの重複は除かれます。",
-      "invariant": false,
-      "contexts": [
-        "PosingSystem/readme"
-      ]
-    },
-    "a026d8bf14122ea5": {
-      "language": "ja",
-      "text": "順番を変えるには「詳細」の「順番」で移動先を選びます。上下の移動ボタンも使用でき、移動しても詳細の開閉状態を保持します。",
-      "invariant": false,
-      "contexts": [
-        "PosingSystem/readme"
-      ]
-    },
-    "650b99fac5995dcc": {
-      "language": "ja",
-      "text": "各ポーズの「プレビュー」を押すと、調整ウィンドウを開かずSceneで姿勢を確認できます。プレビューを終了すると元の表示に戻ります。この簡易プレビューはMAやNDMFのビルド処理を実行しないため、ビルド時に組み込まれる衣装やFloorAdjusterなどの最終結果とは異なることがあります。最終的な衣装・接地はアバタービルド後にも確認してください。",
-      "invariant": false,
-      "contexts": [
-        "PosingSystem/readme"
-      ]
-    },
-    "3c79f05aae20a26e": {
-      "language": "ja",
-      "text": "## アニメーション調整と手足の自動調整（IK）",
-      "invariant": false,
-      "contexts": [
-        "PosingSystem/readme"
-      ]
-    },
-    "f1b4cb7aa3381e0d": {
-      "language": "ja",
-      "text": "「ポーズ一覧」の「アニメーション調整」を開くと、プレビューしながら身体や手足を細かく調整できます。調整後はウィンドウの保存操作で調整アニメーションを保存してください。",
-      "invariant": false,
-      "contexts": [
-        "PosingSystem/readme"
-      ]
-    },
-    "fd662974ae23df47": {
-      "language": "ja",
-      "text": "手足の自動調整に対応する商品・ポーズでは、アバターの体格に合わせて手足の位置を調整します。アニメーション調整画面の「手足の自動調整を使う」で全体を切り替え、「このポーズのIKを使う」で個別に切り替えられます。自動調整が用意されていないポーズには、その旨を表示します。",
-      "invariant": false,
-      "contexts": [
-        "PosingSystem/readme"
-      ]
-    },
-    "cdaa337a7b96a497": {
-      "language": "ja",
-      "text": "自動調整をもとに手作業で仕上げたい場合は、「IKを調整に反映」を押します。その時点のIKの結果を新しい調整アニメーションへ書き込み、そのアバターの対象ポーズのIKをオフにします。元のアニメーションは保持します。このボタンは、全体と対象ポーズの自動調整が有効で、適用できるIK設定がある場合に使用できます。",
-      "invariant": false,
-      "contexts": [
-        "PosingSystem/readme"
-      ]
-    },
-    "96491da66613749b": {
-      "language": "ja",
-      "text": "「アバター調整」の「膝が逆向きに曲がるのを防ぐ」では、膝の補正を切り替えられます。詳細の「最低膝曲げ角度（°）」で曲げ角度を設定します。「アバター固有補正を使う」は対応する補正データがある場合に使用できます。手足の自動調整と重なる補正は併用できない場合があります。",
-      "invariant": false,
-      "contexts": [
-        "PosingSystem/readme"
-      ]
-    },
-    "d50fef0dce536f27": {
-      "language": "ja",
-      "text": "## 元の姿勢・自作モーション・プリセット",
-      "invariant": false,
-      "contexts": [
-        "PosingSystem/readme"
-      ]
-    },
-    "a6a7c99cb75f58bc": {
-      "language": "ja",
-      "text": "これらは「アバター調整」で設定します。",
-      "invariant": false,
-      "contexts": [
-        "PosingSystem/readme"
-      ]
-    },
-    "49ada2ae37af40ea": {
-      "language": "ja",
-      "text": "- 「アバターの元の立ち・しゃがみ・伏せ姿勢を使う」：アバターに元から設定されていた姿勢を自動で取り込みます。\n- 「自分で用意したモーションを使う」：取り込み設定を開いて、立ち・しゃがみ（Crouching）・伏せ（Prone）など、種類ごとに使うモーションを個別に指定します。原則として一つの種類に一つのモーションを設定します。\n- 「各固定機能の他ギミックとの統合」：ほかのギミックとの併用で固定機能がうまく動かない場合にオンにします。",
-      "invariant": false,
-      "contexts": [
-        "PosingSystem/readme"
-      ]
-    },
-    "446593edb3966c9b": {
-      "language": "ja",
-      "text": "自分でモーションを指定する取り込み設定は、元の姿勢を自動で取り込む設定とは別の機能です。",
-      "invariant": false,
-      "contexts": [
-        "PosingSystem/readme"
-      ]
-    },
-    "4a5b5b615ce12e70": {
-      "language": "ja",
-      "text": "プリセットはタブの一番下にあります。名前で検索し、「このプリセットに変更する」でポーズの設定を切り替えます。主に導入時の初期設定に使うもので、現在の設定を置き換えるため、調整済みの内容がある場合は保存してから切り替えてください。",
-      "invariant": false,
-      "contexts": [
-        "PosingSystem/readme"
-      ]
-    },
-    "e3e06f99b48bdc04": {
-      "language": "ja",
-      "text": "プリセット一覧を表示するときは名前や対応アバターの情報だけを読み込み、調整アニメーションは選んだプリセットを適用するときに読み込みます。初回の一覧作成でも、全アバター分のアニメーションを先読みしません。",
-      "invariant": false,
-      "contexts": [
-        "PosingSystem/readme"
-      ]
-    },
-    "64e90697af81f8c9": {
-      "language": "ja",
-      "text": "一覧は「アバターに適合」「ユーザー作成」「ゆにさきスタジオ公式」に分かれています。「同梱プリセットを表示しない」は同じプロジェクトで共通の表示設定です。プリセットを追加・編集・削除すると一覧が更新されます。表示が変わらない場合は「再読込」を押してください。",
-      "invariant": false,
-      "contexts": [
-        "PosingSystem/readme"
       ]
     },
     "6e04bd642c205db8": {
@@ -1301,65 +623,8 @@
       "text": "## プレビルドと警告",
       "invariant": false,
       "contexts": [
-        "PosingSystem/readme",
         "KawaiiPosing/readme",
         "CoolPosing/readme"
-      ]
-    },
-    "0c801e40c7f213c8": {
-      "language": "ja",
-      "text": "「アバターの元の立ち・しゃがみ・伏せ姿勢を使う」がONの場合、生成するたびにアバターのBaseからモーションを検出します。検出結果を手動の取り込み設定へ書き戻さないため、自動取り込みだけなら一覧は未指定のままです。Baseのモーション変更や自動取り込みのON/OFFは次の生成へ反映されます。",
-      "invariant": false,
-      "contexts": [
-        "PosingSystem/readme"
-      ]
-    },
-    "13047efed776d740": {
-      "language": "ja",
-      "text": "アップロード時の自動取り込みはビルド用コピーに反映します。シーン上の元オブジェクト、取り込み設定、取り込み元のControllerやモーションを書き換えません。プレビルド済みで入力に変更がなければ、その結果を再利用します。",
-      "invariant": false,
-      "contexts": [
-        "PosingSystem/readme"
-      ]
-    },
-    "f517692ddf9c2c61": {
-      "language": "ja",
-      "text": "手動指定がある種類は手動設定を優先し、回転・調整アニメーション・再生位置指定も反映します。「使用」をOFFにした設定や、指定済みモーションを外した設定は、その種類の自動取り込みを止めます。「手動指定を解除」でその種類の設定と調整を外すと、自動取り込みがONなら次の生成で再検出します。この操作はUndoで戻せます。同じ種類に旧設定が複数ある場合は、Inspectorで選ばれた有効な設定を優先します。",
-      "invariant": false,
-      "contexts": [
-        "PosingSystem/readme"
-      ]
-    },
-    "aaf3a878e9816116": {
-      "language": "ja",
-      "text": "旧版の自動取り込みで一覧に追加された設定は、手動登録・調整済みの設定と区別できないため、自動削除しません。自動取り込みへ戻したい種類だけ「手動指定を解除」を使ってください。複数製品を同じアバターへ導入している場合は、他の製品にある手動設定も共通の元姿勢に反映されます。",
-      "invariant": false,
-      "contexts": [
-        "PosingSystem/readme"
-      ]
-    },
-    "bc8b80681785c165": {
-      "language": "ja",
-      "text": "プレビルドは、生成したデータを再利用してアバターのビルド時間を短くする機能です。「プレビルドを更新」で作成・更新できます。通常のアバタービルドでも必要なデータは生成されるため、毎回手動でプレビルドする必要はありません。",
-      "invariant": false,
-      "contexts": [
-        "PosingSystem/readme"
-      ]
-    },
-    "62dafc8edf1a6c2c": {
-      "language": "ja",
-      "text": "設定を変えると更新が必要な状態になり、Inspector上部の「設定の確認」やHierarchyのマークでお知らせします。ポーズやIK設定を変更した後は、プレビルドを更新すると次回以降のビルド時間を抑えられます。",
-      "invariant": false,
-      "contexts": [
-        "PosingSystem/readme"
-      ]
-    },
-    "fb6cd08fc751a6dd": {
-      "language": "ja",
-      "text": "「警告の表示設定」は「設定の確認」の枠内にあります。警告の種類ごと、またはHierarchyのマークを非表示にできます。非表示にしても設定の問題が解消されたり、生成データが更新されたりするわけではありません。エラーや必要な生成処理はそのままです。",
-      "invariant": false,
-      "contexts": [
-        "PosingSystem/readme"
       ]
     },
     "25f02b6adf903f3e": {
@@ -1367,49 +632,8 @@
       "text": "## 使用上の注意",
       "invariant": false,
       "contexts": [
-        "PosingSystem/readme",
         "KawaiiPosing/readme",
         "CoolPosing/readme"
-      ]
-    },
-    "3f86d01d52453bac": {
-      "language": "ja",
-      "text": "- 3点トラッキングとデスクトップでの使用を想定しています。フルボディトラッキング中の姿勢固定には対応していません。\n- 体格や改変内容によって、手足の接地や衣装の見え方に追加調整が必要になることがあります。\n- 特殊なBaseレイヤーやほかの姿勢変更ギミックとの組み合わせでは、意図どおりにならない場合があります。\n- 撮影モードの移動・回転と床の高さは、ツールポーズと未選択時の標準・独自モーションを補正対象にします。VRChat内で置換される標準モーションや視点の挙動は、実機で確認してください。",
-      "invariant": false,
-      "contexts": [
-        "PosingSystem/readme"
-      ]
-    },
-    "f29d73b590b61596": {
-      "language": "ja",
-      "text": "## 利用規約・サポート",
-      "invariant": false,
-      "contexts": [
-        "PosingSystem/readme"
-      ]
-    },
-    "02ed399a8dfddbfe": {
-      "language": "ja",
-      "text": "本リポジトリのソースコード、リソースはオープンソースではありません。利用には商品の正規購入と、[同梱の利用規約](ゆにさきポーズシステム利用規約（日本語版）.pdf)への同意が必要です。",
-      "invariant": false,
-      "contexts": [
-        "PosingSystem/readme"
-      ]
-    },
-    "5a741fefa8413484": {
-      "language": "ja",
-      "text": "- [可愛いポーズツールのマニュアル](https://docs.unisakistudio.jp/kawaiiposing/manual/)\n- [カッコいいポーズツールのマニュアル](https://docs.unisakistudio.jp/coolposing/manual/)\n- [お問い合わせ](https://help.unisakistudio.jp/)",
-      "invariant": false,
-      "contexts": [
-        "PosingSystem/readme"
-      ]
-    },
-    "e8ae46c0808b3167": {
-      "language": "ja",
-      "text": "不具合の報告には、商品とゆにさきポーズシステムのバージョン、Unity・VRChat SDK・Modular Avatar・NDMFの各バージョン、使用アバター、再現手順、Consoleのエラー内容を添えてください。",
-      "invariant": false,
-      "contexts": [
-        "PosingSystem/readme"
       ]
     },
     "3e9e4ae5e303de21": {
@@ -2036,118 +1260,6 @@
       "invariant": false,
       "contexts": [
         "PosingSystem/changelog"
-      ]
-    },
-    "52425937959f927e": {
-      "language": "en",
-      "text": "Unisaki Posing System is the shared core for Kawaii Posing, Cool Posing, and related tools.\nInstall the purchased product and this core together using VCC or ALCOM. Use Unity 2022.3,\nVRChat Avatars SDK 3.10.4+, Modular Avatar 1.16.2+, and NDMF 1.14.8+.",
-      "invariant": false,
-      "contexts": [
-        "PosingSystem/guide"
-      ]
-    },
-    "e10754d0edc79b73": {
-      "language": "en",
-      "text": "## Language",
-      "invariant": false,
-      "contexts": [
-        "PosingSystem/guide"
-      ]
-    },
-    "3dad11475dca2a2e": {
-      "language": "en",
-      "text": "Choose **Language / 言語** at the top of the tool Inspector. One choice controls the\nInspector and generated VRChat menu. Re-upload the avatar after changing its language.\nYour last choice is remembered for other projects belonging to the same OS user on this\ncomputer. Without a saved choice, the tool follows the OS language and falls back to English.\nAll posing tools and avatars use the same language. Changing it in any tool's Inspector updates the shared preference; per-avatar language choices are ignored. Language preferences do not sync to other PCs. The language button appears only on the initial setup confirmation when no language is saved. Later language changes are made in the Inspector.",
-      "invariant": false,
-      "contexts": [
-        "PosingSystem/guide"
-      ]
-    },
-    "d767800351bcbf7b": {
-      "language": "en",
-      "text": "## Set up an avatar",
-      "invariant": false,
-      "contexts": [
-        "PosingSystem/guide"
-      ]
-    },
-    "3f9604cf6da66cae": {
-      "language": "en",
-      "text": "Select a scene avatar with a VRC Avatar Descriptor in the Hierarchy, then choose\n**Unisaki Studio > Add Kawaii Posing** or **Add Cool Posing**. Apply a matching avatar\npreset when offered. The tool Inspector has **Features**, **Poses**, and **Avatar Setup**\ntabs. Choose the poses and optional controls you want, adjust the fit, then upload normally.\nUse **Update prebuild** after changing settings if you use cached prebuild data.",
-      "invariant": false,
-      "contexts": [
-        "PosingSystem/guide"
-      ]
-    },
-    "c2a90ecda8f4934a": {
-      "language": "en",
-      "text": "## Edit the radial menu and create folders",
-      "invariant": false,
-      "contexts": [
-        "PosingSystem/guide"
-      ]
-    },
-    "b17f3bc7942d5b78": {
-      "language": "en",
-      "text": "Drag from the library onto the wheel to place the same control in several locations. Adding a disabled feature turns it on. Enter a folder name, press + and drag items into it. Open the pose selector to browse enabled poses by type. To use a pose placed outside its original type, open its entry in the game menu and select the pose inside.",
-      "invariant": false,
-      "contexts": [
-        "PosingSystem/guide"
-      ]
-    },
-    "31f770a260285722": {
-      "language": "en",
-      "text": "You can place the same item in several menus. Dropping its last copy in the trash turns the corresponding feature off. Turn it back on in the Features tab to restore the item.",
-      "invariant": false,
-      "contexts": [
-        "PosingSystem/guide"
-      ]
-    },
-    "08512c6e6adcdc3e": {
-      "language": "en",
-      "text": "## Detailed manuals",
-      "invariant": false,
-      "contexts": [
-        "PosingSystem/guide"
-      ]
-    },
-    "0637127174ccc9da": {
-      "language": "en",
-      "text": "Open **Manual** on the purchased product's Inspector for its offline guide in the selected language.\nThe product's `Documentation~/UserGuide.en.html` contains installation, avatar fitting,\nVRChat controls, pose editing, parameter memory, updating, and troubleshooting.\nStandard pose names are translated for display; custom names, avatar names, asset filenames,\nsaved object names, and parameter identifiers preserve their original spelling.\nThirty languages can be selected. The bundled Inspector, setup dialogs, standard pose names\nand generated menus have complete display catalogs for every selection. Offline documentation is provided for each selectable language.",
-      "invariant": false,
-      "contexts": [
-        "PosingSystem/guide"
-      ]
-    },
-    "463ce37a6d02f440": {
-      "language": "en",
-      "text": "[30-language quick references](QuickReference/index.html) cover the feature explanations and standard pose-name tables. These are concise references; use the language index for the full documentation.",
-      "invariant": false,
-      "contexts": [
-        "PosingSystem/guide"
-      ]
-    },
-    "1bd2d4011bf793c4": {
-      "language": "en",
-      "text": "## Licensing and support",
-      "invariant": false,
-      "contexts": [
-        "PosingSystem/guide"
-      ]
-    },
-    "6a97756f3327245d": {
-      "language": "en",
-      "text": "Use the installer downloaded from the store where you purchased the product. Product licenses\nkeep their existing per-user registry/file storage and remain separate from EditorPrefs.\nRead the original agreements included with the package. The existing English shared-system\nagreement is a reference translation; each product's agreement is also supplied separately.",
-      "invariant": false,
-      "contexts": [
-        "PosingSystem/guide"
-      ]
-    },
-    "2c019172cdf9086e": {
-      "language": "en",
-      "text": "Support: https://help.unisakistudio.jp/\nIllustrated manuals (Japanese): https://docs.unisakistudio.jp/",
-      "invariant": false,
-      "contexts": [
-        "PosingSystem/guide"
       ]
     },
     "c6f4f4db27e61f12": {
@@ -4042,38 +3154,6 @@
         "CoolPosing/guide"
       ]
     },
-    "76dbd9866a70f7cd": {
-      "language": "ja",
-      "text": "このREADMEはv3.3.0向けです。導入済みのバージョンは、ポーズツールのInspector上部で確認できます。[追加機能・変更履歴](CHANGELOG.md)もご覧ください。",
-      "invariant": false,
-      "contexts": [
-        "PosingSystem/readme"
-      ]
-    },
-    "caba74ab13c2ed6e": {
-      "language": "ja",
-      "text": "v3.3.0の必要環境は次のとおりです。",
-      "invariant": false,
-      "contexts": [
-        "PosingSystem/readme"
-      ]
-    },
-    "f17d9b4ec4265b39": {
-      "language": "ja",
-      "text": "可愛いポーズツールをお使いの方は、ALCOM / VCCで可愛いポーズツールを3.2.0に更新し、ゆにさきポーズシステムも3.3.0になったことを確認してください。プレビルドを使っていた場合は「プレビルドを更新」を押し、シーンを保存してからアバターをアップロードします。",
-      "invariant": false,
-      "contexts": [
-        "PosingSystem/readme"
-      ]
-    },
-    "dbd7b45178aa8abe": {
-      "language": "ja",
-      "text": "カッコいいポーズツール1.3.0は共通3.3.0を使用します。商品と共通システムを対応する版へ併せて更新してください。",
-      "invariant": false,
-      "contexts": [
-        "PosingSystem/readme"
-      ]
-    },
     "c2575b220f9d0277": {
       "language": "ja",
       "text": "## [3.3.0] - 2026-11-30",
@@ -4081,15 +3161,7 @@
       "contexts": [
         "PosingSystem/changelog"
       ]
-    },
-    "5f0ad48ccdf14df9": {
-      "language": "en",
-      "text": "# Unisaki Posing System 3.3.0 — English guide",
-      "invariant": false,
-      "contexts": [
-        "PosingSystem/guide"
-      ]
     }
   },
-  "source_sha256": "3893c4c61a824ff676f82a962eb4d63a05c215c1c503b69b52040c3461354f7c"
+  "source_sha256": "06ae77b032edd4b615a35396409b328c83e0a4fc20528a87d7fe48c6c77f8731"
 }

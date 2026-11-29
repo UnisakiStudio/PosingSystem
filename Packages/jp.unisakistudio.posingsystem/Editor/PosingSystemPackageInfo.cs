@@ -28,36 +28,25 @@ namespace jp.unisakistudio.posingsystemeditor
             {
                 get
                 {
-                    if (!string.IsNullOrEmpty(RootPath))
+                    string language = PosingSystemLocalization.Language;
+                    string prefix = language switch
                     {
-                        var localized = DocumentationPath(this, "UserGuide.html");
-                        if (localized != null) return LocalFileUrl(localized);
-                        var legacyEnglish = Path.Combine(RootPath, "Documentation~", "UserGuide.en.html");
-                        if (PosingSystemLocalization.Language != "ja" && File.Exists(legacyEnglish))
-                            return LocalFileUrl(legacyEnglish);
-                    }
+                        "ja" => "",
+                        "zh-Hans" => "zh-cn/",
+                        "zh-Hant" => "zh-tw/",
+                        "ko" => "ko/",
+                        _ => "en/"
+                    };
+                    string site = ManualRootUrl + prefix;
                     switch (name)
                     {
-                        case "jp.unisakistudio.kawaiiposing": return ManualRootUrl + "kawaiiposing/manual/";
-                        case "jp.unisakistudio.coolposing": return ManualRootUrl + "coolposing/manual/";
-                        case "jp.unisakistudio.virtuallove": return ManualRootUrl + "virtuallove/manual/";
-                        default: return ManualRootUrl;
+                        case "jp.unisakistudio.kawaiiposing": return site + "kawaiiposing/manual/";
+                        case "jp.unisakistudio.coolposing": return site + "coolposing/manual/";
+                        case "jp.unisakistudio.virtuallove": return site + "virtuallove/manual/";
+                        default: return site;
                     }
                 }
             }
-        }
-
-        // The Windows shell decodes %XX in file URLs with the ANSI code page, so a
-        // fully escaped URI cannot open a project below a Japanese or other non-ASCII
-        // folder. Keep those characters literal there; spaces, '#' and '%' stay escaped.
-        internal static string LocalFileUrl(string path)
-            => LocalFileUrl(path, Application.platform == RuntimePlatform.WindowsEditor);
-        internal static string LocalFileUrl(string path, bool windowsShell)
-        {
-            var url = new Uri(Path.GetFullPath(path)).AbsoluteUri;
-            if (!windowsShell) return url;
-            return System.Text.RegularExpressions.Regex.Replace(url, "(?:%[89A-Fa-f][0-9A-Fa-f])+",
-                match => Uri.UnescapeDataString(match.Value));
         }
 
         private static readonly Dictionary<Type, Info> Cache = new Dictionary<Type, Info>();

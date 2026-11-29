@@ -1,5 +1,7 @@
 # Complete multilingual documentation
 
+PosingSystem 3.3.0 uses the product manual on docs.unisakistudio.jp. Generate only the localized Markdown changelogs for its Inspector. The full offline-document workflow below applies to products that still ship those documents.
+
 The advertised 30 languages must each have a full README, complete historical
 CHANGELOG and offline user guide for PosingSystem, KawaiiPosing and CoolPosing.
 Quick references are additional concise references, not substitutes for full text.

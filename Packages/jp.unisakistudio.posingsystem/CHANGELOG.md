@@ -339,8 +339,3 @@ VRChatクライアントでの視点・標準モーション置換後の確認�
 - VPM/VCC対応バージョンリリース
 - エラー時に表示されるツールの表示名を変更 #1
 - 利用規約を追加 #5
-<!-- localization-navigation:start -->
-
-🌐 [日本語 · English · Français · Italiano · 简体中文 · 繁體中文 · 한국어 · ไทย · Deutsch · Español · Português · Português (Brasil) · Русский · Українська · Polski · Nederlands · Svenska · Dansk · Suomi · Norsk · Čeština · Türkçe · Bahasa Indonesia · Tiếng Việt · हिन्दी · বাংলা · தமிழ் · తెలుగు · العربية · עברית](Documentation~/Localization/index.md)
-
-<!-- localization-navigation:end -->

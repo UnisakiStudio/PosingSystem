@@ -24,6 +24,7 @@ def freeze(products=PRODUCTS, output=HERE, readme_is_guide=False):
         package = repo / 'Packages' / ('jp.unisakistudio.' + slug)
         guide = (package / 'README.md', 'ja') if readme_is_guide else (package / 'Documentation~' / 'UserGuide.en.md', 'en')
         for kind, path, language in [('repository', repo / 'README.md', 'ja'), ('readme', package / 'README.md', 'ja'), ('changelog', package / 'CHANGELOG.md', 'ja'), ('guide', *guide)]:
+            if product == "PosingSystem" and kind != "changelog": continue
             source = canonical(path.read_text(encoding='utf-8-sig'))
             ids = []
             for paragraph in re.split(r'\n\s*\n', source):

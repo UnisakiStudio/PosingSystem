@@ -245,6 +245,11 @@ def output_files(source, locale, values, products):
     for product in products:
         repo=repository(product); package=repo/'Packages'/('jp.unisakistudio.'+SLUGS[product])
         folder=package/'Documentation~'/'Localization'/locale
+        if product == 'PosingSystem':
+            history = document_text(source, product+'/changelog', values)
+            outputs[folder/'CHANGELOG.md'] = history
+            if locale == 'en': outputs[package/'CHANGELOG.en.md'] = history
+            continue
         changelog_label=values[next(k for k,b in source['blocks'].items() if b['text']=='# 変更履歴')].lstrip('# ')
         guide_label=document_text(source,product+'/guide',values).splitlines()[0].lstrip('# ')
         # A product without a separate guide uses its README as the guide, so the
@@ -348,6 +353,7 @@ def main():
         if not missing and not errors: outputs.update(output_files(source,locale,values,products))
     # A native-language index offers all three complete documents for every locale.
     for product in products:
+        if product == 'PosingSystem': continue
         package=repository(product)/'Packages'/('jp.unisakistudio.'+SLUGS[product])
         rows='\n'.join('<li lang="'+l+'" dir="'+('rtl' if l in ('ar','he') else 'ltr')+'">'+escape(NAMES[l])+': <a href="'+l+'/README.html">README</a> · <a href="'+l+'/CHANGELOG.html">CHANGELOG</a> · <a href="'+l+'/UserGuide.html">📖</a></li>' for l in locales)
         outputs[package/'Documentation~'/'Localization'/'index.html']='<!doctype html>\n<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Languages</title><style>'+CSS+'</style></head><body><h1>🌐</h1><ul>'+rows+'</ul></body></html>\n'
@@ -367,6 +373,7 @@ def main():
         repo=repository(product); package=repo/'Packages'/('jp.unisakistudio.'+SLUGS[product])
         # Existing concise references retain their identity and become part of
         # the immutable documentation evidence after the separate UI refresh.
+        if product == 'PosingSystem': continue
         for reference in (package/'Documentation~'/'QuickReference').glob('*'):
             if reference.is_file() and reference.suffix in ('.md','.html'):
                 outputs[reference]=reference.read_text(encoding='utf-8-sig').replace('\r\n','\n')
