@@ -1,6 +1,6 @@
 # Muutosloki
 
-## [3.3.0] - Julkaisematon
+## [3.3.0] - 2026-11-30
 
 - Ympyrävalikon muokkaaminen ja kansioiden luominen
 

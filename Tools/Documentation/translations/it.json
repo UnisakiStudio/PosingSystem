@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "source_sha256": "d5422b93977550d8817e3373009dca6685a2e8079d188f3d308dd4b1f66ab009",
+  "source_sha256": "3893c4c61a824ff676f82a962eb4d63a05c215c1c503b69b52040c3461354f7c",
   "translator": "AI contextual translation",
   "translations": {
     "400f9d61ba8fe81c": "# Unisaki Posing System",
@@ -369,7 +369,6 @@
     "5bfb8c5efe06528c": "| Scheda | Contenuti |\n| --- | --- |\n| Funzioni | Voci da aggiungere ai menu nel gioco, funzioni pratiche, icone e consumo di ExpressionParameters |\n| Pose | Scelta, aggiunta e ordine delle pose, anteprima nella Scene, dettagli di ogni posa e regolazione animazione |\n| Configurazione avatar | Correzioni della corporatura e delle ginocchia, importazione delle pose originali o di movimenti personali e preset |\n| Menu | Modifica del menu radiale e creazione di cartelle |",
     "9b1a62fc83e2131b": "Trascina le voci dall’elenco sulla ruota per inserire lo stesso comando in più punti. Aggiungere una funzione disattivata la attiva. Inserisci un nome per la cartella, premi + e trascina le voci al suo interno. Il selettore delle pose mostra le pose attive per tipo. Per usare una posa collocata fuori dal suo tipo originale, apri la relativa voce nel menu di gioco e seleziona la posa al suo interno.",
     "b17f3bc7942d5b78": "Trascina le voci dall’elenco sulla ruota per inserire lo stesso comando in più punti. Aggiungere una funzione disattivata la attiva. Inserisci un nome per la cartella, premi + e trascina le voci al suo interno. Il selettore delle pose mostra le pose attive per tipo. Per usare una posa collocata fuori dal suo tipo originale, apri la relativa voce nel menu di gioco e seleziona la posa al suo interno.",
-    "e1f0fb6da4abc41a": "## [3.3.0] - Non ancora pubblicata",
     "005ded07bff7c30b": "- Modifica del menu radiale e creazione di cartelle",
     "c2a90ecda8f4934a": "## Modifica del menu radiale e creazione di cartelle",
     "8d390e4737ac0a57": "| Funzione | Bit aggiuntivi |\n| --- | ---: |\n| Specchio | 1 bit |\n| Blocca gesti | 1 bit |\n| Animare il respiro | 0 bit |\n| Respiro (attivazione nel gioco) | 1 bit |\n| Altezza piedi | 0 bit |\n| Altezza suolo | 0 bit |\n| Modalità foto (solo vista locale) | 0 bit |\n| Sincronizzare la Modalità foto | 16 bit |\n| Tenere visibile la testa in Modalità foto | 0 bit |\n| Disattivare l'oscillazione da fermo di VRChat | 0 bit |\n| Ridurre le deformazioni dovute alla rotazione della testa | 1 bit |\n| Girarsi | 1 bit |",
@@ -391,14 +390,14 @@
     "0d30eed78aea4d24": "Cool Posing include preset per **トネール**, **狛乃**, **士堂** e **真央**: sono i nomi originali usati nel selettore. Altri avatar Humanoid si possono regolare manualmente. La regolazione automatica degli arti (IK) è attiva per impostazione predefinita e supporta 55 delle 69 pose. Aggiunte 19 pose. Le pose Sonno disteso e Sonno rannicchiato permettono di girarsi su un fianco.",
     "211c68170b1204c5": "Strumento per bloccare pose eleganti in VRChat anche con tracciamento a 3 punti o in desktop. Include 69 pose: 17 in piedi, 16 accovacciate, 17 sedute, 12 supine e 7 prone.",
     "9610f3956324da0e": "Cool Posing offre 69 pose per desktop e VR a tre punti: 17 in piedi o accovacciate, 16 sedute su sedia o su un bordo, 17 sedute a terra, 12 supine e 7 prone.",
-    "54ba99ce038cb59a": "# Unisaki Posing System 3.2.1 — Guida in italiano",
-    "702c1ebd1b445b2b": "Questo README riguarda la versione v3.2.1. La versione installata compare in alto nell’Inspector dello strumento. Consulta anche [aggiunte e modifiche](CHANGELOG.md).",
-    "4ca3ab4101a3d6de": "Per v3.2.1 sono richiesti i seguenti componenti.",
-    "1ac13e0cbc79b4a9": "Se usi Kawaii Posing, aggiornalo a 3.2.0 in ALCOM / VCC e verifica che anche Unisaki Posing System sia alla versione 3.2.1. Se usavi il precalcolo, premi «Aggiorna precalcolo», salva la scena e carica l’avatar.",
-    "660abbcb03fe760e": "Cool Posing 1.3.0 usa il sistema comune 3.2.1. Aggiorna insieme prodotto e sistema comune alle versioni corrispondenti.",
     "b1aa2e5026bce424": "- Risolto un problema per cui, attivando «Tenere visibile la testa in Modalità foto», gli interruttori del menu già presente nell’avatar smettevano di funzionare e le espressioni facciali cambiate con i gesti della mano non tornavano più alla normalità. Si verificava sugli avatar con Write Defaults attivo.\n- Risolto un problema per cui la sola aggiunta dello strumento di posa poteva far smettere di funzionare gli interruttori del menu già presente nell’avatar o impedire alle espressioni facciali di tornare alla normalità. Si verificava sugli avatar in cui Write Defaults attivo e disattivo sono mescolati.",
     "6d76b02ae8ca131e": "Puoi inserire la stessa voce in più menu. Se trascini l’ultima copia nel cestino, la funzione corrispondente si disattiva. Riattivala nella scheda delle funzioni per ripristinare la voce.",
     "338429053d70b34c": "- Puoi inserire la stessa voce in più menu. Se trascini l’ultima copia nel cestino, la funzione corrispondente si disattiva. Riattivala nella scheda delle funzioni per ripristinare la voce.",
-    "31f770a260285722": "Puoi inserire la stessa voce in più menu. Se trascini l’ultima copia nel cestino, la funzione corrispondente si disattiva. Riattivala nella scheda delle funzioni per ripristinare la voce."
+    "31f770a260285722": "Puoi inserire la stessa voce in più menu. Se trascini l’ultima copia nel cestino, la funzione corrispondente si disattiva. Riattivala nella scheda delle funzioni per ripristinare la voce.",
+    "76dbd9866a70f7cd": "Questo README riguarda la versione v3.3.0. La versione installata compare in alto nell’Inspector dello strumento. Consulta anche [aggiunte e modifiche](CHANGELOG.md).",
+    "caba74ab13c2ed6e": "Per v3.3.0 sono richiesti i seguenti componenti.",
+    "f17d9b4ec4265b39": "Se usi Kawaii Posing, aggiornalo a 3.2.0 in ALCOM / VCC e verifica che anche Unisaki Posing System sia alla versione 3.3.0. Se usavi il precalcolo, premi «Aggiorna precalcolo», salva la scena e carica l’avatar.",
+    "dbd7b45178aa8abe": "Cool Posing 1.3.0 usa il sistema comune 3.3.0. Aggiorna insieme prodotto e sistema comune alle versioni corrispondenti.",
+    "5f0ad48ccdf14df9": "# Unisaki Posing System 3.3.0 — Guida in italiano"
   }
 }

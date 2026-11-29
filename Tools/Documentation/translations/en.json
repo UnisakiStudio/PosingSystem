@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "source_sha256": "d5422b93977550d8817e3373009dca6685a2e8079d188f3d308dd4b1f66ab009",
+  "source_sha256": "3893c4c61a824ff676f82a962eb4d63a05c215c1c503b69b52040c3461354f7c",
   "translator": "AI contextual translation",
   "translations": {
     "400f9d61ba8fe81c": "# Unisaki Posing System",
@@ -368,7 +368,6 @@
     "3e25933ad68a7655": "**Kawaii Posing Tool 3.2.0 with Unisaki Posing System 3.2.0.** This version adds thirty-language setup dialogs, Unity Inspector and menus, standard pose names, in-game menus, and offline documentation. Use the top-of-Inspector language selector to change the tool language. The installer downloads these versions and their compatible dependencies from VPM repositories.",
     "5bfb8c5efe06528c": "| Tab | Settings |\n| --- | --- |\n| Features | In-game menu features, convenience features, icon images and ExpressionParameters usage |\n| Poses | Select, add and reorder poses; preview in the Scene; pose details and animation adjustment |\n| Avatar Setup | Body-specific correction, knee correction, original/custom motion imports and presets |\n| Menu | Edit the radial menu and create folders |",
     "9b1a62fc83e2131b": "Drag from the library onto the wheel to place the same control in several locations. Adding a disabled feature turns it on. Enter a folder name, press + and drag items into it. Open the pose selector to browse enabled poses by type. To use a pose placed outside its original type, open its entry in the game menu and select the pose inside.",
-    "e1f0fb6da4abc41a": "## [3.3.0] - Unreleased",
     "005ded07bff7c30b": "- Edit the radial menu and create folders",
     "8d390e4737ac0a57": "| Feature | Additional bit usage |\n| --- | ---: |\n| Mirror | 1 bit |\n| Disable Gestures | 1 bit |\n| Animate breathing | 0 bit |\n| Breathing (in-game ON/OFF) | 1 bit |\n| Foot Height | 0 bit |\n| Floor Height | 0 bit |\n| Photo Mode (local display only) | 0 bit |\n| Sync Photo Mode | 16 bit |\n| Keep your head visible in Photo Mode | 0 bit |\n| Disable VRChat idle sway | 0 bit |\n| Reduce pose distortion from head rotation | 1 bit |\n| Roll Over | 1 bit |",
     "9ca5cb40626e16ca": "Each client calculates head tilt. Only the effective roll-over state is synced. Unlocking the neck restores the original roll-over setting.",
@@ -384,15 +383,15 @@
     "87af43ba20da4541": "- Added 19 poses. Stretched Out and Curled Up support rolling over.",
     "1fe7e89349aa84f0": "Automatic limb adjustment (IK) is enabled by default and supports 55 of the 69 poses.",
     "211c68170b1204c5": "A VRChat pose-locking tool for cool postures with three-point tracking or desktop mode. Includes 69 poses: 17 standing, 16 crouching, 17 sitting, 12 back-lying and 7 front-lying.",
-    "54ba99ce038cb59a": "# Unisaki Posing System 3.2.1 — English guide",
-    "702c1ebd1b445b2b": "This README covers v3.2.1. Check the installed version at the top of the posing tool's Inspector. See also [new features and changelog](CHANGELOG.md).",
-    "4ca3ab4101a3d6de": "Requirements for v3.2.1:",
-    "1ac13e0cbc79b4a9": "For Kawaii Posing Tool, update the product to 3.2.0 in ALCOM / VCC and check that Unisaki Posing System is also 3.2.1. If you use prebuilds, click Update prebuild and save the scene before uploading the avatar.",
-    "660abbcb03fe760e": "Cool Posing Tool 1.3.0 uses shared system 3.2.1. Update the product and shared system together to compatible versions.",
     "b1aa2e5026bce424": "- Fixed an issue where, with Keep your head visible in Photo Mode turned on, the toggles in the avatar's own menu stopped working and facial expressions changed by hand gestures did not return to normal. It occurred on avatars with Write Defaults on.\n- Fixed an issue where just adding the posing tool could stop the toggles in the avatar's own menu from working or keep facial expressions from returning to normal. It occurred on avatars that mix Write Defaults on and off.",
     "6d76b02ae8ca131e": "You can place the same item in several menus. Dropping its last copy in the trash turns the corresponding feature off. Turn it back on in the Features tab to restore the item.",
     "338429053d70b34c": "- You can place the same item in several menus. Dropping its last copy in the trash turns the corresponding feature off. Turn it back on in the Features tab to restore the item.",
-    "31f770a260285722": "You can place the same item in several menus. Dropping its last copy in the trash turns the corresponding feature off. Turn it back on in the Features tab to restore the item."
+    "31f770a260285722": "You can place the same item in several menus. Dropping its last copy in the trash turns the corresponding feature off. Turn it back on in the Features tab to restore the item.",
+    "76dbd9866a70f7cd": "This README covers v3.3.0. Check the installed version at the top of the posing tool's Inspector. See also [new features and changelog](CHANGELOG.md).",
+    "caba74ab13c2ed6e": "Requirements for v3.3.0:",
+    "f17d9b4ec4265b39": "For Kawaii Posing Tool, update the product to 3.2.0 in ALCOM / VCC and check that Unisaki Posing System is also 3.3.0. If you use prebuilds, click Update prebuild and save the scene before uploading the avatar.",
+    "dbd7b45178aa8abe": "Cool Posing Tool 1.3.0 uses shared system 3.3.0. Update the product and shared system together to compatible versions.",
+    "5f0ad48ccdf14df9": "# Unisaki Posing System 3.3.0 — English guide"
   },
   "review": {
     "method": "AI contextual review with existing English catalog label cross-check",

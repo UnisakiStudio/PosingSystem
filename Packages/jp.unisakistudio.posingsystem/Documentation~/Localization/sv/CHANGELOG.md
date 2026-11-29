@@ -1,6 +1,6 @@
 # Ändringshistorik
 
-## [3.3.0] - Inte utgiven
+## [3.3.0] - 2026-11-30
 
 - Redigera cirkelmenyn och skapa mappar
 

@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "source_sha256": "d5422b93977550d8817e3373009dca6685a2e8079d188f3d308dd4b1f66ab009",
+  "source_sha256": "3893c4c61a824ff676f82a962eb4d63a05c215c1c503b69b52040c3461354f7c",
   "translator": "AI contextual translation",
   "translations": {
     "400f9d61ba8fe81c": "# Unisaki Posing System",
@@ -369,7 +369,6 @@
     "5bfb8c5efe06528c": "| Välilehti | Asetukset |\n| --- | --- |\n| Toiminnot | Pelivalikon kohteet, lisätoiminnot, kuvakkeet ja ExpressionParameters-muistinkulutus |\n| Asennot | Asentojen valinta, lisääminen ja järjestäminen, esikatselu Scenessä, asentokohtaiset tiedot ja animaatioiden muokkaus |\n| Avatarin asetukset | Vartalon mittasuhteiden ja polvien korjaukset, alkuperäisten asentojen ja omien liikkeiden tuonti sekä esiasetukset |\n| Valikko | Ympyrävalikon muokkaaminen ja kansioiden luominen |",
     "9b1a62fc83e2131b": "Vedä kohteita luettelosta kehälle, kun haluat saman toiminnon useaan paikkaan. Käytöstä poistettu toiminto otetaan käyttöön, kun lisäät sen. Anna kansiolle nimi, paina + ja vedä kohteet kansioon. Avaa asennonvalitsin nähdäksesi käytössä olevat asennot tyypeittäin. Jos asento on alkuperäisen tyyppinsä ulkopuolella, avaa sen kohta pelivalikossa ja valitse sen sisällä oleva asento.",
     "b17f3bc7942d5b78": "Vedä kohteita luettelosta kehälle, kun haluat saman toiminnon useaan paikkaan. Käytöstä poistettu toiminto otetaan käyttöön, kun lisäät sen. Anna kansiolle nimi, paina + ja vedä kohteet kansioon. Avaa asennonvalitsin nähdäksesi käytössä olevat asennot tyypeittäin. Jos asento on alkuperäisen tyyppinsä ulkopuolella, avaa sen kohta pelivalikossa ja valitse sen sisällä oleva asento.",
-    "e1f0fb6da4abc41a": "## [3.3.0] - Julkaisematon",
     "005ded07bff7c30b": "- Ympyrävalikon muokkaaminen ja kansioiden luominen",
     "c2a90ecda8f4934a": "## Ympyrävalikon muokkaaminen ja kansioiden luominen",
     "8d390e4737ac0a57": "| Toiminto | Lisäkulutus bitteinä |\n| --- | ---: |\n| Peilaa | 1 bit |\n| Eleet pois | 1 bit |\n| Animoi hengitys | 0 bit |\n| Hengitys (kytkin pelissä) | 1 bit |\n| Jalkojen kork. | 0 bit |\n| Lattian kork. | 0 bit |\n| Kuvatila (vain omalla näytöllä) | 0 bit |\n| Synkronoi Kuvatila | 16 bit |\n| Pidä pää näkyvissä Kuvatilassa | 0 bit |\n| Poista VRChatin oletushuojunta | 0 bit |\n| Vähennä pään kierrosta aiheutuvaa asennon vääristymää | 1 bit |\n| Käänny | 1 bit |",
@@ -391,14 +390,14 @@
     "0d30eed78aea4d24": "Cool Posing sisältää esiasetukset avatareille **トネール**, **狛乃**, **士堂** ja **真央**. Nämä ovat esiasetusvalitsimessa käytetyt alkuperäiset avatarien nimet. Muita Humanoid-avatareja voi säätää käsin. Raajojen automaattinen säätö (IK) on oletuksena käytössä ja toimii 55 asennossa yhteensä 69 asennosta. Lisätty 19 asentoa. Asennoissa Uni pitkällään ja Uni käpertyneenä voi kääntyä kyljelle.",
     "211c68170b1204c5": "VRChatin asentojen lukitustyökalu, jolla voit vaihtaa tyylikkäisiin asentoihin myös 3 pisteen seurannassa ja työpöytätilassa. Mukana on yhteensä 69 asentoa: 17 seisoma-asentoa, 16 kyykkyasentoa, 17 istuma-asentoa, 12 selinmakuuasentoa ja 7 vatsamakuuasentoa.",
     "9610f3956324da0e": "Cool Posing sisältää 69 asentoa työpöytätilaan ja kolmen pisteen VR-seurantaan: 17 seisoma-/kyykkyasentoa, 16 tuoli-istuntaa/korkealla istumista, 17 lattiaistuntaa, 12 selinmakuuasentoa ja 7 vatsamakuuasentoa.",
-    "54ba99ce038cb59a": "# Unisaki Posing System 3.2.1 — suomenkielinen käyttöohje",
-    "702c1ebd1b445b2b": "Tämä README koskee versiota v3.2.1. Asennetun version näet asentotyökalun Inspectorin yläosasta. Katso myös [uudet toiminnot ja muutosloki](CHANGELOG.md).",
-    "4ca3ab4101a3d6de": "Version v3.2.1 vaatimukset:",
-    "1ac13e0cbc79b4a9": "Jos käytät Kawaii Posing Toolia, päivitä se versioon 3.2.0 ALCOMissa / VCC:ssä ja varmista, että myös Unisaki Posing System on päivittynyt versioon 3.2.1. Jos käytit esikoontia, paina ”Päivitä esikoonti”, tallenna kohtaus ja lataa sitten avatar palveluun.",
-    "660abbcb03fe760e": "Cool Posing Tool 1.3.0 käyttää yhteistä järjestelmää 3.2.1. Päivitä sekä tuote että yhteinen järjestelmä yhteensopiviin versioihin.",
     "b1aa2e5026bce424": "- Korjattu ongelma, jossa avatarin oman valikon päälle/pois-valinnat lakkasivat toimimasta ja käsieleillä muutetut ilmeet eivät palanneet ennalleen, kun ”Pidä pää näkyvissä Kuvatilassa” oli käytössä. Ongelma esiintyi avatareissa, joissa Write Defaults on käytössä.\n- Korjattu ongelma, jossa pelkkä poseeraustyökalun lisääminen saattoi saada avatarin oman valikon päälle/pois-valinnat lakkaamaan toimimasta tai estää ilmeitä palaamasta ennalleen. Ongelma esiintyi avatareissa, joissa Write Defaults on osin käytössä ja osin pois käytöstä.",
     "6d76b02ae8ca131e": "Saman kohteen voi sijoittaa useaan valikkoon. Viimeisen kopion vetäminen roskakoriin poistaa vastaavan toiminnon käytöstä. Palauta kohde ottamalla toiminto uudelleen käyttöön toimintojen välilehdellä.",
     "338429053d70b34c": "- Saman kohteen voi sijoittaa useaan valikkoon. Viimeisen kopion vetäminen roskakoriin poistaa vastaavan toiminnon käytöstä. Palauta kohde ottamalla toiminto uudelleen käyttöön toimintojen välilehdellä.",
-    "31f770a260285722": "Saman kohteen voi sijoittaa useaan valikkoon. Viimeisen kopion vetäminen roskakoriin poistaa vastaavan toiminnon käytöstä. Palauta kohde ottamalla toiminto uudelleen käyttöön toimintojen välilehdellä."
+    "31f770a260285722": "Saman kohteen voi sijoittaa useaan valikkoon. Viimeisen kopion vetäminen roskakoriin poistaa vastaavan toiminnon käytöstä. Palauta kohde ottamalla toiminto uudelleen käyttöön toimintojen välilehdellä.",
+    "76dbd9866a70f7cd": "Tämä README koskee versiota v3.3.0. Asennetun version näet asentotyökalun Inspectorin yläosasta. Katso myös [uudet toiminnot ja muutosloki](CHANGELOG.md).",
+    "caba74ab13c2ed6e": "Version v3.3.0 vaatimukset:",
+    "f17d9b4ec4265b39": "Jos käytät Kawaii Posing Toolia, päivitä se versioon 3.2.0 ALCOMissa / VCC:ssä ja varmista, että myös Unisaki Posing System on päivittynyt versioon 3.3.0. Jos käytit esikoontia, paina ”Päivitä esikoonti”, tallenna kohtaus ja lataa sitten avatar palveluun.",
+    "dbd7b45178aa8abe": "Cool Posing Tool 1.3.0 käyttää yhteistä järjestelmää 3.3.0. Päivitä sekä tuote että yhteinen järjestelmä yhteensopiviin versioihin.",
+    "5f0ad48ccdf14df9": "# Unisaki Posing System 3.3.0 — suomenkielinen käyttöohje"
   }
 }

@@ -1,6 +1,6 @@
 # Lịch sử thay đổi
 
-## [3.3.0] - Chưa phát hành
+## [3.3.0] - 2026-11-30
 
 - Chỉnh sửa menu hình tròn và tạo thư mục
 

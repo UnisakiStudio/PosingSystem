@@ -1,6 +1,6 @@
 # Historia zmian
 
-## [3.3.0] - Jeszcze niewydane
+## [3.3.0] - 2026-11-30
 
 - Edycja menu kołowego i tworzenie folderów
 

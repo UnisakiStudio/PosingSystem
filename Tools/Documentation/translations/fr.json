@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "source_sha256": "d5422b93977550d8817e3373009dca6685a2e8079d188f3d308dd4b1f66ab009",
+  "source_sha256": "3893c4c61a824ff676f82a962eb4d63a05c215c1c503b69b52040c3461354f7c",
   "translator": "AI contextual translation",
   "translations": {
     "400f9d61ba8fe81c": "# Unisaki Posing System",
@@ -369,7 +369,6 @@
     "5bfb8c5efe06528c": "| Onglet | Réglages |\n| --- | --- |\n| Fonctions | Éléments ajoutés au menu du jeu, fonctions pratiques, icônes et consommation des ExpressionParameters |\n| Poses | Choix, ajout et ordre des poses, aperçu dans la Scene, détails de chaque pose et ajustement de l’animation |\n| Configuration de l'avatar | Corrections adaptées à la morphologie, correction des genoux, importation des poses d’origine ou de mouvements personnels et préréglages |\n| Menu | Modifier le menu radial et créer des dossiers |",
     "9b1a62fc83e2131b": "Faites glisser les éléments de la liste vers la roue pour placer une même commande à plusieurs endroits. L’ajout d’une fonction désactivée l’active. Saisissez un nom de dossier, appuyez sur + et glissez-y vos éléments. Le sélecteur de poses affiche les poses actives par type. Pour utiliser une pose placée hors de son type d’origine, ouvrez son entrée dans le jeu et sélectionnez la pose qu’elle contient.",
     "b17f3bc7942d5b78": "Faites glisser les éléments de la liste vers la roue pour placer une même commande à plusieurs endroits. L’ajout d’une fonction désactivée l’active. Saisissez un nom de dossier, appuyez sur + et glissez-y vos éléments. Le sélecteur de poses affiche les poses actives par type. Pour utiliser une pose placée hors de son type d’origine, ouvrez son entrée dans le jeu et sélectionnez la pose qu’elle contient.",
-    "e1f0fb6da4abc41a": "## [3.3.0] - À paraître",
     "005ded07bff7c30b": "- Modifier le menu radial et créer des dossiers",
     "c2a90ecda8f4934a": "## Modifier le menu radial et créer des dossiers",
     "8d390e4737ac0a57": "| Fonction | Bits supplémentaires |\n| --- | ---: |\n| Miroir | 1 bit |\n| Sans gestes | 1 bit |\n| Animer la respiration | 0 bit |\n| Respiration (activation dans le jeu) | 1 bit |\n| Hauteur pieds | 0 bit |\n| Hauteur sol | 0 bit |\n| Mode photo (vue locale uniquement) | 0 bit |\n| Synchroniser le Mode photo | 16 bit |\n| Garder la tête visible en Mode photo | 0 bit |\n| Désactiver le balancement au repos de VRChat | 0 bit |\n| Réduire les déformations liées à la rotation de la tête | 1 bit |\n| Se retourner | 1 bit |",
@@ -391,14 +390,14 @@
     "0d30eed78aea4d24": "Cool Posing comprend des préréglages pour **トネール**, **狛乃**, **士堂** et **真央** ; ce sont les noms d’avatars d’origine utilisés dans le sélecteur. Les autres avatars Humanoid peuvent être ajustés manuellement. L’ajustement automatique des membres (IK) est activé par défaut et prend en charge 55 des 69 poses. Ajout de 19 poses. Les poses Sommeil étiré et Sommeil en boule permettent de se retourner.",
     "211c68170b1204c5": "Outil de poses pour VRChat permettant de prendre des postures stylées avec le suivi à 3 points ou en mode bureau. Il comprend 69 poses : 17 debout, 16 accroupies, 17 assises, 12 couchées sur le dos et 7 sur le ventre.",
     "9610f3956324da0e": "Cool Posing propose 69 poses pour le mode bureau et la VR à trois points : 17 debout ou accroupies, 16 assises sur chaise ou sur un bord, 17 assises au sol, 12 couchées sur le dos et 7 sur le ventre.",
-    "54ba99ce038cb59a": "# Unisaki Posing System 3.2.1 — Guide en français",
-    "702c1ebd1b445b2b": "Ce README concerne la version v3.2.1. La version installée apparaît en haut de l’Inspector de l’outil de poses. Consultez également les [ajouts et modifications](CHANGELOG.md).",
-    "4ca3ab4101a3d6de": "La version v3.2.1 nécessite l’environnement suivant.",
-    "1ac13e0cbc79b4a9": "Si vous utilisez Kawaii Posing, mettez-le à jour vers 3.2.0 dans ALCOM / VCC, puis vérifiez que Unisaki Posing System est également en 3.2.1. Si vous utilisiez le précalcul, cliquez sur « Actualiser le précalcul », enregistrez la scène, puis envoyez l’avatar.",
-    "660abbcb03fe760e": "Cool Posing 1.3.0 utilise le système commun 3.2.1. Mettez à jour ensemble le produit et le système commun vers les versions correspondantes.",
     "b1aa2e5026bce424": "- Correction d’un problème : lorsque l’option « Garder la tête visible en Mode photo » était activée, les options à activer ou désactiver du menu propre à l’avatar ne fonctionnaient plus et les expressions faciales modifiées par les gestes de la main ne revenaient plus à la normale. Il se produisait sur les avatars dont Write Defaults est activé.\n- Correction d’un problème : le simple ajout de l’outil de pose pouvait empêcher les options à activer ou désactiver du menu propre à l’avatar de fonctionner, ou les expressions faciales de revenir à la normale. Il se produisait sur les avatars qui mélangent Write Defaults activé et désactivé.",
     "6d76b02ae8ca131e": "Un même élément peut figurer dans plusieurs menus. Mettre sa dernière copie à la corbeille désactive la fonction associée. Réactivez-la dans l’onglet des fonctionnalités pour restaurer l’élément.",
     "338429053d70b34c": "- Un même élément peut figurer dans plusieurs menus. Mettre sa dernière copie à la corbeille désactive la fonction associée. Réactivez-la dans l’onglet des fonctionnalités pour restaurer l’élément.",
-    "31f770a260285722": "Un même élément peut figurer dans plusieurs menus. Mettre sa dernière copie à la corbeille désactive la fonction associée. Réactivez-la dans l’onglet des fonctionnalités pour restaurer l’élément."
+    "31f770a260285722": "Un même élément peut figurer dans plusieurs menus. Mettre sa dernière copie à la corbeille désactive la fonction associée. Réactivez-la dans l’onglet des fonctionnalités pour restaurer l’élément.",
+    "76dbd9866a70f7cd": "Ce README concerne la version v3.3.0. La version installée apparaît en haut de l’Inspector de l’outil de poses. Consultez également les [ajouts et modifications](CHANGELOG.md).",
+    "caba74ab13c2ed6e": "La version v3.3.0 nécessite l’environnement suivant.",
+    "f17d9b4ec4265b39": "Si vous utilisez Kawaii Posing, mettez-le à jour vers 3.2.0 dans ALCOM / VCC, puis vérifiez que Unisaki Posing System est également en 3.3.0. Si vous utilisiez le précalcul, cliquez sur « Actualiser le précalcul », enregistrez la scène, puis envoyez l’avatar.",
+    "dbd7b45178aa8abe": "Cool Posing 1.3.0 utilise le système commun 3.3.0. Mettez à jour ensemble le produit et le système commun vers les versions correspondantes.",
+    "5f0ad48ccdf14df9": "# Unisaki Posing System 3.3.0 — Guide en français"
   }
 }

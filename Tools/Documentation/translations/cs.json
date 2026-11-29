@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "source_sha256": "d5422b93977550d8817e3373009dca6685a2e8079d188f3d308dd4b1f66ab009",
+  "source_sha256": "3893c4c61a824ff676f82a962eb4d63a05c215c1c503b69b52040c3461354f7c",
   "translator": "AI contextual translation",
   "translations": {
     "400f9d61ba8fe81c": "# Unisaki Posing System",
@@ -369,7 +369,6 @@
     "5bfb8c5efe06528c": "| Karta | Nastavení |\n| --- | --- |\n| Funkce | Položky herní nabídky, usnadnění, ikony a spotřeba ExpressionParameters |\n| Pózy | Výběr, přidávání a pořadí póz, náhled v Scene, podrobnosti póz a úprava animací |\n| Nastavení avatara | Korekce tělesných proporcí a kolen, import původních póz a vlastních pohybů, předvolby |\n| Nabídka | Úprava kruhové nabídky a vytváření složek |",
     "9b1a62fc83e2131b": "Přetažením položek ze seznamu na kruh umístíte stejný ovládací prvek na více míst. Přidáním vypnuté funkce ji zapnete. Zadejte název složky, stiskněte + a přetáhněte do ní položky. Ve výběru póz najdete zapnuté pózy podle typu. Pokud je póza mimo svůj původní typ, otevřete její položku v nabídce hry a vyberte pózu uvnitř.",
     "b17f3bc7942d5b78": "Přetažením položek ze seznamu na kruh umístíte stejný ovládací prvek na více míst. Přidáním vypnuté funkce ji zapnete. Zadejte název složky, stiskněte + a přetáhněte do ní položky. Ve výběru póz najdete zapnuté pózy podle typu. Pokud je póza mimo svůj původní typ, otevřete její položku v nabídce hry a vyberte pózu uvnitř.",
-    "e1f0fb6da4abc41a": "## [3.3.0] - Dosud nevydáno",
     "005ded07bff7c30b": "- Úprava kruhové nabídky a vytváření složek",
     "c2a90ecda8f4934a": "## Úprava kruhové nabídky a vytváření složek",
     "8d390e4737ac0a57": "| Funkce | Dodatečné bity |\n| --- | ---: |\n| Zrcadlit | 1 bit |\n| Gesta vyp. | 1 bit |\n| Animovat dýchání | 0 bit |\n| Dýchání (přepínač ve hře) | 1 bit |\n| Výška chodidel | 0 bit |\n| Výška podlahy | 0 bit |\n| Režim focení (jen na vlastní obrazovce) | 0 bit |\n| Synchronizovat režim focení | 16 bit |\n| Ponechat hlavu viditelnou v režimu focení | 0 bit |\n| Vypnout pohupování VRChat v klidu | 0 bit |\n| Omezit deformaci pózy při otočení hlavy | 1 bit |\n| Přetočit se | 1 bit |",
@@ -391,14 +390,14 @@
     "0d30eed78aea4d24": "Cool Posing obsahuje předvolby pro **トネール**, **狛乃**, **士堂** a **真央**. Jde o původní jména avatarů ve výběru předvoleb. Jiné avatary Humanoid lze upravit ručně. Automatické přizpůsobení končetin (IK) je ve výchozím nastavení zapnuté a funguje u 55 z 69 póz. Přidáno 19 póz. V pózách Spánek v natažení a Spánek v klubíčku se můžete převalit na bok.",
     "211c68170b1204c5": "Nástroj pro zamykání póz ve VRChat, který umožňuje působivé pózy i se sledováním 3 bodů a v režimu plochy. Obsahuje celkem 69 póz: 17 ve stoje, 16 v podřepu, 17 vsedě, 12 na zádech a 7 na břiše.",
     "9610f3956324da0e": "Cool Posing obsahuje 69 póz pro režim plochy a tříbodové VR: 17 ve stoje/v přikrčení, 16 na židli/na vyvýšeném místě, 17 vsedě na podlaze, 12 na zádech a 7 na břiše.",
-    "54ba99ce038cb59a": "# Unisaki Posing System 3.2.1 — český návod",
-    "702c1ebd1b445b2b": "Tento README je určen pro verzi v3.2.1. Nainstalovaná verze se zobrazuje nahoře v Inspectoru nástroje pro pózy. Viz také [nové funkce a historii změn](CHANGELOG.md).",
-    "4ca3ab4101a3d6de": "Požadavky verze v3.2.1:",
-    "1ac13e0cbc79b4a9": "Pokud používáte Kawaii Posing Tool, aktualizujte jej v ALCOM / VCC na 3.2.0 a ověřte, že i Unisaki Posing System má verzi 3.2.1. Pokud jste používali předgenerování, stiskněte Aktualizovat předgenerování, uložte scénu a poté nahrajte avatara.",
-    "660abbcb03fe760e": "Cool Posing Tool 1.3.0 používá společný systém 3.2.1. Aktualizujte produkt i společný systém společně na odpovídající verze.",
     "b1aa2e5026bce424": "- Opraven problém, kdy po zapnutí „Ponechat hlavu viditelnou v režimu focení“ přestávaly fungovat přepínače ve vlastní nabídce avatara a výrazy obličeje změněné gesty rukou se nevracely do normálu. Vyskytoval se u avatarů se zapnutým Write Defaults.\n- Opraven problém, kdy samotné přidání nástroje pro pózy mohlo způsobit, že přepínače ve vlastní nabídce avatara přestaly fungovat nebo se výrazy obličeje nevracely do normálu. Vyskytoval se u avatarů, ve kterých se mísí zapnuté a vypnuté Write Defaults.",
     "6d76b02ae8ca131e": "Stejnou položku můžete umístit do více nabídek. Přetažením poslední kopie do koše vypnete příslušnou funkci. Znovu ji zapněte na kartě funkcí a položka se obnoví.",
     "338429053d70b34c": "- Stejnou položku můžete umístit do více nabídek. Přetažením poslední kopie do koše vypnete příslušnou funkci. Znovu ji zapněte na kartě funkcí a položka se obnoví.",
-    "31f770a260285722": "Stejnou položku můžete umístit do více nabídek. Přetažením poslední kopie do koše vypnete příslušnou funkci. Znovu ji zapněte na kartě funkcí a položka se obnoví."
+    "31f770a260285722": "Stejnou položku můžete umístit do více nabídek. Přetažením poslední kopie do koše vypnete příslušnou funkci. Znovu ji zapněte na kartě funkcí a položka se obnoví.",
+    "76dbd9866a70f7cd": "Tento README je určen pro verzi v3.3.0. Nainstalovaná verze se zobrazuje nahoře v Inspectoru nástroje pro pózy. Viz také [nové funkce a historii změn](CHANGELOG.md).",
+    "caba74ab13c2ed6e": "Požadavky verze v3.3.0:",
+    "f17d9b4ec4265b39": "Pokud používáte Kawaii Posing Tool, aktualizujte jej v ALCOM / VCC na 3.2.0 a ověřte, že i Unisaki Posing System má verzi 3.3.0. Pokud jste používali předgenerování, stiskněte Aktualizovat předgenerování, uložte scénu a poté nahrajte avatara.",
+    "dbd7b45178aa8abe": "Cool Posing Tool 1.3.0 používá společný systém 3.3.0. Aktualizujte produkt i společný systém společně na odpovídající verze.",
+    "5f0ad48ccdf14df9": "# Unisaki Posing System 3.3.0 — český návod"
   }
 }

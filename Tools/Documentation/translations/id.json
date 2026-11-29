@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "source_sha256": "d5422b93977550d8817e3373009dca6685a2e8079d188f3d308dd4b1f66ab009",
+  "source_sha256": "3893c4c61a824ff676f82a962eb4d63a05c215c1c503b69b52040c3461354f7c",
   "translator": "AI contextual translation",
   "translations": {
     "400f9d61ba8fe81c": "# Unisaki Posing System",
@@ -369,7 +369,6 @@
     "5bfb8c5efe06528c": "| Tab | Pengaturan |\n| --- | --- |\n| Fitur | Item menu gim, kemudahan, ikon, dan penggunaan ExpressionParameters |\n| Pose | Pemilihan, penambahan, dan urutan pose, pratinjau Scene, detail pose, serta penyesuaian animasi |\n| Pengaturan Avatar | Koreksi proporsi tubuh dan lutut, impor pose asli/gerakan sendiri, serta prasetel |\n| Menu | Mengedit menu radial dan membuat folder |",
     "9b1a62fc83e2131b": "Seret item dari daftar ke roda untuk menempatkan kontrol yang sama di beberapa lokasi. Fitur yang dinonaktifkan akan aktif saat ditambahkan. Masukkan nama folder, tekan +, lalu seret item ke dalamnya. Buka pemilih pose untuk melihat pose aktif menurut jenisnya. Untuk memakai pose di luar jenis asalnya, buka entri tersebut di menu dalam game dan pilih pose di dalamnya.",
     "b17f3bc7942d5b78": "Seret item dari daftar ke roda untuk menempatkan kontrol yang sama di beberapa lokasi. Fitur yang dinonaktifkan akan aktif saat ditambahkan. Masukkan nama folder, tekan +, lalu seret item ke dalamnya. Buka pemilih pose untuk melihat pose aktif menurut jenisnya. Untuk memakai pose di luar jenis asalnya, buka entri tersebut di menu dalam game dan pilih pose di dalamnya.",
-    "e1f0fb6da4abc41a": "## [3.3.0] - Belum dirilis",
     "005ded07bff7c30b": "- Mengedit menu radial dan membuat folder",
     "c2a90ecda8f4934a": "## Mengedit menu radial dan membuat folder",
     "8d390e4737ac0a57": "| Fitur | Bit tambahan |\n| --- | ---: |\n| Cerminkan | 1 bit |\n| Gestur mati | 1 bit |\n| Animasikan napas | 0 bit |\n| Napas (sakelar dalam gim) | 1 bit |\n| Tinggi kaki | 0 bit |\n| Tinggi lantai | 0 bit |\n| Mode foto (hanya layar sendiri) | 0 bit |\n| Sinkronkan mode foto | 16 bit |\n| Tetap tampilkan kepala dalam mode foto | 0 bit |\n| Nonaktifkan goyangan diam VRChat | 0 bit |\n| Kurangi perubahan pose akibat rotasi kepala | 1 bit |\n| Berguling | 1 bit |",
@@ -391,14 +390,14 @@
     "0d30eed78aea4d24": "Cool Posing mencakup prasetel untuk **トネール**, **狛乃**, **士堂**, dan **真央**; ini adalah nama avatar asli yang digunakan dalam pemilih prasetel. Avatar Humanoid lain dapat disesuaikan secara manual. Penyesuaian anggota tubuh otomatis (IK) aktif secara default dan tersedia untuk 55 dari 69 pose. Ada 19 pose baru. Pada pose Tidur selonjor dan Tidur meringkuk, avatar dapat berguling ke samping.",
     "211c68170b1204c5": "Alat pengunci pose untuk VRChat yang memungkinkan Anda beralih ke pose keren, termasuk dengan pelacakan 3 titik dan desktop. Berisi total 69 pose: 17 berdiri, 16 setengah jongkok, 17 duduk, 12 tidur telentang, dan 7 tidur tengkurap.",
     "9610f3956324da0e": "Cool Posing menyediakan 69 pose untuk desktop dan VR tiga titik: 17 berdiri/jongkok, 16 duduk di kursi/tepian, 17 duduk di lantai, 12 berbaring telentang, dan 7 berbaring tengkurap.",
-    "54ba99ce038cb59a": "# Unisaki Posing System 3.2.1 — Panduan bahasa Indonesia",
-    "702c1ebd1b445b2b": "README ini ditujukan untuk v3.2.1. Versi terpasang terlihat di bagian atas Inspector alat pose. Lihat juga [fitur tambahan dan riwayat perubahan](CHANGELOG.md).",
-    "4ca3ab4101a3d6de": "Persyaratan v3.2.1:",
-    "1ac13e0cbc79b4a9": "Jika memakai Kawaii Posing Tool, perbarui ke 3.2.0 melalui ALCOM / VCC dan pastikan Unisaki Posing System juga menjadi 3.2.1. Jika sebelumnya memakai prabuild, tekan Perbarui prabuild, simpan scene, lalu unggah avatar.",
-    "660abbcb03fe760e": "Cool Posing Tool 1.3.0 memakai sistem bersama 3.2.1. Perbarui produk dan sistem bersama sekaligus ke versi yang sesuai.",
     "b1aa2e5026bce424": "- Memperbaiki masalah ketika “Tetap tampilkan kepala dalam mode foto” diaktifkan, tombol hidup/mati pada menu bawaan avatar tidak berfungsi dan ekspresi wajah yang diubah dengan gestur tangan tidak kembali normal. Masalah ini terjadi pada avatar dengan Write Defaults aktif.\n- Memperbaiki masalah ketika hanya dengan menambahkan alat pose, tombol hidup/mati pada menu bawaan avatar bisa tidak berfungsi atau ekspresi wajah tidak kembali normal. Masalah ini terjadi pada avatar yang mencampur Write Defaults aktif dan nonaktif.",
     "6d76b02ae8ca131e": "Item yang sama dapat ditempatkan di beberapa menu. Menyeret salinan terakhir ke tempat sampah akan menonaktifkan fitur terkait. Aktifkan kembali fitur tersebut di tab fitur untuk memulihkan item.",
     "338429053d70b34c": "- Item yang sama dapat ditempatkan di beberapa menu. Menyeret salinan terakhir ke tempat sampah akan menonaktifkan fitur terkait. Aktifkan kembali fitur tersebut di tab fitur untuk memulihkan item.",
-    "31f770a260285722": "Item yang sama dapat ditempatkan di beberapa menu. Menyeret salinan terakhir ke tempat sampah akan menonaktifkan fitur terkait. Aktifkan kembali fitur tersebut di tab fitur untuk memulihkan item."
+    "31f770a260285722": "Item yang sama dapat ditempatkan di beberapa menu. Menyeret salinan terakhir ke tempat sampah akan menonaktifkan fitur terkait. Aktifkan kembali fitur tersebut di tab fitur untuk memulihkan item.",
+    "76dbd9866a70f7cd": "README ini ditujukan untuk v3.3.0. Versi terpasang terlihat di bagian atas Inspector alat pose. Lihat juga [fitur tambahan dan riwayat perubahan](CHANGELOG.md).",
+    "caba74ab13c2ed6e": "Persyaratan v3.3.0:",
+    "f17d9b4ec4265b39": "Jika memakai Kawaii Posing Tool, perbarui ke 3.2.0 melalui ALCOM / VCC dan pastikan Unisaki Posing System juga menjadi 3.3.0. Jika sebelumnya memakai prabuild, tekan Perbarui prabuild, simpan scene, lalu unggah avatar.",
+    "dbd7b45178aa8abe": "Cool Posing Tool 1.3.0 memakai sistem bersama 3.3.0. Perbarui produk dan sistem bersama sekaligus ke versi yang sesuai.",
+    "5f0ad48ccdf14df9": "# Unisaki Posing System 3.3.0 — Panduan bahasa Indonesia"
   }
 }

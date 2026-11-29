@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "source_sha256": "d5422b93977550d8817e3373009dca6685a2e8079d188f3d308dd4b1f66ab009",
+  "source_sha256": "3893c4c61a824ff676f82a962eb4d63a05c215c1c503b69b52040c3461354f7c",
   "translator": "AI contextual translation",
   "translations": {
     "400f9d61ba8fe81c": "# Unisaki Posing System",
@@ -369,7 +369,6 @@
     "5bfb8c5efe06528c": "| Karta | Ustawienia |\n| --- | --- |\n| Funkcje | Pozycje menu w grze, udogodnienia, ikony i zużycie ExpressionParameters |\n| Pozy | Wybór, dodawanie i kolejność póz, podgląd w Scene, szczegóły póz i dostosowywanie animacji |\n| Konfiguracja awatara | Korekcja proporcji ciała i kolan, import oryginalnych póz i własnych ruchów, presety |\n| Menu | Edycja menu kołowego i tworzenie folderów |",
     "9b1a62fc83e2131b": "Przeciągnij element z listy na koło, aby umieścić tę samą funkcję w kilku miejscach. Dodanie wyłączonej funkcji ją włącza. Wpisz nazwę folderu, naciśnij + i przeciągnij do niego elementy. Otwórz wybór póz, aby zobaczyć aktywne pozy według typu. Aby użyć pozy umieszczonej poza pierwotnym typem, otwórz jej pozycję w menu gry i wybierz pozę w środku.",
     "b17f3bc7942d5b78": "Przeciągnij element z listy na koło, aby umieścić tę samą funkcję w kilku miejscach. Dodanie wyłączonej funkcji ją włącza. Wpisz nazwę folderu, naciśnij + i przeciągnij do niego elementy. Otwórz wybór póz, aby zobaczyć aktywne pozy według typu. Aby użyć pozy umieszczonej poza pierwotnym typem, otwórz jej pozycję w menu gry i wybierz pozę w środku.",
-    "e1f0fb6da4abc41a": "## [3.3.0] - Jeszcze niewydane",
     "005ded07bff7c30b": "- Edycja menu kołowego i tworzenie folderów",
     "c2a90ecda8f4934a": "## Edycja menu kołowego i tworzenie folderów",
     "8d390e4737ac0a57": "| Funkcja | Dodatkowe bity |\n| --- | ---: |\n| Odbicie | 1 bit |\n| Bez gestów | 1 bit |\n| Animuj oddech | 0 bit |\n| Oddech (przełącznik w grze) | 1 bit |\n| Wysokość stóp | 0 bit |\n| Wysokość ziemi | 0 bit |\n| Tryb zdjęć (tylko na własnym ekranie) | 0 bit |\n| Synchronizuj tryb zdjęć | 16 bit |\n| Pokazuj głowę w trybie zdjęć | 0 bit |\n| Wyłącz kołysanie w spoczynku VRChat | 0 bit |\n| Ogranicz deformację pozy przy obrocie głowy | 1 bit |\n| Obróć się | 1 bit |",
@@ -391,14 +390,14 @@
     "0d30eed78aea4d24": "Cool Posing zawiera presety dla **トネール**, **狛乃**, **士堂** i **真央**. To oryginalne nazwy awatarów używane w wyborze presetów. Inne awatary Humanoid można dostosować ręcznie. Automatyczne dopasowanie kończyn (IK) jest domyślnie włączone i obsługuje 55 z 69 póz. Dodano 19 póz. Pozy „Sen na wznak w wyproście” i „Sen w kłębek” pozwalają obrócić się na bok.",
     "211c68170b1204c5": "Narzędzie blokowania poz dla VRChat, pozwalające przyjmować efektowne pozy także przy śledzeniu 3 punktów i w trybie pulpitu. Zawiera 69 poz: 17 stojących, 16 kucających, 17 siedzących, 12 na plecach i 7 na brzuchu.",
     "9610f3956324da0e": "Cool Posing zawiera 69 poz dla trybu pulpitu i trzypunktowego VR: 17 stojących/kucających, 16 siedzących na krześle/podwyższeniu, 17 siedzących na podłodze, 12 na plecach i 7 na brzuchu.",
-    "54ba99ce038cb59a": "# Unisaki Posing System 3.2.1 — polska instrukcja",
-    "702c1ebd1b445b2b": "Ten README dotyczy wersji v3.2.1. Zainstalowana wersja jest widoczna u góry Inspectora narzędzia póz. Zobacz również [nowe funkcje i historię zmian](CHANGELOG.md).",
-    "4ca3ab4101a3d6de": "Wymagania wersji v3.2.1:",
-    "1ac13e0cbc79b4a9": "Jeżeli używasz Kawaii Posing Tool, zaktualizuj go do 3.2.0 w ALCOM / VCC i sprawdź, czy Unisaki Posing System również ma wersję 3.2.1. Jeśli korzystasz z budowania wstępnego, naciśnij „Aktualizuj budowanie wstępne”, zapisz scenę, a następnie prześlij awatara.",
-    "660abbcb03fe760e": "Cool Posing Tool 1.3.0 korzysta ze wspólnego systemu 3.2.1. Aktualizuj produkt i wspólny system razem do zgodnych wersji.",
     "b1aa2e5026bce424": "- Naprawiono problem, w którym po włączeniu „Pokazuj głowę w trybie zdjęć” przełączniki we własnym menu awatara przestawały działać, a wyrazy twarzy zmienione gestami dłoni nie wracały do normy. Występował on w awatarach z włączonym Write Defaults.\n- Naprawiono problem, w którym samo dodanie narzędzia do póz mogło sprawić, że przełączniki we własnym menu awatara przestawały działać lub wyrazy twarzy nie wracały do normy. Występował on w awatarach, w których włączone i wyłączone Write Defaults są pomieszane.",
     "6d76b02ae8ca131e": "Ten sam element można umieścić w kilku menu. Przeniesienie ostatniej kopii do kosza wyłącza powiązaną funkcję. Włącz ją ponownie na karcie funkcji, aby przywrócić element.",
     "338429053d70b34c": "- Ten sam element można umieścić w kilku menu. Przeniesienie ostatniej kopii do kosza wyłącza powiązaną funkcję. Włącz ją ponownie na karcie funkcji, aby przywrócić element.",
-    "31f770a260285722": "Ten sam element można umieścić w kilku menu. Przeniesienie ostatniej kopii do kosza wyłącza powiązaną funkcję. Włącz ją ponownie na karcie funkcji, aby przywrócić element."
+    "31f770a260285722": "Ten sam element można umieścić w kilku menu. Przeniesienie ostatniej kopii do kosza wyłącza powiązaną funkcję. Włącz ją ponownie na karcie funkcji, aby przywrócić element.",
+    "76dbd9866a70f7cd": "Ten README dotyczy wersji v3.3.0. Zainstalowana wersja jest widoczna u góry Inspectora narzędzia póz. Zobacz również [nowe funkcje i historię zmian](CHANGELOG.md).",
+    "caba74ab13c2ed6e": "Wymagania wersji v3.3.0:",
+    "f17d9b4ec4265b39": "Jeżeli używasz Kawaii Posing Tool, zaktualizuj go do 3.2.0 w ALCOM / VCC i sprawdź, czy Unisaki Posing System również ma wersję 3.3.0. Jeśli korzystasz z budowania wstępnego, naciśnij „Aktualizuj budowanie wstępne”, zapisz scenę, a następnie prześlij awatara.",
+    "dbd7b45178aa8abe": "Cool Posing Tool 1.3.0 korzysta ze wspólnego systemu 3.3.0. Aktualizuj produkt i wspólny system razem do zgodnych wersji.",
+    "5f0ad48ccdf14df9": "# Unisaki Posing System 3.3.0 — polska instrukcja"
   }
 }

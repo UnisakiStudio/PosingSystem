@@ -1,6 +1,6 @@
 # Historie změn
 
-## [3.3.0] - Dosud nevydáno
+## [3.3.0] - 2026-11-30
 
 - Úprava kruhové nabídky a vytváření složek
 

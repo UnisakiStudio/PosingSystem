@@ -53,11 +53,11 @@
       "product": "PosingSystem",
       "kind": "readme",
       "source": "PosingSystem/Packages/jp.unisakistudio.posingsystem/README.md",
-      "source_sha256": "015a540e11bbac417159911408bacf2e7798d36f30bd8d8494fa32696eaf8136",
+      "source_sha256": "d0d9b2a40853363ca80827ceecf47fd870ad49a262744726d0c09c229bda1678",
       "blocks": [
         "400f9d61ba8fe81c",
         "3384667be43ce486",
-        "702c1ebd1b445b2b",
+        "76dbd9866a70f7cd",
         "dddcc5e2fa2e62d6",
         "f057ec94623ab83e",
         "e949435434fc5e4d",
@@ -66,10 +66,10 @@
         "3240210502334b10",
         "29b7574e70527eea",
         "0eb826cefdff818a",
-        "4ca3ab4101a3d6de",
+        "caba74ab13c2ed6e",
         "f73cfc195c4430f5",
-        "1ac13e0cbc79b4a9",
-        "660abbcb03fe760e",
+        "f17d9b4ec4265b39",
+        "dbd7b45178aa8abe",
         "bd5e80df85691664",
         "810eb63597d533a4",
         "868cf18738a90d19",
@@ -147,10 +147,10 @@
       "product": "PosingSystem",
       "kind": "changelog",
       "source": "PosingSystem/Packages/jp.unisakistudio.posingsystem/CHANGELOG.md",
-      "source_sha256": "3d46c35b0448e30301b8026addfcd88870c1e8b7a38e2364d12f493326ebda12",
+      "source_sha256": "28287f354a8c6131aec5a70ff74d1977d83120e25f40b02aa8ffbea1aeaf942b",
       "blocks": [
         "3e9e4ae5e303de21",
-        "e1f0fb6da4abc41a",
+        "c2575b220f9d0277",
         "005ded07bff7c30b",
         "338429053d70b34c",
         "844d8d0675906c7d",
@@ -232,9 +232,9 @@
       "product": "PosingSystem",
       "kind": "guide",
       "source": "PosingSystem/Packages/jp.unisakistudio.posingsystem/Documentation~/UserGuide.en.md",
-      "source_sha256": "5de876d0f9bee43e0048676862001c8116ef1ff6f8bca62a993d2870e4866830",
+      "source_sha256": "00c3d09b9423040f2b6e5d4e94293a730104f7685ac9998d140614e9520f3c0c",
       "blocks": [
-        "54ba99ce038cb59a",
+        "5f0ad48ccdf14df9",
         "52425937959f927e",
         "e10754d0edc79b73",
         "3dad11475dca2a2e",
@@ -760,14 +760,6 @@
         "PosingSystem/readme"
       ]
     },
-    "702c1ebd1b445b2b": {
-      "language": "ja",
-      "text": "このREADMEはv3.2.1向けです。導入済みのバージョンは、ポーズツールのInspector上部で確認できます。[追加機能・変更履歴](CHANGELOG.md)もご覧ください。",
-      "invariant": false,
-      "contexts": [
-        "PosingSystem/readme"
-      ]
-    },
     "dddcc5e2fa2e62d6": {
       "language": "ja",
       "text": "## 表示言語とオフライン文書",
@@ -840,33 +832,9 @@
         "PosingSystem/readme"
       ]
     },
-    "4ca3ab4101a3d6de": {
-      "language": "ja",
-      "text": "v3.2.1の必要環境は次のとおりです。",
-      "invariant": false,
-      "contexts": [
-        "PosingSystem/readme"
-      ]
-    },
     "f73cfc195c4430f5": {
       "language": "ja",
       "text": "- Unity 2022.3のVRChatアバタープロジェクト\n- VRChat Avatars SDK 3.10.4以上\n- Modular Avatar 1.16.2以上の1.x系\n- NDMF（Non-Destructive Modular Framework）1.14.8以上の1.x系",
-      "invariant": false,
-      "contexts": [
-        "PosingSystem/readme"
-      ]
-    },
-    "1ac13e0cbc79b4a9": {
-      "language": "ja",
-      "text": "可愛いポーズツールをお使いの方は、ALCOM / VCCで可愛いポーズツールを3.2.0に更新し、ゆにさきポーズシステムも3.2.1になったことを確認してください。プレビルドを使っていた場合は「プレビルドを更新」を押し、シーンを保存してからアバターをアップロードします。",
-      "invariant": false,
-      "contexts": [
-        "PosingSystem/readme"
-      ]
-    },
-    "660abbcb03fe760e": {
-      "language": "ja",
-      "text": "カッコいいポーズツール1.3.0は共通3.2.1を使用します。商品と共通システムを対応する版へ併せて更新してください。",
       "invariant": false,
       "contexts": [
         "PosingSystem/readme"
@@ -1452,14 +1420,6 @@
         "PosingSystem/changelog",
         "KawaiiPosing/changelog",
         "CoolPosing/changelog"
-      ]
-    },
-    "e1f0fb6da4abc41a": {
-      "language": "ja",
-      "text": "## [3.3.0] - 未リリース",
-      "invariant": false,
-      "contexts": [
-        "PosingSystem/changelog"
       ]
     },
     "005ded07bff7c30b": {
@@ -2076,14 +2036,6 @@
       "invariant": false,
       "contexts": [
         "PosingSystem/changelog"
-      ]
-    },
-    "54ba99ce038cb59a": {
-      "language": "en",
-      "text": "# Unisaki Posing System 3.2.1 — English guide",
-      "invariant": false,
-      "contexts": [
-        "PosingSystem/guide"
       ]
     },
     "52425937959f927e": {
@@ -4089,7 +4041,55 @@
       "contexts": [
         "CoolPosing/guide"
       ]
+    },
+    "76dbd9866a70f7cd": {
+      "language": "ja",
+      "text": "このREADMEはv3.3.0向けです。導入済みのバージョンは、ポーズツールのInspector上部で確認できます。[追加機能・変更履歴](CHANGELOG.md)もご覧ください。",
+      "invariant": false,
+      "contexts": [
+        "PosingSystem/readme"
+      ]
+    },
+    "caba74ab13c2ed6e": {
+      "language": "ja",
+      "text": "v3.3.0の必要環境は次のとおりです。",
+      "invariant": false,
+      "contexts": [
+        "PosingSystem/readme"
+      ]
+    },
+    "f17d9b4ec4265b39": {
+      "language": "ja",
+      "text": "可愛いポーズツールをお使いの方は、ALCOM / VCCで可愛いポーズツールを3.2.0に更新し、ゆにさきポーズシステムも3.3.0になったことを確認してください。プレビルドを使っていた場合は「プレビルドを更新」を押し、シーンを保存してからアバターをアップロードします。",
+      "invariant": false,
+      "contexts": [
+        "PosingSystem/readme"
+      ]
+    },
+    "dbd7b45178aa8abe": {
+      "language": "ja",
+      "text": "カッコいいポーズツール1.3.0は共通3.3.0を使用します。商品と共通システムを対応する版へ併せて更新してください。",
+      "invariant": false,
+      "contexts": [
+        "PosingSystem/readme"
+      ]
+    },
+    "c2575b220f9d0277": {
+      "language": "ja",
+      "text": "## [3.3.0] - 2026-11-30",
+      "invariant": true,
+      "contexts": [
+        "PosingSystem/changelog"
+      ]
+    },
+    "5f0ad48ccdf14df9": {
+      "language": "en",
+      "text": "# Unisaki Posing System 3.3.0 — English guide",
+      "invariant": false,
+      "contexts": [
+        "PosingSystem/guide"
+      ]
     }
   },
-  "source_sha256": "d5422b93977550d8817e3373009dca6685a2e8079d188f3d308dd4b1f66ab009"
+  "source_sha256": "3893c4c61a824ff676f82a962eb4d63a05c215c1c503b69b52040c3461354f7c"
 }

@@ -1,6 +1,6 @@
 # Endringslogg
 
-## [3.3.0] - Ikke utgitt
+## [3.3.0] - 2026-11-30
 
 - Rediger den sirkulære menyen og opprett mapper
 

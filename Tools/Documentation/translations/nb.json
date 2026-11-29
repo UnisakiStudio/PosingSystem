@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "source_sha256": "d5422b93977550d8817e3373009dca6685a2e8079d188f3d308dd4b1f66ab009",
+  "source_sha256": "3893c4c61a824ff676f82a962eb4d63a05c215c1c503b69b52040c3461354f7c",
   "translator": "AI contextual translation",
   "translations": {
     "400f9d61ba8fe81c": "# Unisaki Posing System",
@@ -369,7 +369,6 @@
     "5bfb8c5efe06528c": "| Fane | Innstillinger |\n| --- | --- |\n| Funksjoner | Spillmenyer, praktiske funksjoner, ikoner og ExpressionParameters-forbruk |\n| Positurer | Valg, tillegg, rekkefølge, forhåndsvisning i Scene, detaljer og animasjonsjustering |\n| Avataroppsett | Korrigering for kroppsbygning, knær, import av opprinnelige/egne bevegelser og forhåndsinnstillinger |\n| Meny | Rediger den sirkulære menyen og opprett mapper |",
     "9b1a62fc83e2131b": "Dra elementer fra listen til hjulet for å plassere samme kontroll flere steder. En deaktivert funksjon aktiveres når du legger den til. Skriv inn et mappenavn, trykk på + og dra elementene inn i mappen. Åpne positurvelgeren for å se aktive positurer etter type. Hvis en positur ligger utenfor sin opprinnelige type, åpner du oppføringen i spillmenyen og velger posituren der.",
     "b17f3bc7942d5b78": "Dra elementer fra listen til hjulet for å plassere samme kontroll flere steder. En deaktivert funksjon aktiveres når du legger den til. Skriv inn et mappenavn, trykk på + og dra elementene inn i mappen. Åpne positurvelgeren for å se aktive positurer etter type. Hvis en positur ligger utenfor sin opprinnelige type, åpner du oppføringen i spillmenyen og velger posituren der.",
-    "e1f0fb6da4abc41a": "## [3.3.0] - Ikke utgitt",
     "005ded07bff7c30b": "- Rediger den sirkulære menyen og opprett mapper",
     "c2a90ecda8f4934a": "## Rediger den sirkulære menyen og opprett mapper",
     "8d390e4737ac0a57": "| Funksjon | Ekstra bitforbruk |\n| --- | ---: |\n| Speilvend | 1 bit |\n| Gester av | 1 bit |\n| Animer pusten | 0 bit |\n| Pust (på/av i spillet) | 1 bit |\n| Fothøyde | 0 bit |\n| Gulvhøyde | 0 bit |\n| Fotomodus (bare lokalt) | 0 bit |\n| Synkroniser Fotomodus | 16 bit |\n| Behold hodet synlig i Fotomodus | 0 bit |\n| Deaktiver VRChats hvilebevegelse | 0 bit |\n| Reduser positurforvrengning fra hoderotasjon | 1 bit |\n| Snu deg | 1 bit |",
@@ -391,14 +390,14 @@
     "0d30eed78aea4d24": "Cool Posing har forhåndsinnstillinger for **トネール**, **狛乃**, **士堂** og **真央**, originalnavnene i velgeren. Andre Humanoid-avatarer kan tilpasses manuelt. Automatisk tilpasning av armer og ben (IK) er på som standard og støtter 55 av de 69 positurene. 19 nye positurer er lagt til. I positurene Sove utstrakt og Sove sammenkrøpet kan du rulle over på siden.",
     "211c68170b1204c5": "Positurlåsverktøy for VRChat med kule positurer, også med trepunktssporing og på skrivebordet. Inneholder 69 positurer: 17 stående, 16 i huk, 17 sittende, 12 i ryggleie og 7 i mageleie.",
     "9610f3956324da0e": "Cool Posing har 69 positurer for skrivebord og trepunkts-VR: 17 stående/i huk, 16 på stol/kant, 17 gulvsittende, 12 i ryggleie og 7 i mageleie.",
-    "54ba99ce038cb59a": "# Unisaki Posing System 3.2.1 — Norsk brukerveiledning",
-    "702c1ebd1b445b2b": "Denne README gjelder v3.2.1. Installert versjon vises øverst i verktøyets Inspector. Se også [nye funksjoner og endringslogg](CHANGELOG.md).",
-    "4ca3ab4101a3d6de": "v3.2.1 krever følgende:",
-    "1ac13e0cbc79b4a9": "Bruker du Kawaii Posing, oppdaterer du til 3.2.0 i ALCOM / VCC og kontrollerer at Unisaki Posing System også er 3.2.1. Bruker du forhåndsbygg, trykker du «Oppdater forhåndsbygget», lagrer scenen og laster opp avataren.",
-    "660abbcb03fe760e": "Cool Posing 1.3.0 bruker fellessystem 3.2.1. Oppdater produktet og fellessystemet sammen til samsvarende versjoner.",
     "b1aa2e5026bce424": "- Rettet et problem der av/på-valgene i avatarens egen meny sluttet å virke og ansiktsuttrykk endret med håndbevegelser ikke gikk tilbake til normalt når «Behold hodet synlig i Fotomodus» var slått på. Det skjedde på avatarer med Write Defaults slått på.\n- Rettet et problem der det å bare legge til poseverktøyet kunne gjøre at av/på-valgene i avatarens egen meny sluttet å virke, eller at ansiktsuttrykk ikke gikk tilbake til normalt. Det skjedde på avatarer der Write Defaults slått på og av er blandet.",
     "6d76b02ae8ca131e": "Samme element kan plasseres i flere menyer. Når du drar den siste kopien til papirkurven, slås den tilhørende funksjonen av. Slå den på igjen på funksjonsfanen for å gjenopprette elementet.",
     "338429053d70b34c": "- Samme element kan plasseres i flere menyer. Når du drar den siste kopien til papirkurven, slås den tilhørende funksjonen av. Slå den på igjen på funksjonsfanen for å gjenopprette elementet.",
-    "31f770a260285722": "Samme element kan plasseres i flere menyer. Når du drar den siste kopien til papirkurven, slås den tilhørende funksjonen av. Slå den på igjen på funksjonsfanen for å gjenopprette elementet."
+    "31f770a260285722": "Samme element kan plasseres i flere menyer. Når du drar den siste kopien til papirkurven, slås den tilhørende funksjonen av. Slå den på igjen på funksjonsfanen for å gjenopprette elementet.",
+    "76dbd9866a70f7cd": "Denne README gjelder v3.3.0. Installert versjon vises øverst i verktøyets Inspector. Se også [nye funksjoner og endringslogg](CHANGELOG.md).",
+    "caba74ab13c2ed6e": "v3.3.0 krever følgende:",
+    "f17d9b4ec4265b39": "Bruker du Kawaii Posing, oppdaterer du til 3.2.0 i ALCOM / VCC og kontrollerer at Unisaki Posing System også er 3.3.0. Bruker du forhåndsbygg, trykker du «Oppdater forhåndsbygget», lagrer scenen og laster opp avataren.",
+    "dbd7b45178aa8abe": "Cool Posing 1.3.0 bruker fellessystem 3.3.0. Oppdater produktet og fellessystemet sammen til samsvarende versjoner.",
+    "5f0ad48ccdf14df9": "# Unisaki Posing System 3.3.0 — Norsk brukerveiledning"
   }
 }

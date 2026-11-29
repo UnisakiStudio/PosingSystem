@@ -1,6 +1,6 @@
 # Änderungsverlauf
 
-## [3.3.0] - Unveröffentlicht
+## [3.3.0] - 2026-11-30
 
 - Radialmenü bearbeiten und Ordner erstellen
 

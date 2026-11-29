@@ -1,6 +1,6 @@
 # Changelog
 
-## [3.3.0] - Unreleased
+## [3.3.0] - 2026-11-30
 
 - Edit the radial menu and create folders
 

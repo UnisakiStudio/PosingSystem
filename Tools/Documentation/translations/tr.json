@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "source_sha256": "d5422b93977550d8817e3373009dca6685a2e8079d188f3d308dd4b1f66ab009",
+  "source_sha256": "3893c4c61a824ff676f82a962eb4d63a05c215c1c503b69b52040c3461354f7c",
   "translator": "AI contextual translation",
   "translations": {
     "400f9d61ba8fe81c": "# Unisaki Posing System",
@@ -369,7 +369,6 @@
     "5bfb8c5efe06528c": "| Sekme | Ayarlar |\n| --- | --- |\n| Özellikler | Oyun menüsü öğeleri, kolaylıklar, simgeler ve ExpressionParameters kullanımı |\n| Pozlar | Poz seçimi, ekleme ve sıralama, Scene önizlemesi, poz ayrıntıları ve animasyon ayarlama |\n| Avatar Kurulumu | Vücut oranlarına ve dizlere yönelik düzeltmeler, özgün pozları ve kendi hareketlerinizi içe aktarma, ön ayarlar |\n| Menü | Dairesel menüyü düzenleme ve klasör oluşturma |",
     "9b1a62fc83e2131b": "Aynı denetimi birden fazla yere koymak için listeden çarka sürükleyin. Kapalı bir özelliği eklemek onu etkinleştirir. Klasör adı girip + düğmesine basın ve öğeleri içine sürükleyin. Etkin pozları türlerine göre görmek için poz seçiciyi açın. Asıl türünün dışına yerleştirdiğiniz bir pozu kullanmak için oyun menüsünde o öğeyi açıp içindeki pozu seçin.",
     "b17f3bc7942d5b78": "Aynı denetimi birden fazla yere koymak için listeden çarka sürükleyin. Kapalı bir özelliği eklemek onu etkinleştirir. Klasör adı girip + düğmesine basın ve öğeleri içine sürükleyin. Etkin pozları türlerine göre görmek için poz seçiciyi açın. Asıl türünün dışına yerleştirdiğiniz bir pozu kullanmak için oyun menüsünde o öğeyi açıp içindeki pozu seçin.",
-    "e1f0fb6da4abc41a": "## [3.3.0] - Henüz yayımlanmadı",
     "005ded07bff7c30b": "- Dairesel menüyü düzenleme ve klasör oluşturma",
     "c2a90ecda8f4934a": "## Dairesel menüyü düzenleme ve klasör oluşturma",
     "8d390e4737ac0a57": "| Özellik | Ek bit kullanımı |\n| --- | ---: |\n| Aynala | 1 bit |\n| Jestleri kapat | 1 bit |\n| Nefes animasyonu ekle | 0 bit |\n| Nefes (oyun içi açma/kapatma) | 1 bit |\n| Ayak yüksekliği | 0 bit |\n| Zemin yüksekliği | 0 bit |\n| Fotoğraf modu (yalnızca kendi ekranınız) | 0 bit |\n| Fotoğraf modunu eşitle | 16 bit |\n| Fotoğraf modunda başı görünür tut | 0 bit |\n| VRChat bekleme sallanmasını kapat | 0 bit |\n| Baş dönüşünden kaynaklanan poz bozulmasını azalt | 1 bit |\n| Dön | 1 bit |",
@@ -391,14 +390,14 @@
     "0d30eed78aea4d24": "Cool Posing; **トネール**, **狛乃**, **士堂** ve **真央** ön ayarlarını içerir. Bunlar ön ayar seçicide kullanılan özgün avatar adlarıdır. Diğer Humanoid avatarlar elle ayarlanabilir. Otomatik uzuv ayarı (IK) varsayılan olarak açıktır ve 69 pozun 55’ünde çalışır. 19 poz eklendi. Uzanarak uyku ve Kıvrılarak uyku pozlarında yan tarafa dönülebilir.",
     "211c68170b1204c5": "3 noktalı takipte ve masaüstünde bile etkileyici pozlara geçebilen VRChat poz kilitleme aracıdır. Toplam 69 poz içerir: 17 ayakta, 16 çömelme, 17 oturma, 12 sırtüstü ve 7 yüzüstü.",
     "9610f3956324da0e": "Cool Posing, masaüstü ve üç noktalı VR için 69 poz sunar: 17 ayakta/çömelme, 16 sandalye/yüksekte oturma, 17 yerde oturma, 12 sırtüstü ve 7 yüzüstü.",
-    "54ba99ce038cb59a": "# Unisaki Posing System 3.2.1 — Türkçe kılavuz",
-    "702c1ebd1b445b2b": "Bu README, v3.2.1 içindir. Kurulu sürümü poz aracının Inspector’ının üstünde görebilirsiniz. [Yeni özellikler ve değişiklik geçmişine](CHANGELOG.md) de bakın.",
-    "4ca3ab4101a3d6de": "v3.2.1 gereksinimleri:",
-    "1ac13e0cbc79b4a9": "Kawaii Posing Tool kullanıyorsanız ALCOM / VCC’de 3.2.0’a güncelleyin ve Unisaki Posing System’in de 3.2.1 olduğunu doğrulayın. Ön oluşturma kullandıysanız Ön oluşturmayı güncelle düğmesine basın, sahneyi kaydedin ve avatarı yükleyin.",
-    "660abbcb03fe760e": "Cool Posing Tool 1.3.0 ortak 3.2.1 sürümünü kullanır. Ürünü ve ortak sistemi birbiriyle uyumlu sürümlere birlikte güncelleyin.",
     "b1aa2e5026bce424": "- “Fotoğraf modunda başı görünür tut” açıkken avatarın kendi menüsündeki aç/kapat öğelerinin çalışmamasına ve el hareketleriyle değiştirilen yüz ifadelerinin normale dönmemesine neden olan sorun giderildi. Sorun, Write Defaults açık olan avatarlarda görülüyordu.\n- Yalnızca poz aracını eklemenin bile avatarın kendi menüsündeki aç/kapat öğelerinin çalışmamasına veya yüz ifadelerinin normale dönmemesine yol açabildiği sorun giderildi. Sorun, Write Defaults açık ve kapalı ayarlarının karışık olduğu avatarlarda görülüyordu.",
     "6d76b02ae8ca131e": "Aynı öğeyi birden fazla menüye yerleştirebilirsiniz. Son kopyayı çöp kutusuna sürüklemek ilgili özelliği kapatır. Öğeyi geri getirmek için özellikler sekmesinde özelliği yeniden açın.",
     "338429053d70b34c": "- Aynı öğeyi birden fazla menüye yerleştirebilirsiniz. Son kopyayı çöp kutusuna sürüklemek ilgili özelliği kapatır. Öğeyi geri getirmek için özellikler sekmesinde özelliği yeniden açın.",
-    "31f770a260285722": "Aynı öğeyi birden fazla menüye yerleştirebilirsiniz. Son kopyayı çöp kutusuna sürüklemek ilgili özelliği kapatır. Öğeyi geri getirmek için özellikler sekmesinde özelliği yeniden açın."
+    "31f770a260285722": "Aynı öğeyi birden fazla menüye yerleştirebilirsiniz. Son kopyayı çöp kutusuna sürüklemek ilgili özelliği kapatır. Öğeyi geri getirmek için özellikler sekmesinde özelliği yeniden açın.",
+    "76dbd9866a70f7cd": "Bu README, v3.3.0 içindir. Kurulu sürümü poz aracının Inspector’ının üstünde görebilirsiniz. [Yeni özellikler ve değişiklik geçmişine](CHANGELOG.md) de bakın.",
+    "caba74ab13c2ed6e": "v3.3.0 gereksinimleri:",
+    "f17d9b4ec4265b39": "Kawaii Posing Tool kullanıyorsanız ALCOM / VCC’de 3.2.0’a güncelleyin ve Unisaki Posing System’in de 3.3.0 olduğunu doğrulayın. Ön oluşturma kullandıysanız Ön oluşturmayı güncelle düğmesine basın, sahneyi kaydedin ve avatarı yükleyin.",
+    "dbd7b45178aa8abe": "Cool Posing Tool 1.3.0 ortak 3.3.0 sürümünü kullanır. Ürünü ve ortak sistemi birbiriyle uyumlu sürümlere birlikte güncelleyin.",
+    "5f0ad48ccdf14df9": "# Unisaki Posing System 3.3.0 — Türkçe kılavuz"
   }
 }

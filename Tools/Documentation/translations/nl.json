@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "source_sha256": "d5422b93977550d8817e3373009dca6685a2e8079d188f3d308dd4b1f66ab009",
+  "source_sha256": "3893c4c61a824ff676f82a962eb4d63a05c215c1c503b69b52040c3461354f7c",
   "translator": "AI contextual translation",
   "translations": {
     "400f9d61ba8fe81c": "# Unisaki Posing System",
@@ -369,7 +369,6 @@
     "5bfb8c5efe06528c": "| Tabblad | Instellingen |\n| --- | --- |\n| Functies | Spelmenu’s, gemaksfuncties, pictogrammen en ExpressionParameters-verbruik |\n| Poses | Selectie, toevoegen, volgorde, Scene-voorbeeld, details en animatieaanpassing |\n| Avatarinstellingen | Lichaams- en kniecorrecties, oorspronkelijke/eigen bewegingen en voorinstellingen |\n| Menu | Het radiale menu bewerken en mappen maken |",
     "9b1a62fc83e2131b": "Sleep items uit de lijst naar het wiel om dezelfde bediening op meerdere plaatsen te zetten. Een uitgeschakelde functie wordt ingeschakeld zodra je deze toevoegt. Voer een mapnaam in, druk op + en sleep er items in. Open de posekiezer om ingeschakelde poses per type te bekijken. Staat een pose buiten het oorspronkelijke type, open dan het bijbehorende item in het spelmenu en kies de pose daarin.",
     "b17f3bc7942d5b78": "Sleep items uit de lijst naar het wiel om dezelfde bediening op meerdere plaatsen te zetten. Een uitgeschakelde functie wordt ingeschakeld zodra je deze toevoegt. Voer een mapnaam in, druk op + en sleep er items in. Open de posekiezer om ingeschakelde poses per type te bekijken. Staat een pose buiten het oorspronkelijke type, open dan het bijbehorende item in het spelmenu en kies de pose daarin.",
-    "e1f0fb6da4abc41a": "## [3.3.0] - Nog niet uitgebracht",
     "005ded07bff7c30b": "- Het radiale menu bewerken en mappen maken",
     "c2a90ecda8f4934a": "## Het radiale menu bewerken en mappen maken",
     "8d390e4737ac0a57": "| Functie | Extra bits |\n| --- | ---: |\n| Spiegelen | 1 bit |\n| Gebaren uit | 1 bit |\n| Ademhaling animeren | 0 bit |\n| Ademhaling in het spel schakelen | 1 bit |\n| Voethoogte | 0 bit |\n| Vloerhoogte | 0 bit |\n| Fotomodus alleen lokaal | 0 bit |\n| Fotomodus synchroniseren | 16 bit |\n| Hoofd zichtbaar houden in Fotomodus | 0 bit |\n| Standaardwiegen van VRChat uitschakelen | 0 bit |\n| Vervorming door hoofdrotatie verminderen | 1 bit |\n| Omdraaien | 1 bit |",
@@ -391,14 +390,14 @@
     "0d30eed78aea4d24": "Voorinstellingen voor **トネール**, **狛乃**, **士堂** en **真央** gebruiken de originele namen in de kiezer. Andere Humanoid-avatars zijn handmatig aanpasbaar. Automatische aanpassing van ledematen (IK) staat standaard aan en werkt voor 55 van de 69 houdingen. Er zijn 19 houdingen toegevoegd. In de houdingen Languit slapen en Opgerold slapen kun je op je zij rollen.",
     "211c68170b1204c5": "VRChat-posetool voor stoere houdingen met 3-puntstracking of desktop. 69 poses: 17 staand, 16 hurkend, 17 zittend, 12 op de rug en 7 op de buik.",
     "9610f3956324da0e": "Cool Posing biedt 69 poses voor desktop/driepunt-VR: 17 staand/hurkend, 16 stoel/randzitten, 17 op de vloer, 12 rug- en 7 buiklagen.",
-    "54ba99ce038cb59a": "# Unisaki Posing System 3.2.1 — Nederlandse handleiding",
-    "702c1ebd1b445b2b": "Deze README geldt voor v3.2.1. De versie staat boven in de Inspector. Zie ook [toevoegingen en wijzigingen](CHANGELOG.md).",
-    "4ca3ab4101a3d6de": "Voor v3.2.1 zijn de volgende onderdelen nodig.",
-    "1ac13e0cbc79b4a9": "Werk Kawaii Posing in ALCOM / VCC bij naar 3.2.0 en controleer dat Unisaki Posing System ook 3.2.1 is. Gebruik je voorberekening, klik dan op Voorberekening bijwerken, sla de scène op en upload de avatar.",
-    "660abbcb03fe760e": "Cool Posing 1.3.0 gebruikt het gedeelde systeem 3.2.1. Werk product en systeem samen bij naar de bijbehorende versies.",
     "b1aa2e5026bce424": "- Probleem opgelost waarbij, wanneer Hoofd zichtbaar houden in Fotomodus was ingeschakeld, de aan/uit-schakelaars in het eigen menu van de avatar niet meer werkten en gezichtsuitdrukkingen die met handgebaren waren veranderd niet meer terugkeerden naar normaal. Het trad op bij avatars met Write Defaults ingeschakeld.\n- Probleem opgelost waarbij alleen al het toevoegen van het posehulpmiddel ertoe kon leiden dat de aan/uit-schakelaars in het eigen menu van de avatar niet meer werkten of gezichtsuitdrukkingen niet meer terugkeerden naar normaal. Het trad op bij avatars waarin Write Defaults aan en uit door elkaar worden gebruikt.",
     "6d76b02ae8ca131e": "Je kunt hetzelfde item in meerdere menu’s plaatsen. Sleep je het laatste exemplaar naar de prullenbak, dan wordt de bijbehorende functie uitgeschakeld. Schakel deze weer in op het tabblad met functies om het item terug te zetten.",
     "338429053d70b34c": "- Je kunt hetzelfde item in meerdere menu’s plaatsen. Sleep je het laatste exemplaar naar de prullenbak, dan wordt de bijbehorende functie uitgeschakeld. Schakel deze weer in op het tabblad met functies om het item terug te zetten.",
-    "31f770a260285722": "Je kunt hetzelfde item in meerdere menu’s plaatsen. Sleep je het laatste exemplaar naar de prullenbak, dan wordt de bijbehorende functie uitgeschakeld. Schakel deze weer in op het tabblad met functies om het item terug te zetten."
+    "31f770a260285722": "Je kunt hetzelfde item in meerdere menu’s plaatsen. Sleep je het laatste exemplaar naar de prullenbak, dan wordt de bijbehorende functie uitgeschakeld. Schakel deze weer in op het tabblad met functies om het item terug te zetten.",
+    "76dbd9866a70f7cd": "Deze README geldt voor v3.3.0. De versie staat boven in de Inspector. Zie ook [toevoegingen en wijzigingen](CHANGELOG.md).",
+    "caba74ab13c2ed6e": "Voor v3.3.0 zijn de volgende onderdelen nodig.",
+    "f17d9b4ec4265b39": "Werk Kawaii Posing in ALCOM / VCC bij naar 3.2.0 en controleer dat Unisaki Posing System ook 3.3.0 is. Gebruik je voorberekening, klik dan op Voorberekening bijwerken, sla de scène op en upload de avatar.",
+    "dbd7b45178aa8abe": "Cool Posing 1.3.0 gebruikt het gedeelde systeem 3.3.0. Werk product en systeem samen bij naar de bijbehorende versies.",
+    "5f0ad48ccdf14df9": "# Unisaki Posing System 3.3.0 — Nederlandse handleiding"
   }
 }

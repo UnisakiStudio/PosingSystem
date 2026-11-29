@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "source_sha256": "d5422b93977550d8817e3373009dca6685a2e8079d188f3d308dd4b1f66ab009",
+  "source_sha256": "3893c4c61a824ff676f82a962eb4d63a05c215c1c503b69b52040c3461354f7c",
   "translator": "AI contextual translation",
   "translations": {
     "400f9d61ba8fe81c": "# Unisaki Posing System",
@@ -369,7 +369,6 @@
     "5bfb8c5efe06528c": "| Thẻ | Nội dung thiết lập |\n| --- | --- |\n| Tính năng | Mục thêm vào menu trò chơi, tiện ích, ảnh biểu tượng và mức dùng ExpressionParameters |\n| Tư thế | Chọn, thêm, đổi thứ tự tư thế, xem trước trong Scene, chi tiết từng tư thế và hiệu chỉnh hoạt ảnh |\n| Thiết lập avatar | Hiệu chỉnh theo vóc dáng, đầu gối, nhập tư thế gốc hoặc chuyển động riêng và thiết lập sẵn |\n| Menu | Chỉnh sửa menu hình tròn và tạo thư mục |",
     "9b1a62fc83e2131b": "Kéo mục từ danh sách vào vòng tròn để đặt cùng một điều khiển ở nhiều nơi. Khi thêm một tính năng đang tắt, tính năng đó sẽ được bật. Nhập tên thư mục, nhấn + rồi kéo các mục vào đó. Mở phần chọn tư thế để xem các tư thế đang bật theo loại. Với tư thế nằm ngoài loại ban đầu, hãy mở mục tương ứng trong menu của trò chơi rồi chọn tư thế bên trong.",
     "b17f3bc7942d5b78": "Kéo mục từ danh sách vào vòng tròn để đặt cùng một điều khiển ở nhiều nơi. Khi thêm một tính năng đang tắt, tính năng đó sẽ được bật. Nhập tên thư mục, nhấn + rồi kéo các mục vào đó. Mở phần chọn tư thế để xem các tư thế đang bật theo loại. Với tư thế nằm ngoài loại ban đầu, hãy mở mục tương ứng trong menu của trò chơi rồi chọn tư thế bên trong.",
-    "e1f0fb6da4abc41a": "## [3.3.0] - Chưa phát hành",
     "005ded07bff7c30b": "- Chỉnh sửa menu hình tròn và tạo thư mục",
     "c2a90ecda8f4934a": "## Chỉnh sửa menu hình tròn và tạo thư mục",
     "8d390e4737ac0a57": "| Tính năng | Số bit dùng thêm |\n| --- | ---: |\n| Lật đối xứng | 1 bit |\n| Tắt cử chỉ | 1 bit |\n| Thêm hoạt ảnh thở | 0 bit |\n| Thở (ON/OFF trong trò chơi) | 1 bit |\n| Độ cao chân | 0 bit |\n| Độ cao sàn | 0 bit |\n| Chế độ chụp (chỉ màn hình của bạn) | 0 bit |\n| Đồng bộ chế độ chụp | 16 bit |\n| Giữ đầu hiển thị trong chế độ chụp | 0 bit |\n| Tắt đung đưa khi đứng yên của VRChat | 0 bit |\n| Giảm méo tư thế do xoay đầu | 1 bit |\n| Lật người | 1 bit |",
@@ -391,14 +390,14 @@
     "0d30eed78aea4d24": "Cool Posing có thiết lập sẵn cho **トネール**, **狛乃**, **士堂** và **真央**; đây là tên avatar gốc trong bộ chọn thiết lập sẵn. Avatar Humanoid khác có thể chỉnh thủ công. Tự động điều chỉnh tay chân (IK) được bật theo mặc định và hỗ trợ 55 trong số 69 tư thế. Đã thêm 19 tư thế. Hai tư thế Ngủ duỗi người và Ngủ cuộn mình hỗ trợ trở mình.",
     "211c68170b1204c5": "Công cụ khóa tư thế VRChat cho phép dùng dáng ngầu cả khi theo dõi 3 điểm và chế độ máy tính. Gồm tổng 69 tư thế: 17 đứng, 16 khom, 17 ngồi, 12 nằm ngửa và 7 nằm sấp.",
     "9610f3956324da0e": "Cool Posing cung cấp 69 tư thế cho chế độ máy tính và VR ba điểm: 17 đứng/ngồi xổm, 16 ngồi ghế/ngồi mép, 17 ngồi sàn, 12 nằm ngửa và 7 nằm sấp.",
-    "54ba99ce038cb59a": "# Unisaki Posing System 3.2.1 — Hướng dẫn tiếng Việt",
-    "702c1ebd1b445b2b": "README này dành cho v3.2.1. Kiểm tra phiên bản đã cài ở đầu Inspector của công cụ tư thế. Xem thêm [tính năng mới và lịch sử thay đổi](CHANGELOG.md).",
-    "4ca3ab4101a3d6de": "Yêu cầu cho v3.2.1:",
-    "1ac13e0cbc79b4a9": "Nếu dùng Kawaii Posing Tool, cập nhật sản phẩm lên 3.2.0 bằng ALCOM / VCC và kiểm tra Unisaki Posing System cũng là 3.2.1. Nếu dùng dữ liệu tạo trước, nhấn “Cập nhật dữ liệu tạo trước”, lưu Scene rồi tải avatar lên.",
-    "660abbcb03fe760e": "Cool Posing Tool 1.3.0 dùng hệ thống chung 3.2.1. Cập nhật sản phẩm và hệ thống chung lên các phiên bản tương ứng.",
     "b1aa2e5026bce424": "- Đã sửa lỗi khi bật “Giữ đầu hiển thị trong chế độ chụp”, các mục bật/tắt trong menu vốn có của avatar không còn hoạt động và biểu cảm khuôn mặt thay đổi bằng cử chỉ tay không trở lại bình thường. Lỗi xảy ra trên avatar bật Write Defaults.\n- Đã sửa lỗi chỉ cần thêm công cụ tạo dáng là các mục bật/tắt trong menu vốn có của avatar có thể không còn hoạt động hoặc biểu cảm khuôn mặt không trở lại bình thường. Lỗi xảy ra trên avatar có Write Defaults bật và tắt lẫn lộn.",
     "6d76b02ae8ca131e": "Bạn có thể đặt cùng một mục trong nhiều menu. Kéo bản cuối cùng vào thùng rác sẽ tắt tính năng tương ứng. Bật lại tính năng trong thẻ tính năng để khôi phục mục.",
     "338429053d70b34c": "- Bạn có thể đặt cùng một mục trong nhiều menu. Kéo bản cuối cùng vào thùng rác sẽ tắt tính năng tương ứng. Bật lại tính năng trong thẻ tính năng để khôi phục mục.",
-    "31f770a260285722": "Bạn có thể đặt cùng một mục trong nhiều menu. Kéo bản cuối cùng vào thùng rác sẽ tắt tính năng tương ứng. Bật lại tính năng trong thẻ tính năng để khôi phục mục."
+    "31f770a260285722": "Bạn có thể đặt cùng một mục trong nhiều menu. Kéo bản cuối cùng vào thùng rác sẽ tắt tính năng tương ứng. Bật lại tính năng trong thẻ tính năng để khôi phục mục.",
+    "76dbd9866a70f7cd": "README này dành cho v3.3.0. Kiểm tra phiên bản đã cài ở đầu Inspector của công cụ tư thế. Xem thêm [tính năng mới và lịch sử thay đổi](CHANGELOG.md).",
+    "caba74ab13c2ed6e": "Yêu cầu cho v3.3.0:",
+    "f17d9b4ec4265b39": "Nếu dùng Kawaii Posing Tool, cập nhật sản phẩm lên 3.2.0 bằng ALCOM / VCC và kiểm tra Unisaki Posing System cũng là 3.3.0. Nếu dùng dữ liệu tạo trước, nhấn “Cập nhật dữ liệu tạo trước”, lưu Scene rồi tải avatar lên.",
+    "dbd7b45178aa8abe": "Cool Posing Tool 1.3.0 dùng hệ thống chung 3.3.0. Cập nhật sản phẩm và hệ thống chung lên các phiên bản tương ứng.",
+    "5f0ad48ccdf14df9": "# Unisaki Posing System 3.3.0 — Hướng dẫn tiếng Việt"
   }
 }

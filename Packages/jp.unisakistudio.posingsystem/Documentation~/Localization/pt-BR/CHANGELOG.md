@@ -1,6 +1,6 @@
 # Histórico de alterações
 
-## [3.3.0] - Ainda não lançado
+## [3.3.0] - 2026-11-30
 
 - Editar o menu radial e criar pastas
 

@@ -1,6 +1,6 @@
 # Cronologia delle modifiche
 
-## [3.3.0] - Non ancora pubblicata
+## [3.3.0] - 2026-11-30
 
 - Modifica del menu radiale e creazione di cartelle
 
