@@ -54,13 +54,18 @@ namespace jp.unisakistudio.posingsystemeditor
             page = Mathf.Clamp(page, 0, last);
             var visible = items.Skip(page * 7).Take(page < last ? 7 : 8).ToArray();
             int slots = 1 + visible.Length + (page < last ? 1 : 0);
-            var panel = GUILayoutUtility.GetRect(0, 318, GUILayout.ExpandWidth(true));
-            float left = Mathf.Min(290, panel.width * .56f);
+            // Keep a game-sized wheel in a narrow Inspector by moving the palette below it.
+            bool stacked = EditorGUIUtility.currentViewWidth < 540f;
+            float wheelHeight = stacked ? Mathf.Clamp(EditorGUIUtility.currentViewWidth + 52f, 280f, 455f) : 455f;
+            var panel = GUILayoutUtility.GetRect(0, wheelHeight + (stacked ? 174f : 0f), GUILayout.ExpandWidth(true));
             var area = panel;
-            area.width = left;
+            area.height = wheelHeight;
+            area.width = stacked ? panel.width : Mathf.Min(366f, panel.width * .64f);
             var create = new Rect(area.x + 8, area.yMax - 39, 44, 32);
             var trash = new Rect(area.xMax - 42, area.yMax - 40, 34, 34);
-            var palette = new Rect(area.xMax + 6, panel.y, Mathf.Max(1, panel.width - left - 6), panel.height);
+            var palette = stacked
+                ? new Rect(panel.x, area.yMax + 6, panel.width, panel.height - area.height - 6)
+                : new Rect(area.xMax + 6, panel.y, Mathf.Max(1, panel.xMax - area.xMax - 6), panel.height);
             DrawPalette(palette, ps, layout, control);
             if (GUI.Button(create, new GUIContent("", PosingSystemLocalization.Text("フォルダを新規作成")), GUIStyle.none))
                 PopupWindow.Show(create, new FolderPopup(name =>
@@ -166,13 +171,14 @@ namespace jp.unisakistudio.posingsystemeditor
                     var pos = center + Direction(i * sector) * (radius * .685f);
                     float labelWidth = Mathf.Min(radius * .95f, count <= 1 ? radius : 2 * radius * .72f * Mathf.Sin(Mathf.PI / count) + 12);
                     var label = i == 0 ? PosingSystemLocalization.Text("戻る") : entry?.Label ?? "•••";
-                    float iconSize = Mathf.Clamp(radius * .32f, 24, 46);
+                    float iconSize = radius * .37f;
                     var iconRect = new Rect(pos.x - iconSize / 2, pos.y - iconSize * .83f, iconSize, iconSize);
                     var icon = entry?.Icon;
                     if (icon != null) GUI.DrawTexture(iconRect, icon, ScaleMode.ScaleToFit, true);
-                    else GUI.Label(iconRect, i == 0 ? "↶" : entry == null ? "•••" : entry.Folder ? "▸" : "●", Style(19, Accent, true));
-                    var caption = new Rect(pos.x - labelWidth / 2, pos.y + iconSize * .17f, labelWidth, 32);
-                    var captionStyle = Style(Mathf.Clamp(Mathf.RoundToInt(radius * .13f), 12, 17), hovered ? Color.white : Ink, true);
+                    else GUI.Label(iconRect, i == 0 ? "↶" : entry == null ? "•••" : entry.Folder ? "▸" : "●", Style(Mathf.Max(12, Mathf.RoundToInt(iconSize * .65f)), Accent, true));
+                    var captionY = pos.y + iconSize * .17f;
+                    var caption = new Rect(pos.x - labelWidth / 2, captionY, labelWidth, Mathf.Min(radius * .32f, center.y + radius - captionY));
+                    var captionStyle = Style(Mathf.Clamp(Mathf.RoundToInt(radius * .115f), 12, 21), hovered ? Color.white : Ink, true);
                     captionStyle.alignment = TextAnchor.UpperCenter;
                     captionStyle.wordWrap = true;
                     if (i == 0 || entry != null) GUI.Label(caption, new GUIContent(label, label), captionStyle);
