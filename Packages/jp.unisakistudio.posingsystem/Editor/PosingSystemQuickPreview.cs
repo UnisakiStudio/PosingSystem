@@ -26,6 +26,9 @@ namespace jp.unisakistudio.posingsystemeditor
             root.SetActive(false);
             SceneManager.MoveGameObjectToScene(root, source.gameObject.scene);
             var clone = Object.Instantiate(model.gameObject, root.transform);
+            // Edit-mode pose changes can leave the renderer using the previous skinning matrices.
+            foreach (var renderer in clone.GetComponentsInChildren<SkinnedMeshRenderer>(true))
+                renderer.forceMatrixRecalculationPerRender = true;
             foreach (var child in clone.GetComponentsInChildren<Transform>(true))
                 child.gameObject.hideFlags = HideFlags.HideAndDontSave;
             Animator = clone.GetComponent<Animator>();

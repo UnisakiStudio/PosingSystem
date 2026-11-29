@@ -2379,6 +2379,21 @@ namespace jp.unisakistudio.posingsystemeditor
             return true;
         }
 
+        public bool HasManualPreviewAdjustments => _adjustments != null && HasAnyAdjustments();
+        public Vector3 ManualRootRotation => _adjustments.rootQAdjustments;
+        public float ManualRootHeight => _adjustments.rootTYAdjustment;
+
+        public void ApplyManualMuscles(ref HumanPose pose)
+        {
+            for (int i = 0; i < HumanTrait.MuscleCount; i++)
+            {
+                float degrees = _adjustments.adjustments[i];
+                if (degrees == 0f) continue;
+                float range = degrees > 0 ? HumanTrait.GetMuscleDefaultMax(i) : -HumanTrait.GetMuscleDefaultMin(i);
+                pose.muscles[i] += degrees / range;
+            }
+        }
+
         private void ApplyPreviewPose()
         {
             if (EditorApplication.isPlayingOrWillChangePlaymode) return;
@@ -2438,24 +2453,7 @@ namespace jp.unisakistudio.posingsystemeditor
                 var pose = new HumanPose();
                 poseHandler.GetHumanPose(ref pose);
 
-                for (int i = 0; i < HumanTrait.MuscleCount; i++)
-                {
-                    var min = HumanTrait.GetMuscleDefaultMin(i);
-                    var max = HumanTrait.GetMuscleDefaultMax(i);
-                    var addDegree = _adjustments.adjustments[i];
-                    var addMuscleValue = 0f;
-                    if (addDegree > 0)
-                    {
-                        addMuscleValue = addDegree / max;
-                    }
-                    else
-                    {
-                        addMuscleValue = addDegree / -min;
-                    }
-
-                    var muscleValue = pose.muscles[i] + addMuscleValue;
-                    pose.muscles[i] = muscleValue;
-                }
+                ApplyManualMuscles(ref pose);
 
                 // 基準アバター差分と膝の安全クランプは、手動調整を加えた最後に適用する。
                 PosingSystemAvatarAdjustmentUtility.ApplyToPose(
