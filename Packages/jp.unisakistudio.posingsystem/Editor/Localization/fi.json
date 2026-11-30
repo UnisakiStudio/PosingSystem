@@ -2549,6 +2549,10 @@
       "value": "Käänny-toiminnon sivuasento"
     },
     {
+      "key": "寝返り機能をオンにしていますが、寝返りを設定した姿勢がありません。",
+      "value": "Kääntyminen on käytössä, mutta sitä ei ole määritetty yhdellekään asennolle."
+    },
+    {
       "key": "対処:",
       "value": "Toimi näin:"
     },

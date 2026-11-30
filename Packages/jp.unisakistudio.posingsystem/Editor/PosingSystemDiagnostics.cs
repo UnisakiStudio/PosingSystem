@@ -203,12 +203,12 @@ namespace jp.unisakistudio.posingsystemeditor
                     pose != null && pose.enabled && pose.isRollover && pose.animationClip != null)))
             {
                 var marked = RolloverPoseList(ps, true);
-                var summary = PosingSystemLocalization.Text("寝返りを使う") + " · ";
+                string summary;
                 if (marked.Length > 0)
-                    summary += PosingSystemLocalization.Text("アニメーションが割り当てられていません。") + "\n" + marked;
+                    summary = PosingSystemLocalization.Text("アニメーションが割り当てられていません。") + "\n" + marked;
                 else
                 {
-                    summary += PosingSystemLocalization.Text("なし");
+                    summary = PosingSystemLocalization.Text("寝返り機能をオンにしていますが、寝返りを設定した姿勢がありません。");
                     var candidates = RolloverPoseList(ps, false);
                     if (candidates.Length > 0) summary += "\n" + PosingSystemLocalization.Text("ポーズ一覧") + "\n" + candidates;
                 }

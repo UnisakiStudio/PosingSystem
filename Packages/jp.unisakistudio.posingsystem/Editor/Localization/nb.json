@@ -2549,6 +2549,10 @@
       "value": "Sidepositur for Snu deg"
     },
     {
+      "key": "寝返り機能をオンにしていますが、寝返りを設定した姿勢がありません。",
+      "value": "Funksjonen for å snu seg er slått på, men ingen positurer er satt opp til å bruke den."
+    },
+    {
       "key": "対処:",
       "value": "Tiltak:"
     },

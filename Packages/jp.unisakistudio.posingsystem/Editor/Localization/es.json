@@ -2549,6 +2549,10 @@
       "value": "Pose lateral para darse vuelta"
     },
     {
+      "key": "寝返り機能をオンにしていますが、寝返りを設定した姿勢がありません。",
+      "value": "La función de darse la vuelta está activada, pero no se ha configurado en ninguna pose."
+    },
+    {
       "key": "対処:",
       "value": "Acción:"
     },

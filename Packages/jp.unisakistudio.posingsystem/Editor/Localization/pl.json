@@ -2549,6 +2549,10 @@
       "value": "Boczna poza obracania"
     },
     {
+      "key": "寝返り機能をオンにしていますが、寝返りを設定した姿勢がありません。",
+      "value": "Funkcja obracania się jest włączona, ale nie skonfigurowano jej dla żadnej pozy."
+    },
+    {
       "key": "対処:",
       "value": "Działanie:"
     },

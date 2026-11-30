@@ -2549,6 +2549,10 @@
       "value": "Boční póza přetočení"
     },
     {
+      "key": "寝返り機能をオンにしていますが、寝返りを設定した姿勢がありません。",
+      "value": "Přetáčení je zapnuté, ale není nastavené u žádné pózy."
+    },
+    {
       "key": "対処:",
       "value": "Postup:"
     },

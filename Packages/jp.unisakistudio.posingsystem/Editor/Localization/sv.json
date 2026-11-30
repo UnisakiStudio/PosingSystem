@@ -2549,6 +2549,10 @@
       "value": "Sidopose för vändning"
     },
     {
+      "key": "寝返り機能をオンにしていますが、寝返りを設定した姿勢がありません。",
+      "value": "Vändning är aktiverad, men ingen pose har ställts in för att använda den."
+    },
+    {
       "key": "対処:",
       "value": "Åtgärd:"
     },

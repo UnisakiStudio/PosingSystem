@@ -2549,6 +2549,10 @@
       "value": "Yan dönüş pozu"
     },
     {
+      "key": "寝返り機能をオンにしていますが、寝返りを設定した姿勢がありません。",
+      "value": "Yatakta dönme özelliği açık, ancak hiçbir poz için ayarlanmamış."
+    },
+    {
       "key": "対処:",
       "value": "İşlem:"
     },

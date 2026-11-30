@@ -2549,6 +2549,10 @@
       "value": "Posa laterale per girarsi"
     },
     {
+      "key": "寝返り機能をオンにしていますが、寝返りを設定した姿勢がありません。",
+      "value": "La funzione per girarsi è attiva, ma non è stata configurata per nessuna posa."
+    },
+    {
       "key": "対処:",
       "value": "Intervento:"
     },
