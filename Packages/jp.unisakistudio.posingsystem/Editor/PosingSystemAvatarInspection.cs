@@ -129,7 +129,11 @@ namespace jp.unisakistudio.posingsystemeditor
                                 using var serialized = new SerializedObject(system);
                                 var reference = serialized.FindProperty($"defines.Array.data[{layer}].animations.Array.data[{index}].rolloverSideAnimation");
                                 if (reference != null && reference.objectReferenceInstanceIDValue != 0)
-                                    Note("PS074", "AnimationClip · Missing", system, pose.displayName);
+                                {
+                                    var category = system.defines[layer].menuName;
+                                    if (string.IsNullOrWhiteSpace(category)) category = PosingSystemLocalization.FormatFor(system, "カテゴリ{0}", layer + 1);
+                                    Note("PS074", "AnimationClip · Missing", system, PosingSystemLocalization.DisplayName(category) + " / " + PosingSystemDiagnostics.PoseName(pose, index));
+                                }
                             }
                         }
                         if (node == null) continue;

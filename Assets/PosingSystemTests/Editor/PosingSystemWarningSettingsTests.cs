@@ -174,9 +174,16 @@ namespace jp.unisakistudio.posingsystemeditor.tests
                 var pose = new PosingSystem.AnimationDefine { animationClip = clip, enabled = true };
                 posing.defines = new List<PosingSystem.LayerDefine> { new("Test", "Test", "Test", 0, "Test", new() { pose }) };
                 posing.features = new PosingSystemFeatureSettings { rollover = true };
-                Assert.That(PosingSystemDiagnostics.Collect(posing).Any(i => i.Code == "PS072"), Is.True);
+                posing.defines[0].locomotionTypeValue = 10 * (int)PosingSystem.LocomotionTypeGroup.SitSleep;
+                pose.displayName = "Custom sleep";
+                Assert.That(PosingSystemDiagnostics.Collect(posing).Single(i => i.Code == "PS072").Message, Does.Contain("Custom sleep"));
                 pose.isRollover = true;
-                Assert.That(PosingSystemDiagnostics.Collect(posing).Any(i => i.Code == "PS073"), Is.True);
+                pose.animationClip = null;
+                Assert.That(PosingSystemDiagnostics.Collect(posing).Single(i => i.Code == "PS072").Message, Does.Contain("Custom sleep"));
+                pose.animationClip = clip;
+                clip.name = "Unnamed clip";
+                pose.displayName = "";
+                Assert.That(PosingSystemDiagnostics.Collect(posing).Single(i => i.Code == "PS073").Message, Does.Contain("Unnamed clip (#1)"));
                 clip.SetCurve("", typeof(Animator), "RootT.x", AnimationCurve.Linear(0, 0, 1, 1));
                 Assert.That(PosingSystemDiagnostics.Collect(posing).Any(i => i.Code == "PS072" || i.Code == "PS073"), Is.False);
                 posing.overrideDefines = new() { null };

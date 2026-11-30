@@ -101,6 +101,29 @@ namespace jp.unisakistudio.posingsystemeditor
         public static DiagnosticException Failure(string code, string summary, string action, UnityEngine.Object context, Exception inner = null)
             => LastCreated = new DiagnosticException(code, summary, action, context, inner);
 
+        internal static string PoseName(PosingSystem.AnimationDefine pose, int index)
+        {
+            if (!string.IsNullOrWhiteSpace(pose.displayName)) return PosingSystemLocalization.DisplayName(pose.displayName);
+            var fallback = pose.animationClip != null ? pose.animationClip.name : PosingSystemLocalization.Text("名前なし");
+            return fallback + " (#" + (index + 1) + ")";
+        }
+
+        private static string RolloverPoseList(PosingSystem ps, bool marked)
+        {
+            var groups = new List<string>();
+            for (int i = 0; i < ps.defines.Count; i++)
+            {
+                var layer = ps.defines[i];
+                if (layer?.animations == null || (!marked && layer.locomotionTypeValue / 10 != (int)PosingSystem.LocomotionTypeGroup.SitSleep)) continue;
+                var names = layer.animations.Select((pose, index) => pose != null && pose.enabled && pose.isRollover == marked ? PoseName(pose, index) : null)
+                    .Where(name => name != null).ToArray();
+                if (names.Length == 0) continue;
+                var category = string.IsNullOrWhiteSpace(layer.menuName) ? PosingSystemLocalization.FormatFor(ps, "カテゴリ{0}", i + 1) : PosingSystemLocalization.DisplayName(layer.menuName);
+                groups.Add(category + " · " + string.Join(", ", names));
+            }
+            return string.Join("\n", groups);
+        }
+
         public static List<Issue> Collect(PosingSystem ps)
         {
             var issues = new List<Issue>();
@@ -178,8 +201,20 @@ namespace jp.unisakistudio.posingsystemeditor
             if (ps.features?.rollover == true && ps.features.rolloverAnimation == null && hasMenuPoses &&
                 !ps.defines.Any(layer => layer?.animations != null && layer.animations.Any(pose =>
                     pose != null && pose.enabled && pose.isRollover && pose.animationClip != null)))
-                Add("PS072", PosingSystemLocalization.Text("寝返り") + " · AnimationClip → None",
-                    "ポーズ一覧でアニメーションを指定するか、その項目を無効にしてください。", MessageType.Warning);
+            {
+                var marked = RolloverPoseList(ps, true);
+                var summary = PosingSystemLocalization.Text("寝返りを使う") + " · ";
+                if (marked.Length > 0)
+                    summary += PosingSystemLocalization.Text("アニメーションが割り当てられていません。") + "\n" + marked;
+                else
+                {
+                    summary += PosingSystemLocalization.Text("なし");
+                    var candidates = RolloverPoseList(ps, false);
+                    if (candidates.Length > 0) summary += "\n" + PosingSystemLocalization.Text("ポーズ一覧") + "\n" + candidates;
+                }
+                Add("PS072", summary, marked.Length > 0 ? "ポーズ一覧でアニメーションを指定するか、その項目を無効にしてください。" :
+                    "「ポーズ一覧」で対応するポーズの詳細を開き、「寝返りを使う」をオンにしてください。", MessageType.Warning);
+            }
 
             if (ps.defines == null)
                 Add("PS020", "ポーズ一覧のデータがありません。", "プリセットを適用し直すか、新しく追加したツールのポーズ一覧と比較してください。" + RestoreTool);
@@ -207,15 +242,15 @@ namespace jp.unisakistudio.posingsystemeditor
                         // A time-varying center clip can already contain the full roll (legacy authoring).
                         if (pose.isRollover && pose.rolloverSideAnimation == null &&
                             pose.animationClip is AnimationClip staticCenter && (staticCenter.empty || staticCenter.length <= 0))
-                            Add("PS073", category + " / " + pose.displayName + " · " + PosingSystemLocalization.Text("寝返り時の横向き") + " → None",
+                            Add("PS073", PosingSystemLocalization.DisplayName(category) + " / " + PoseName(pose, j) + " · " + PosingSystemLocalization.Text("寝返り時の横向き") + " → None",
                                 RolloverClipAction, MessageType.Warning);
                         if (pose.isRollover && pose.rolloverSideAnimation != null)
                         {
                             if (!(pose.animationClip is AnimationClip center) || !PosingSystemRolloverGenerator.Supports(center) ||
                                 !PosingSystemRolloverGenerator.Supports(pose.rolloverSideAnimation))
-                                Add("PS070", string.Format("「{0}」の{1}番目（{2}）の寝返りにはHumanoidのAnimationClipが必要です。", category, j + 1, pose.displayName), RolloverClipAction, MessageType.Error);
+                                Add("PS070", string.Format("「{0}」の{1}番目（{2}）の寝返りにはHumanoidのAnimationClipが必要です。", PosingSystemLocalization.DisplayName(category), j + 1, PoseName(pose, j)), RolloverClipAction, MessageType.Error);
                             if (float.IsNaN(pose.rolloverContactStrength) || float.IsInfinity(pose.rolloverContactStrength) || pose.rolloverContactStrength < 0 || pose.rolloverContactStrength > 1)
-                                Add("PS071", string.Format("「{0}」の{1}番目（{2}）の接地補正の強さが範囲外です。", category, j + 1, pose.displayName), "0〜1の値を指定してください。", MessageType.Error);
+                                Add("PS071", string.Format("「{0}」の{1}番目（{2}）の接地補正の強さが範囲外です。", PosingSystemLocalization.DisplayName(category), j + 1, PoseName(pose, j)), "0〜1の値を指定してください。", MessageType.Error);
                         }
                         if (!pose.isRollover && pose.isMotionTime && string.IsNullOrWhiteSpace(pose.motionTimeParamName))
                             Add("PS027", string.Format("「{0}」の{1}番目（{2}）のMotion Time用パラメータ名が空です。", category, j + 1, pose.displayName), "Motion Timeのパラメータ名を設定するか、Motion Timeを無効にしてください。");
