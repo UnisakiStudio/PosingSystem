@@ -804,11 +804,16 @@ namespace jp.unisakistudio.posingsystemeditor
         public static PosingSystem.WarningType GetVisibleWarnings(PosingSystem posingSystem)
         {
             var warnings = GetDiagnosticWarnings(posingSystem, false, null);
-            // This public API also includes the informational Auto-Footsteps troubleshooting note.
-            if (posingSystem != null && !posingSystem.IsWarningIgnored(PosingSystem.WarningType.AutoFootsteps) &&
-                posingSystem.GetAvatar() is { autoFootsteps: true })
+            if (GetAutoFootstepsWarningTarget(posingSystem) != null)
                 warnings |= PosingSystem.WarningType.AutoFootsteps;
             return warnings;
+        }
+
+        internal static VRCAvatarDescriptor GetAutoFootstepsWarningTarget(PosingSystem ps)
+        {
+            if (ps == null || ps.IsWarningIgnored(PosingSystem.WarningType.AutoFootsteps)) return null;
+            var avatar = ps.GetAvatar();
+            return avatar != null && avatar.autoFootsteps ? avatar : null;
         }
 
         internal static PosingSystem.WarningType GetVisibleWarningsForInspector(PosingSystem posingSystem,

@@ -33,9 +33,11 @@ namespace jp.unisakistudio.posingsystemeditor
             "dev.limitex.avatar-compressor", "com.lemoneru.avatar-blink-fix", "jp.lilxyzw.avatar-utils", "jp.lilxyzw.liltoon"
         };
 
+        internal static int CompilationRevision { get; private set; }
+
         static PosingSystemSupportReport()
         {
-            CompilationPipeline.compilationStarted += _ => compiler.Clear();
+            CompilationPipeline.compilationStarted += _ => { compiler.Clear(); CompilationRevision++; };
             CompilationPipeline.assemblyCompilationFinished += (_, messages) =>
             {
                 foreach (var m in messages.Where(m => m.type == CompilerMessageType.Error))
@@ -51,7 +53,7 @@ namespace jp.unisakistudio.posingsystemeditor
 
         // Unity exposes live compiler events publicly, but not the existing Console rows.
         // When this internal API is unavailable the build check and manual Console hint still work.
-        private static List<string> ReadConsole(int mask, bool forDraft = false, bool whole = false)
+        private static List<string> ReadConsole(int mask, bool forDraft = false, bool whole = false, int maxRows = int.MaxValue)
         {
             var result = new List<string>();
             try
@@ -87,7 +89,7 @@ namespace jp.unisakistudio.posingsystemeditor
                     var count = (int)start.Invoke(null, null);
                     try
                     {
-                        for (int i = 0; i < count && result.Count < Limit; i++)
+                        for (int i = 0; i < count && i < maxRows && result.Count < Limit; i++)
                         {
                             args[0] = i;
                             if (!(bool)get.Invoke(null, args) || ((int)mode.GetValue(args[1]) & mask) == 0) continue;
@@ -114,10 +116,10 @@ namespace jp.unisakistudio.posingsystemeditor
 
         // Compiler events exist only for compilations this Editor session has seen. After a restart
         // the failed compilation is over before this class loads, so the Console rows are read instead.
-        private static List<string> CompilerErrors() => compiler.Count > 0 ? compiler : ReadConsole(Blocking);
+        private static List<string> CompilerErrors(bool inspector) => compiler.Count > 0 ? compiler : ReadConsole(Blocking, maxRows: inspector ? 512 : int.MaxValue);
 
-        internal static string CompilerDetails(out bool own, out bool other)
-            => CompilerDetails(CompilerErrors().Select(LocalLine).ToList(), out own, out other);
+        internal static string CompilerDetails(out bool own, out bool other, bool inspector = false)
+            => CompilerDetails(CompilerErrors(inspector).Select(LocalLine).ToList(), out own, out other);
 
         // Shown locally (dialog and Console) only. "own": a file of this studio's tools fails;
         // "other": a file of another tool or of the project fails.
@@ -131,7 +133,9 @@ namespace jp.unisakistudio.posingsystemeditor
             {
                 var origin = Origin(error, out var mine);
                 if (origin == null) continue;
-                if (mine) own = true; else other = true;
+                if (mine) own = true; else if (origin != "Assets" && !origin.Equals("Assets/Scripts", StringComparison.OrdinalIgnoreCase) &&
+                    !origin.Equals("Assets/Editor", StringComparison.OrdinalIgnoreCase) &&
+                    !origin.Equals("Assets/Plugins", StringComparison.OrdinalIgnoreCase)) other = true;
                 if (!origins.Contains(origin)) origins.Add(origin);
             }
             return (origins.Count == 0 ? "" : "\n" + PosingSystemLocalization.Format("エラーの発生元: {0}", string.Join(", ", origins))) +
@@ -152,6 +156,17 @@ namespace jp.unisakistudio.posingsystemeditor
                 var folder = match.Groups[2].Value;
                 // Versions before the package release were imported into Assets/UnisakiStudio.
                 own = folder.Replace(" ", "").Equals("UnisakiStudio", StringComparison.OrdinalIgnoreCase);
+                if (!own && (folder.Length == 0 || folder.Equals("Scripts", StringComparison.OrdinalIgnoreCase) ||
+                    folder.Equals("Editor", StringComparison.OrdinalIgnoreCase) || folder.Equals("Plugins", StringComparison.OrdinalIgnoreCase)))
+                {
+                    var location = Regex.Match(error, @"^(Assets/.+?\.cs)\(\d+", RegexOptions.IgnoreCase);
+                    if (location.Success)
+                    {
+                        var assembly = CompilationPipeline.GetAssemblyNameFromScriptPath(location.Groups[1].Value);
+                        if (!string.IsNullOrEmpty(assembly) && !assembly.StartsWith("Assembly-CSharp", StringComparison.OrdinalIgnoreCase))
+                            return (folder.Length == 0 ? "Assets" : "Assets/" + folder) + " (" + (assembly.EndsWith(".dll", StringComparison.OrdinalIgnoreCase) ? Path.GetFileNameWithoutExtension(assembly) : assembly) + ")";
+                    }
+                }
                 return folder.Length == 0 ? "Assets" : "Assets/" + folder;
             }
             var id = match.Groups[1].Value;
@@ -468,6 +483,16 @@ namespace jp.unisakistudio.posingsystemeditor
 
         internal static void Open(string failure, jp.unisakistudio.posingsystem.PosingSystem ps = null)
         {
+            if (EditorUtility.scriptCompilationFailed)
+            {
+                var details = CompilerDetails(out var own, out var other);
+                if (other && !own)
+                {
+                    var diagnostic = PosingSystemDiagnostics.CompilationFailure(ps, details, own, other);
+                    PosingSystemLocalization.Dialog("PS050", diagnostic.Message, "閉じる");
+                    return;
+                }
+            }
             var draft = Draft(failure, ps);
             Application.OpenURL(PosingSystemPackageInfo.SupportUrl + "#unity-draft=" + Uri.EscapeDataString(draft));
         }

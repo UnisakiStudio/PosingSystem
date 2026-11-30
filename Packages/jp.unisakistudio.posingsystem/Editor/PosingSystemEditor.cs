@@ -255,6 +255,7 @@ namespace jp.unisakistudio.posingsystemeditor
         private void OnDisable()
         {
             PosingSystemHierarchyBadge.SetInspectorWarning(GetInstanceID(), null);
+            diagnosticsInspector.Stop();
             if (tabBackground != null) DestroyImmediate(tabBackground);
             Undo.undoRedoPerformed -= OnFeatureUndoRedo;
             //            AnimationMode.EndSampling();
@@ -437,18 +438,6 @@ namespace jp.unisakistudio.posingsystemeditor
                 }
             }
 
-            if (avatar.autoFootsteps && troubleshootingOpen && !posingSystem.IsWarningIgnored(PosingSystem.WarningType.AutoFootsteps))
-            {
-                PosingSystemTextGUI.LayoutHelpBox(PosingSystemLocalization.Text("Auto-Footstepsはオンです。ポーズ中に意図せず足が動く場合は、下のボタンでオフにして比較できます。問題がなければ変更は不要です。"), MessageType.Info);
-                if (PosingSystemTextGUI.LayoutButton(PosingSystemLocalization.Text("「Use Auto-Footsteps for 3 and 4 point tracking」をオフにする")))
-                {
-                    Undo.RecordObject(avatar, "Disable auto footsteps");
-                    avatar.autoFootsteps = false;
-                    EditorUtility.SetDirty(avatar);
-                    posingSystem.previousErrorCheckTime = DateTime.MinValue;
-                }
-            }
-
             }
             var avatarAnimator = avatar.GetComponent<Animator>();
             if (avatarAnimator == null)
@@ -533,10 +522,13 @@ namespace jp.unisakistudio.posingsystemeditor
                     return text;
                 };
                 var message = renderFailure();
-                PosingSystemDiagnosticsInspector.SetFailureRenderer(posingSystem, renderFailure);
+                var offerSupport = !(ex is PosingSystemDiagnostics.DiagnosticException diagnostic) || diagnostic.OfferStudioSupport;
+                PosingSystemDiagnosticsInspector.SetFailureRenderer(posingSystem, renderFailure, offerSupport);
                 Debug.LogError("[PosingSystem] " + message, posingSystem);
                 Debug.LogException(ex, posingSystem);
-                if (PosingSystemLocalization.Dialog(PosingSystemLocalization.Format("{0}を完了できませんでした", PosingSystemLocalization.Text(stage)), message, "このエラーについて相談する", "閉じる"))
+                var title = PosingSystemLocalization.Format("{0}を完了できませんでした", PosingSystemLocalization.Text(stage));
+                if (!offerSupport) PosingSystemLocalization.Dialog(title, message, "閉じる");
+                else if (PosingSystemLocalization.Dialog(title, message, "このエラーについて相談する", "閉じる"))
                     PosingSystemSupportReport.Open(message, posingSystem);
                 return false;
             }

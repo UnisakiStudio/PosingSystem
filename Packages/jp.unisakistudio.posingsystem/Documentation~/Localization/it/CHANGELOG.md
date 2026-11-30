@@ -1,5 +1,9 @@
 # Cronologia delle modifiche
 
+## [3.3.1] - 2026-12-01
+
+- Dal controllo delle impostazioni puoi disattivare Auto-Footsteps o avviare la precompilazione. Prima della compilazione vengono segnalati riferimenti mancanti di avatar e menu, problemi di configurazione della rotazione da sdraiati ed errori di compilazione. Se la fonte è nota, viene indicato lo strumento esterno.
+
 ## [3.3.0] - 2026-11-30
 
 - Modifica del menu radiale e creazione di cartelle

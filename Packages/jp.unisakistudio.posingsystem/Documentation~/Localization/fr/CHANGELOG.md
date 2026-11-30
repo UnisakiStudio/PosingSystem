@@ -1,5 +1,9 @@
 # Historique des modifications
 
+## [3.3.1] - 2026-12-01
+
+- La vérification des réglages permet de désactiver Auto-Footsteps ou de lancer la précompilation. Elle signale avant la génération les références manquantes de l’avatar et des menus, les problèmes de retournement et les erreurs de compilation. L’outil externe est indiqué si l’origine de l’erreur est connue.
+
 ## [3.3.0] - 2026-11-30
 
 - Modifier le menu radial et créer des dossiers

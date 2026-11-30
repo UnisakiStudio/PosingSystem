@@ -65,8 +65,16 @@
       "value": "Pole Avatar v Animator je prázdné. Viz kontrola nastavení v Inspector."
     },
     {
+      "key": "Auto-Footstepsがオンです。ポーズ中に足が勝手に足踏みして、姿勢が崩れることがあります。",
+      "value": "Auto-Footsteps je zapnuté. Avatar může během pózy přešlapovat na místě a narušit tak její podobu."
+    },
+    {
       "key": "Auto-Footstepsはオンです。ポーズ中に意図せず足が動く場合は、下のボタンでオフにして比較できます。問題がなければ変更は不要です。",
       "value": "Auto-Footsteps je zapnuté. Pokud se chodidla v pózách neočekávaně pohybují, vypněte je níže a porovnejte výsledek. Pokud problém nemáte, nic neměňte."
+    },
+    {
+      "key": "Auto-Footstepsをオフにする",
+      "value": "Vypnout Auto-Footsteps"
     },
     {
       "key": "ConsoleでMissing Prefabなどのインポートエラーを確認してください。配置先のシーンを開き直して再実行してください。",
@@ -1245,6 +1253,10 @@
       "value": "nebo"
     },
     {
+      "key": "まだプレビルドしていません。",
+      "value": "Předběžné sestavení dosud neproběhlo."
+    },
+    {
       "key": "まだプレビルドしていません。「プレビルドを更新」で姿勢データを生成できます。",
       "value": "Zatím nebylo předgenerováno. Zvolte „Aktualizovat předgenerování“ pro vytvoření dat póz."
     },
@@ -1715,6 +1727,10 @@
     {
       "key": "プレビルド",
       "value": "Předgenerování"
+    },
+    {
+      "key": "プレビルドする",
+      "value": "Spustit předběžné sestavení"
     },
     {
       "key": "プレビルドの更新について相談したいです。",
@@ -2543,6 +2559,14 @@
     {
       "key": "対象: {0}",
       "value": "Cíl: {0}"
+    },
+    {
+      "key": "対象のオブジェクトで Missing Script を確認し、元のスクリプトやパッケージを復元してください。",
+      "value": "Vyberte objekt, zkontrolujte komponentu Missing Script a obnovte původní skript nebo balíček."
+    },
+    {
+      "key": "対象のメニュー項目を確認し、開く先のサブメニューを指定してください。",
+      "value": "Zkontrolujte položku nabídky a přiřaďte podnabídku, kterou má otevřít."
     },
     {
       "key": "対象の腕または脚のHumanoidボーンが見つかりません。",

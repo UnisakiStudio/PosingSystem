@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "source_sha256": "06ae77b032edd4b615a35396409b328c83e0a4fc20528a87d7fe48c6c77f8731",
+  "source_sha256": "63c80f4007555b8d725151390b2be0e2c5e938cf92ea051be42f8c63be8991a2",
   "translator": "AI contextual translation",
   "translations": {
     "8d1a87061e3c580f": "## Handbok och ändringshistorik",
@@ -300,6 +300,7 @@
     "211c68170b1204c5": "Ett poslåsverktyg för VRChat som ger coola poser även med 3-punktsspårning och i skrivbordsläge. Innehåller totalt 69 poser: 17 stående, 16 hukande, 17 sittande, 12 liggande på rygg och 7 liggande på mage.",
     "9610f3956324da0e": "Cool Posing har 69 poser för skrivbordsläge och 3-punkts-VR: 17 stående/hukande, 16 på stol/kant, 17 golvsittande, 12 liggande på rygg och 7 liggande på mage.",
     "b1aa2e5026bce424": "- Åtgärdade ett problem där av/på-reglagen i avatarens egen meny slutade fungera och ansiktsuttryck som ändrats med handgester inte återgick till det normala när Håll huvudet synligt i Fotoläge var aktiverat. Det inträffade på avatarer med Write Defaults påslaget.\n- Åtgärdade ett problem där enbart tillägget av posverktyget kunde få av/på-reglagen i avatarens egen meny att sluta fungera eller hindra ansiktsuttryck från att återgå till det normala. Det inträffade på avatarer där Write Defaults påslaget och avslaget blandas.",
-    "338429053d70b34c": "- Samma objekt kan placeras i flera menyer. Om du drar den sista kopian till papperskorgen stängs motsvarande funktion av. Slå på den igen på funktionsfliken för att återställa objektet."
+    "338429053d70b34c": "- Samma objekt kan placeras i flera menyer. Om du drar den sista kopian till papperskorgen stängs motsvarande funktion av. Slå på den igen på funktionsfliken för att återställa objektet.",
+    "b765835f8cfc0123": "- I inställningskontrollen kan du stänga av Auto-Footsteps eller starta ett förbygge. Saknade avatar- och menyreferenser, problem med inställningarna för att vända sig och kompileringsfel visas före bygget. Externa verktyg namnges när felkällan är känd."
   }
 }

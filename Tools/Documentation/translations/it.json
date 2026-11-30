@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "source_sha256": "06ae77b032edd4b615a35396409b328c83e0a4fc20528a87d7fe48c6c77f8731",
+  "source_sha256": "63c80f4007555b8d725151390b2be0e2c5e938cf92ea051be42f8c63be8991a2",
   "translator": "AI contextual translation",
   "translations": {
     "8d1a87061e3c580f": "## Guida e cronologia delle modifiche",
@@ -300,6 +300,7 @@
     "211c68170b1204c5": "Strumento per bloccare pose eleganti in VRChat anche con tracciamento a 3 punti o in desktop. Include 69 pose: 17 in piedi, 16 accovacciate, 17 sedute, 12 supine e 7 prone.",
     "9610f3956324da0e": "Cool Posing offre 69 pose per desktop e VR a tre punti: 17 in piedi o accovacciate, 16 sedute su sedia o su un bordo, 17 sedute a terra, 12 supine e 7 prone.",
     "b1aa2e5026bce424": "- Risolto un problema per cui, attivando «Tenere visibile la testa in Modalità foto», gli interruttori del menu già presente nell’avatar smettevano di funzionare e le espressioni facciali cambiate con i gesti della mano non tornavano più alla normalità. Si verificava sugli avatar con Write Defaults attivo.\n- Risolto un problema per cui la sola aggiunta dello strumento di posa poteva far smettere di funzionare gli interruttori del menu già presente nell’avatar o impedire alle espressioni facciali di tornare alla normalità. Si verificava sugli avatar in cui Write Defaults attivo e disattivo sono mescolati.",
-    "338429053d70b34c": "- Puoi inserire la stessa voce in più menu. Se trascini l’ultima copia nel cestino, la funzione corrispondente si disattiva. Riattivala nella scheda delle funzioni per ripristinare la voce."
+    "338429053d70b34c": "- Puoi inserire la stessa voce in più menu. Se trascini l’ultima copia nel cestino, la funzione corrispondente si disattiva. Riattivala nella scheda delle funzioni per ripristinare la voce.",
+    "b765835f8cfc0123": "- Dal controllo delle impostazioni puoi disattivare Auto-Footsteps o avviare la precompilazione. Prima della compilazione vengono segnalati riferimenti mancanti di avatar e menu, problemi di configurazione della rotazione da sdraiati ed errori di compilazione. Se la fonte è nota, viene indicato lo strumento esterno."
   }
 }

@@ -170,19 +170,25 @@ namespace jp.unisakistudio.posingsystemeditor
 
             void DrawUpdate(float width, float height)
             {
-                using (new EditorGUI.DisabledScope(state == BuildState.AvatarRequired || EditorApplication.isCompiling || EditorApplication.isPlaying))
-                {
-                    if (!PosingSystemTextGUI.LayoutButton(update, updateStyle, GUILayout.Width(width), GUILayout.Height(height))) return;
-                    PosingSystemEditorChangeUtility.Commit(serialized);
-                    PosingSystemEditor.TryPrebuildAndRenew(ps);
-                    serialized.Update();
-                    GUIUtility.ExitGUI();
-                }
+                DrawUpdateButton(serialized, ps, state, update, updateStyle, GUILayout.Width(width), GUILayout.Height(height));
             }
 
             void DrawDetails(float height)
             {
                 if (PosingSystemInspectorGUI.LinkLocalized(detailsLabel, GUILayout.Width(detailsWidth), GUILayout.Height(height))) showDetails = !showDetails;
+            }
+        }
+
+        internal static void DrawUpdateButton(SerializedObject serialized, PosingSystem ps, BuildState state,
+            GUIContent label, GUIStyle style, params GUILayoutOption[] options)
+        {
+            using (new EditorGUI.DisabledScope(state == BuildState.AvatarRequired || EditorApplication.isCompiling || EditorApplication.isPlaying || EditorUtility.scriptCompilationFailed))
+            {
+                if (!PosingSystemTextGUI.LayoutButton(label, style, options)) return;
+                PosingSystemEditorChangeUtility.Commit(serialized);
+                PosingSystemEditor.TryPrebuildAndRenew(ps);
+                serialized.Update();
+                GUIUtility.ExitGUI();
             }
         }
     }

@@ -37,9 +37,11 @@
       "product": "PosingSystem",
       "kind": "changelog",
       "source": "PosingSystem/Packages/jp.unisakistudio.posingsystem/CHANGELOG.md",
-      "source_sha256": "28287f354a8c6131aec5a70ff74d1977d83120e25f40b02aa8ffbea1aeaf942b",
+      "source_sha256": "a9afa640f6e559dad86d4b571dc5f1118dec0e7999560da986090fe08a027993",
       "blocks": [
         "3e9e4ae5e303de21",
+        "1aba2c158a7edf68",
+        "b765835f8cfc0123",
         "c2575b220f9d0277",
         "005ded07bff7c30b",
         "338429053d70b34c",
@@ -3161,7 +3163,23 @@
       "contexts": [
         "PosingSystem/changelog"
       ]
+    },
+    "1aba2c158a7edf68": {
+      "language": "ja",
+      "text": "## [3.3.1] - 2026-12-01",
+      "invariant": true,
+      "contexts": [
+        "PosingSystem/changelog"
+      ]
+    },
+    "b765835f8cfc0123": {
+      "language": "ja",
+      "text": "- 「設定の確認」で自動足踏みをオフにしたり、プレビルドを開始したりできるようになりました。アバターやメニューの参照切れ、寝返り設定、コンパイルエラーを事前に確認し、他のツールのエラーには発生元を案内します。",
+      "invariant": false,
+      "contexts": [
+        "PosingSystem/changelog"
+      ]
     }
   },
-  "source_sha256": "06ae77b032edd4b615a35396409b328c83e0a4fc20528a87d7fe48c6c77f8731"
+  "source_sha256": "63c80f4007555b8d725151390b2be0e2c5e938cf92ea051be42f8c63be8991a2"
 }

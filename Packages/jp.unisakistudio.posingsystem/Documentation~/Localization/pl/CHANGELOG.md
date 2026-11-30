@@ -1,5 +1,9 @@
 # Historia zmian
 
+## [3.3.1] - 2026-12-01
+
+- W kontroli ustawień można wyłączyć Auto-Footsteps lub rozpocząć wstępne budowanie. Przed budowaniem wyświetlane są brakujące odwołania awatara i menu, błędy ustawień obracania się na bok oraz błędy kompilacji. Jeśli źródło jest znane, podawana jest nazwa zewnętrznego narzędzia.
+
 ## [3.3.0] - 2026-11-30
 
 - Edycja menu kołowego i tworzenie folderów

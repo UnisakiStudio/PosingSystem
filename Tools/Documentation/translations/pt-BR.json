@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "source_sha256": "06ae77b032edd4b615a35396409b328c83e0a4fc20528a87d7fe48c6c77f8731",
+  "source_sha256": "63c80f4007555b8d725151390b2be0e2c5e938cf92ea051be42f8c63be8991a2",
   "translator": "AI contextual translation",
   "translations": {
     "8d1a87061e3c580f": "## Manual e histórico de alterações",
@@ -300,6 +300,7 @@
     "211c68170b1204c5": "Ferramenta de poses VRChat com posturas elegantes, utilizável com rastreamento de 3 pontos ou desktop. Inclui 69 poses: 17 em pé, 16 agachadas, 17 sentadas, 12 de costas e 7 de bruços.",
     "9610f3956324da0e": "Cool Posing tem 69 poses para desktop e VR de três pontos: 17 em pé/agachadas, 16 em cadeira/borda, 17 sentadas no chão, 12 de costas e 7 de bruços.",
     "b1aa2e5026bce424": "- Corrigido um problema em que, ao ativar «Manter cabeça visível no Modo foto», os botões de ligar/desligar do menu que já vinha no avatar paravam de funcionar e as expressões faciais alteradas por gestos das mãos não voltavam ao normal. Acontecia em avatares com Write Defaults ativado.\n- Corrigido um problema em que apenas adicionar a ferramenta de poses podia fazer os botões de ligar/desligar do menu que já vinha no avatar pararem de funcionar ou as expressões faciais não voltarem ao normal. Acontecia em avatares que misturam Write Defaults ativado e desativado.",
-    "338429053d70b34c": "- Você pode colocar o mesmo item em vários menus. Arrastar a última cópia para a lixeira desativa a função correspondente. Ative-a novamente na aba de funções para restaurar o item."
+    "338429053d70b34c": "- Você pode colocar o mesmo item em vários menus. Arrastar a última cópia para a lixeira desativa a função correspondente. Ative-a novamente na aba de funções para restaurar o item.",
+    "b765835f8cfc0123": "- A verificação de configurações permite desativar o Auto-Footsteps ou iniciar a pré-compilação. Antes da compilação, são indicadas referências ausentes no avatar e nos menus, problemas na configuração do movimento de virar de lado e erros de compilação. A ferramenta externa é identificada quando a origem do erro é conhecida."
   }
 }

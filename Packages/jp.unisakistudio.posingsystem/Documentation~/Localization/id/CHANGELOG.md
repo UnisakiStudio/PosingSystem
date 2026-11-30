@@ -1,5 +1,9 @@
 # Riwayat perubahan
 
+## [3.3.1] - 2026-12-01
+
+- Pemeriksaan pengaturan kini dapat menonaktifkan Auto-Footsteps atau memulai prabuild. Referensi avatar dan menu yang hilang, masalah pengaturan berguling serta kesalahan kompilasi ditampilkan sebelum build. Alat eksternal disebutkan jika sumber kesalahan diketahui.
+
 ## [3.3.0] - 2026-11-30
 
 - Mengedit menu radial dan membuat folder

@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "source_sha256": "06ae77b032edd4b615a35396409b328c83e0a4fc20528a87d7fe48c6c77f8731",
+  "source_sha256": "63c80f4007555b8d725151390b2be0e2c5e938cf92ea051be42f8c63be8991a2",
   "translator": "AI contextual translation",
   "translations": {
     "8d1a87061e3c580f": "## Käyttöohjeet ja muutosloki",
@@ -300,6 +300,7 @@
     "211c68170b1204c5": "VRChatin asentojen lukitustyökalu, jolla voit vaihtaa tyylikkäisiin asentoihin myös 3 pisteen seurannassa ja työpöytätilassa. Mukana on yhteensä 69 asentoa: 17 seisoma-asentoa, 16 kyykkyasentoa, 17 istuma-asentoa, 12 selinmakuuasentoa ja 7 vatsamakuuasentoa.",
     "9610f3956324da0e": "Cool Posing sisältää 69 asentoa työpöytätilaan ja kolmen pisteen VR-seurantaan: 17 seisoma-/kyykkyasentoa, 16 tuoli-istuntaa/korkealla istumista, 17 lattiaistuntaa, 12 selinmakuuasentoa ja 7 vatsamakuuasentoa.",
     "b1aa2e5026bce424": "- Korjattu ongelma, jossa avatarin oman valikon päälle/pois-valinnat lakkasivat toimimasta ja käsieleillä muutetut ilmeet eivät palanneet ennalleen, kun ”Pidä pää näkyvissä Kuvatilassa” oli käytössä. Ongelma esiintyi avatareissa, joissa Write Defaults on käytössä.\n- Korjattu ongelma, jossa pelkkä poseeraustyökalun lisääminen saattoi saada avatarin oman valikon päälle/pois-valinnat lakkaamaan toimimasta tai estää ilmeitä palaamasta ennalleen. Ongelma esiintyi avatareissa, joissa Write Defaults on osin käytössä ja osin pois käytöstä.",
-    "338429053d70b34c": "- Saman kohteen voi sijoittaa useaan valikkoon. Viimeisen kopion vetäminen roskakoriin poistaa vastaavan toiminnon käytöstä. Palauta kohde ottamalla toiminto uudelleen käyttöön toimintojen välilehdellä."
+    "338429053d70b34c": "- Saman kohteen voi sijoittaa useaan valikkoon. Viimeisen kopion vetäminen roskakoriin poistaa vastaavan toiminnon käytöstä. Palauta kohde ottamalla toiminto uudelleen käyttöön toimintojen välilehdellä.",
+    "b765835f8cfc0123": "- Asetusten tarkistuksesta voi poistaa Auto-Footsteps-toiminnon käytöstä tai aloittaa esikoontivaiheen. Ennen koontia näytetään puuttuvat avatar- ja valikkoviittaukset, kyljen kääntämisen asetusongelmat ja käännösvirheet. Ulkoinen työkalu nimetään, jos virheen lähde tunnistetaan."
   }
 }

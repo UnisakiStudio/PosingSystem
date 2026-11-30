@@ -15,7 +15,12 @@ namespace jp.unisakistudio.posingsystemeditor
         private int checkedRevision = -1;
         private int checkedTarget;
         private int checkedDirtyCount;
-        private static readonly Dictionary<int, System.Func<string>> failures = new Dictionary<int, System.Func<string>>();
+        private static readonly Dictionary<int, (System.Func<string> Render, bool OfferSupport)> failures = new();
+        private readonly PosingSystemAvatarInspection avatarInspection = new();
+        private string compilerMessage, compilerLanguage;
+        private bool offerCompilerSupport;
+        private int compilerRevision;
+        internal void Stop() => avatarInspection.Stop();
 
         private void DrawPreferences(SerializedObject serialized, PosingSystem ps)
         {
@@ -53,7 +58,8 @@ namespace jp.unisakistudio.posingsystemeditor
                 checkedTarget = ps.GetInstanceID();
                 checkedDirtyCount = EditorUtility.GetDirtyCount(ps);
                 checkedRevision = PosingSystemHierarchyBadge.Revision;
-                nextCheck = EditorApplication.timeSinceStartup + 1;
+                // Object, asset and hierarchy edits invalidate immediately. Poll only as a fallback for untracked edits.
+                nextCheck = EditorApplication.timeSinceStartup + 15;
             }
             return issues;
         }
@@ -62,49 +68,125 @@ namespace jp.unisakistudio.posingsystemeditor
         {
             if (ps == null) return;
             if (string.IsNullOrEmpty(message)) failures.Remove(ps.GetInstanceID());
-            else failures[ps.GetInstanceID()] = () => PosingSystemLocalization.TextMessage(message);
+            else failures[ps.GetInstanceID()] = (() => PosingSystemLocalization.TextMessage(message), true);
         }
 
         // Preferred: the caller renders from source keys in the language current at draw time.
-        internal static void SetFailureRenderer(PosingSystem ps, System.Func<string> render)
+        internal static void SetFailureRenderer(PosingSystem ps, System.Func<string> render, bool offerSupport = true)
         {
             if (ps == null) return;
             if (render == null) failures.Remove(ps.GetInstanceID());
-            else failures[ps.GetInstanceID()] = render;
+            else failures[ps.GetInstanceID()] = (render, offerSupport);
         }
 
-        internal void Draw(SerializedObject serialized, PosingSystem ps)
+        internal void Draw(SerializedObject serialized, PosingSystem ps, System.Action repaint = null)
         {
+            var failedCompilation = EditorUtility.scriptCompilationFailed && !EditorApplication.isCompiling;
+            if (!failedCompilation) compilerMessage = null;
+            else if (compilerMessage == null || compilerLanguage != PosingSystemLocalization.Language ||
+                compilerRevision != PosingSystemSupportReport.CompilationRevision)
+            {
+                compilerRevision = PosingSystemSupportReport.CompilationRevision;
+                compilerLanguage = PosingSystemLocalization.Language;
+                var details = PosingSystemSupportReport.CompilerDetails(out var own, out var other, inspector: true);
+                var failure = PosingSystemDiagnostics.CompilationFailure(ps, details, own, other);
+                compilerMessage = failure.Message;
+                offerCompilerSupport = failure.OfferStudioSupport;
+            }
+            avatarInspection.Request(ps.GetAvatar(), repaint);
+            var showAvatarWarnings = !ps.IsWarningIgnored(PosingSystem.WarningType.Configuration);
             var allIssues = GetIssues(ps);
             var visibleWarnings = PosingSystemConverter.GetVisibleWarningsForInspector(ps, allIssues);
+            var footstepsAvatar = PosingSystemConverter.GetAutoFootstepsWarningTarget(ps);
             var visibleIssues = allIssues.Where(i => i.Severity != MessageType.Warning ||
                 (visibleWarnings & PosingSystem.WarningType.Configuration) != 0).ToList();
             var changed = GUI.changed;
             using (new EditorGUILayout.VerticalScope(EditorStyles.helpBox))
             {
                 var errors = visibleIssues.Count(i => i.Severity == MessageType.Error);
+                if (failedCompilation) errors++;
                 var warnings = visibleIssues.Count(i => i.Severity == MessageType.Warning);
                 if ((visibleWarnings & (PosingSystem.WarningType.PrebuildNotRun | PosingSystem.WarningType.PrebuildOutOfDate)) != 0) warnings++;
+                if (footstepsAvatar != null) warnings++;
+                if (showAvatarWarnings) warnings += avatarInspection.Results.Count;
                 PosingSystemTextGUI.LayoutLabelField(PosingSystemLocalization.Text("設定の確認"), Summary(errors, warnings));
-                foreach (var issue in visibleIssues.Where(i => i.Severity == MessageType.Error)) DrawIssue(ps, issue);
+                if (failedCompilation)
+                {
+                    PosingSystemTextGUI.LayoutHelpBox(compilerMessage, MessageType.Error);
+                    if (offerCompilerSupport && PosingSystemTextGUI.LayoutButton(PosingSystemLocalization.Text("このエラーについて相談する")))
+                        PosingSystemSupportReport.Open(compilerMessage, ps);
+                }
+                if (showAvatarWarnings)
+                    foreach (var finding in avatarInspection.Results)
+                    {
+                        var action = finding.Code switch
+                        {
+                            "PS082" => PosingSystemLocalization.Text("対象のオブジェクトで Missing Script を確認し、元のスクリプトやパッケージを復元してください。"),
+                            "PS083" or "PS085" => PosingSystemLocalization.Text("対象のメニュー項目を確認し、開く先のサブメニューを指定してください。"),
+                            "PS074" => PosingSystemLocalization.Text(PosingSystemDiagnostics.RolloverClipAction),
+                            _ => ""
+                        };
+                        PosingSystemTextGUI.LayoutHelpBox("[" + finding.Code + "] " + finding.Label + " × " + finding.Count + "\n" + finding.Detail + (action.Length == 0 ? "" : "\n" + action), MessageType.Warning);
+                        if (finding.Count > 1)
+                        {
+                            using (new EditorGUILayout.HorizontalScope())
+                            {
+                                if (GUILayout.Button("◀", GUILayout.Width(36))) finding.Index = (finding.Index + finding.Count - 1) % finding.Count;
+                                GUILayout.Label((finding.Index + 1) + " / " + finding.Count);
+                                if (GUILayout.Button("▶", GUILayout.Width(36))) finding.Index = (finding.Index + 1) % finding.Count;
+                            }
+                        }
+                        if (finding.Target != null && PosingSystemTextGUI.LayoutButton(PosingSystemLocalization.Format("対象を選択（{0}）", finding.Code)))
+                        {
+                            Selection.activeObject = finding.Target;
+                            EditorGUIUtility.PingObject(finding.Target);
+                            GUIUtility.ExitGUI();
+                        }
+                    }
+                foreach (var issue in visibleIssues.Where(i => i.Severity != MessageType.Info)) DrawIssue(ps, issue);
+                if (footstepsAvatar != null)
+                {
+                    PosingSystemTextGUI.LayoutHelpBox(PosingSystemLocalization.Text("Auto-Footstepsがオンです。ポーズ中に足が勝手に足踏みして、姿勢が崩れることがあります。"), MessageType.Warning);
+                    using (new EditorGUILayout.HorizontalScope())
+                    {
+                        var style = new GUIStyle(GUI.skin.button) { wordWrap = true };
+                        if (PosingSystemTextGUI.LayoutButton(PosingSystemLocalization.Text("Auto-Footstepsをオフにする"), style))
+                        {
+                            Undo.RecordObject(footstepsAvatar, "Disable auto footsteps");
+                            footstepsAvatar.autoFootsteps = false;
+                            PosingSystemEditorChangeUtility.MarkChanged(footstepsAvatar);
+                            GUIUtility.ExitGUI();
+                        }
+                        DrawHideWarningButton(ps, PosingSystem.WarningType.AutoFootsteps, style);
+                    }
+                }
                 if ((visibleWarnings & PosingSystem.WarningType.PrebuildNotRun) != 0)
-                    DrawPrebuildWarning(ps, PosingSystem.WarningType.PrebuildNotRun, "まだプレビルドしていません。「プレビルドを更新」で姿勢データを生成できます。");
+                {
+                    PosingSystemTextGUI.LayoutHelpBox(PosingSystemLocalization.Text("まだプレビルドしていません。"), MessageType.Warning);
+                    using (new EditorGUILayout.HorizontalScope())
+                    {
+                        var style = new GUIStyle(GUI.skin.button) { wordWrap = true };
+                        PosingSystemPrebuildInspector.DrawUpdateButton(serialized, ps, PosingSystemPrebuildInspector.GetState(ps),
+                            new GUIContent(PosingSystemLocalization.Text("プレビルドする")), style);
+                        DrawHideWarningButton(ps, PosingSystem.WarningType.PrebuildNotRun, style);
+                    }
+                }
                 if ((visibleWarnings & PosingSystem.WarningType.PrebuildOutOfDate) != 0)
                     DrawPrebuildWarning(ps, PosingSystem.WarningType.PrebuildOutOfDate, "プレビルド後に設定が変更されています。「プレビルドを更新」で現在の設定を反映してください。");
-                if (visibleIssues.Any(i => i.Severity != MessageType.Error))
+                if (visibleIssues.Any(i => i.Severity == MessageType.Info))
                 {
-                    showNotes = DrawBoxFoldout(showNotes, PosingSystemLocalization.Format("注意・補足を確認（{0}件）", visibleIssues.Count(i => i.Severity != MessageType.Error)));
-                    if (showNotes) foreach (var issue in visibleIssues.Where(i => i.Severity != MessageType.Error)) DrawIssue(ps, issue);
+                    showNotes = DrawBoxFoldout(showNotes, PosingSystemLocalization.Format("注意・補足を確認（{0}件）", visibleIssues.Count(i => i.Severity == MessageType.Info)));
+                    if (showNotes) foreach (var issue in visibleIssues.Where(i => i.Severity == MessageType.Info)) DrawIssue(ps, issue);
                 }
                 if (failures.TryGetValue(ps.GetInstanceID(), out var renderFailure))
                 {
-                    var failure = renderFailure();
+                    var failure = renderFailure.Render();
                     PosingSystemTextGUI.LayoutHelpBox(PosingSystemLocalization.Text("前回の処理は完了していません。") + "\n" + failure, MessageType.Error);
-                    if (PosingSystemTextGUI.LayoutButton(PosingSystemLocalization.Text("このエラーについて相談する"))) PosingSystemSupportReport.Open(failure, ps);
+                    if (renderFailure.OfferSupport && (!failedCompilation || offerCompilerSupport) && PosingSystemTextGUI.LayoutButton(PosingSystemLocalization.Text("このエラーについて相談する"))) PosingSystemSupportReport.Open(failure, ps);
                     if (PosingSystemTextGUI.LayoutButton(PosingSystemLocalization.Text("前回の失敗内容をコピー"))) EditorGUIUtility.systemCopyBuffer = failure;
                     if (PosingSystemTextGUI.LayoutButton(PosingSystemLocalization.Text("前回の失敗表示を閉じる"))) SetFailure(ps, null);
                 }
-                if (PosingSystemTextGUI.LayoutButton(PosingSystemLocalization.Text("設定を再確認"))) { issues = null; nextCheck = 0; PosingSystemHierarchyBadge.Invalidate(ps); }
+                if (PosingSystemTextGUI.LayoutButton(PosingSystemLocalization.Text("設定を再確認"))) { avatarInspection.Stop(); compilerMessage = null; issues = null; nextCheck = 0; PosingSystemHierarchyBadge.Invalidate(ps); }
                 DrawPreferences(serialized, ps);
             }
             GUI.changed = changed;
@@ -122,6 +204,13 @@ namespace jp.unisakistudio.posingsystemeditor
             // Reserve space for the foldout arrow inside the surrounding help box.
             using (new EditorGUI.IndentLevelScope())
                 return PosingSystemTextGUI.LayoutFoldout(expanded, label, true);
+        }
+
+        private static void DrawHideWarningButton(PosingSystem ps, PosingSystem.WarningType type, GUIStyle style)
+        {
+            if (!PosingSystemTextGUI.LayoutButton(PosingSystemLocalization.Text("この警告を今後表示しない"), style)) return;
+            PosingSystemEditor.SetWarningIgnored(ps, type, true);
+            GUIUtility.ExitGUI();
         }
 
         private static void DrawPrebuildWarning(PosingSystem ps, PosingSystem.WarningType type, string message)

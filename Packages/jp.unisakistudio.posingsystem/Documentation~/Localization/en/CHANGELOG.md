@@ -1,5 +1,9 @@
 # Changelog
 
+## [3.3.1] - 2026-12-01
+
+- Settings checks now let you disable Auto-Footsteps or start a prebuild. They flag missing avatar and menu references, rollover configuration issues and compilation errors before building, and identify external tools when the error source is known.
+
 ## [3.3.0] - 2026-11-30
 
 - Edit the radial menu and create folders

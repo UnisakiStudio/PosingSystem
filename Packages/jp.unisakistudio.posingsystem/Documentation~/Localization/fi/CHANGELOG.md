@@ -1,5 +1,9 @@
 # Muutosloki
 
+## [3.3.1] - 2026-12-01
+
+- Asetusten tarkistuksesta voi poistaa Auto-Footsteps-toiminnon käytöstä tai aloittaa esikoontivaiheen. Ennen koontia näytetään puuttuvat avatar- ja valikkoviittaukset, kyljen kääntämisen asetusongelmat ja käännösvirheet. Ulkoinen työkalu nimetään, jos virheen lähde tunnistetaan.
+
 ## [3.3.0] - 2026-11-30
 
 - Ympyrävalikon muokkaaminen ja kansioiden luominen

@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "source_sha256": "06ae77b032edd4b615a35396409b328c83e0a4fc20528a87d7fe48c6c77f8731",
+  "source_sha256": "63c80f4007555b8d725151390b2be0e2c5e938cf92ea051be42f8c63be8991a2",
   "translator": "AI contextual translation",
   "translations": {
     "8d1a87061e3c580f": "## Instrukcja i historia zmian",
@@ -300,6 +300,7 @@
     "211c68170b1204c5": "Narzędzie blokowania poz dla VRChat, pozwalające przyjmować efektowne pozy także przy śledzeniu 3 punktów i w trybie pulpitu. Zawiera 69 poz: 17 stojących, 16 kucających, 17 siedzących, 12 na plecach i 7 na brzuchu.",
     "9610f3956324da0e": "Cool Posing zawiera 69 poz dla trybu pulpitu i trzypunktowego VR: 17 stojących/kucających, 16 siedzących na krześle/podwyższeniu, 17 siedzących na podłodze, 12 na plecach i 7 na brzuchu.",
     "b1aa2e5026bce424": "- Naprawiono problem, w którym po włączeniu „Pokazuj głowę w trybie zdjęć” przełączniki we własnym menu awatara przestawały działać, a wyrazy twarzy zmienione gestami dłoni nie wracały do normy. Występował on w awatarach z włączonym Write Defaults.\n- Naprawiono problem, w którym samo dodanie narzędzia do póz mogło sprawić, że przełączniki we własnym menu awatara przestawały działać lub wyrazy twarzy nie wracały do normy. Występował on w awatarach, w których włączone i wyłączone Write Defaults są pomieszane.",
-    "338429053d70b34c": "- Ten sam element można umieścić w kilku menu. Przeniesienie ostatniej kopii do kosza wyłącza powiązaną funkcję. Włącz ją ponownie na karcie funkcji, aby przywrócić element."
+    "338429053d70b34c": "- Ten sam element można umieścić w kilku menu. Przeniesienie ostatniej kopii do kosza wyłącza powiązaną funkcję. Włącz ją ponownie na karcie funkcji, aby przywrócić element.",
+    "b765835f8cfc0123": "- W kontroli ustawień można wyłączyć Auto-Footsteps lub rozpocząć wstępne budowanie. Przed budowaniem wyświetlane są brakujące odwołania awatara i menu, błędy ustawień obracania się na bok oraz błędy kompilacji. Jeśli źródło jest znane, podawana jest nazwa zewnętrznego narzędzia."
   }
 }

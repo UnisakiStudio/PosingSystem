@@ -65,8 +65,16 @@
       "value": "Kolom Avatar pada Animator kosong. Lihat pemeriksaan pengaturan di Inspector."
     },
     {
+      "key": "Auto-Footstepsがオンです。ポーズ中に足が勝手に足踏みして、姿勢が崩れることがあります。",
+      "value": "Auto-Footsteps aktif. Avatar dapat melangkah di tempat saat berpose sehingga posenya berubah."
+    },
+    {
       "key": "Auto-Footstepsはオンです。ポーズ中に意図せず足が動く場合は、下のボタンでオフにして比較できます。問題がなければ変更は不要です。",
       "value": "Auto-Footsteps aktif. Jika kaki bergerak tak terduga saat berpose, nonaktifkan di bawah lalu bandingkan. Biarkan jika tidak bermasalah."
+    },
+    {
+      "key": "Auto-Footstepsをオフにする",
+      "value": "Nonaktifkan Auto-Footsteps"
     },
     {
       "key": "ConsoleでMissing Prefabなどのインポートエラーを確認してください。配置先のシーンを開き直して再実行してください。",
@@ -1245,6 +1253,10 @@
       "value": "atau"
     },
     {
+      "key": "まだプレビルドしていません。",
+      "value": "Prabuild belum dijalankan."
+    },
+    {
       "key": "まだプレビルドしていません。「プレビルドを更新」で姿勢データを生成できます。",
       "value": "Belum ada prabuild. Pilih Perbarui prabuild untuk membuat data pose."
     },
@@ -1715,6 +1727,10 @@
     {
       "key": "プレビルド",
       "value": "Prabuild"
+    },
+    {
+      "key": "プレビルドする",
+      "value": "Jalankan prabuild"
     },
     {
       "key": "プレビルドの更新について相談したいです。",
@@ -2543,6 +2559,14 @@
     {
       "key": "対象: {0}",
       "value": "Target: {0}"
+    },
+    {
+      "key": "対象のオブジェクトで Missing Script を確認し、元のスクリプトやパッケージを復元してください。",
+      "value": "Pilih objek, periksa komponen Missing Script, lalu pulihkan skrip atau paket aslinya."
+    },
+    {
+      "key": "対象のメニュー項目を確認し、開く先のサブメニューを指定してください。",
+      "value": "Periksa item menu dan tetapkan submenu yang seharusnya dibuka."
     },
     {
       "key": "対象の腕または脚のHumanoidボーンが見つかりません。",

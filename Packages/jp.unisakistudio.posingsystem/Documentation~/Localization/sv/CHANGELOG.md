@@ -1,5 +1,9 @@
 # Ändringshistorik
 
+## [3.3.1] - 2026-12-01
+
+- I inställningskontrollen kan du stänga av Auto-Footsteps eller starta ett förbygge. Saknade avatar- och menyreferenser, problem med inställningarna för att vända sig och kompileringsfel visas före bygget. Externa verktyg namnges när felkällan är känd.
+
 ## [3.3.0] - 2026-11-30
 
 - Redigera cirkelmenyn och skapa mappar

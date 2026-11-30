@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "source_sha256": "06ae77b032edd4b615a35396409b328c83e0a4fc20528a87d7fe48c6c77f8731",
+  "source_sha256": "63c80f4007555b8d725151390b2be0e2c5e938cf92ea051be42f8c63be8991a2",
   "translator": "AI contextual translation",
   "translations": {
     "8d1a87061e3c580f": "## Vejledning og ændringshistorik",
@@ -300,6 +300,7 @@
     "211c68170b1204c5": "Et positurlåsværktøj til VRChat med seje positurer, også med 3-punktssporing og på skrivebordet. Indeholder 69 positurer: 17 stående, 16 i hug, 17 siddende, 12 på ryggen og 7 på maven.",
     "9610f3956324da0e": "Cool Posing har 69 positurer til skrivebord og 3-punkts-VR: 17 stående/i hug, 16 på stol/kant, 17 gulvsiddende, 12 på ryggen og 7 på maven.",
     "b1aa2e5026bce424": "- Rettede et problem, hvor tænd/sluk-punkterne i avatarens egen menu holdt op med at virke, og ansigtsudtryk ændret med håndbevægelser ikke vendte tilbage til normal, når ”Hold hovedet synligt i Fototilstand” var slået til. Det skete på avatarer med Write Defaults slået til.\n- Rettede et problem, hvor blot det at tilføje poseværktøjet kunne få tænd/sluk-punkterne i avatarens egen menu til at holde op med at virke eller forhindre ansigtsudtryk i at vende tilbage til normal. Det skete på avatarer, hvor Write Defaults slået til og fra er blandet.",
-    "338429053d70b34c": "- Samme element kan placeres i flere menuer. Trækker du den sidste kopi til papirkurven, slås den tilknyttede funktion fra. Slå den til igen på fanen med funktioner for at gendanne elementet."
+    "338429053d70b34c": "- Samme element kan placeres i flere menuer. Trækker du den sidste kopi til papirkurven, slås den tilknyttede funktion fra. Slå den til igen på fanen med funktioner for at gendanne elementet.",
+    "b765835f8cfc0123": "- I indstillingstjekket kan du slå Auto-Footsteps fra eller starte et prebuild. Før bygning vises manglende avatar- og menureferencer, problemer med rulning og kompileringsfejl. Eksterne værktøjer navngives, når fejlkilden er kendt."
   }
 }

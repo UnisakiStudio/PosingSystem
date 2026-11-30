@@ -81,6 +81,7 @@ namespace jp.unisakistudio.posingsystemeditor
         public sealed class DiagnosticException : InvalidOperationException
         {
             public readonly string Code;
+            internal bool OfferStudioSupport { get; set; } = true;
             public readonly UnityEngine.Object Context;
             public DiagnosticException(string code, string summary, string action, UnityEngine.Object context, Exception inner = null)
                 : base(DescribeFailure(code, summary, action, context), inner) { Context = context; Code = code; }
@@ -174,6 +175,12 @@ namespace jp.unisakistudio.posingsystemeditor
             if (ps.SubmenuRoot != null && ps.SubmenuRoot != avatar.transform && !ps.SubmenuRoot.IsChildOf(avatar.transform))
                 Add("PS017", "姿勢メニューの生成先が別のアバター、またはアバターの外にあります。", "Submenu Rootには、このアバター内のメニュー生成先を指定してください。", context: ps.SubmenuRoot);
 
+            if (ps.features?.rollover == true && ps.features.rolloverAnimation == null && hasMenuPoses &&
+                !ps.defines.Any(layer => layer?.animations != null && layer.animations.Any(pose =>
+                    pose != null && pose.enabled && pose.isRollover && pose.animationClip != null)))
+                Add("PS072", PosingSystemLocalization.Text("寝返り") + " · AnimationClip → None",
+                    "ポーズ一覧でアニメーションを指定するか、その項目を無効にしてください。", MessageType.Warning);
+
             if (ps.defines == null)
                 Add("PS020", "ポーズ一覧のデータがありません。", "プリセットを適用し直すか、新しく追加したツールのポーズ一覧と比較してください。" + RestoreTool);
             else
@@ -197,6 +204,11 @@ namespace jp.unisakistudio.posingsystemeditor
                             Add("PS025", string.Format("「{0}」の{1}番目（{2}）にアニメーションがありません。", category, j + 1, pose.displayName), "ポーズ一覧でアニメーションを指定するか、その項目を無効にしてください。", MessageType.Warning);
                         else if (pose.animationClip is AnimationClip clip && clip.legacy)
                             Add("PS026", string.Format("「{0}」の{1}番目（{2}）はLegacy形式のアニメーションです。", category, j + 1, pose.displayName), "Mecanimで使用できるアニメーションを指定してください。元モデル由来ならRigの設定も確認してください。", MessageType.Error, clip);
+                        // A time-varying center clip can already contain the full roll (legacy authoring).
+                        if (pose.isRollover && pose.rolloverSideAnimation == null &&
+                            pose.animationClip is AnimationClip staticCenter && (staticCenter.empty || staticCenter.length <= 0))
+                            Add("PS073", category + " / " + pose.displayName + " · " + PosingSystemLocalization.Text("寝返り時の横向き") + " → None",
+                                RolloverClipAction, MessageType.Warning);
                         if (pose.isRollover && pose.rolloverSideAnimation != null)
                         {
                             if (!(pose.animationClip is AnimationClip center) || !PosingSystemRolloverGenerator.Supports(center) ||
@@ -212,6 +224,11 @@ namespace jp.unisakistudio.posingsystemeditor
                     }
                 }
             }
+            if (ps.overrideDefines != null)
+                for (int i = 0; i < ps.overrideDefines.Count; i++)
+                    if (ps.overrideDefines[i] == null)
+                        Add("PS029", "overrideDefines [" + (i + 1) + "] → None",
+                            "ポーズ一覧で該当カテゴリを確認し、プリセットまたはバックアップから復元してください。");
 #if NDMF && MODULAR_AVATAR
             var photographyHeadIssue = PosingSystemConverter.PhotographyHeadIssue(ps);
             if (photographyHeadIssue != null) issues.Add(photographyHeadIssue);
@@ -237,14 +254,18 @@ namespace jp.unisakistudio.posingsystemeditor
         internal static DiagnosticException CompilationFailure(UnityEngine.Object context)
         {
             var details = PosingSystemSupportReport.CompilerDetails(out var own, out var other);
-            return CompilationFailure(context, details, own, other);
+            return LastCreated = CompilationFailure(context, details, own, other);
         }
 
         // Most users cannot correct a script: say whose files fail and what they can do about it.
-        internal static DiagnosticException CompilationFailure(UnityEngine.Object context, string details, bool own, bool other) =>
-            Failure("PS050", PosingSystemLocalization.Text("Unityでスクリプトのコンパイルに失敗したため、ポーズの生成を開始できません。") + details,
+        internal static DiagnosticException CompilationFailure(UnityEngine.Object context, string details, bool own, bool other)
+        {
+            var failure = new DiagnosticException("PS050", PosingSystemLocalization.Text("Unityでスクリプトのコンパイルに失敗したため、ポーズの生成を開始できません。") + details,
                 own ? "ALCOM / VCCで商品本体と「ゆにさきポーズシステム」を最新版に更新し、再コンパイルが完了してから実行してください。直らない場合は、このメッセージを添えてお問い合わせください。"
                 : other ? "ポーズツール以外で起きているエラーです。発生元のツールを更新するか、配布元で対応状況をご確認ください。エラーが解消し、再コンパイルが完了してから実行してください。"
                 : "Consoleの最初のコンパイルエラーを修正し、再コンパイルが完了してから実行してください。", context);
+            failure.OfferStudioSupport = own || !other;
+            return failure;
+        }
     }
 }

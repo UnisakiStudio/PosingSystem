@@ -265,6 +265,8 @@ namespace jp.unisakistudio.posingsystemeditor
                     var obj = EditorUtility.InstanceIDToObject(change.instanceId);
                     if (obj is PosingSystem || obj is Animator ||
                         obj is VRC.SDK3.Avatars.Components.VRCAvatarDescriptor ||
+                        obj is nadena.dev.modular_avatar.core.ModularAvatarMenuItem ||
+                        obj is nadena.dev.modular_avatar.core.ModularAvatarMenuInstaller ||
                         obj is nadena.dev.modular_avatar.core.ModularAvatarMergeAnimator)
                     {
                         InvalidateAll();

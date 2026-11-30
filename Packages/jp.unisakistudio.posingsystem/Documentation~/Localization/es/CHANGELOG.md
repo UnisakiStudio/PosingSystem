@@ -1,5 +1,9 @@
 # Historial de cambios
 
+## [3.3.1] - 2026-12-01
+
+- Desde la comprobación de ajustes puedes desactivar Auto-Footsteps o iniciar la precompilación. Antes de compilar se señalan referencias ausentes del avatar y los menús, problemas al configurar el giro en la cama y errores de compilación. Si se conoce el origen, se identifica la herramienta externa.
+
 ## [3.3.0] - 2026-11-30
 
 - Editar el menú radial y crear carpetas

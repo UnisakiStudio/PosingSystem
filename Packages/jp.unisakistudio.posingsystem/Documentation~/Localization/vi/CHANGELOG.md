@@ -1,5 +1,9 @@
 # Lịch sử thay đổi
 
+## [3.3.1] - 2026-12-01
+
+- Trong phần kiểm tra cài đặt, bạn có thể tắt Auto-Footsteps hoặc chạy tiền biên dịch. Trước khi dựng, công cụ báo các tham chiếu bị thiếu của avatar và menu, lỗi cài đặt lật người và lỗi biên dịch. Nếu xác định được nguồn lỗi, tên công cụ bên ngoài sẽ được hiển thị.
+
 ## [3.3.0] - 2026-11-30
 
 - Chỉnh sửa menu hình tròn và tạo thư mục

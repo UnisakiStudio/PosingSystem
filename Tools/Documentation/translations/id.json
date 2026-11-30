@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "source_sha256": "06ae77b032edd4b615a35396409b328c83e0a4fc20528a87d7fe48c6c77f8731",
+  "source_sha256": "63c80f4007555b8d725151390b2be0e2c5e938cf92ea051be42f8c63be8991a2",
   "translator": "AI contextual translation",
   "translations": {
     "8d1a87061e3c580f": "## Panduan dan riwayat perubahan",
@@ -300,6 +300,7 @@
     "211c68170b1204c5": "Alat pengunci pose untuk VRChat yang memungkinkan Anda beralih ke pose keren, termasuk dengan pelacakan 3 titik dan desktop. Berisi total 69 pose: 17 berdiri, 16 setengah jongkok, 17 duduk, 12 tidur telentang, dan 7 tidur tengkurap.",
     "9610f3956324da0e": "Cool Posing menyediakan 69 pose untuk desktop dan VR tiga titik: 17 berdiri/jongkok, 16 duduk di kursi/tepian, 17 duduk di lantai, 12 berbaring telentang, dan 7 berbaring tengkurap.",
     "b1aa2e5026bce424": "- Memperbaiki masalah ketika “Tetap tampilkan kepala dalam mode foto” diaktifkan, tombol hidup/mati pada menu bawaan avatar tidak berfungsi dan ekspresi wajah yang diubah dengan gestur tangan tidak kembali normal. Masalah ini terjadi pada avatar dengan Write Defaults aktif.\n- Memperbaiki masalah ketika hanya dengan menambahkan alat pose, tombol hidup/mati pada menu bawaan avatar bisa tidak berfungsi atau ekspresi wajah tidak kembali normal. Masalah ini terjadi pada avatar yang mencampur Write Defaults aktif dan nonaktif.",
-    "338429053d70b34c": "- Item yang sama dapat ditempatkan di beberapa menu. Menyeret salinan terakhir ke tempat sampah akan menonaktifkan fitur terkait. Aktifkan kembali fitur tersebut di tab fitur untuk memulihkan item."
+    "338429053d70b34c": "- Item yang sama dapat ditempatkan di beberapa menu. Menyeret salinan terakhir ke tempat sampah akan menonaktifkan fitur terkait. Aktifkan kembali fitur tersebut di tab fitur untuk memulihkan item.",
+    "b765835f8cfc0123": "- Pemeriksaan pengaturan kini dapat menonaktifkan Auto-Footsteps atau memulai prabuild. Referensi avatar dan menu yang hilang, masalah pengaturan berguling serta kesalahan kompilasi ditampilkan sebelum build. Alat eksternal disebutkan jika sumber kesalahan diketahui."
   }
 }

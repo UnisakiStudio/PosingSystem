@@ -65,8 +65,16 @@
       "value": "Het Avatar-veld van de Animator is leeg. Zie Instellingen controleren in de Inspector."
     },
     {
+      "key": "Auto-Footstepsがオンです。ポーズ中に足が勝手に足踏みして、姿勢が崩れることがあります。",
+      "value": "Auto-Footsteps staat aan. De avatar kan tijdens een pose op de plaats stappen, waardoor de houding verandert."
+    },
+    {
       "key": "Auto-Footstepsはオンです。ポーズ中に意図せず足が動く場合は、下のボタンでオフにして比較できます。問題がなければ変更は不要です。",
       "value": "Auto-Footsteps staat aan. Bewegen je voeten onverwacht tijdens poses, zet dit hieronder uit en vergelijk. Laat het ongewijzigd als er geen probleem is."
+    },
+    {
+      "key": "Auto-Footstepsをオフにする",
+      "value": "Auto-Footsteps uitschakelen"
     },
     {
       "key": "ConsoleでMissing Prefabなどのインポートエラーを確認してください。配置先のシーンを開き直して再実行してください。",
@@ -1245,6 +1253,10 @@
       "value": "of"
     },
     {
+      "key": "まだプレビルドしていません。",
+      "value": "De prebuild is nog niet uitgevoerd."
+    },
+    {
       "key": "まだプレビルドしていません。「プレビルドを更新」で姿勢データを生成できます。",
       "value": "Nog geen voorberekening. Kies Voorberekening bijwerken om posegegevens te maken."
     },
@@ -1715,6 +1727,10 @@
     {
       "key": "プレビルド",
       "value": "Voorberekening"
+    },
+    {
+      "key": "プレビルドする",
+      "value": "Prebuild uitvoeren"
     },
     {
       "key": "プレビルドの更新について相談したいです。",
@@ -2543,6 +2559,14 @@
     {
       "key": "対象: {0}",
       "value": "Doel: {0}"
+    },
+    {
+      "key": "対象のオブジェクトで Missing Script を確認し、元のスクリプトやパッケージを復元してください。",
+      "value": "Selecteer het object, controleer de component Missing Script en herstel het oorspronkelijke script of pakket."
+    },
+    {
+      "key": "対象のメニュー項目を確認し、開く先のサブメニューを指定してください。",
+      "value": "Controleer het menu-item en wijs het submenu toe dat het moet openen."
     },
     {
       "key": "対象の腕または脚のHumanoidボーンが見つかりません。",

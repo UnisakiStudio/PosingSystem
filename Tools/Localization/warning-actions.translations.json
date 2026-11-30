@@ -1,0 +1,234 @@
+{
+  "en": {
+    "Auto-Footstepsがオンです。ポーズ中に足が勝手に足踏みして、姿勢が崩れることがあります。": "Auto-Footsteps is on. Your avatar may step in place during a pose and lose its posture.",
+    "Auto-Footstepsをオフにする": "Turn off Auto-Footsteps",
+    "プレビルドする": "Run prebuild",
+    "まだプレビルドしていません。": "Prebuild has not been run yet.",
+    "対象のオブジェクトで Missing Script を確認し、元のスクリプトやパッケージを復元してください。": "Select the object and check its Missing Script component. Restore the original script or package.",
+    "対象のメニュー項目を確認し、開く先のサブメニューを指定してください。": "Check the menu item and assign the submenu it should open."
+  },
+  "ar": {
+    "Auto-Footstepsがオンです。ポーズ中に足が勝手に足踏みして、姿勢が崩れることがあります。": "ميزة Auto-Footsteps مفعّلة. قد يخطو الأفاتار في مكانه أثناء اتخاذ وضعية، مما يغيّر وضعية جسمه.",
+    "Auto-Footstepsをオフにする": "إيقاف Auto-Footsteps",
+    "プレビルドする": "بدء البناء المسبق",
+    "まだプレビルドしていません。": "لم يُنفّذ البناء المسبق بعد.",
+    "対象のオブジェクトで Missing Script を確認し、元のスクリプトやパッケージを復元してください。": "حدّد الكائن وافحص مكوّن Missing Script، ثم استعد البرنامج النصي أو الحزمة الأصلية.",
+    "対象のメニュー項目を確認し、開く先のサブメニューを指定してください。": "افحص عنصر القائمة وحدّد القائمة الفرعية التي يجب أن يفتحها."
+  },
+  "bn": {
+    "Auto-Footstepsがオンです。ポーズ中に足が勝手に足踏みして、姿勢が崩れることがあります。": "Auto-Footsteps চালু আছে। পোজ দেওয়ার সময় অ্যাভাটার একই জায়গায় পা ফেলতে পারে, ফলে পোজ বদলে যেতে পারে।",
+    "Auto-Footstepsをオフにする": "Auto-Footsteps বন্ধ করুন",
+    "プレビルドする": "প্রিবিল্ড চালান",
+    "まだプレビルドしていません。": "এখনও প্রিবিল্ড চালানো হয়নি।",
+    "対象のオブジェクトで Missing Script を確認し、元のスクリプトやパッケージを復元してください。": "অবজেক্টটি বেছে Missing Script কম্পোনেন্ট পরীক্ষা করুন। মূল স্ক্রিপ্ট বা প্যাকেজ ফিরিয়ে আনুন।",
+    "対象のメニュー項目を確認し、開く先のサブメニューを指定してください。": "মেনু আইটেমটি পরীক্ষা করে যে সাবমেনুটি খোলার কথা সেটি নির্ধারণ করুন।"
+  },
+  "cs": {
+    "Auto-Footstepsがオンです。ポーズ中に足が勝手に足踏みして、姿勢が崩れることがあります。": "Auto-Footsteps je zapnuté. Avatar může během pózy přešlapovat na místě a narušit tak její podobu.",
+    "Auto-Footstepsをオフにする": "Vypnout Auto-Footsteps",
+    "プレビルドする": "Spustit předběžné sestavení",
+    "まだプレビルドしていません。": "Předběžné sestavení dosud neproběhlo.",
+    "対象のオブジェクトで Missing Script を確認し、元のスクリプトやパッケージを復元してください。": "Vyberte objekt, zkontrolujte komponentu Missing Script a obnovte původní skript nebo balíček.",
+    "対象のメニュー項目を確認し、開く先のサブメニューを指定してください。": "Zkontrolujte položku nabídky a přiřaďte podnabídku, kterou má otevřít."
+  },
+  "da": {
+    "Auto-Footstepsがオンです。ポーズ中に足が勝手に足踏みして、姿勢が崩れることがあります。": "Auto-Footsteps er slået til. Avataren kan træde på stedet under en positur, så posituren ændrer sig.",
+    "Auto-Footstepsをオフにする": "Slå Auto-Footsteps fra",
+    "プレビルドする": "Kør prebuild",
+    "まだプレビルドしていません。": "Prebuild er endnu ikke kørt.",
+    "対象のオブジェクトで Missing Script を確認し、元のスクリプトやパッケージを復元してください。": "Vælg objektet, kontrollér Missing Script, og gendan det oprindelige script eller den oprindelige pakke.",
+    "対象のメニュー項目を確認し、開く先のサブメニューを指定してください。": "Kontrollér menupunktet, og tildel den undermenu, det skal åbne."
+  },
+  "de": {
+    "Auto-Footstepsがオンです。ポーズ中に足が勝手に足踏みして、姿勢が崩れることがあります。": "Auto-Footsteps ist aktiviert. Der Avatar kann während einer Pose auf der Stelle treten und dadurch seine Haltung verändern.",
+    "Auto-Footstepsをオフにする": "Auto-Footsteps ausschalten",
+    "プレビルドする": "Prebuild starten",
+    "まだプレビルドしていません。": "Der Prebuild wurde noch nicht ausgeführt.",
+    "対象のオブジェクトで Missing Script を確認し、元のスクリプトやパッケージを復元してください。": "Wähle das Objekt aus, prüfe die Komponente Missing Script und stelle das ursprüngliche Skript oder Paket wieder her.",
+    "対象のメニュー項目を確認し、開く先のサブメニューを指定してください。": "Prüfe den Menüeintrag und weise ihm das zu öffnende Untermenü zu."
+  },
+  "es": {
+    "Auto-Footstepsがオンです。ポーズ中に足が勝手に足踏みして、姿勢が崩れることがあります。": "Auto-Footsteps está activado. El avatar puede dar pasos en el sitio durante una pose y perder la postura.",
+    "Auto-Footstepsをオフにする": "Desactivar Auto-Footsteps",
+    "プレビルドする": "Ejecutar la precompilación",
+    "まだプレビルドしていません。": "Aún no se ha ejecutado la precompilación.",
+    "対象のオブジェクトで Missing Script を確認し、元のスクリプトやパッケージを復元してください。": "Selecciona el objeto, revisa el componente Missing Script y restaura el script o paquete original.",
+    "対象のメニュー項目を確認し、開く先のサブメニューを指定してください。": "Revisa el elemento del menú y asígnale el submenú que debe abrir."
+  },
+  "fi": {
+    "Auto-Footstepsがオンです。ポーズ中に足が勝手に足踏みして、姿勢が崩れることがあります。": "Auto-Footsteps on käytössä. Avatar voi askeltaa paikallaan kesken asennon, jolloin asento muuttuu.",
+    "Auto-Footstepsをオフにする": "Poista Auto-Footsteps käytöstä",
+    "プレビルドする": "Suorita esikoonti",
+    "まだプレビルドしていません。": "Esikoontia ei ole vielä suoritettu.",
+    "対象のオブジェクトで Missing Script を確認し、元のスクリプトやパッケージを復元してください。": "Valitse objekti, tarkista Missing Script -komponentti ja palauta alkuperäinen skripti tai paketti.",
+    "対象のメニュー項目を確認し、開く先のサブメニューを指定してください。": "Tarkista valikkokohta ja määritä sille avattava alivalikko."
+  },
+  "fr": {
+    "Auto-Footstepsがオンです。ポーズ中に足が勝手に足踏みして、姿勢が崩れることがあります。": "Auto-Footsteps est activé. Votre avatar peut piétiner pendant une pose et perdre sa posture.",
+    "Auto-Footstepsをオフにする": "Désactiver Auto-Footsteps",
+    "プレビルドする": "Lancer la précompilation",
+    "まだプレビルドしていません。": "La précompilation n’a pas encore été effectuée.",
+    "対象のオブジェクトで Missing Script を確認し、元のスクリプトやパッケージを復元してください。": "Sélectionnez l’objet, vérifiez le composant Missing Script et restaurez le script ou le paquet d’origine.",
+    "対象のメニュー項目を確認し、開く先のサブメニューを指定してください。": "Vérifiez l’élément de menu et attribuez-lui le sous-menu à ouvrir."
+  },
+  "he": {
+    "Auto-Footstepsがオンです。ポーズ中に足が勝手に足踏みして、姿勢が崩れることがあります。": "Auto-Footsteps פעיל. האווטאר עלול לצעוד במקום במהלך תנוחה וכך לשנות אותה.",
+    "Auto-Footstepsをオフにする": "כיבוי Auto-Footsteps",
+    "プレビルドする": "הפעלת בנייה מוקדמת",
+    "まだプレビルドしていません。": "הבנייה המוקדמת עדיין לא בוצעה.",
+    "対象のオブジェクトで Missing Script を確認し、元のスクリプトやパッケージを復元してください。": "יש לבחור את האובייקט, לבדוק את רכיב Missing Script ולשחזר את הסקריפט או החבילה המקוריים.",
+    "対象のメニュー項目を確認し、開く先のサブメニューを指定してください。": "יש לבדוק את פריט התפריט ולהקצות לו את תפריט המשנה שאמור להיפתח."
+  },
+  "hi": {
+    "Auto-Footstepsがオンです。ポーズ中に足が勝手に足踏みして、姿勢が崩れることがあります。": "Auto-Footsteps चालू है। पोज़ के दौरान अवतार एक ही जगह पर कदम रख सकता है, जिससे उसकी मुद्रा बिगड़ सकती है।",
+    "Auto-Footstepsをオフにする": "Auto-Footsteps बंद करें",
+    "プレビルドする": "प्रीबिल्ड चलाएँ",
+    "まだプレビルドしていません。": "अभी तक प्रीबिल्ड नहीं चलाया गया है।",
+    "対象のオブジェクトで Missing Script を確認し、元のスクリプトやパッケージを復元してください。": "ऑब्जेक्ट चुनें, Missing Script घटक जाँचें और मूल स्क्रिप्ट या पैकेज बहाल करें।",
+    "対象のメニュー項目を確認し、開く先のサブメニューを指定してください。": "मेन्यू आइटम जाँचें और उसे वह सबमेन्यू सौंपें जिसे उसे खोलना है।"
+  },
+  "id": {
+    "Auto-Footstepsがオンです。ポーズ中に足が勝手に足踏みして、姿勢が崩れることがあります。": "Auto-Footsteps aktif. Avatar dapat melangkah di tempat saat berpose sehingga posenya berubah.",
+    "Auto-Footstepsをオフにする": "Nonaktifkan Auto-Footsteps",
+    "プレビルドする": "Jalankan prabuild",
+    "まだプレビルドしていません。": "Prabuild belum dijalankan.",
+    "対象のオブジェクトで Missing Script を確認し、元のスクリプトやパッケージを復元してください。": "Pilih objek, periksa komponen Missing Script, lalu pulihkan skrip atau paket aslinya.",
+    "対象のメニュー項目を確認し、開く先のサブメニューを指定してください。": "Periksa item menu dan tetapkan submenu yang seharusnya dibuka."
+  },
+  "it": {
+    "Auto-Footstepsがオンです。ポーズ中に足が勝手に足踏みして、姿勢が崩れることがあります。": "Auto-Footsteps è attivo. L’avatar potrebbe fare passi sul posto durante una posa, alterandola.",
+    "Auto-Footstepsをオフにする": "Disattiva Auto-Footsteps",
+    "プレビルドする": "Avvia la precompilazione",
+    "まだプレビルドしていません。": "La precompilazione non è ancora stata eseguita.",
+    "対象のオブジェクトで Missing Script を確認し、元のスクリプトやパッケージを復元してください。": "Seleziona l’oggetto, controlla il componente Missing Script e ripristina lo script o il pacchetto originale.",
+    "対象のメニュー項目を確認し、開く先のサブメニューを指定してください。": "Controlla la voce di menu e assegna il sottomenu da aprire."
+  },
+  "ko": {
+    "Auto-Footstepsがオンです。ポーズ中に足が勝手に足踏みして、姿勢が崩れることがあります。": "Auto-Footsteps가 켜져 있습니다. 포즈를 취할 때 발이 저절로 제자리걸음을 해 자세가 흐트러질 수 있습니다.",
+    "Auto-Footstepsをオフにする": "Auto-Footsteps 끄기",
+    "プレビルドする": "프리빌드 실행",
+    "まだプレビルドしていません。": "아직 프리빌드를 실행하지 않았습니다.",
+    "対象のオブジェクトで Missing Script を確認し、元のスクリプトやパッケージを復元してください。": "대상 오브젝트에서 Missing Script 컴포넌트를 확인하고 원래 스크립트나 패키지를 복원하세요.",
+    "対象のメニュー項目を確認し、開く先のサブメニューを指定してください。": "메뉴 항목을 확인하고 열려는 하위 메뉴를 지정하세요."
+  },
+  "nb": {
+    "Auto-Footstepsがオンです。ポーズ中に足が勝手に足踏みして、姿勢が崩れることがあります。": "Auto-Footsteps er på. Avataren kan tråkke på stedet under en positur slik at kroppsstillingen endres.",
+    "Auto-Footstepsをオフにする": "Slå av Auto-Footsteps",
+    "プレビルドする": "Kjør forhåndsbygging",
+    "まだプレビルドしていません。": "Forhåndsbygging er ikke kjørt ennå.",
+    "対象のオブジェクトで Missing Script を確認し、元のスクリプトやパッケージを復元してください。": "Velg objektet, sjekk Missing Script-komponenten og gjenopprett det opprinnelige skriptet eller den opprinnelige pakken.",
+    "対象のメニュー項目を確認し、開く先のサブメニューを指定してください。": "Sjekk menyelementet og angi hvilken undermeny det skal åpne."
+  },
+  "nl": {
+    "Auto-Footstepsがオンです。ポーズ中に足が勝手に足踏みして、姿勢が崩れることがあります。": "Auto-Footsteps staat aan. De avatar kan tijdens een pose op de plaats stappen, waardoor de houding verandert.",
+    "Auto-Footstepsをオフにする": "Auto-Footsteps uitschakelen",
+    "プレビルドする": "Prebuild uitvoeren",
+    "まだプレビルドしていません。": "De prebuild is nog niet uitgevoerd.",
+    "対象のオブジェクトで Missing Script を確認し、元のスクリプトやパッケージを復元してください。": "Selecteer het object, controleer de component Missing Script en herstel het oorspronkelijke script of pakket.",
+    "対象のメニュー項目を確認し、開く先のサブメニューを指定してください。": "Controleer het menu-item en wijs het submenu toe dat het moet openen."
+  },
+  "pl": {
+    "Auto-Footstepsがオンです。ポーズ中に足が勝手に足踏みして、姿勢が崩れることがあります。": "Auto-Footsteps jest włączone. Awatar może podczas pozowania dreptać w miejscu, co zaburza pozę.",
+    "Auto-Footstepsをオフにする": "Wyłącz Auto-Footsteps",
+    "プレビルドする": "Uruchom wstępne budowanie",
+    "まだプレビルドしていません。": "Wstępne budowanie nie zostało jeszcze wykonane.",
+    "対象のオブジェクトで Missing Script を確認し、元のスクリプトやパッケージを復元してください。": "Wybierz obiekt, sprawdź komponent Missing Script i przywróć oryginalny skrypt lub pakiet.",
+    "対象のメニュー項目を確認し、開く先のサブメニューを指定してください。": "Sprawdź pozycję menu i przypisz podmenu, które ma otwierać."
+  },
+  "pt": {
+    "Auto-Footstepsがオンです。ポーズ中に足が勝手に足踏みして、姿勢が崩れることがあります。": "O Auto-Footsteps está ativo. O avatar pode dar passos no mesmo sítio durante uma pose e perder a postura.",
+    "Auto-Footstepsをオフにする": "Desativar Auto-Footsteps",
+    "プレビルドする": "Executar a pré-compilação",
+    "まだプレビルドしていません。": "A pré-compilação ainda não foi executada.",
+    "対象のオブジェクトで Missing Script を確認し、元のスクリプトやパッケージを復元してください。": "Selecione o objeto, verifique o componente Missing Script e restaure o script ou pacote original.",
+    "対象のメニュー項目を確認し、開く先のサブメニューを指定してください。": "Verifique o item de menu e atribua o submenu que deve abrir."
+  },
+  "pt-BR": {
+    "Auto-Footstepsがオンです。ポーズ中に足が勝手に足踏みして、姿勢が崩れることがあります。": "O Auto-Footsteps está ativado. O avatar pode dar passos no lugar durante uma pose e perder a postura.",
+    "Auto-Footstepsをオフにする": "Desativar Auto-Footsteps",
+    "プレビルドする": "Executar a pré-compilação",
+    "まだプレビルドしていません。": "A pré-compilação ainda não foi executada.",
+    "対象のオブジェクトで Missing Script を確認し、元のスクリプトやパッケージを復元してください。": "Selecione o objeto, verifique o componente Missing Script e restaure o script ou pacote original.",
+    "対象のメニュー項目を確認し、開く先のサブメニューを指定してください。": "Verifique o item de menu e atribua o submenu que ele deve abrir."
+  },
+  "ru": {
+    "Auto-Footstepsがオンです。ポーズ中に足が勝手に足踏みして、姿勢が崩れることがあります。": "Auto-Footsteps включён. Во время позы аватар может начать шагать на месте, из-за чего поза нарушится.",
+    "Auto-Footstepsをオフにする": "Отключить Auto-Footsteps",
+    "プレビルドする": "Запустить предварительную сборку",
+    "まだプレビルドしていません。": "Предварительная сборка ещё не выполнялась.",
+    "対象のオブジェクトで Missing Script を確認し、元のスクリプトやパッケージを復元してください。": "Выберите объект, проверьте компонент Missing Script и восстановите исходный скрипт или пакет.",
+    "対象のメニュー項目を確認し、開く先のサブメニューを指定してください。": "Проверьте пункт меню и назначьте подменю, которое он должен открывать."
+  },
+  "sv": {
+    "Auto-Footstepsがオンです。ポーズ中に足が勝手に足踏みして、姿勢が崩れることがあります。": "Auto-Footsteps är på. Avataren kan trampa på stället under en pose så att kroppsställningen ändras.",
+    "Auto-Footstepsをオフにする": "Stäng av Auto-Footsteps",
+    "プレビルドする": "Kör förbygget",
+    "まだプレビルドしていません。": "Förbygget har ännu inte körts.",
+    "対象のオブジェクトで Missing Script を確認し、元のスクリプトやパッケージを復元してください。": "Välj objektet, kontrollera komponenten Missing Script och återställ det ursprungliga skriptet eller paketet.",
+    "対象のメニュー項目を確認し、開く先のサブメニューを指定してください。": "Kontrollera menyalternativet och ange vilken undermeny det ska öppna."
+  },
+  "ta": {
+    "Auto-Footstepsがオンです。ポーズ中に足が勝手に足踏みして、姿勢が崩れることがあります。": "Auto-Footsteps இயக்கப்பட்டுள்ளது. போஸில் இருக்கும்போது அவதார் ஒரே இடத்தில் காலடி எடுக்கலாம். இதனால் உடல் நிலை மாறலாம்.",
+    "Auto-Footstepsをオフにする": "Auto-Footsteps ஐ முடக்கு",
+    "プレビルドする": "முன்கட்டமைப்பை இயக்கு",
+    "まだプレビルドしていません。": "முன்கட்டமைப்பு இன்னும் இயக்கப்படவில்லை.",
+    "対象のオブジェクトで Missing Script を確認し、元のスクリプトやパッケージを復元してください。": "பொருளைத் தேர்ந்தெடுத்து Missing Script கூறைச் சரிபார்க்கவும். அசல் ஸ்கிரிப்ட் அல்லது தொகுப்பை மீட்டமைக்கவும்.",
+    "対象のメニュー項目を確認し、開く先のサブメニューを指定してください。": "மெனு உருப்படியைச் சரிபார்த்து, அது திறக்க வேண்டிய துணைமெனுவை ஒதுக்கவும்."
+  },
+  "te": {
+    "Auto-Footstepsがオンです。ポーズ中に足が勝手に足踏みして、姿勢が崩れることがあります。": "Auto-Footsteps ఆన్‌లో ఉంది. పోజులో ఉన్నప్పుడు అవతార్ ఉన్నచోటే అడుగులు వేయవచ్చు. దాంతో పోజు మారవచ్చు.",
+    "Auto-Footstepsをオフにする": "Auto-Footsteps ఆఫ్ చేయండి",
+    "プレビルドする": "ప్రీబిల్డ్ అమలు చేయండి",
+    "まだプレビルドしていません。": "ప్రీబిల్డ్ ఇంకా అమలు కాలేదు.",
+    "対象のオブジェクトで Missing Script を確認し、元のスクリプトやパッケージを復元してください。": "ఆబ్జెక్ట్‌ను ఎంచుకుని Missing Script భాగాన్ని పరిశీలించండి. అసలు స్క్రిప్ట్ లేదా ప్యాకేజీని పునరుద్ధరించండి.",
+    "対象のメニュー項目を確認し、開く先のサブメニューを指定してください。": "మెనూ అంశాన్ని తనిఖీ చేసి అది తెరవాల్సిన ఉపమెనూను కేటాయించండి."
+  },
+  "th": {
+    "Auto-Footstepsがオンです。ポーズ中に足が勝手に足踏みして、姿勢が崩れることがあります。": "Auto-Footsteps เปิดอยู่ อวตารอาจย่ำเท้าอยู่กับที่ระหว่างโพสจนท่าทางเปลี่ยนไป",
+    "Auto-Footstepsをオフにする": "ปิด Auto-Footsteps",
+    "プレビルドする": "เริ่มพรีบิลด์",
+    "まだプレビルドしていません。": "ยังไม่ได้ทำพรีบิลด์",
+    "対象のオブジェクトで Missing Script を確認し、元のスクリプトやパッケージを復元してください。": "เลือกออบเจ็กต์ ตรวจสอบคอมโพเนนต์ Missing Script แล้วกู้คืนสคริปต์หรือแพ็กเกจเดิม",
+    "対象のメニュー項目を確認し、開く先のサブメニューを指定してください。": "ตรวจสอบรายการเมนูและกำหนดเมนูย่อยที่ต้องการเปิด"
+  },
+  "tr": {
+    "Auto-Footstepsがオンです。ポーズ中に足が勝手に足踏みして、姿勢が崩れることがあります。": "Auto-Footsteps açık. Avatar poz sırasında yerinde adım atabilir ve bu, duruşunu bozabilir.",
+    "Auto-Footstepsをオフにする": "Auto-Footsteps özelliğini kapat",
+    "プレビルドする": "Ön derlemeyi başlat",
+    "まだプレビルドしていません。": "Ön derleme henüz çalıştırılmadı.",
+    "対象のオブジェクトで Missing Script を確認し、元のスクリプトやパッケージを復元してください。": "Nesneyi seçip Missing Script bileşenini denetleyin ve özgün betiği veya paketi geri yükleyin.",
+    "対象のメニュー項目を確認し、開く先のサブメニューを指定してください。": "Menü öğesini denetleyin ve açması gereken alt menüyü atayın."
+  },
+  "uk": {
+    "Auto-Footstepsがオンです。ポーズ中に足が勝手に足踏みして、姿勢が崩れることがあります。": "Auto-Footsteps увімкнено. Під час пози аватар може почати крокувати на місці, через що поза зміниться.",
+    "Auto-Footstepsをオフにする": "Вимкнути Auto-Footsteps",
+    "プレビルドする": "Запустити попередню збірку",
+    "まだプレビルドしていません。": "Попередню збірку ще не виконано.",
+    "対象のオブジェクトで Missing Script を確認し、元のスクリプトやパッケージを復元してください。": "Виберіть об’єкт, перевірте компонент Missing Script і відновіть початковий скрипт або пакет.",
+    "対象のメニュー項目を確認し、開く先のサブメニューを指定してください。": "Перевірте пункт меню та призначте підменю, яке він має відкривати."
+  },
+  "vi": {
+    "Auto-Footstepsがオンです。ポーズ中に足が勝手に足踏みして、姿勢が崩れることがあります。": "Auto-Footsteps đang bật. Avatar có thể tự bước tại chỗ khi tạo dáng, làm lệch tư thế.",
+    "Auto-Footstepsをオフにする": "Tắt Auto-Footsteps",
+    "プレビルドする": "Chạy tiền biên dịch",
+    "まだプレビルドしていません。": "Chưa chạy tiền biên dịch.",
+    "対象のオブジェクトで Missing Script を確認し、元のスクリプトやパッケージを復元してください。": "Chọn đối tượng, kiểm tra thành phần Missing Script rồi khôi phục script hoặc gói ban đầu.",
+    "対象のメニュー項目を確認し、開く先のサブメニューを指定してください。": "Kiểm tra mục menu và gán menu con mà mục này cần mở."
+  },
+  "zh-Hans": {
+    "Auto-Footstepsがオンです。ポーズ中に足が勝手に足踏みして、姿勢が崩れることがあります。": "Auto-Footsteps 已开启。摆姿势时，虚拟形象可能会自行原地踏步，导致姿势变形。",
+    "Auto-Footstepsをオフにする": "关闭 Auto-Footsteps",
+    "プレビルドする": "执行预构建",
+    "まだプレビルドしていません。": "尚未执行预构建。",
+    "対象のオブジェクトで Missing Script を確認し、元のスクリプトやパッケージを復元してください。": "在目标对象上检查 Missing Script 组件，并恢复原始脚本或软件包。",
+    "対象のメニュー項目を確認し、開く先のサブメニューを指定してください。": "检查菜单项，并指定它要打开的子菜单。"
+  },
+  "zh-Hant": {
+    "Auto-Footstepsがオンです。ポーズ中に足が勝手に足踏みして、姿勢が崩れることがあります。": "Auto-Footsteps 已開啟。擺姿勢時，虛擬化身可能會自行原地踏步，導致姿勢走樣。",
+    "Auto-Footstepsをオフにする": "關閉 Auto-Footsteps",
+    "プレビルドする": "執行預建置",
+    "まだプレビルドしていません。": "尚未執行預建置。",
+    "対象のオブジェクトで Missing Script を確認し、元のスクリプトやパッケージを復元してください。": "在目標物件上檢查 Missing Script 元件，並還原原始腳本或套件。",
+    "対象のメニュー項目を確認し、開く先のサブメニューを指定してください。": "檢查選單項目，並指定要開啟的子選單。"
+  }
+}

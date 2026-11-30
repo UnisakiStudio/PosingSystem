@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "source_sha256": "06ae77b032edd4b615a35396409b328c83e0a4fc20528a87d7fe48c6c77f8731",
+  "source_sha256": "63c80f4007555b8d725151390b2be0e2c5e938cf92ea051be42f8c63be8991a2",
   "translator": "AI contextual translation",
   "translations": {
     "8d1a87061e3c580f": "## Návod a historie změn",
@@ -300,6 +300,7 @@
     "211c68170b1204c5": "Nástroj pro zamykání póz ve VRChat, který umožňuje působivé pózy i se sledováním 3 bodů a v režimu plochy. Obsahuje celkem 69 póz: 17 ve stoje, 16 v podřepu, 17 vsedě, 12 na zádech a 7 na břiše.",
     "9610f3956324da0e": "Cool Posing obsahuje 69 póz pro režim plochy a tříbodové VR: 17 ve stoje/v přikrčení, 16 na židli/na vyvýšeném místě, 17 vsedě na podlaze, 12 na zádech a 7 na břiše.",
     "b1aa2e5026bce424": "- Opraven problém, kdy po zapnutí „Ponechat hlavu viditelnou v režimu focení“ přestávaly fungovat přepínače ve vlastní nabídce avatara a výrazy obličeje změněné gesty rukou se nevracely do normálu. Vyskytoval se u avatarů se zapnutým Write Defaults.\n- Opraven problém, kdy samotné přidání nástroje pro pózy mohlo způsobit, že přepínače ve vlastní nabídce avatara přestaly fungovat nebo se výrazy obličeje nevracely do normálu. Vyskytoval se u avatarů, ve kterých se mísí zapnuté a vypnuté Write Defaults.",
-    "338429053d70b34c": "- Stejnou položku můžete umístit do více nabídek. Přetažením poslední kopie do koše vypnete příslušnou funkci. Znovu ji zapněte na kartě funkcí a položka se obnoví."
+    "338429053d70b34c": "- Stejnou položku můžete umístit do více nabídek. Přetažením poslední kopie do koše vypnete příslušnou funkci. Znovu ji zapněte na kartě funkcí a položka se obnoví.",
+    "b765835f8cfc0123": "- V kontrole nastavení lze vypnout Auto-Footsteps nebo spustit předběžné sestavení. Před sestavením se zobrazují chybějící odkazy avatara a nabídek, potíže s nastavením přetáčení a chyby kompilace. U známého zdroje se uvádí příslušný externí nástroj."
   }
 }

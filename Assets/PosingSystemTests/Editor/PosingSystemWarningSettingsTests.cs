@@ -65,6 +65,136 @@ namespace jp.unisakistudio.posingsystemeditor.tests
             Assert.That(PosingSystemHierarchyBadge.GetDisplayStatus(posing).IsWarning, Is.False);
         }
 
+        [Test]
+        public void AutoFootstepsWarning_FollowsLiveDescriptorAndVisibilityPreference()
+        {
+            Assert.That(PosingSystemConverter.GetAutoFootstepsWarningTarget(posing), Is.Null);
+            avatar.autoFootsteps = true;
+            Assert.That(PosingSystemConverter.GetAutoFootstepsWarningTarget(posing), Is.SameAs(avatar));
+            SetIgnored(posing, PosingSystem.WarningType.AutoFootsteps, true);
+            Assert.That(PosingSystemConverter.GetAutoFootstepsWarningTarget(posing), Is.Null);
+            SetIgnored(posing, PosingSystem.WarningType.AutoFootsteps, false);
+            Assert.That(PosingSystemConverter.GetAutoFootstepsWarningTarget(posing), Is.SameAs(avatar));
+            avatar.autoFootsteps = false;
+            Assert.That(PosingSystemConverter.GetAutoFootstepsWarningTarget(posing), Is.Null);
+        }
+
+        [Test]
+        public void AvatarInspection_VisitsInactiveMenuItemsAndMenuCyclesOnce()
+        {
+            var menu = ScriptableObject.CreateInstance<VRC.SDK3.Avatars.ScriptableObjects.VRCExpressionsMenu>();
+            try
+            {
+                var child = new GameObject("Inactive menu");
+                child.transform.SetParent(root.transform);
+                var item = child.AddComponent<nadena.dev.modular_avatar.core.ModularAvatarMenuItem>();
+                item.Control = new VRC.SDK3.Avatars.ScriptableObjects.VRCExpressionsMenu.Control
+                    { type = VRC.SDK3.Avatars.ScriptableObjects.VRCExpressionsMenu.Control.ControlType.SubMenu };
+                child.SetActive(false);
+                avatar.customExpressions = true;
+                avatar.expressionsMenu = menu;
+                menu.controls = new List<VRC.SDK3.Avatars.ScriptableObjects.VRCExpressionsMenu.Control> {
+                    new() { type = item.Control.type, subMenu = menu }, new() { type = item.Control.type }, null
+                };
+                item.MenuSource = nadena.dev.modular_avatar.core.SubmenuSource.MenuAsset;
+                var findings = new List<PosingSystemAvatarInspection.Finding>();
+                Assert.That(PosingSystemAvatarInspection.Scan(avatar, findings).Count(), Is.LessThan(100));
+                Assert.That(findings.Any(f => f.Code == "PS083" && f.Target == item), Is.True);
+                Assert.That(findings.Single(f => f.Code == "PS084").Count, Is.EqualTo(1));
+                Assert.That(findings.Single(f => f.Code == "PS085").Count, Is.EqualTo(1));
+                item.MenuSource = nadena.dev.modular_avatar.core.SubmenuSource.Children;
+                findings.Clear();
+                PosingSystemAvatarInspection.Scan(avatar, findings).Count();
+                Assert.That(findings.Any(f => f.Code == "PS083"), Is.False);
+            }
+            finally { Object.DestroyImmediate(menu); }
+        }
+
+        [Test]
+        public void MissingScriptInInactiveChild_IsReportedWithSelectableObject()
+        {
+            var source = new GameObject("Missing script fixture");
+            prefabPath = AssetDatabase.GenerateUniqueAssetPath("Assets/FootstepsMissingTest.prefab");
+            try
+            {
+                var component = source.AddComponent<PosingSystem>();
+                var script = MonoScript.FromMonoBehaviour(component);
+                var guid = AssetDatabase.AssetPathToGUID(AssetDatabase.GetAssetPath(script));
+                PrefabUtility.SaveAsPrefabAsset(source, prefabPath);
+                var yaml = System.IO.File.ReadAllText(prefabPath);
+                Assert.That(yaml, Does.Contain(guid));
+                System.IO.File.WriteAllText(prefabPath, yaml.Replace(guid, "11111111111111111111111111111111"));
+                AssetDatabase.ImportAsset(prefabPath, ImportAssetOptions.ForceSynchronousImport);
+                var instance = (GameObject)PrefabUtility.InstantiatePrefab(AssetDatabase.LoadAssetAtPath<GameObject>(prefabPath));
+                instance.transform.SetParent(root.transform);
+                instance.SetActive(false);
+                var findings = new List<PosingSystemAvatarInspection.Finding>();
+                PosingSystemAvatarInspection.Scan(avatar, findings).Count();
+                Assert.That(findings.Single(f => f.Code == "PS082").Target, Is.EqualTo(instance));
+            }
+            finally { Object.DestroyImmediate(source); }
+        }
+
+        [Test]
+        public void AvatarInspection_BatchesLargeAvatarAndReusesCompletedResult()
+        {
+            for (int i = 0; i < 1500; i++) new GameObject("Bone").transform.SetParent(root.transform);
+            var inspection = new PosingSystemAvatarInspection();
+            var tick = typeof(PosingSystemAvatarInspection).GetMethod("Tick", BindingFlags.NonPublic | BindingFlags.Instance);
+            int completed = 0, ticks = 0;
+            try
+            {
+                inspection.Request(avatar, () => completed++);
+                var clock = new System.Diagnostics.Stopwatch();
+                double worst = 0;
+                while (completed == 0 && ticks < 5000)
+                {
+                    clock.Restart();
+                    tick.Invoke(inspection, null);
+                    worst = Math.Max(worst, clock.Elapsed.TotalMilliseconds);
+                    ticks++;
+                }
+                Assert.That(completed, Is.EqualTo(1));
+                Assert.That(ticks, Is.GreaterThan(30));
+                var cached = inspection.Results;
+                for (int i = 0; i < 500; i++) inspection.Request(avatar, () => completed++);
+                Assert.That(inspection.Results, Is.SameAs(cached));
+                Assert.That(typeof(PosingSystemAvatarInspection).GetField("work", BindingFlags.NonPublic | BindingFlags.Instance).GetValue(inspection), Is.Null);
+                UnityEngine.Debug.Log("Avatar inspection: 1500 objects, " + ticks + " slices, slowest slice " + worst.ToString("F2") + " ms");
+            }
+            finally { inspection.Stop(); }
+        }
+
+        [Test]
+        public void RolloverWarnings_SeparateMissingMotionFromAuthoredRoll()
+        {
+            var clip = new AnimationClip();
+            try
+            {
+                var pose = new PosingSystem.AnimationDefine { animationClip = clip, enabled = true };
+                posing.defines = new List<PosingSystem.LayerDefine> { new("Test", "Test", "Test", 0, "Test", new() { pose }) };
+                posing.features = new PosingSystemFeatureSettings { rollover = true };
+                Assert.That(PosingSystemDiagnostics.Collect(posing).Any(i => i.Code == "PS072"), Is.True);
+                pose.isRollover = true;
+                Assert.That(PosingSystemDiagnostics.Collect(posing).Any(i => i.Code == "PS073"), Is.True);
+                clip.SetCurve("", typeof(Animator), "RootT.x", AnimationCurve.Linear(0, 0, 1, 1));
+                Assert.That(PosingSystemDiagnostics.Collect(posing).Any(i => i.Code == "PS072" || i.Code == "PS073"), Is.False);
+                posing.overrideDefines = new() { null };
+                Assert.That(PosingSystemDiagnostics.Collect(posing).Any(i => i.Code == "PS029"), Is.True);
+            }
+            finally { Object.DestroyImmediate(clip); }
+        }
+
+        [TestCase(true, false, true)]
+        [TestCase(false, true, false)]
+        [TestCase(false, false, true)]
+        [TestCase(true, true, true)]
+        public void CompilationFailure_SupportRouting(bool own, bool other, bool offerSupport)
+        {
+            Assert.That(PosingSystemDiagnostics.CompilationFailure(posing, "", own, other).OfferStudioSupport,
+                Is.EqualTo(offerSupport));
+        }
+
         [TestCase(PosingSystem.WarningType.AutoFootsteps)]
         [TestCase(PosingSystem.WarningType.PrebuildNotRun)]
         [TestCase(PosingSystem.WarningType.PrebuildOutOfDate)]

@@ -24,7 +24,7 @@ namespace jp.unisakistudio.posingsystemeditor
         private void DrawUserInspector(PosingSystem ps)
         {
             serializedObject.Update();
-            diagnosticsInspector.Draw(serializedObject, ps);
+            diagnosticsInspector.Draw(serializedObject, ps, Repaint);
             prebuildInspector.Draw(serializedObject, ps);
             DrawInspectorTabs();
             var color = PosingSystemInspectorGUI.Surface;

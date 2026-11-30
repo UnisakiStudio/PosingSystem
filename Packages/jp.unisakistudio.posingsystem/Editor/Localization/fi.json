@@ -65,8 +65,16 @@
       "value": "Animatorin Avatar-kenttä on tyhjä. Katso Inspectorin Tarkista asetukset."
     },
     {
+      "key": "Auto-Footstepsがオンです。ポーズ中に足が勝手に足踏みして、姿勢が崩れることがあります。",
+      "value": "Auto-Footsteps on käytössä. Avatar voi askeltaa paikallaan kesken asennon, jolloin asento muuttuu."
+    },
+    {
       "key": "Auto-Footstepsはオンです。ポーズ中に意図せず足が動く場合は、下のボタンでオフにして比較できます。問題がなければ変更は不要です。",
       "value": "Auto-Footsteps on käytössä. Jos jalat liikkuvat odottamatta asentojen aikana, poista se käytöstä alla ja vertaa tulosta. Jos ongelmaa ei ole, asetusta ei tarvitse muuttaa."
+    },
+    {
+      "key": "Auto-Footstepsをオフにする",
+      "value": "Poista Auto-Footsteps käytöstä"
     },
     {
       "key": "ConsoleでMissing Prefabなどのインポートエラーを確認してください。配置先のシーンを開き直して再実行してください。",
@@ -1245,6 +1253,10 @@
       "value": "tai"
     },
     {
+      "key": "まだプレビルドしていません。",
+      "value": "Esikoontia ei ole vielä suoritettu."
+    },
+    {
       "key": "まだプレビルドしていません。「プレビルドを更新」で姿勢データを生成できます。",
       "value": "Esikoontia ei ole vielä tehty. Luo asentotiedot valitsemalla Päivitä esikoonti."
     },
@@ -1715,6 +1727,10 @@
     {
       "key": "プレビルド",
       "value": "Esikoonti"
+    },
+    {
+      "key": "プレビルドする",
+      "value": "Suorita esikoonti"
     },
     {
       "key": "プレビルドの更新について相談したいです。",
@@ -2543,6 +2559,14 @@
     {
       "key": "対象: {0}",
       "value": "Kohde: {0}"
+    },
+    {
+      "key": "対象のオブジェクトで Missing Script を確認し、元のスクリプトやパッケージを復元してください。",
+      "value": "Valitse objekti, tarkista Missing Script -komponentti ja palauta alkuperäinen skripti tai paketti."
+    },
+    {
+      "key": "対象のメニュー項目を確認し、開く先のサブメニューを指定してください。",
+      "value": "Tarkista valikkokohta ja määritä sille avattava alivalikko."
     },
     {
       "key": "対象の腕または脚のHumanoidボーンが見つかりません。",
