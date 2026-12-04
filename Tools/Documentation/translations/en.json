@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "source_sha256": "63c80f4007555b8d725151390b2be0e2c5e938cf92ea051be42f8c63be8991a2",
+  "source_sha256": "42fbf714a500647ca9ec6adc1743c0c680cf7946333346c95bd016906a69290e",
   "translator": "AI contextual translation",
   "translations": {
     "8d1a87061e3c580f": "## Documentation and changelog",
@@ -296,7 +296,8 @@
     "211c68170b1204c5": "A VRChat pose-locking tool for cool postures with three-point tracking or desktop mode. Includes 69 poses: 17 standing, 16 crouching, 17 sitting, 12 back-lying and 7 front-lying.",
     "b1aa2e5026bce424": "- Fixed an issue where, with Keep your head visible in Photo Mode turned on, the toggles in the avatar's own menu stopped working and facial expressions changed by hand gestures did not return to normal. It occurred on avatars with Write Defaults on.\n- Fixed an issue where just adding the posing tool could stop the toggles in the avatar's own menu from working or keep facial expressions from returning to normal. It occurred on avatars that mix Write Defaults on and off.",
     "338429053d70b34c": "- You can place the same item in several menus. Dropping its last copy in the trash turns the corresponding feature off. Turn it back on in the Features tab to restore the item.",
-    "b765835f8cfc0123": "- Settings checks now let you disable Auto-Footsteps or start a prebuild. They flag missing avatar and menu references, rollover configuration issues and compilation errors before building, and identify external tools when the error source is known."
+    "b765835f8cfc0123": "- Settings checks now let you disable Auto-Footsteps or start a prebuild. They flag missing avatar and menu references, rollover configuration issues and compilation errors before building, and identify external tools when the error source is known.",
+    "fa8bd2314a1f35ba": "- Fixed automatic head locking during rollovers and menu placement for renamed poses or poses with identical names. Improved motion import warnings and installer cleanup."
   },
   "review": {
     "method": "AI contextual review with existing English catalog label cross-check",

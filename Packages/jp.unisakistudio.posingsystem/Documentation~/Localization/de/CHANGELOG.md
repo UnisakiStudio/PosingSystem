@@ -1,5 +1,9 @@
 # Änderungsverlauf
 
+## [3.3.2] - 2026-12-04
+
+- Die automatische Kopfverriegelung beim Umdrehen und die Menüplatzierung umbenannter oder gleichnamiger Posen wurden korrigiert. Hinweise beim Bewegungsimport und das Aufräumen nach der Installation wurden verbessert.
+
 ## [3.3.1] - 2026-12-01
 
 - In der Einstellungsprüfung lässt sich Auto-Footsteps ausschalten oder ein Prebuild starten. Fehlende Avatar- und Menüverweise, Probleme mit der Drehung im Liegen und Kompilierfehler werden vor dem Build angezeigt. Bei bekannter Fehlerquelle wird das externe Tool genannt.

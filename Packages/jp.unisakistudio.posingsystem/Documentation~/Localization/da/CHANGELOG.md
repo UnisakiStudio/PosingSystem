@@ -1,5 +1,9 @@
 # Ændringshistorik
 
+## [3.3.2] - 2026-12-04
+
+- Rettede automatisk låsning af hovedet ved vending og menuplacering af omdøbte stillinger eller stillinger med samme navn. Forbedrede advarsler ved import af bevægelser og oprydning efter installation.
+
 ## [3.3.1] - 2026-12-01
 
 - I indstillingstjekket kan du slå Auto-Footsteps fra eller starte et prebuild. Før bygning vises manglende avatar- og menureferencer, problemer med rulning og kompileringsfejl. Eksterne værktøjer navngives, når fejlkilden er kendt.

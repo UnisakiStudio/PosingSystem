@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "source_sha256": "63c80f4007555b8d725151390b2be0e2c5e938cf92ea051be42f8c63be8991a2",
+  "source_sha256": "42fbf714a500647ca9ec6adc1743c0c680cf7946333346c95bd016906a69290e",
   "translator": "AI contextual translation",
   "translations": {
     "8d1a87061e3c580f": "## Kullanım ve değişiklik geçmişi",
@@ -301,6 +301,7 @@
     "9610f3956324da0e": "Cool Posing, masaüstü ve üç noktalı VR için 69 poz sunar: 17 ayakta/çömelme, 16 sandalye/yüksekte oturma, 17 yerde oturma, 12 sırtüstü ve 7 yüzüstü.",
     "b1aa2e5026bce424": "- “Fotoğraf modunda başı görünür tut” açıkken avatarın kendi menüsündeki aç/kapat öğelerinin çalışmamasına ve el hareketleriyle değiştirilen yüz ifadelerinin normale dönmemesine neden olan sorun giderildi. Sorun, Write Defaults açık olan avatarlarda görülüyordu.\n- Yalnızca poz aracını eklemenin bile avatarın kendi menüsündeki aç/kapat öğelerinin çalışmamasına veya yüz ifadelerinin normale dönmemesine yol açabildiği sorun giderildi. Sorun, Write Defaults açık ve kapalı ayarlarının karışık olduğu avatarlarda görülüyordu.",
     "338429053d70b34c": "- Aynı öğeyi birden fazla menüye yerleştirebilirsiniz. Son kopyayı çöp kutusuna sürüklemek ilgili özelliği kapatır. Öğeyi geri getirmek için özellikler sekmesinde özelliği yeniden açın.",
-    "b765835f8cfc0123": "- Ayar denetiminden Auto-Footsteps özelliğini kapatabilir veya ön derlemeyi başlatabilirsiniz. Derlemeden önce eksik avatar ve menü başvuruları, yatarken dönme ayarlarıyla ilgili sorunlar ve derleme hataları gösterilir. Hatanın kaynağı biliniyorsa harici aracın adı belirtilir."
+    "b765835f8cfc0123": "- Ayar denetiminden Auto-Footsteps özelliğini kapatabilir veya ön derlemeyi başlatabilirsiniz. Derlemeden önce eksik avatar ve menü başvuruları, yatarken dönme ayarlarıyla ilgili sorunlar ve derleme hataları gösterilir. Hatanın kaynağı biliniyorsa harici aracın adı belirtilir.",
+    "fa8bd2314a1f35ba": "- Yana dönerken başın otomatik sabitlenmesi ve yeniden adlandırılan veya aynı adı taşıyan pozların menüdeki konumu düzeltildi. Hareket içe aktarma uyarıları ve kurulum sonrası dosya temizliği iyileştirildi."
   }
 }

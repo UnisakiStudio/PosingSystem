@@ -1,5 +1,9 @@
 # Lịch sử thay đổi
 
+## [3.3.2] - 2026-12-04
+
+- Đã sửa lỗi tự động cố định đầu khi trở mình và vị trí trong menu của các tư thế được đổi tên hoặc trùng tên. Cải thiện cảnh báo khi nhập chuyển động và việc dọn tệp sau khi cài đặt.
+
 ## [3.3.1] - 2026-12-01
 
 - Trong phần kiểm tra cài đặt, bạn có thể tắt Auto-Footsteps hoặc chạy tiền biên dịch. Trước khi dựng, công cụ báo các tham chiếu bị thiếu của avatar và menu, lỗi cài đặt lật người và lỗi biên dịch. Nếu xác định được nguồn lỗi, tên công cụ bên ngoài sẽ được hiển thị.

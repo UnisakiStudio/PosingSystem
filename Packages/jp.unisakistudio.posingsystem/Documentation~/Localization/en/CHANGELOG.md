@@ -1,5 +1,9 @@
 # Changelog
 
+## [3.3.2] - 2026-12-04
+
+- Fixed automatic head locking during rollovers and menu placement for renamed poses or poses with identical names. Improved motion import warnings and installer cleanup.
+
 ## [3.3.1] - 2026-12-01
 
 - Settings checks now let you disable Auto-Footsteps or start a prebuild. They flag missing avatar and menu references, rollover configuration issues and compilation errors before building, and identify external tools when the error source is known.

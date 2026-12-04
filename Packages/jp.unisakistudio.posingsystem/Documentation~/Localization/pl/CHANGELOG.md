@@ -1,5 +1,9 @@
 # Historia zmian
 
+## [3.3.2] - 2026-12-04
+
+- Poprawiono automatyczną blokadę głowy podczas obracania się oraz rozmieszczenie w menu póz po zmianie nazwy lub o identycznych nazwach. Ulepszono komunikaty importu ruchów i porządkowanie plików po instalacji.
+
 ## [3.3.1] - 2026-12-01
 
 - W kontroli ustawień można wyłączyć Auto-Footsteps lub rozpocząć wstępne budowanie. Przed budowaniem wyświetlane są brakujące odwołania awatara i menu, błędy ustawień obracania się na bok oraz błędy kompilacji. Jeśli źródło jest znane, podawana jest nazwa zewnętrznego narzędzia.

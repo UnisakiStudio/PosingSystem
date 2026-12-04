@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "source_sha256": "63c80f4007555b8d725151390b2be0e2c5e938cf92ea051be42f8c63be8991a2",
+  "source_sha256": "42fbf714a500647ca9ec6adc1743c0c680cf7946333346c95bd016906a69290e",
   "translator": "AI contextual translation",
   "translations": {
     "8d1a87061e3c580f": "## Anleitung und Änderungsverlauf",
@@ -301,6 +301,7 @@
     "9610f3956324da0e": "Cool Posing bietet 69 Posen für Desktop und Dreipunkt-VR: 17 Steh-/Hock-, 16 Stuhl-/Kantensitz-, 17 Bodensitz-, 12 Rücken- und 7 Bauchlagen.",
     "b1aa2e5026bce424": "- Ein Problem wurde behoben, bei dem mit aktiviertem „Kopf im Fotomodus sichtbar halten“ die Ein/Aus-Schalter im eigenen Menü des Avatars nicht mehr funktionierten und per Handgeste geänderte Gesichtsausdrücke nicht mehr in den Normalzustand zurückkehrten. Es trat bei Avataren mit aktiviertem Write Defaults auf.\n- Ein Problem wurde behoben, bei dem schon das bloße Hinzufügen des Posenwerkzeugs dazu führen konnte, dass die Ein/Aus-Schalter im eigenen Menü des Avatars nicht mehr funktionierten oder Gesichtsausdrücke nicht mehr in den Normalzustand zurückkehrten. Es trat bei Avataren auf, in denen Write Defaults teils aktiviert und teils deaktiviert ist.",
     "338429053d70b34c": "- Ein Eintrag kann in mehreren Menüs stehen. Ziehst du das letzte Exemplar in den Papierkorb, wird die zugehörige Funktion deaktiviert. Aktiviere sie im Funktionsreiter erneut, um den Eintrag wiederherzustellen.",
-    "b765835f8cfc0123": "- In der Einstellungsprüfung lässt sich Auto-Footsteps ausschalten oder ein Prebuild starten. Fehlende Avatar- und Menüverweise, Probleme mit der Drehung im Liegen und Kompilierfehler werden vor dem Build angezeigt. Bei bekannter Fehlerquelle wird das externe Tool genannt."
+    "b765835f8cfc0123": "- In der Einstellungsprüfung lässt sich Auto-Footsteps ausschalten oder ein Prebuild starten. Fehlende Avatar- und Menüverweise, Probleme mit der Drehung im Liegen und Kompilierfehler werden vor dem Build angezeigt. Bei bekannter Fehlerquelle wird das externe Tool genannt.",
+    "fa8bd2314a1f35ba": "- Die automatische Kopfverriegelung beim Umdrehen und die Menüplatzierung umbenannter oder gleichnamiger Posen wurden korrigiert. Hinweise beim Bewegungsimport und das Aufräumen nach der Installation wurden verbessert."
   }
 }

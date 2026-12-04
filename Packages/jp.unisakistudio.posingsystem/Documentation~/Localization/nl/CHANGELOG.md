@@ -1,5 +1,9 @@
 # Wijzigingsgeschiedenis
 
+## [3.3.2] - 2026-12-04
+
+- Automatische hoofdvergrendeling bij het omrollen en de menupositie van hernoemde poses of poses met dezelfde naam zijn hersteld. De importmeldingen en het opruimen na installatie zijn verbeterd.
+
 ## [3.3.1] - 2026-12-01
 
 - Bij de instellingencontrole kun je Auto-Footsteps uitzetten of een prebuild starten. Ontbrekende avatar- en menuverwijzingen, problemen met de instellingen voor omrollen en compilatiefouten worden vóór de build gemeld. Als de bron bekend is, wordt het externe hulpmiddel genoemd.

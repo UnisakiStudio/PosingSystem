@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "source_sha256": "63c80f4007555b8d725151390b2be0e2c5e938cf92ea051be42f8c63be8991a2",
+  "source_sha256": "42fbf714a500647ca9ec6adc1743c0c680cf7946333346c95bd016906a69290e",
   "translator": "AI contextual translation",
   "translations": {
     "8d1a87061e3c580f": "## Brukerveiledning og endringslogg",
@@ -301,6 +301,7 @@
     "9610f3956324da0e": "Cool Posing har 69 positurer for skrivebord og trepunkts-VR: 17 stående/i huk, 16 på stol/kant, 17 gulvsittende, 12 i ryggleie og 7 i mageleie.",
     "b1aa2e5026bce424": "- Rettet et problem der av/på-valgene i avatarens egen meny sluttet å virke og ansiktsuttrykk endret med håndbevegelser ikke gikk tilbake til normalt når «Behold hodet synlig i Fotomodus» var slått på. Det skjedde på avatarer med Write Defaults slått på.\n- Rettet et problem der det å bare legge til poseverktøyet kunne gjøre at av/på-valgene i avatarens egen meny sluttet å virke, eller at ansiktsuttrykk ikke gikk tilbake til normalt. Det skjedde på avatarer der Write Defaults slått på og av er blandet.",
     "338429053d70b34c": "- Samme element kan plasseres i flere menyer. Når du drar den siste kopien til papirkurven, slås den tilhørende funksjonen av. Slå den på igjen på funksjonsfanen for å gjenopprette elementet.",
-    "b765835f8cfc0123": "- Fra innstillingskontrollen kan du slå av Auto-Footsteps eller starte forhåndsbygging. Manglende avatar- og menyreferanser, problemer med innstillinger for å snu seg og kompileringsfeil vises før bygging. Eksterne verktøy navngis når feilkilden er kjent."
+    "b765835f8cfc0123": "- Fra innstillingskontrollen kan du slå av Auto-Footsteps eller starte forhåndsbygging. Manglende avatar- og menyreferanser, problemer med innstillinger for å snu seg og kompileringsfeil vises før bygging. Eksterne verktøy navngis når feilkilden er kjent.",
+    "fa8bd2314a1f35ba": "- Rettet automatisk hodelåsing ved vending og menyplasseringen til positurer som har fått nytt navn eller har samme navn. Forbedret varsler ved import av bevegelser og oppryddingen etter installasjon."
   }
 }

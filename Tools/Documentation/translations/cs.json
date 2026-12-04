@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "source_sha256": "63c80f4007555b8d725151390b2be0e2c5e938cf92ea051be42f8c63be8991a2",
+  "source_sha256": "42fbf714a500647ca9ec6adc1743c0c680cf7946333346c95bd016906a69290e",
   "translator": "AI contextual translation",
   "translations": {
     "8d1a87061e3c580f": "## Návod a historie změn",
@@ -301,6 +301,7 @@
     "9610f3956324da0e": "Cool Posing obsahuje 69 póz pro režim plochy a tříbodové VR: 17 ve stoje/v přikrčení, 16 na židli/na vyvýšeném místě, 17 vsedě na podlaze, 12 na zádech a 7 na břiše.",
     "b1aa2e5026bce424": "- Opraven problém, kdy po zapnutí „Ponechat hlavu viditelnou v režimu focení“ přestávaly fungovat přepínače ve vlastní nabídce avatara a výrazy obličeje změněné gesty rukou se nevracely do normálu. Vyskytoval se u avatarů se zapnutým Write Defaults.\n- Opraven problém, kdy samotné přidání nástroje pro pózy mohlo způsobit, že přepínače ve vlastní nabídce avatara přestaly fungovat nebo se výrazy obličeje nevracely do normálu. Vyskytoval se u avatarů, ve kterých se mísí zapnuté a vypnuté Write Defaults.",
     "338429053d70b34c": "- Stejnou položku můžete umístit do více nabídek. Přetažením poslední kopie do koše vypnete příslušnou funkci. Znovu ji zapněte na kartě funkcí a položka se obnoví.",
-    "b765835f8cfc0123": "- V kontrole nastavení lze vypnout Auto-Footsteps nebo spustit předběžné sestavení. Před sestavením se zobrazují chybějící odkazy avatara a nabídek, potíže s nastavením přetáčení a chyby kompilace. U známého zdroje se uvádí příslušný externí nástroj."
+    "b765835f8cfc0123": "- V kontrole nastavení lze vypnout Auto-Footsteps nebo spustit předběžné sestavení. Před sestavením se zobrazují chybějící odkazy avatara a nabídek, potíže s nastavením přetáčení a chyby kompilace. U známého zdroje se uvádí příslušný externí nástroj.",
+    "fa8bd2314a1f35ba": "- Opraveno automatické zamykání hlavy při přetáčení a umístění přejmenovaných či stejně pojmenovaných póz v nabídce. Vylepšena upozornění při importu pohybů a úklid souborů po instalaci."
   }
 }

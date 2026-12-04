@@ -1,5 +1,9 @@
 # Değişiklik geçmişi
 
+## [3.3.2] - 2026-12-04
+
+- Yana dönerken başın otomatik sabitlenmesi ve yeniden adlandırılan veya aynı adı taşıyan pozların menüdeki konumu düzeltildi. Hareket içe aktarma uyarıları ve kurulum sonrası dosya temizliği iyileştirildi.
+
 ## [3.3.1] - 2026-12-01
 
 - Ayar denetiminden Auto-Footsteps özelliğini kapatabilir veya ön derlemeyi başlatabilirsiniz. Derlemeden önce eksik avatar ve menü başvuruları, yatarken dönme ayarlarıyla ilgili sorunlar ve derleme hataları gösterilir. Hatanın kaynağı biliniyorsa harici aracın adı belirtilir.
