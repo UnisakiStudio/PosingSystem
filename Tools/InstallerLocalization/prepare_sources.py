@@ -74,6 +74,14 @@ def prepare(upstream,inputs,output):
     if text.count(error_dialog) != 1:
         raise ValueError('Expected one generic package-installation error dialog')
     text=text.replace(error_dialog, 'SetupLanguage.Dialog("ERROR", () => InstallerError.Message(e, SetupLanguage.Current), "ok");')
+    # Capture the actual install directory before removing its DLL. Packages imported
+    # without a folder asset get a fresh folder GUID from Unity.
+    start=text.index('            foreach (var remove in ToBeRemoved)')
+    end=text.index('        private static void SetDirty(',start)
+    text=text[:start]+(HERE/'RemoveInstallerAssets.cs.in').read_text(encoding='utf-8')+'\n'+text[end:]
+    helper=output/'Helper/SetupLanguage.cs'
+    with helper.open('a', encoding='utf-8') as stream:
+        stream.write('\n'+(HERE/'SharedSetupCleanup.cs.in').read_text(encoding='utf-8'))
     text+='\n'+(HERE/'InstallerError.cs.in').read_text(encoding='utf-8')
     (output/'VPMPackageAutoInstaller.cs').write_text(text,encoding='utf-8')
     # Preserve every non-UI part of each license activator. In particular do not change
@@ -98,6 +106,9 @@ def prepare(upstream,inputs,output):
             lines.append(line)
         patched='\n'.join(lines)+'\n'
         patched=patched.replace('SetupLanguage.T("ライセンスはソフトウェア用のレジストリ内にインストールされます。")', 'SetupLanguage.StorageNotice')
+        # A retained activator still exposes its menu commands, silently.
+        patched=re.sub(r'^[ \t]*Debug\.Log\("\[[^"]+既に有効化されています。"\);\n', '', patched, flags=re.M)
+        patched=patched.replace('File.Delete(scriptPath);', 'if (!AssetDatabase.DeleteAsset(scriptPath)) return;')
         patched=dialog_sources(patched)
         patched='using SetupLanguage = UnisakiStudio.Setup.Language;\n'+patched
         (output/original.name).write_text(patched,encoding='utf-8')

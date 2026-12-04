@@ -146,6 +146,8 @@ namespace jp.unisakistudio.posingsystemeditor
             //            AnimationMode.BeginSampling();
 
             PosingSystem posingSystem = target as PosingSystem;
+            if (posingSystem.menuMoves?.Count > 0 || posingSystem.firstLevelMenuPaths?.Count > 0)
+                PosingSystemMenuLayout.PreparePoseIds(posingSystem);
             posingSystem.previousErrorCheckTime = DateTime.MinValue;
             PosingSystemAvatarAdjustmentInspector.ScheduleAutomaticGeneration(posingSystem);
 

@@ -31,7 +31,7 @@ def verify(inputs, sources):
         before = original.read_text(encoding='utf-8-sig')
         after = (sources / original.name).read_text(encoding='utf-8-sig')
         select = lambda text: [line.strip() for line in text.splitlines() if critical.search(line)]
-        if select(before) != select(after):
+        if select(before.replace('File.Delete(scriptPath);', 'if (!AssetDatabase.DeleteAsset(scriptPath)) return;')) != select(after):
             raise ValueError('License storage logic changed: ' + original.name)
         # Unix file path selection must remain identical, including HOME handling.
         paths = lambda text: re.search(r'private static string GetLicenseFilePath\([^)]*\).*?\n        }', text, re.S)[0]

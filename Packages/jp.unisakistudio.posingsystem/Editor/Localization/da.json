@@ -1937,6 +1937,10 @@
       "value": "På hug"
     },
     {
+      "key": "以前のメニュー配置を復元できないポーズ: {0}",
+      "value": "Positurer hvis tidligere placering i menuen ikke kunne gendannes: {0}"
+    },
+    {
       "key": "以前の設定から、使う1つを選べます。",
       "value": "Vælg en af de tidligere indstillinger."
     },
@@ -3095,6 +3099,10 @@
     {
       "key": "自動アバター補正",
       "value": "Automatisk avatarkorrektion"
+    },
+    {
+      "key": "自動判別できなかったモーション: {0}",
+      "value": "Bevægelser der ikke kunne genkendes automatisk: {0}"
     },
     {
       "key": "自動取り込みの結果は生成時だけ使い、この一覧には追加しません。手動指定をOFFにした種類や、指定済みモーションを外した種類は自動で補完しません。自動取り込みに戻すには「手動指定を解除」を使います。",

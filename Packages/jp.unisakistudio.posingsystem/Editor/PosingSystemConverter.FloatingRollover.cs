@@ -44,6 +44,50 @@ namespace jp.unisakistudio.posingsystemeditor
             PersistFeatureStates(layer, controller, saver);
         }
 
+        // Only suspend automatic locking while the selected supine pose can actually roll.
+        // Preserve the preference so switching poses or switching rollover off restores it.
+        private static void BuildRolloverHeadRelease(PosingSystem ps, PosingSystem[] systems, AnimatorController controller, IAssetSaver saver)
+        {
+            var values = systems
+                .SelectMany(s => s.defines.Where(d => d.locomotionTypeValue == 32)
+                    .SelectMany(d => d.animations.Where(a => a.enabled && (a.isRollover || (s.features.rollover && s.features.rolloverAnimation != null)))))
+                .Select(a => a.syncdParameterValue).Distinct().ToArray();
+            if (values.Length == 0) return;
+            var layer = FeatureLayer(controller, RolloverHeadLayer, AvatarMaskBodyPart.Root, false, saver);
+            FeatureParameter(controller, PosingSystemFeatureUtility.RollHeadRelease, AnimatorControllerParameterType.Bool);
+            var idle = layer.stateMachine.AddState("Automatic");
+            layer.stateMachine.defaultState = idle;
+            void Drive(AnimatorState state, bool release)
+            {
+                state.writeDefaultValues = false;
+                var driver = state.AddStateMachineBehaviour<VRCAvatarParameterDriver>();
+                driver.localOnly = true;
+                driver.parameters.Add(new VRC_AvatarParameterDriver.Parameter {
+                    name = PosingSystemFeatureUtility.RollHeadRelease, value = release ? 1 : 0 });
+            }
+            Drive(idle, false);
+            int maxPose = GetMaxSyncedParameterValue(ps.GetAvatar());
+            foreach (var value in values)
+            {
+                var rolling = layer.stateMachine.AddState("Roll " + value);
+                Drive(rolling, true);
+                var enter = FeatureTransition(idle.AddTransition(rolling));
+                enter.AddCondition(AnimatorConditionMode.If, 0, PosingSystemFeatureUtility.RollEffective);
+                FeatureTransition(rolling.AddTransition(idle)).AddCondition(AnimatorConditionMode.IfNot, 0, PosingSystemFeatureUtility.RollEffective);
+                foreach (var part in SplitSyncParameters(value, maxPose).Where(p => p.sync))
+                {
+                    FeatureParameter(controller, part.name, part.aType);
+                    bool integer = part.aType == AnimatorControllerParameterType.Int;
+                    var match = integer ? AnimatorConditionMode.Equals : part.value == 0 ? AnimatorConditionMode.IfNot : AnimatorConditionMode.If;
+                    var miss = integer ? AnimatorConditionMode.NotEqual : part.value == 0 ? AnimatorConditionMode.If : AnimatorConditionMode.IfNot;
+                    enter.AddCondition(match, part.value, part.name);
+                    FeatureTransition(rolling.AddTransition(idle)).AddCondition(miss, part.value, part.name);
+                }
+            }
+            PersistFeatureStates(layer, controller, saver);
+        }
+        private const string RolloverHeadLayer = "USSPS_RolloverHeadReleaseState";
+
         private static void ConfigurePoseMotionTime(AnimatorController controller, AnimatorState state,
             PosingSystem.AnimationDefine pose)
         {

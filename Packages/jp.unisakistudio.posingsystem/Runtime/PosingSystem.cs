@@ -238,6 +238,7 @@ namespace jp.unisakistudio.posingsystem
         [System.Serializable]
         public class AnimationDefine : BaseAnimationDefine
         {
+            [HideInInspector] public string menuEntryId;
             // The normal animation is the center pose; the side clip is sampled at its first frame.
             public bool isRollover = false;
             public AnimationClip rolloverSideAnimation;

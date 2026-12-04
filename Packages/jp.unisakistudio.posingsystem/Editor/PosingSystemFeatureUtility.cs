@@ -27,6 +27,7 @@ namespace jp.unisakistudio.posingsystemeditor
         // Keep neutral stable despite small radial-input rounding.
         public const float FloatHeightThreshold = .005f;
         public const string RollActive = "USSPS_Rollover";
+        public const string RollHeadRelease = "USSPS_RolloverHeadRelease";
         public const string RollEffective = "USSPS_RolloverEffective";
         public const string RollSensor = "USSPS_RollSensor";
         public const string RollTime = "USSPS_RollTime";
@@ -135,6 +136,7 @@ namespace jp.unisakistudio.posingsystemeditor
             SetParameter(parameters, FloatHeight, ParameterSyncType.Float, f.floating, true, FloatHeightCenter, false);
             SetParameter(parameters, FloatHeightAdjusting, ParameterSyncType.Bool, f.floating, true, 0, false);
             SetParameter(parameters, RollActive, ParameterSyncType.Bool, f.rollover, true, 0, true);
+            SetParameter(parameters, RollHeadRelease, ParameterSyncType.Bool, f.rollover, true, 0, false);
             SetParameter(parameters, RollEffective, ParameterSyncType.Bool, f.rollover, false, 0, false);
             SetParameter(parameters, RollSensor, ParameterSyncType.Float, f.rollover, true, .5f, false);
             EditorUtility.SetDirty(parameters);

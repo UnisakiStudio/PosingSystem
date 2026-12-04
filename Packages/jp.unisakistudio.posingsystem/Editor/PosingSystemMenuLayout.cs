@@ -38,7 +38,7 @@ namespace jp.unisakistudio.posingsystemeditor
         private Transform poseContainer;
         private bool building;
         private readonly Dictionary<string, Entry> byPath = new();
-        internal Entry Find(string path) => path != null && byPath.TryGetValue(path, out var item) ? item : null;
+        internal Entry Find(string path) => path != null && byPath.TryGetValue(UpgradePath(path, legacyPosePaths), out var item) ? item : null;
 
         private static bool OwnChildren(ModularAvatarMenuItem item) =>
             item.Control?.type == VRCExpressionsMenu.Control.ControlType.SubMenu &&

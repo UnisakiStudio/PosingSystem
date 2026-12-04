@@ -1,0 +1,45 @@
+#if UNITY_EDITOR
+namespace UnisakiStudio.InstallerCleanup
+{
+    internal static class SharedSetupFiles
+    {
+        [UnityEditor.InitializeOnLoadMethod]
+        private static void Schedule()
+        {
+            UnityEditor.EditorApplication.delayCall += AfterImport;
+        }
+
+        private static void AfterImport()
+        {
+            if (UnityEditor.EditorApplication.isCompiling || UnityEditor.EditorApplication.isUpdating)
+            {
+                Schedule();
+                return;
+            }
+            // Keep shared translations while any product can still open an activation dialog.
+            // The bootstrap DLL also uses this directory while a package is being installed.
+            if (System.IO.File.Exists(UnityEditor.AssetDatabase.GUIDToAssetPath("93e23fe9bbc86463a9790ebfd1fef5eb")) ||
+                System.Linq.Enumerable.Any(UnityEditor.AssetDatabase.FindAssets("LicenseActivator t:MonoScript", new[] { "Assets" }),
+                    guid => UnityEditor.AssetDatabase.GUIDToAssetPath(guid).EndsWith("LicenseActivator.cs", System.StringComparison.OrdinalIgnoreCase)))
+                return;
+            const string folder = "Assets/UniSakiStudio/Setup/Editor";
+            UnityEditor.AssetDatabase.StartAssetEditing();
+            try
+            {
+                RemoveOwned("4a5bbb23675c52f5a3d85e48a4d90c06", folder + "/SetupLanguageData.bytes");
+                RemoveOwned("c98d876b78ad5ad3b4c9252d46e9b2a9", folder + "/UnisakiSetupLanguage.cs");
+                if (System.IO.Directory.Exists(folder) &&
+                    !System.Linq.Enumerable.Any(System.IO.Directory.EnumerateFileSystemEntries(folder)))
+                    UnityEditor.AssetDatabase.DeleteAsset(folder);
+            }
+            finally { UnityEditor.AssetDatabase.StopAssetEditing(); }
+        }
+
+        private static void RemoveOwned(string guid, string expected)
+        {
+            if (UnityEditor.AssetDatabase.GUIDToAssetPath(guid) == expected)
+                UnityEditor.AssetDatabase.DeleteAsset(expected);
+        }
+    }
+}
+#endif

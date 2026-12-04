@@ -4702,7 +4702,13 @@ namespace jp.unisakistudio.posingsystemeditor
             if (undetectedStates.Count > 0)
             {
                 var stateList = string.Join(", ", undetectedStates.Select(state => $"「{state.name}」({state.motion.name})"));
-                Debug.LogWarning($"[PosingSystem] アバター専用モーションの可能性があるステートを自動検出できませんでした: {stateList}\n専用の歩行・ジャンプモーション等が失われる場合は、可愛いポーズツールの「元のアニメーションの上書き設定」で手動で割り当ててください。");
+                using (PosingSystemLocalization.ForInspector(posingSystem))
+                {
+                    var route = string.Join(" → ", new[] { "アバター調整", "自分で用意したモーションを使う", "▶ 取り込み設定を開く" }
+                        .Select(label => PosingSystemLocalization.Text(label)));
+                    var title = string.IsNullOrEmpty(posingSystem.settingName) ? "PosingSystem" : PosingSystemLocalization.Text(posingSystem.settingName);
+                    Debug.LogWarning("[" + title + "] " + PosingSystemLocalization.Format("自動判別できなかったモーション: {0}", stateList) + "\n" + route, posingSystem);
+                }
             }
             return result;
         }

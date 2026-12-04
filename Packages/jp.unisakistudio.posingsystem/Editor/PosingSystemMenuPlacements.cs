@@ -18,6 +18,72 @@ namespace jp.unisakistudio.posingsystemeditor
         internal static string GroupId(string group) => "@group/" + Uri.EscapeDataString(group ?? "");
         internal static string PoseId(string group, string parameter, string name) =>
             GroupId(group) + "/" + Uri.EscapeDataString(parameter ?? "") + "/" + Uri.EscapeDataString(name ?? "");
+        // Persist identities on the editable instance before recording menu edits. A build
+        // that has never opened the new Inspector can still replay its legacy name paths.
+        internal static void PreparePoseIds(PosingSystem system)
+        {
+            if (system.defines == null) return;
+            var used = new HashSet<string>();
+            var aliases = new Dictionary<string, string>();
+            bool changed = false;
+            foreach (var layer in system.defines)
+            {
+                if (layer?.animations == null) continue;
+                foreach (var pose in layer.animations)
+                {
+                    if (pose == null) continue;
+                    if (string.IsNullOrEmpty(pose.menuEntryId) || !used.Add(pose.menuEntryId))
+                    {
+                        pose.menuEntryId = Guid.NewGuid().ToString("N");
+                        used.Add(pose.menuEntryId);
+                        changed = true;
+                    }
+                    string old = PoseId(layer.menuName, layer.paramName, pose.displayName);
+                    aliases[old] = aliases.ContainsKey(old) ? null : "@pose/" + pose.menuEntryId;
+                }
+            }
+            void Update(ref string path)
+            {
+                var next = UpgradePath(path, aliases);
+                if (path != next) { path = next; changed = true; }
+            }
+            if (system.menuMoves != null)
+                foreach (var move in system.menuMoves.Where(m => m != null))
+                {
+                    Update(ref move.item); Update(ref move.parent); Update(ref move.before); Update(ref move.source);
+                    if (move.deletedPaths != null)
+                        for (int i = 0; i < move.deletedPaths.Length; i++) Update(ref move.deletedPaths[i]);
+                }
+            if (system.firstLevelMenuPaths != null)
+                for (int i = 0; i < system.firstLevelMenuPaths.Count; i++)
+                {
+                    var old = system.firstLevelMenuPaths[i];
+                    var next = UpgradePath(old, aliases);
+                    if (next != old) { system.firstLevelMenuPaths[i] = next; changed = true; }
+                }
+            if (!changed) return;
+            EditorUtility.SetDirty(system);
+            PrefabUtility.RecordPrefabInstancePropertyModifications(system);
+            if (system.gameObject.scene.IsValid())
+                UnityEditor.SceneManagement.EditorSceneManager.MarkSceneDirty(system.gameObject.scene);
+        }
+
+        private readonly Dictionary<string, string> legacyPosePaths = new();
+
+        private static string UpgradePath(string path, Dictionary<string, string> aliases)
+        {
+            if (path == null || aliases.Count == 0) return path;
+            if (aliases.TryGetValue(path, out var stable)) return stable ?? path;
+            if (!path.StartsWith("@placed/", StringComparison.Ordinal)) return path;
+            // A copied folder stores its source children's escaped paths below its own ID.
+            int split = path.LastIndexOf('/');
+            if (split <= "@placed".Length) return path;
+            string parent = path.Substring(0, split);
+            string child = Uri.UnescapeDataString(path.Substring(split + 1));
+            string nextParent = UpgradePath(parent, aliases), nextChild = UpgradePath(child, aliases);
+            return nextParent == parent && nextChild == child ? path : nextParent + "/" + Uri.EscapeDataString(nextChild);
+        }
+
         internal IEnumerable<Entry> Originals => byPath.Values.Where(e => e != null && !e.Added && e.Parent != null).Concat(hiddenOriginals.Values);
 
         private void AddPoses(Entry parent)
@@ -42,7 +108,10 @@ namespace jp.unisakistudio.posingsystemeditor
                     {
                         var toggle = toggles?[(layer.paramName, pose.typeParameterValue)].FirstOrDefault(m => m.name == pose.displayName);
                         if (building && toggle == null) continue;
-                        Register(new Entry { Path = PoseId(layers.Key, layer.paramName, pose.displayName),
+                        string oldPath = PoseId(layers.Key, layer.paramName, pose.displayName);
+                        string path = string.IsNullOrEmpty(pose.menuEntryId) ? oldPath : "@pose/" + pose.menuEntryId;
+                        legacyPosePaths[oldPath] = legacyPosePaths.ContainsKey(oldPath) ? null : path;
+                        Register(new Entry { Path = path,
                             Name = pose.displayName, Category = group.Path, Menu = toggle, Parent = group,
                             Image = pose.isCustomIcon && !pose.isRollover ? pose.icon : pose.previewImage ?? pose.icon });
                     }
@@ -57,7 +126,7 @@ namespace jp.unisakistudio.posingsystemeditor
 
         internal Entry Source(string key)
         {
-            if (key == null || !key.StartsWith(FeaturePrefix, StringComparison.Ordinal)) return Find(key) ?? (key != null && hiddenOriginals.TryGetValue(key, out var original) ? original : null);
+            if (key == null || !key.StartsWith(FeaturePrefix, StringComparison.Ordinal)) return Find(key) ?? (key != null && hiddenOriginals.TryGetValue(UpgradePath(key, legacyPosePaths), out var original) ? original : null);
             var path = key.Substring(FeaturePrefix.Length);
             var setting = PosingSystemSettingsInspector.MenuAdditions.FirstOrDefault(s => s.Path == path);
             if (setting == null) return null;
@@ -77,8 +146,34 @@ namespace jp.unisakistudio.posingsystemeditor
             return false;
         }
 
+        internal readonly HashSet<string> UnresolvedLegacyPoses = new();
+
+        private void CheckLegacyPose(string path)
+        {
+            if (string.IsNullOrEmpty(path)) return;
+            if (path.StartsWith("@placed/", StringComparison.Ordinal))
+            {
+                int split = path.LastIndexOf('/');
+                if (split > "@placed".Length)
+                {
+                    CheckLegacyPose(path.Substring(0, split));
+                    CheckLegacyPose(Uri.UnescapeDataString(path.Substring(split + 1)));
+                }
+                return;
+            }
+            if (!path.StartsWith("@group/", StringComparison.Ordinal)) return;
+            var parts = path.Split('/');
+            if (parts.Length == 4 && (!legacyPosePaths.TryGetValue(path, out var stable) || stable == null))
+                UnresolvedLegacyPoses.Add(Uri.UnescapeDataString(parts[1]) + " / " + Uri.UnescapeDataString(parts[3]));
+        }
+
         private void Replay(PosingSystem.MenuMove edit)
         {
+            if (!building)
+            {
+                CheckLegacyPose(edit.item); CheckLegacyPose(edit.parent); CheckLegacyPose(edit.before); CheckLegacyPose(edit.source);
+                if (edit.deletedPaths != null) foreach (var path in edit.deletedPaths) CheckLegacyPose(path);
+            }
             var parent = Find(edit.parent);
             var before = string.IsNullOrEmpty(edit.before) ? null : Find(edit.before);
             switch (edit.operation)
@@ -116,7 +211,7 @@ namespace jp.unisakistudio.posingsystemeditor
                     bool archive = edit.operation == Trash;
                     if (discarded?.Parent != null && (archive || CanRemove(discarded)))
                     {
-                        var paths = edit.deletedPaths?.Length > 0 ? new HashSet<string>(edit.deletedPaths) : null;
+                        var paths = edit.deletedPaths?.Length > 0 ? new HashSet<string>(edit.deletedPaths.Select(path => UpgradePath(path, legacyPosePaths))) : null;
                         DeleteRecorded(discarded, paths, archive);
                     }
                     break;

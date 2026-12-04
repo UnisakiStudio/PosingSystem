@@ -1,0 +1,19 @@
+            string dllPath = AssetDatabase.GUIDToAssetPath(ToBeRemoved[1]);
+            string directory = Path.GetDirectoryName(dllPath)?.Replace((char)92, '/');
+            AssetDatabase.StartAssetEditing();
+            try
+            {
+                foreach (string guid in ToBeRemoved)
+                {
+                    string path = AssetDatabase.GUIDToAssetPath(guid);
+                    if (File.Exists(path) || (Directory.Exists(path) && !Directory.EnumerateFileSystemEntries(path).Any()))
+                        AssetDatabase.DeleteAsset(path);
+                }
+                // Older unitypackages omit the containing folder, so its GUID can vary.
+                if (directory == "Assets/com.anatawa12.vpm-package-auto-installer" &&
+                    Directory.Exists(directory) && !Directory.EnumerateFileSystemEntries(directory).Any())
+                    AssetDatabase.DeleteAsset(directory);
+            }
+            finally { AssetDatabase.StopAssetEditing(); }
+            BurstPatch.UpdateBurstAssemblyFolders();
+        }

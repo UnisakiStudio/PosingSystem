@@ -1,0 +1,118 @@
+{
+  "en": {
+    "自動判別できなかったモーション: {0}": "Motions that could not be identified automatically: {0}",
+    "以前のメニュー配置を復元できないポーズ: {0}": "Poses whose previous menu placement could not be restored: {0}"
+  },
+  "fr": {
+    "自動判別できなかったモーション: {0}": "Mouvements non reconnus automatiquement: {0}",
+    "以前のメニュー配置を復元できないポーズ: {0}": "Poses dont la position précédente dans le menu n’a pas pu être restaurée: {0}"
+  },
+  "it": {
+    "自動判別できなかったモーション: {0}": "Movimenti non riconosciuti automaticamente: {0}",
+    "以前のメニュー配置を復元できないポーズ: {0}": "Pose di cui non è stato possibile ripristinare la posizione nel menu: {0}"
+  },
+  "zh-Hans": {
+    "自動判別できなかったモーション: {0}": "未能自动识别的动作: {0}",
+    "以前のメニュー配置を復元できないポーズ: {0}": "无法恢复原菜单位置的姿势: {0}"
+  },
+  "zh-Hant": {
+    "自動判別できなかったモーション: {0}": "無法自動辨識的動作: {0}",
+    "以前のメニュー配置を復元できないポーズ: {0}": "無法還原先前選單位置的姿勢: {0}"
+  },
+  "ko": {
+    "自動判別できなかったモーション: {0}": "자동으로 식별하지 못한 모션: {0}",
+    "以前のメニュー配置を復元できないポーズ: {0}": "이전 메뉴 배치를 복원할 수 없는 포즈: {0}"
+  },
+  "th": {
+    "自動判別できなかったモーション: {0}": "การเคลื่อนไหวที่ระบุโดยอัตโนมัติไม่ได้: {0}",
+    "以前のメニュー配置を復元できないポーズ: {0}": "ท่าที่ไม่สามารถคืนตำแหน่งเดิมในเมนูได้: {0}"
+  },
+  "de": {
+    "自動判別できなかったモーション: {0}": "Nicht automatisch erkannte Bewegungen: {0}",
+    "以前のメニュー配置を復元できないポーズ: {0}": "Posen, deren frühere Menüposition nicht wiederhergestellt werden konnte: {0}"
+  },
+  "es": {
+    "自動判別できなかったモーション: {0}": "Movimientos no identificados automáticamente: {0}",
+    "以前のメニュー配置を復元できないポーズ: {0}": "Poses cuya posición anterior en el menú no se pudo restaurar: {0}"
+  },
+  "pt": {
+    "自動判別できなかったモーション: {0}": "Movimentos não identificados automaticamente: {0}",
+    "以前のメニュー配置を復元できないポーズ: {0}": "Poses cuja posição anterior no menu não foi restaurada: {0}"
+  },
+  "pt-BR": {
+    "自動判別できなかったモーション: {0}": "Movimentos não identificados automaticamente: {0}",
+    "以前のメニュー配置を復元できないポーズ: {0}": "Poses cuja posição anterior no menu não pôde ser restaurada: {0}"
+  },
+  "ru": {
+    "自動判別できなかったモーション: {0}": "Не удалось автоматически определить движения: {0}",
+    "以前のメニュー配置を復元できないポーズ: {0}": "Не удалось восстановить прежнее положение этих поз в меню: {0}"
+  },
+  "uk": {
+    "自動判別できなかったモーション: {0}": "Не вдалося автоматично визначити рухи: {0}",
+    "以前のメニュー配置を復元できないポーズ: {0}": "Не вдалося відновити попереднє розташування цих поз у меню: {0}"
+  },
+  "pl": {
+    "自動判別できなかったモーション: {0}": "Ruchy nierozpoznane automatycznie: {0}",
+    "以前のメニュー配置を復元できないポーズ: {0}": "Pozy, których poprzedniej pozycji w menu nie udało się przywrócić: {0}"
+  },
+  "nl": {
+    "自動判別できなかったモーション: {0}": "Niet automatisch herkende bewegingen: {0}",
+    "以前のメニュー配置を復元できないポーズ: {0}": "Poses waarvan de vorige menupositie niet kon worden hersteld: {0}"
+  },
+  "sv": {
+    "自動判別できなかったモーション: {0}": "Rörelser som inte kunde identifieras automatiskt: {0}",
+    "以前のメニュー配置を復元できないポーズ: {0}": "Poser vars tidigare menyplacering inte kunde återställas: {0}"
+  },
+  "da": {
+    "自動判別できなかったモーション: {0}": "Bevægelser der ikke kunne genkendes automatisk: {0}",
+    "以前のメニュー配置を復元できないポーズ: {0}": "Positurer hvis tidligere placering i menuen ikke kunne gendannes: {0}"
+  },
+  "fi": {
+    "自動判別できなかったモーション: {0}": "Liikkeet joita ei tunnistettu automaattisesti: {0}",
+    "以前のメニュー配置を復元できないポーズ: {0}": "Asennot, joiden aiempaa valikkosijaintia ei voitu palauttaa: {0}"
+  },
+  "nb": {
+    "自動判別できなかったモーション: {0}": "Bevegelser som ikke ble gjenkjent automatisk: {0}",
+    "以前のメニュー配置を復元できないポーズ: {0}": "Positurer som ikke kunne få tilbake sin tidligere plass i menyen: {0}"
+  },
+  "cs": {
+    "自動判別できなかったモーション: {0}": "Automaticky nerozpoznané pohyby: {0}",
+    "以前のメニュー配置を復元できないポーズ: {0}": "Pózy, u kterých se nepodařilo obnovit původní umístění v nabídce: {0}"
+  },
+  "tr": {
+    "自動判別できなかったモーション: {0}": "Otomatik tanımlanamayan hareketler: {0}",
+    "以前のメニュー配置を復元できないポーズ: {0}": "Önceki menü konumu geri yüklenemeyen pozlar: {0}"
+  },
+  "id": {
+    "自動判別できなかったモーション: {0}": "Gerakan yang tidak dapat dikenali secara otomatis: {0}",
+    "以前のメニュー配置を復元できないポーズ: {0}": "Pose yang posisi menu sebelumnya tidak dapat dipulihkan: {0}"
+  },
+  "vi": {
+    "自動判別できなかったモーション: {0}": "Chuyển động không thể tự động nhận dạng: {0}",
+    "以前のメニュー配置を復元できないポーズ: {0}": "Tư thế không thể khôi phục vị trí cũ trong menu: {0}"
+  },
+  "hi": {
+    "自動判別できなかったモーション: {0}": "स्वचालित रूप से पहचानी न जा सकी गतिविधियाँ: {0}",
+    "以前のメニュー配置を復元できないポーズ: {0}": "जिन मुद्राओं की पिछली मेन्यू स्थिति बहाल नहीं हो सकी: {0}"
+  },
+  "bn": {
+    "自動判別できなかったモーション: {0}": "যেসব নড়াচড়া স্বয়ংক্রিয়ভাবে শনাক্ত করা যায়নি: {0}",
+    "以前のメニュー配置を復元できないポーズ: {0}": "যেসব ভঙ্গির আগের মেনু অবস্থান ফেরানো যায়নি: {0}"
+  },
+  "ta": {
+    "自動判別できなかったモーション: {0}": "தானாக அடையாளம் காண முடியாத அசைவுகள்: {0}",
+    "以前のメニュー配置を復元できないポーズ: {0}": "மெனுவில் முந்தைய இடத்தை மீட்டமைக்க முடியாத போஸ்கள்: {0}"
+  },
+  "te": {
+    "自動判別できなかったモーション: {0}": "స్వయంచాలకంగా గుర్తించలేని కదలికలు: {0}",
+    "以前のメニュー配置を復元できないポーズ: {0}": "మెనూలో మునుపటి స్థానాన్ని పునరుద్ధరించలేని భంగిమలు: {0}"
+  },
+  "ar": {
+    "自動判別できなかったモーション: {0}": "الحركات التي تعذّر تحديدها تلقائيًا: {0}",
+    "以前のメニュー配置を復元できないポーズ: {0}": "وضعيات تعذّرت استعادة موضعها السابق في القائمة: {0}"
+  },
+  "he": {
+    "自動判別できなかったモーション: {0}": "תנועות שלא זוהו אוטומטית: {0}",
+    "以前のメニュー配置を復元できないポーズ: {0}": "תנוחות שלא ניתן היה לשחזר את מיקומן הקודם בתפריט: {0}"
+  }
+}

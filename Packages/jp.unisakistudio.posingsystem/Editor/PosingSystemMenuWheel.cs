@@ -41,9 +41,19 @@ namespace jp.unisakistudio.posingsystemeditor
             Handles.DrawSolidDisc(at, Vector3.forward, radius);
         }
 
+        private bool initializedPoseIds;
+
         internal void Draw(SerializedObject serialized, PosingSystem ps, Action repaint)
         {
+            if (!initializedPoseIds || Event.current.type == EventType.MouseDown || Event.current.type == EventType.KeyDown)
+            {
+                PosingSystemMenuLayout.PreparePoseIds(ps);
+                initializedPoseIds = true;
+            }
             var layout = PosingSystemMenuLayout.Read(ps);
+            if (layout.UnresolvedLegacyPoses.Count > 0)
+                EditorGUILayout.HelpBox(PosingSystemLocalization.Format("以前のメニュー配置を復元できないポーズ: {0}",
+                    string.Join(", ", layout.UnresolvedLegacyPoses)), MessageType.Warning);
             var folder = layout.Find(folderPath) ?? layout.Root;
             if (folder == null) return;
             folderPath = folder.Path;
