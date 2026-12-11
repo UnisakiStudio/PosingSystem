@@ -3662,9 +3662,8 @@ namespace jp.unisakistudio.posingsystemeditor
 
                         if (!HasValidHumanoidAnimator(clone))
                         {
-                            Debug.LogError("[PosingSystem] プレビュー生成後のアバターに有効なHumanoid Avatarがありません。");
-                            Object.DestroyImmediate(clone);
-                            return;
+                            throw PosingSystemDiagnostics.Failure("PS005", "AnimatorのAvatarが有効なHumanoidではありません。",
+                                "元モデルのInspector > RigでHumanoid設定とConfigureの割り当てを確認してください。配布元が指定する設定を優先してください。", posingSystem);
                         }
                     }
                     catch

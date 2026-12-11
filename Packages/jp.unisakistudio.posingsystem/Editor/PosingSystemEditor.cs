@@ -835,10 +835,49 @@ namespace jp.unisakistudio.posingsystemeditor
                 GameObject.DestroyImmediate(posingSystem.previewAvatarObject);
                 posingSystem.previewAvatarObject = null;
             }
-            ClearThumbnailPack(posingSystem);
-            CreateThumbnailPack(posingSystem);
-            PosingSystemConverter.TakeScreenshot(posingSystem, true, false);
-            PosingSystemConverter.SetMenuIcon(posingSystem);
+            if (IsAndroidBuildTarget() || posingSystem.isIconDisabled) return;
+            // Render into fresh textures. Keep the previous subassets attached until the entire update succeeds.
+            var oldPack = posingSystem.thumbnailPackObject;
+            var oldOwner = posingSystem.savedInstanceId;
+            var poses = posingSystem.defines.Where(d => d?.animations != null)
+                .SelectMany(d => d.animations.Cast<PosingSystem.BaseAnimationDefine>())
+                .Concat((posingSystem.overrideDefines ?? new List<PosingSystem.OverrideAnimationDefine>()).Cast<PosingSystem.BaseAnimationDefine>())
+                .Where(p => p != null).Distinct().ToArray();
+            var previous = poses.Select(p => p.previewImage).ToArray();
+            var before = oldPack == null ? Array.Empty<UnityEngine.Object>() :
+                AssetDatabase.LoadAllAssetRepresentationsAtPath(AssetDatabase.GetAssetPath(oldPack));
+            try
+            {
+                CreateThumbnailPack(posingSystem);
+                if (posingSystem.thumbnailPackObject == null) throw new InvalidOperationException("PosingSystemThumbnailPack");
+                foreach (var pose in poses) pose.previewImage = null;
+                PosingSystemConverter.TakeScreenshot(posingSystem, true, false);
+                PosingSystemConverter.SetMenuIcon(posingSystem);
+            }
+            catch
+            {
+                var pack = posingSystem.thumbnailPackObject;
+                var failed = poses.Select(p => p.previewImage).Where(t => t != null).Distinct().ToArray();
+                posingSystem.thumbnailPackObject = oldPack;
+                posingSystem.savedInstanceId = oldOwner;
+                for (int i = 0; i < poses.Length; i++) poses[i].previewImage = previous[i];
+                if (pack != null && pack != oldPack)
+                    AssetDatabase.DeleteAsset(AssetDatabase.GetAssetPath(pack));
+                foreach (var image in failed)
+                    if (image != null && !before.Contains(image) && !previous.Contains(image) &&
+                        (!EditorUtility.IsPersistent(image) || (pack != null && AssetDatabase.GetAssetPath(image) == AssetDatabase.GetAssetPath(pack))))
+                        UnityEngine.Object.DestroyImmediate(image, true);
+                if (oldPack != null) AssetDatabase.SaveAssetIfDirty(oldPack);
+                throw;
+            }
+            if (oldPack != null && oldPack == posingSystem.thumbnailPackObject)
+            {
+                var keep = new HashSet<Texture2D>(poses.Select(p => p.previewImage));
+                foreach (var image in before.OfType<Texture2D>())
+                    if (image != null && !keep.Contains(image)) AssetDatabase.RemoveObjectFromAsset(image);
+                EditorUtility.SetDirty(oldPack);
+                AssetDatabase.SaveAssetIfDirty(oldPack);
+            }
 
             posingSystem.savedInstanceId = UnityEditor.GlobalObjectId.GetGlobalObjectIdSlow(posingSystem).ToString();
             posingSystem.previousErrorCheckTime = DateTime.MinValue;

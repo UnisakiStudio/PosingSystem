@@ -61,9 +61,7 @@ namespace jp.unisakistudio.posingsystemeditor
                         {
                             PosingSystemEditorChangeUtility.Commit(serializedObject);
                             PosingSystemQuickPreview.Stop();
-                            ClearThumbnailPack(ps); CreateThumbnailPack(ps);
-                            PosingSystemConverter.TakeScreenshot(ps, true, false);
-                            PosingSystemEditorChangeUtility.MarkChanged(ps);
+                            TryRenewAvatar(ps);
                             serializedObject.Update(); GUIUtility.ExitGUI();
                         }
                 }
