@@ -33,14 +33,76 @@ namespace jp.unisakistudio.posingsystemeditor
         private readonly double started = EditorApplication.timeSinceStartup;
         private PosingSystemDiagnostics.DiagnosticException diagnostic;
         private int total;
+#if NDMF && MODULAR_AVATAR
+        [ThreadStatic] private static PosingSystemPreprocessLog current;
+        private readonly PosingSystemPreprocessLog parent = current;
+        private nadena.dev.ndmf.ErrorReport report;
+        internal static void Attach(nadena.dev.ndmf.ErrorReport value)
+        {
+            if (current != null) current.report = value;
+        }
+
+        // Never send free-form NDMF messages, paths, object names or arbitrary parameter names.
+        private void ReadReport(List<string> lines, List<Entry> local)
+        {
+            if (report == null) return;
+            try
+            {
+                foreach (var item in report.Errors)
+                {
+                    if (local.Count >= 8) break;
+                    try
+                    {
+                        var error = item.TheError;
+                        if (error == null || error.Severity < nadena.dev.ndmf.ErrorSeverity.Error) continue;
+                        var message = error.ToMessage() ?? "";
+                        var path = item.Plugin == null ? null : CompilationPipeline.GetAssemblyDefinitionFilePathFromAssemblyName(item.Plugin.GetType().Assembly.GetName().Name);
+                        var plugin = PosingSystemSupportReport.SafeOrigin(path);
+                        var code = Regex.Match(message, @"^\s*\[([A-Z][A-Z0-9]{1,9}-\d{3,6})\]").Groups[1].Value;
+                        var reason = code switch
+                        {
+                            "MA-0006" => "parameter-type-conflict",
+                            "MA-0012" => "multiple-animator-replacements",
+                            "MA-0008" => "missing-replacement-target",
+                            _ => error.Severity.ToString()
+                        };
+                        var details = "";
+                        if (code == "MA-0006" && error is nadena.dev.ndmf.SimpleError simple)
+                        {
+                            var args = simple.TitleSubst ?? Array.Empty<string>();
+                            var parameter = args.FirstOrDefault(x => x == "SitShallow" || x == "SitDeep");
+                            if (parameter != null) details += " parameter=" + parameter;
+                            var types = args.Where(x => x == "Int" || x == "Bool" || x == "Float").Distinct().ToArray();
+                            if (types.Length > 0) details += " types=" + string.Join("/", types);
+                        }
+                        lines.Add("[ndmf] plugin=" + (string.IsNullOrEmpty(plugin) ? "unknown" : plugin) +
+                            (code.Length == 0 ? "" : " code=" + code) + " reason=" + reason + details);
+                        var text = string.Join(" / ", message.Split('\n').Select(s => s.Trim()).Where(s => s.Length > 0).Take(2));
+                        local.Add(new Entry(text, "", false));
+                    }
+                    catch (Exception) { /* A third-party renderer must not mask the original failure. */ }
+                }
+            }
+            catch (Exception) { /* Keep the SDK failure even if this NDMF version cannot supply a report. */ }
+        }
+#endif
 
         internal PosingSystemPreprocessLog()
         {
             PosingSystemDiagnostics.LastCreated = null;
             Application.logMessageReceived += Receive;
+#if NDMF && MODULAR_AVATAR
+            current = this;
+#endif
         }
 
-        public void Dispose() => Application.logMessageReceived -= Receive;
+        public void Dispose()
+        {
+            Application.logMessageReceived -= Receive;
+#if NDMF && MODULAR_AVATAR
+            if (current == this) current = parent;
+#endif
+        }
 
         private void Receive(string condition, string stack, LogType type)
         {
@@ -56,6 +118,11 @@ namespace jp.unisakistudio.posingsystemeditor
         internal Exception Failure(UnityEngine.Object context)
         {
             var lines = new List<string> { Technical(entries, total) };
+#if NDMF && MODULAR_AVATAR
+            var local = new List<Entry>();
+            ReadReport(lines, local);
+            entries.InsertRange(0, local);
+#endif
             lines.AddRange(PosingSystemSupportReport.RememberedSince(started, context));
             if (diagnostic != null)
             {

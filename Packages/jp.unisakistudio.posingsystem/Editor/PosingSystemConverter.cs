@@ -192,6 +192,7 @@ namespace jp.unisakistudio.posingsystemeditor
             InPhase(BuildPhase.Resolving)
                 .Run("Restore legacy automatic head lock menu", ctx =>
                 {
+                    if (thumbnailBuild?.root == ctx.AvatarRootObject) PosingSystemPreprocessLog.Attach(ctx.ErrorReport);
                     foreach (var ps in ctx.AvatarRootObject.GetComponentsInChildren<PosingSystem>(true))
                         PosingSystemFeatureUtility.RestoreLegacyAutoHeadMenu(ps, false);
                 })
