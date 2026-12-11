@@ -409,7 +409,12 @@ namespace jp.unisakistudio.posingsystemeditor
             {
                 foreach (var existProduct in existProducts)
                 {
-                    PosingSystemTextGUI.LayoutHelpBox(PosingSystemLocalization.Format("{0}の設定がアバターに残っています！ 不具合が発生する可能性があるので、自動で設定を取り除く機能を使用してください。また、アバター購入時にBaseLayerに設定されていたLocomotion用のAnimatorControllerがある場合は、恐れ入りますが手動で復元してお使いください。", existProduct), MessageType.Error);
+                    if (existProduct == "可愛い座りツール")
+                    {
+                        PosingSystemTextGUI.LayoutHelpBox(PosingSystemLocalization.Text("可愛い座りツールのメニューやコントローラーが使用中です。型を変更すると座り方を切り替えられなくなります。別のアバターで使用してください。"), MessageType.Error);
+                    }
+                    else PosingSystemTextGUI.LayoutHelpBox(PosingSystemLocalization.Format("{0}の設定がアバターに残っています！ 不具合が発生する可能性があるので、自動で設定を取り除く機能を使用してください。また、アバター購入時にBaseLayerに設定されていたLocomotion用のAnimatorControllerがある場合は、恐れ入りますが手動で復元してお使いください。", existProduct), MessageType.Error);
+
                     if (PosingSystemTextGUI.LayoutButton(PosingSystemLocalization.Format("{0}の設定を取り除く", existProduct)) &&
                         PosingSystemLocalization.Dialog(PosingSystemLocalization.Text("旧版のアバター設定を取り除きます"), PosingSystemLocalization.Format("{0}の旧設定を取り除きます。ツールを通常アンインストールするための操作ではありません。調整内容を確認できるよう、先にプロジェクトをバックアップしてください。", existProduct), "バックアップ済み・取り除く", "キャンセル"))
                     {
@@ -1104,6 +1109,9 @@ namespace jp.unisakistudio.posingsystemeditor
                 {
                     foreach (var parameter in avatar.expressionParameters.parameters)
                     {
+                        // A name alone cannot identify Kawaii Sitting. Check the actual type in PS089.
+                        if (productDefine.name == "可愛い座りツール" && parameter != null &&
+                            (parameter.name == "SitShallow" || parameter.name == "SitDeep")) continue;
                         if (parameter != null && productDefine.checkExpressionParametersNames.IndexOf(parameter.name) != -1)
                         {
                             isExistProduct = true;
