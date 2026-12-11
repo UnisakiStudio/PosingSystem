@@ -226,6 +226,13 @@ namespace jp.unisakistudio.posingsystemeditor
         private static void DrawIssue(PosingSystem ps, PosingSystemDiagnostics.Issue issue)
         {
             PosingSystemTextGUI.LayoutHelpBox(issue.Message, issue.Severity);
+            if (issue.CanRepairParameter && PosingSystemTextGUI.LayoutButton(PosingSystemLocalization.Text(
+                issue.Context is VRC.SDK3.Avatars.ScriptableObjects.VRCExpressionParameters
+                    ? PosingSystemParameterConflicts.Copy : PosingSystemParameterConflicts.Fix)))
+            {
+                PosingSystemParameterConflicts.Repair(ps, issue);
+                GUIUtility.ExitGUI();
+            }
             if (issue.Context != null && PosingSystemTextGUI.LayoutButton(PosingSystemLocalization.Format("対象を選択（{0}）", issue.Code)))
             {
                 Selection.activeObject = issue.Context;

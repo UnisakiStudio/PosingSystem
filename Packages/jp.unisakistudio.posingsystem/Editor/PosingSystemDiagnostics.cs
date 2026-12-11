@@ -71,6 +71,7 @@ namespace jp.unisakistudio.posingsystemeditor
         public sealed class Issue
         {
             public readonly string Code, Summary, Action;
+            internal bool CanRepairParameter;
             public readonly MessageType Severity;
             public readonly UnityEngine.Object Context;
             public Issue(string code, string summary, string action, MessageType severity, UnityEngine.Object context)
@@ -152,6 +153,11 @@ namespace jp.unisakistudio.posingsystemeditor
             }
 
             PosingSystemConflicts.Collect(ps, avatar, issues);
+            foreach (var conflict in PosingSystemParameterConflicts.Find(ps))
+            {
+                conflict.Issue.CanRepairParameter = conflict.Repairable;
+                issues.Add(conflict.Issue);
+            }
             var markers = CommonAnimatorMarkers(ps);
             var marker = markers.FirstOrDefault(ActiveCommonMarker);
             if (marker == null)
