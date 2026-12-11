@@ -1101,6 +1101,10 @@
       "value": "Esta ferramenta não tem dados de referência para corrigir o avatar."
     },
     {
+      "key": "このパラメーターの型を修正",
+      "value": "Corrigir o tipo deste parâmetro"
+    },
+    {
       "key": "このプリセットに変更する",
       "value": "Aplicar esta predefinição"
     },
@@ -1509,6 +1513,10 @@
       "value": "Idioma do menu no jogo"
     },
     {
+      "key": "コピーを作成して型を修正",
+      "value": "Criar cópia e corrigir o tipo"
+    },
+    {
       "key": "コンパイルエラーの内容を読み取れませんでした。Consoleの検索欄を空にし、エラーの表示を有効にして、赤い行の先頭を確認してください。",
       "value": "Não foi possível ler os erros de compilação. Limpe a caixa de pesquisa da Console, ative a apresentação de erros e verifique a primeira linha vermelha."
     },
@@ -1783,6 +1791,10 @@
     {
       "key": "ポーズシステム",
       "value": "Posing System"
+    },
+    {
+      "key": "ポーズシステム側の名前と型は変更せず、もう一方の型を合わせてください。",
+      "value": "Ajusta o tipo do outro parâmetro sem alterar nomes ou tipos do sistema de poses."
     },
     {
       "key": "ポーズツールで次のエラーが出ました。対処方法を教えてください。",
@@ -2285,6 +2297,10 @@
       "value": "Kawaii Posing Tool (BOOTH)"
     },
     {
+      "key": "可愛い座りツールのメニューやコントローラーが使用中です。型を変更すると座り方を切り替えられなくなります。別のアバターで使用してください。",
+      "value": "Um menu ou controlador do Kawaii Sitting está em uso. Alterar o tipo impedirá a troca de poses sentadas. Usa a ferramenta noutro avatar."
+    },
+    {
       "key": "右手指",
       "value": "Dedos direitos"
     },
@@ -2311,6 +2327,10 @@
     {
       "key": "合成する調整アニメーションが存在しません。",
       "value": "Não há animação de ajuste para combinar."
+    },
+    {
+      "key": "同じレイヤーを置き換える設定は1つだけにしてください。",
+      "value": "Mantém apenas uma substituição por camada."
     },
     {
       "key": "同梱プリセットを表示しない",
@@ -3029,8 +3049,16 @@
       "value": "Parar"
     },
     {
+      "key": "統合先には自分自身や子オブジェクトを指定できません。",
+      "value": "O destino da união não pode ser este objeto nem um dos seus descendentes."
+    },
+    {
       "key": "置き場所の基準",
       "value": "Referência de destino"
+    },
+    {
+      "key": "置き換え先を指定してください。",
+      "value": "Indica o objeto a substituir."
     },
     {
       "key": "肘・膝の曲げ方",

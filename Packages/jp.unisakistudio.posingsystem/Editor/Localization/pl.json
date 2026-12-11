@@ -1101,6 +1101,10 @@
       "value": "To narzędzie nie ma danych odniesienia do korekcji awatara."
     },
     {
+      "key": "このパラメーターの型を修正",
+      "value": "Popraw typ tego parametru"
+    },
+    {
       "key": "このプリセットに変更する",
       "value": "Zastosuj ten preset"
     },
@@ -1509,6 +1513,10 @@
       "value": "Język menu w grze"
     },
     {
+      "key": "コピーを作成して型を修正",
+      "value": "Utwórz kopię i popraw typ"
+    },
+    {
       "key": "コンパイルエラーの内容を読み取れませんでした。Consoleの検索欄を空にし、エラーの表示を有効にして、赤い行の先頭を確認してください。",
       "value": "Nie udało się odczytać błędów kompilacji. Wyczyść pole wyszukiwania w Console, włącz wyświetlanie błędów i sprawdź pierwszy czerwony wiersz."
     },
@@ -1783,6 +1791,10 @@
     {
       "key": "ポーズシステム",
       "value": "Posing System"
+    },
+    {
+      "key": "ポーズシステム側の名前と型は変更せず、もう一方の型を合わせてください。",
+      "value": "Dopasuj typ drugiego parametru, zachowując nazwy i typy systemu póz."
     },
     {
       "key": "ポーズツールで次のエラーが出ました。対処方法を教えてください。",
@@ -2285,6 +2297,10 @@
       "value": "Kawaii Posing Tool (BOOTH)"
     },
     {
+      "key": "可愛い座りツールのメニューやコントローラーが使用中です。型を変更すると座り方を切り替えられなくなります。別のアバターで使用してください。",
+      "value": "Menu lub kontroler Kawaii Sitting jest w użyciu. Zmiana typu uniemożliwi przełączanie pozycji siedzących. Użyj narzędzia na innym awatarze."
+    },
+    {
       "key": "右手指",
       "value": "Palce prawej dłoni"
     },
@@ -2311,6 +2327,10 @@
     {
       "key": "合成する調整アニメーションが存在しません。",
       "value": "Brak animacji korekcji do scalenia."
+    },
+    {
+      "key": "同じレイヤーを置き換える設定は1つだけにしてください。",
+      "value": "Pozostaw tylko jedno zastąpienie na warstwę."
     },
     {
       "key": "同梱プリセットを表示しない",
@@ -3029,8 +3049,16 @@
       "value": "Zatrzymaj"
     },
     {
+      "key": "統合先には自分自身や子オブジェクトを指定できません。",
+      "value": "Celem scalania nie może być ten obiekt ani jego obiekty podrzędne."
+    },
+    {
       "key": "置き場所の基準",
       "value": "Odniesienie celu"
+    },
+    {
+      "key": "置き換え先を指定してください。",
+      "value": "Wskaż obiekt do zastąpienia."
     },
     {
       "key": "肘・膝の曲げ方",

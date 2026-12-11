@@ -1,0 +1,263 @@
+{
+  "en": {
+    "同じレイヤーを置き換える設定は1つだけにしてください。": "Keep only one replacement per layer.",
+    "置き換え先を指定してください。": "Specify the object to replace.",
+    "統合先には自分自身や子オブジェクトを指定できません。": "The merge target cannot be this object or its descendants.",
+    "ポーズシステム側の名前と型は変更せず、もう一方の型を合わせてください。": "Match the other parameter’s type to the Posing System. Keep the system’s names and types unchanged.",
+    "コピーを作成して型を修正": "Create a copy and fix the type",
+    "このパラメーターの型を修正": "Fix this parameter’s type",
+    "可愛い座りツールのメニューやコントローラーが使用中です。型を変更すると座り方を切り替えられなくなります。別のアバターで使用してください。": "A Kawaii Sitting menu or controller is in use. Changing the type will prevent switching sitting poses. Use Kawaii Sitting on a separate avatar."
+  },
+  "ko": {
+    "同じレイヤーを置き換える設定は1つだけにしてください。": "같은 레이어를 교체하는 설정은 하나만 남겨 주세요.",
+    "置き換え先を指定してください。": "교체할 대상을 지정하세요.",
+    "統合先には自分自身や子オブジェクトを指定できません。": "자기 자신이나 하위 오브젝트는 병합 대상으로 지정할 수 없습니다.",
+    "ポーズシステム側の名前と型は変更せず、もう一方の型を合わせてください。": "포즈 시스템의 이름과 타입은 유지하고 다른 쪽의 타입을 맞추세요.",
+    "コピーを作成して型を修正": "복사본을 만들어 타입 수정",
+    "このパラメーターの型を修正": "이 파라미터의 타입 수정",
+    "可愛い座りツールのメニューやコントローラーが使用中です。型を変更すると座り方を切り替えられなくなります。別のアバターで使用してください。": "Kawaii Sitting 메뉴 또는 컨트롤러가 사용 중입니다. 타입을 바꾸면 앉는 자세를 전환할 수 없습니다. 별도의 아바타에서 사용하세요."
+  },
+  "zh-Hans": {
+    "同じレイヤーを置き換える設定は1つだけにしてください。": "每个层只能保留一个替换设置。",
+    "置き換え先を指定してください。": "请指定要替换的对象。",
+    "統合先には自分自身や子オブジェクトを指定できません。": "合并目标不能是自身或其子对象。",
+    "ポーズシステム側の名前と型は変更せず、もう一方の型を合わせてください。": "保留姿势系统的名称和类型，修改另一方的参数类型使其一致。",
+    "コピーを作成して型を修正": "创建副本并修正类型",
+    "このパラメーターの型を修正": "修正此参数的类型",
+    "可愛い座りツールのメニューやコントローラーが使用中です。型を変更すると座り方を切り替えられなくなります。別のアバターで使用してください。": "正在使用 Kawaii Sitting 的菜单或控制器。修改类型后将无法切换坐姿。请在另一个虚拟形象上使用该工具。"
+  },
+  "zh-Hant": {
+    "同じレイヤーを置き換える設定は1つだけにしてください。": "每個圖層只能保留一個取代設定。",
+    "置き換え先を指定してください。": "請指定要取代的物件。",
+    "統合先には自分自身や子オブジェクトを指定できません。": "合併目標不能是自身或其子物件。",
+    "ポーズシステム側の名前と型は変更せず、もう一方の型を合わせてください。": "保留姿勢系統的名稱和類型，修改另一方的參數類型使其一致。",
+    "コピーを作成して型を修正": "建立副本並修正類型",
+    "このパラメーターの型を修正": "修正此參數的類型",
+    "可愛い座りツールのメニューやコントローラーが使用中です。型を変更すると座り方を切り替えられなくなります。別のアバターで使用してください。": "正在使用 Kawaii Sitting 的選單或控制器。變更類型後將無法切換坐姿。請在另一個虛擬化身上使用該工具。"
+  },
+  "de": {
+    "同じレイヤーを置き換える設定は1つだけにしてください。": "Pro Ebene darf nur eine Ersetzung aktiv sein.",
+    "置き換え先を指定してください。": "Gib das zu ersetzende Objekt an.",
+    "統合先には自分自身や子オブジェクトを指定できません。": "Das Ziel darf weder dieses Objekt noch eines seiner Unterobjekte sein.",
+    "ポーズシステム側の名前と型は変更せず、もう一方の型を合わせてください。": "Passe den anderen Parametertyp an. Namen und Typen im Posensystem bleiben unverändert.",
+    "コピーを作成して型を修正": "Kopie erstellen und Typ korrigieren",
+    "このパラメーターの型を修正": "Typ dieses Parameters korrigieren",
+    "可愛い座りツールのメニューやコントローラーが使用中です。型を変更すると座り方を切り替えられなくなります。別のアバターで使用してください。": "Ein Menü oder Controller von Kawaii Sitting wird verwendet. Nach dem Typwechsel ist kein Wechsel der Sitzpose mehr möglich. Nutze dafür einen anderen Avatar."
+  },
+  "fr": {
+    "同じレイヤーを置き換える設定は1つだけにしてください。": "Ne gardez qu’un remplacement par calque.",
+    "置き換え先を指定してください。": "Indiquez l’objet à remplacer.",
+    "統合先には自分自身や子オブジェクトを指定できません。": "La cible de fusion ne peut être ni cet objet ni l’un de ses descendants.",
+    "ポーズシステム側の名前と型は変更せず、もう一方の型を合わせてください。": "Ajustez le type de l’autre paramètre sans modifier les noms ni les types du système de poses.",
+    "コピーを作成して型を修正": "Créer une copie et corriger le type",
+    "このパラメーターの型を修正": "Corriger le type de ce paramètre",
+    "可愛い座りツールのメニューやコントローラーが使用中です。型を変更すると座り方を切り替えられなくなります。別のアバターで使用してください。": "Un menu ou contrôleur Kawaii Sitting est utilisé. Modifier le type empêchera de changer de position assise. Utilisez cet outil sur un autre avatar."
+  },
+  "es": {
+    "同じレイヤーを置き換える設定は1つだけにしてください。": "Deja un solo reemplazo por capa.",
+    "置き換え先を指定してください。": "Indica el objeto que se reemplazará.",
+    "統合先には自分自身や子オブジェクトを指定できません。": "El destino de la fusión no puede ser este objeto ni sus descendientes.",
+    "ポーズシステム側の名前と型は変更せず、もう一方の型を合わせてください。": "Ajusta el tipo del otro parámetro sin cambiar los nombres ni los tipos del sistema de poses.",
+    "コピーを作成して型を修正": "Crear una copia y corregir el tipo",
+    "このパラメーターの型を修正": "Corregir el tipo de este parámetro",
+    "可愛い座りツールのメニューやコントローラーが使用中です。型を変更すると座り方を切り替えられなくなります。別のアバターで使用してください。": "Hay un menú o controlador de Kawaii Sitting en uso. Si cambias el tipo, no podrás alternar las posturas al sentarte. Usa la herramienta en otro avatar."
+  },
+  "it": {
+    "同じレイヤーを置き換える設定は1つだけにしてください。": "Mantieni una sola sostituzione per livello.",
+    "置き換え先を指定してください。": "Specifica l’oggetto da sostituire.",
+    "統合先には自分自身や子オブジェクトを指定できません。": "La destinazione non può essere questo oggetto o un suo discendente.",
+    "ポーズシステム側の名前と型は変更せず、もう一方の型を合わせてください。": "Adegua il tipo dell’altro parametro senza cambiare nomi o tipi del sistema di pose.",
+    "コピーを作成して型を修正": "Crea una copia e correggi il tipo",
+    "このパラメーターの型を修正": "Correggi il tipo di questo parametro",
+    "可愛い座りツールのメニューやコントローラーが使用中です。型を変更すると座り方を切り替えられなくなります。別のアバターで使用してください。": "È in uso un menu o controller di Kawaii Sitting. Cambiare tipo impedirà di alternare le pose da seduti. Usa lo strumento su un altro avatar."
+  },
+  "pt": {
+    "同じレイヤーを置き換える設定は1つだけにしてください。": "Mantém apenas uma substituição por camada.",
+    "置き換え先を指定してください。": "Indica o objeto a substituir.",
+    "統合先には自分自身や子オブジェクトを指定できません。": "O destino da união não pode ser este objeto nem um dos seus descendentes.",
+    "ポーズシステム側の名前と型は変更せず、もう一方の型を合わせてください。": "Ajusta o tipo do outro parâmetro sem alterar nomes ou tipos do sistema de poses.",
+    "コピーを作成して型を修正": "Criar cópia e corrigir o tipo",
+    "このパラメーターの型を修正": "Corrigir o tipo deste parâmetro",
+    "可愛い座りツールのメニューやコントローラーが使用中です。型を変更すると座り方を切り替えられなくなります。別のアバターで使用してください。": "Um menu ou controlador do Kawaii Sitting está em uso. Alterar o tipo impedirá a troca de poses sentadas. Usa a ferramenta noutro avatar."
+  },
+  "pt-BR": {
+    "同じレイヤーを置き換える設定は1つだけにしてください。": "Mantenha apenas uma substituição por camada.",
+    "置き換え先を指定してください。": "Indique o objeto a substituir.",
+    "統合先には自分自身や子オブジェクトを指定できません。": "O destino da mesclagem não pode ser este objeto ou seus descendentes.",
+    "ポーズシステム側の名前と型は変更せず、もう一方の型を合わせてください。": "Ajuste o tipo do outro parâmetro sem alterar nomes ou tipos do sistema de poses.",
+    "コピーを作成して型を修正": "Criar cópia e corrigir o tipo",
+    "このパラメーターの型を修正": "Corrigir o tipo deste parâmetro",
+    "可愛い座りツールのメニューやコントローラーが使用中です。型を変更すると座り方を切り替えられなくなります。別のアバターで使用してください。": "Um menu ou controlador do Kawaii Sitting está em uso. Alterar o tipo impedirá a troca de poses sentadas. Use a ferramenta em outro avatar."
+  },
+  "ru": {
+    "同じレイヤーを置き換える設定は1つだけにしてください。": "Оставьте только одну замену для каждого слоя.",
+    "置き換え先を指定してください。": "Укажите заменяемый объект.",
+    "統合先には自分自身や子オブジェクトを指定できません。": "Целью объединения не может быть сам объект или его потомок.",
+    "ポーズシステム側の名前と型は変更せず、もう一方の型を合わせてください。": "Согласуйте тип другого параметра, не меняя имена и типы системы поз.",
+    "コピーを作成して型を修正": "Создать копию и исправить тип",
+    "このパラメーターの型を修正": "Исправить тип этого параметра",
+    "可愛い座りツールのメニューやコントローラーが使用中です。型を変更すると座り方を切り替えられなくなります。別のアバターで使用してください。": "Используется меню или контроллер Kawaii Sitting. После смены типа переключать сидячие позы будет невозможно. Используйте инструмент на другом аватаре."
+  },
+  "uk": {
+    "同じレイヤーを置き換える設定は1つだけにしてください。": "Залиште лише одну заміну для кожного шару.",
+    "置き換え先を指定してください。": "Укажіть об’єкт для заміни.",
+    "統合先には自分自身や子オブジェクトを指定できません。": "Ціллю об’єднання не може бути сам об’єкт або його нащадок.",
+    "ポーズシステム側の名前と型は変更せず、もう一方の型を合わせてください。": "Узгодьте тип іншого параметра, не змінюючи назв і типів системи поз.",
+    "コピーを作成して型を修正": "Створити копію та виправити тип",
+    "このパラメーターの型を修正": "Виправити тип цього параметра",
+    "可愛い座りツールのメニューやコントローラーが使用中です。型を変更すると座り方を切り替えられなくなります。別のアバターで使用してください。": "Використовується меню або контролер Kawaii Sitting. Після зміни типу перемикати сидячі пози буде неможливо. Використовуйте засіб на іншому аватарі."
+  },
+  "pl": {
+    "同じレイヤーを置き換える設定は1つだけにしてください。": "Pozostaw tylko jedno zastąpienie na warstwę.",
+    "置き換え先を指定してください。": "Wskaż obiekt do zastąpienia.",
+    "統合先には自分自身や子オブジェクトを指定できません。": "Celem scalania nie może być ten obiekt ani jego obiekty podrzędne.",
+    "ポーズシステム側の名前と型は変更せず、もう一方の型を合わせてください。": "Dopasuj typ drugiego parametru, zachowując nazwy i typy systemu póz.",
+    "コピーを作成して型を修正": "Utwórz kopię i popraw typ",
+    "このパラメーターの型を修正": "Popraw typ tego parametru",
+    "可愛い座りツールのメニューやコントローラーが使用中です。型を変更すると座り方を切り替えられなくなります。別のアバターで使用してください。": "Menu lub kontroler Kawaii Sitting jest w użyciu. Zmiana typu uniemożliwi przełączanie pozycji siedzących. Użyj narzędzia na innym awatarze."
+  },
+  "nl": {
+    "同じレイヤーを置き換える設定は1つだけにしてください。": "Laat per laag maar één vervanging staan.",
+    "置き換え先を指定してください。": "Geef aan welk object moet worden vervangen.",
+    "統合先には自分自身や子オブジェクトを指定できません。": "Dit object en de onderliggende objecten kunnen geen samenvoegdoel zijn.",
+    "ポーズシステム側の名前と型は変更せず、もう一方の型を合わせてください。": "Pas het type van de andere parameter aan. Behoud de namen en typen van het posesysteem.",
+    "コピーを作成して型を修正": "Kopie maken en type corrigeren",
+    "このパラメーターの型を修正": "Type van deze parameter corrigeren",
+    "可愛い座りツールのメニューやコントローラーが使用中です。型を変更すると座り方を切り替えられなくなります。別のアバターで使用してください。": "Een menu of controller van Kawaii Sitting is in gebruik. Na de typewijziging kun je niet meer van zithouding wisselen. Gebruik het hulpmiddel op een andere avatar."
+  },
+  "sv": {
+    "同じレイヤーを置き換える設定は1つだけにしてください。": "Behåll bara en ersättning per lager.",
+    "置き換え先を指定してください。": "Ange objektet som ska ersättas.",
+    "統合先には自分自身や子オブジェクトを指定できません。": "Målet för sammanslagningen får inte vara objektet självt eller dess underobjekt.",
+    "ポーズシステム側の名前と型は変更せず、もう一方の型を合わせてください。": "Anpassa den andra parameterns typ utan att ändra namnen eller typerna i possystemet.",
+    "コピーを作成して型を修正": "Skapa en kopia och rätta typen",
+    "このパラメーターの型を修正": "Rätta parameterns typ",
+    "可愛い座りツールのメニューやコントローラーが使用中です。型を変更すると座り方を切り替えられなくなります。別のアバターで使用してください。": "En meny eller styrenhet för Kawaii Sitting används. Om typen ändras går det inte att byta sittställning. Använd verktyget på en annan avatar."
+  },
+  "da": {
+    "同じレイヤーを置き換える設定は1つだけにしてください。": "Behold kun én erstatning pr. lag.",
+    "置き換え先を指定してください。": "Angiv det objekt, der skal erstattes.",
+    "統合先には自分自身や子オブジェクトを指定できません。": "Fletningsmålet må ikke være objektet selv eller dets underobjekter.",
+    "ポーズシステム側の名前と型は変更せず、もう一方の型を合わせてください。": "Tilpas den anden parameters type uden at ændre navne eller typer i posesystemet.",
+    "コピーを作成して型を修正": "Opret en kopi og ret typen",
+    "このパラメーターの型を修正": "Ret denne parameters type",
+    "可愛い座りツールのメニューやコントローラーが使用中です。型を変更すると座り方を切り替えられなくなります。別のアバターで使用してください。": "En menu eller controller fra Kawaii Sitting er i brug. Ændring af typen forhindrer skift af siddestilling. Brug værktøjet på en anden avatar."
+  },
+  "fi": {
+    "同じレイヤーを置き換える設定は1つだけにしてください。": "Jätä vain yksi korvaus kullekin tasolle.",
+    "置き換え先を指定してください。": "Määritä korvattava objekti.",
+    "統合先には自分自身や子オブジェクトを指定できません。": "Yhdistämisen kohde ei voi olla objekti itse tai sen aliobjekti.",
+    "ポーズシステム側の名前と型は変更せず、もう一方の型を合わせてください。": "Sovita toisen parametrin tyyppi muuttamatta asentojärjestelmän nimiä tai tyyppejä.",
+    "コピーを作成して型を修正": "Luo kopio ja korjaa tyyppi",
+    "このパラメーターの型を修正": "Korjaa tämän parametrin tyyppi",
+    "可愛い座りツールのメニューやコントローラーが使用中です。型を変更すると座り方を切り替えられなくなります。別のアバターで使用してください。": "Kawaii Sittingin valikko tai ohjain on käytössä. Tyypin muuttaminen estää istuma-asentojen vaihtamisen. Käytä työkalua toisella avatarilla."
+  },
+  "nb": {
+    "同じレイヤーを置き換える設定は1つだけにしてください。": "Behold bare én erstatning per lag.",
+    "置き換え先を指定してください。": "Angi objektet som skal erstattes.",
+    "統合先には自分自身や子オブジェクトを指定できません。": "Målet for sammenslåingen kan ikke være objektet selv eller et underobjekt.",
+    "ポーズシステム側の名前と型は変更せず、もう一方の型を合わせてください。": "Tilpass typen til den andre parameteren uten å endre navn eller typer i positursystemet.",
+    "コピーを作成して型を修正": "Opprett kopi og rett typen",
+    "このパラメーターの型を修正": "Rett typen til denne parameteren",
+    "可愛い座りツールのメニューやコントローラーが使用中です。型を変更すると座り方を切り替えられなくなります。別のアバターで使用してください。": "En meny eller kontroller fra Kawaii Sitting er i bruk. Hvis du endrer typen, kan du ikke bytte sittestilling. Bruk verktøyet på en annen avatar."
+  },
+  "cs": {
+    "同じレイヤーを置き換える設定は1つだけにしてください。": "Pro každou vrstvu ponechte pouze jedno nahrazení.",
+    "置き換え先を指定してください。": "Určete objekt k nahrazení.",
+    "統合先には自分自身や子オブジェクトを指定できません。": "Cílem sloučení nesmí být tento objekt ani jeho potomci.",
+    "ポーズシステム側の名前と型は変更せず、もう一方の型を合わせてください。": "Upravte typ druhého parametru a ponechte názvy i typy systému póz beze změny.",
+    "コピーを作成して型を修正": "Vytvořit kopii a opravit typ",
+    "このパラメーターの型を修正": "Opravit typ tohoto parametru",
+    "可愛い座りツールのメニューやコントローラーが使用中です。型を変更すると座り方を切り替えられなくなります。別のアバターで使用してください。": "Používá se nabídka nebo ovladač Kawaii Sitting. Změna typu znemožní přepínání pozic vsedě. Použijte nástroj na jiném avataru."
+  },
+  "tr": {
+    "同じレイヤーを置き換える設定は1つだけにしてください。": "Her katman için yalnızca bir değiştirme ayarı bırakın.",
+    "置き換え先を指定してください。": "Değiştirilecek nesneyi belirtin.",
+    "統合先には自分自身や子オブジェクトを指定できません。": "Birleştirme hedefi nesnenin kendisi veya alt nesneleri olamaz.",
+    "ポーズシステム側の名前と型は変更せず、もう一方の型を合わせてください。": "Poz sisteminin ad ve türlerini değiştirmeden diğer parametrenin türünü eşleştirin.",
+    "コピーを作成して型を修正": "Kopya oluştur ve türü düzelt",
+    "このパラメーターの型を修正": "Bu parametrenin türünü düzelt",
+    "可愛い座りツールのメニューやコントローラーが使用中です。型を変更すると座り方を切り替えられなくなります。別のアバターで使用してください。": "Kawaii Sitting menüsü veya denetleyicisi kullanımda. Türü değiştirirseniz oturma pozları arasında geçiş yapamazsınız. Aracı başka bir avatarda kullanın."
+  },
+  "id": {
+    "同じレイヤーを置き換える設定は1つだけにしてください。": "Sisakan satu penggantian untuk setiap lapisan.",
+    "置き換え先を指定してください。": "Tentukan objek yang akan diganti.",
+    "統合先には自分自身や子オブジェクトを指定できません。": "Target penggabungan tidak boleh berupa objek ini atau turunannya.",
+    "ポーズシステム側の名前と型は変更せず、もう一方の型を合わせてください。": "Sesuaikan tipe parameter lain tanpa mengubah nama atau tipe sistem pose.",
+    "コピーを作成して型を修正": "Buat salinan dan perbaiki tipe",
+    "このパラメーターの型を修正": "Perbaiki tipe parameter ini",
+    "可愛い座りツールのメニューやコントローラーが使用中です。型を変更すると座り方を切り替えられなくなります。別のアバターで使用してください。": "Menu atau pengontrol Kawaii Sitting sedang digunakan. Mengubah tipe akan mencegah pergantian pose duduk. Gunakan alat ini pada avatar lain."
+  },
+  "vi": {
+    "同じレイヤーを置き換える設定は1つだけにしてください。": "Chỉ giữ một thiết lập thay thế cho mỗi lớp.",
+    "置き換え先を指定してください。": "Chỉ định đối tượng cần thay thế.",
+    "統合先には自分自身や子オブジェクトを指定できません。": "Đích hợp nhất không thể là chính đối tượng này hoặc đối tượng con của nó.",
+    "ポーズシステム側の名前と型は変更せず、もう一方の型を合わせてください。": "Điều chỉnh kiểu của tham số còn lại, giữ nguyên tên và kiểu của hệ thống tư thế.",
+    "コピーを作成して型を修正": "Tạo bản sao và sửa kiểu",
+    "このパラメーターの型を修正": "Sửa kiểu tham số này",
+    "可愛い座りツールのメニューやコントローラーが使用中です。型を変更すると座り方を切り替えられなくなります。別のアバターで使用してください。": "Menu hoặc bộ điều khiển Kawaii Sitting đang được dùng. Đổi kiểu sẽ khiến bạn không thể chuyển tư thế ngồi. Hãy dùng công cụ trên avatar khác."
+  },
+  "th": {
+    "同じレイヤーを置き換える設定は1つだけにしてください。": "ให้มีการแทนที่เพียงหนึ่งรายการต่อเลเยอร์",
+    "置き換え先を指定してください。": "ระบุวัตถุที่จะแทนที่",
+    "統合先には自分自身や子オブジェクトを指定できません。": "เป้าหมายการรวมต้องไม่ใช่ตัววัตถุเองหรือวัตถุลูก",
+    "ポーズシステム側の名前と型は変更せず、もう一方の型を合わせてください。": "ปรับชนิดพารามิเตอร์อีกฝั่งให้ตรงกันโดยคงชื่อและชนิดในระบบท่าโพสไว้",
+    "コピーを作成して型を修正": "สร้างสำเนาและแก้ไขชนิด",
+    "このパラメーターの型を修正": "แก้ไขชนิดพารามิเตอร์นี้",
+    "可愛い座りツールのメニューやコントローラーが使用中です。型を変更すると座り方を切り替えられなくなります。別のアバターで使用してください。": "กำลังใช้เมนูหรือตัวควบคุม Kawaii Sitting การเปลี่ยนชนิดจะทำให้สลับท่านั่งไม่ได้ โปรดใช้เครื่องมือนี้กับอวาตาร์อื่น"
+  },
+  "ar": {
+    "同じレイヤーを置き換える設定は1つだけにしてください。": "أبقِ استبدالًا واحدًا فقط لكل طبقة.",
+    "置き換え先を指定してください。": "حدّد الكائن المراد استبداله.",
+    "統合先には自分自身や子オブジェクトを指定できません。": "لا يمكن دمج الكائن مع نفسه أو مع أحد عناصره الفرعية.",
+    "ポーズシステム側の名前と型は変更せず、もう一方の型を合わせてください。": "طابِق نوع المعلمة الأخرى دون تغيير أسماء نظام الوضعيات أو أنواعه.",
+    "コピーを作成して型を修正": "إنشاء نسخة وتصحيح النوع",
+    "このパラメーターの型を修正": "تصحيح نوع هذه المعلمة",
+    "可愛い座りツールのメニューやコントローラーが使用中です。型を変更すると座り方を切り替えられなくなります。別のアバターで使用してください。": "هناك قائمة أو وحدة تحكم من Kawaii Sitting قيد الاستخدام. سيمنع تغيير النوع تبديل وضعيات الجلوس. استخدم الأداة على أفاتار آخر."
+  },
+  "he": {
+    "同じレイヤーを置き換える設定は1つだけにしてください。": "יש להשאיר החלפה אחת בלבד לכל שכבה.",
+    "置き換え先を指定してください。": "יש לציין את האובייקט להחלפה.",
+    "統合先には自分自身や子オブジェクトを指定できません。": "יעד המיזוג אינו יכול להיות האובייקט עצמו או אחד מצאצאיו.",
+    "ポーズシステム側の名前と型は変更せず、もう一方の型を合わせてください。": "יש להתאים את סוג הפרמטר האחר בלי לשנות שמות או סוגים במערכת התנוחות.",
+    "コピーを作成して型を修正": "יצירת עותק ותיקון הסוג",
+    "このパラメーターの型を修正": "תיקון סוג הפרמטר הזה",
+    "可愛い座りツールのメニューやコントローラーが使用中です。型を変更すると座り方を切り替えられなくなります。別のアバターで使用してください。": "תפריט או בקר של Kawaii Sitting נמצא בשימוש. שינוי הסוג ימנע מעבר בין תנוחות ישיבה. יש להשתמש בכלי באווטאר אחר."
+  },
+  "hi": {
+    "同じレイヤーを置き換える設定は1つだけにしてください。": "हर लेयर के लिए सिर्फ़ एक प्रतिस्थापन रखें।",
+    "置き換え先を指定してください。": "बदले जाने वाले ऑब्जेक्ट को चुनें।",
+    "統合先には自分自身や子オブジェクトを指定できません。": "मर्ज का लक्ष्य यह ऑब्जेक्ट या इसके चाइल्ड नहीं हो सकते।",
+    "ポーズシステム側の名前と型は変更せず、もう一方の型を合わせてください。": "पोज़ सिस्टम के नाम और प्रकार बदले बिना दूसरे पैरामीटर का प्रकार मिलाएँ।",
+    "コピーを作成して型を修正": "कॉपी बनाकर प्रकार ठीक करें",
+    "このパラメーターの型を修正": "इस पैरामीटर का प्रकार ठीक करें",
+    "可愛い座りツールのメニューやコントローラーが使用中です。型を変更すると座り方を切り替えられなくなります。別のアバターで使用してください。": "Kawaii Sitting का मेन्यू या कंट्रोलर इस्तेमाल हो रहा है। प्रकार बदलने से बैठने के पोज़ बदलना बंद हो जाएगा। इसे दूसरे अवतार पर इस्तेमाल करें।"
+  },
+  "bn": {
+    "同じレイヤーを置き換える設定は1つだけにしてください。": "প্রতি লেয়ারে শুধু একটি প্রতিস্থাপন রাখুন।",
+    "置き換え先を指定してください。": "কোন অবজেক্টটি বদলাতে হবে তা নির্দিষ্ট করুন।",
+    "統合先には自分自身や子オブジェクトを指定できません。": "এই অবজেক্ট বা এর অধীন অবজেক্টকে মার্জের লক্ষ্য করা যাবে না।",
+    "ポーズシステム側の名前と型は変更せず、もう一方の型を合わせてください。": "পোজ সিস্টেমের নাম ও ধরন না বদলে অন্য প্যারামিটারের ধরন মেলান।",
+    "コピーを作成して型を修正": "কপি তৈরি করে ধরন ঠিক করুন",
+    "このパラメーターの型を修正": "এই প্যারামিটারের ধরন ঠিক করুন",
+    "可愛い座りツールのメニューやコントローラーが使用中です。型を変更すると座り方を切り替えられなくなります。別のアバターで使用してください。": "Kawaii Sitting-এর মেনু বা কন্ট্রোলার ব্যবহার হচ্ছে। ধরন বদলালে বসার ভঙ্গি পাল্টানো যাবে না। অন্য অবতারে টুলটি ব্যবহার করুন।"
+  },
+  "ta": {
+    "同じレイヤーを置き換える設定は1つだけにしてください。": "ஒவ்வொரு அடுக்கிலும் ஒரு மாற்றீட்டை மட்டும் வைத்திருக்கவும்.",
+    "置き換え先を指定してください。": "மாற்ற வேண்டிய பொருளைக் குறிப்பிடவும்.",
+    "統合先には自分自身や子オブジェクトを指定できません。": "இதே பொருளையோ அதன் துணைப் பொருள்களையோ இணைப்பு இலக்காகப் பயன்படுத்த முடியாது.",
+    "ポーズシステム側の名前と型は変更せず、もう一方の型を合わせてください。": "போஸ் அமைப்பின் பெயர்களையும் வகைகளையும் மாற்றாமல் மற்ற அளவுருவின் வகையைப் பொருத்தவும்.",
+    "コピーを作成して型を修正": "நகலை உருவாக்கி வகையைச் சரிசெய்",
+    "このパラメーターの型を修正": "இந்த அளவுருவின் வகையைச் சரிசெய்",
+    "可愛い座りツールのメニューやコントローラーが使用中です。型を変更すると座り方を切り替えられなくなります。別のアバターで使用してください。": "Kawaii Sitting மெனு அல்லது கட்டுப்படுத்தி பயன்பாட்டில் உள்ளது. வகையை மாற்றினால் அமரும் நிலைகளை மாற்ற முடியாது. கருவியை வேறு அவதாரில் பயன்படுத்தவும்."
+  },
+  "te": {
+    "同じレイヤーを置き換える設定は1つだけにしてください。": "ప్రతి లేయర్‌కు ఒకే భర్తీని ఉంచండి.",
+    "置き換え先を指定してください。": "భర్తీ చేయాల్సిన ఆబ్జెక్ట్‌ను పేర్కొనండి.",
+    "統合先には自分自身や子オブジェクトを指定できません。": "ఈ ఆబ్జెక్ట్ లేదా దాని చైల్డ్ ఆబ్జెక్ట్‌లను విలీనం లక్ష్యంగా ఎంచుకోలేరు.",
+    "ポーズシステム側の名前と型は変更せず、もう一方の型を合わせてください。": "పోజ్ సిస్టమ్ పేర్లు, రకాలు మార్చకుండా మరో పారామీటర్ రకాన్ని సరిపోల్చండి.",
+    "コピーを作成して型を修正": "కాపీని సృష్టించి రకాన్ని సరిచేయండి",
+    "このパラメーターの型を修正": "ఈ పారామీటర్ రకాన్ని సరిచేయండి",
+    "可愛い座りツールのメニューやコントローラーが使用中です。型を変更すると座り方を切り替えられなくなります。別のアバターで使用してください。": "Kawaii Sitting మెనూ లేదా కంట్రోలర్ వాడుకలో ఉంది. రకాన్ని మారిస్తే కూర్చునే భంగిమలను మార్చలేరు. ఈ సాధనాన్ని వేరే అవతార్‌పై ఉపయోగించండి."
+  }
+}

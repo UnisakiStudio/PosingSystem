@@ -1101,6 +1101,10 @@
       "value": "Bu araçta avatar düzeltmesi için referans verisi yok."
     },
     {
+      "key": "このパラメーターの型を修正",
+      "value": "Bu parametrenin türünü düzelt"
+    },
+    {
       "key": "このプリセットに変更する",
       "value": "Bu ön ayarı uygula"
     },
@@ -1509,6 +1513,10 @@
       "value": "Oyun içi menü dili"
     },
     {
+      "key": "コピーを作成して型を修正",
+      "value": "Kopya oluştur ve türü düzelt"
+    },
+    {
       "key": "コンパイルエラーの内容を読み取れませんでした。Consoleの検索欄を空にし、エラーの表示を有効にして、赤い行の先頭を確認してください。",
       "value": "Derleme hataları okunamadı. Console'daki arama kutusunu boşaltın, hata gösterimini açın ve ilk kırmızı satıra bakın."
     },
@@ -1783,6 +1791,10 @@
     {
       "key": "ポーズシステム",
       "value": "Posing System"
+    },
+    {
+      "key": "ポーズシステム側の名前と型は変更せず、もう一方の型を合わせてください。",
+      "value": "Poz sisteminin ad ve türlerini değiştirmeden diğer parametrenin türünü eşleştirin."
     },
     {
       "key": "ポーズツールで次のエラーが出ました。対処方法を教えてください。",
@@ -2285,6 +2297,10 @@
       "value": "Kawaii Posing Tool (BOOTH)"
     },
     {
+      "key": "可愛い座りツールのメニューやコントローラーが使用中です。型を変更すると座り方を切り替えられなくなります。別のアバターで使用してください。",
+      "value": "Kawaii Sitting menüsü veya denetleyicisi kullanımda. Türü değiştirirseniz oturma pozları arasında geçiş yapamazsınız. Aracı başka bir avatarda kullanın."
+    },
+    {
       "key": "右手指",
       "value": "Sağ el parmakları"
     },
@@ -2311,6 +2327,10 @@
     {
       "key": "合成する調整アニメーションが存在しません。",
       "value": "Birleştirilecek düzeltme animasyonu yok."
+    },
+    {
+      "key": "同じレイヤーを置き換える設定は1つだけにしてください。",
+      "value": "Her katman için yalnızca bir değiştirme ayarı bırakın."
     },
     {
       "key": "同梱プリセットを表示しない",
@@ -3029,8 +3049,16 @@
       "value": "Durdur"
     },
     {
+      "key": "統合先には自分自身や子オブジェクトを指定できません。",
+      "value": "Birleştirme hedefi nesnenin kendisi veya alt nesneleri olamaz."
+    },
+    {
       "key": "置き場所の基準",
       "value": "Hedef referansı"
+    },
+    {
+      "key": "置き換え先を指定してください。",
+      "value": "Değiştirilecek nesneyi belirtin."
     },
     {
       "key": "肘・膝の曲げ方",

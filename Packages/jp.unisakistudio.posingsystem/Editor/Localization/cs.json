@@ -1101,6 +1101,10 @@
       "value": "Nástroj nemá referenční data pro korekci avatara."
     },
     {
+      "key": "このパラメーターの型を修正",
+      "value": "Opravit typ tohoto parametru"
+    },
+    {
       "key": "このプリセットに変更する",
       "value": "Použít tuto předvolbu"
     },
@@ -1509,6 +1513,10 @@
       "value": "Jazyk nabídky ve hře"
     },
     {
+      "key": "コピーを作成して型を修正",
+      "value": "Vytvořit kopii a opravit typ"
+    },
+    {
       "key": "コンパイルエラーの内容を読み取れませんでした。Consoleの検索欄を空にし、エラーの表示を有効にして、赤い行の先頭を確認してください。",
       "value": "Chyby kompilace se nepodařilo načíst. Vymažte vyhledávací pole v Console, zapněte zobrazení chyb a zkontrolujte první červený řádek."
     },
@@ -1783,6 +1791,10 @@
     {
       "key": "ポーズシステム",
       "value": "Posing System"
+    },
+    {
+      "key": "ポーズシステム側の名前と型は変更せず、もう一方の型を合わせてください。",
+      "value": "Upravte typ druhého parametru a ponechte názvy i typy systému póz beze změny."
     },
     {
       "key": "ポーズツールで次のエラーが出ました。対処方法を教えてください。",
@@ -2285,6 +2297,10 @@
       "value": "Kawaii Posing Tool (BOOTH)"
     },
     {
+      "key": "可愛い座りツールのメニューやコントローラーが使用中です。型を変更すると座り方を切り替えられなくなります。別のアバターで使用してください。",
+      "value": "Používá se nabídka nebo ovladač Kawaii Sitting. Změna typu znemožní přepínání pozic vsedě. Použijte nástroj na jiném avataru."
+    },
+    {
       "key": "右手指",
       "value": "Prsty pravé ruky"
     },
@@ -2311,6 +2327,10 @@
     {
       "key": "合成する調整アニメーションが存在しません。",
       "value": "Není animace korekce ke sloučení."
+    },
+    {
+      "key": "同じレイヤーを置き換える設定は1つだけにしてください。",
+      "value": "Pro každou vrstvu ponechte pouze jedno nahrazení."
     },
     {
       "key": "同梱プリセットを表示しない",
@@ -3029,8 +3049,16 @@
       "value": "Zastavit"
     },
     {
+      "key": "統合先には自分自身や子オブジェクトを指定できません。",
+      "value": "Cílem sloučení nesmí být tento objekt ani jeho potomci."
+    },
+    {
       "key": "置き場所の基準",
       "value": "Reference cíle"
+    },
+    {
+      "key": "置き換え先を指定してください。",
+      "value": "Určete objekt k nahrazení."
     },
     {
       "key": "肘・膝の曲げ方",

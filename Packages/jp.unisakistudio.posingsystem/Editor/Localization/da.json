@@ -1101,6 +1101,10 @@
       "value": "Værktøjet mangler referencedata til avatarkorrektion."
     },
     {
+      "key": "このパラメーターの型を修正",
+      "value": "Ret denne parameters type"
+    },
+    {
       "key": "このプリセットに変更する",
       "value": "Anvend denne forudindstilling"
     },
@@ -1509,6 +1513,10 @@
       "value": "Sprog for menuen i spillet"
     },
     {
+      "key": "コピーを作成して型を修正",
+      "value": "Opret en kopi og ret typen"
+    },
+    {
       "key": "コンパイルエラーの内容を読み取れませんでした。Consoleの検索欄を空にし、エラーの表示を有効にして、赤い行の先頭を確認してください。",
       "value": "Kompileringsfejlene kunne ikke læses. Ryd søgefeltet i Console, slå visning af fejl til, og se den første røde linje."
     },
@@ -1783,6 +1791,10 @@
     {
       "key": "ポーズシステム",
       "value": "Posing System"
+    },
+    {
+      "key": "ポーズシステム側の名前と型は変更せず、もう一方の型を合わせてください。",
+      "value": "Tilpas den anden parameters type uden at ændre navne eller typer i posesystemet."
     },
     {
       "key": "ポーズツールで次のエラーが出ました。対処方法を教えてください。",
@@ -2285,6 +2297,10 @@
       "value": "Kawaii Posing Tool (BOOTH)"
     },
     {
+      "key": "可愛い座りツールのメニューやコントローラーが使用中です。型を変更すると座り方を切り替えられなくなります。別のアバターで使用してください。",
+      "value": "En menu eller controller fra Kawaii Sitting er i brug. Ændring af typen forhindrer skift af siddestilling. Brug værktøjet på en anden avatar."
+    },
+    {
       "key": "右手指",
       "value": "Højre hånds fingre"
     },
@@ -2311,6 +2327,10 @@
     {
       "key": "合成する調整アニメーションが存在しません。",
       "value": "Der er ingen justeringsanimation at flette."
+    },
+    {
+      "key": "同じレイヤーを置き換える設定は1つだけにしてください。",
+      "value": "Behold kun én erstatning pr. lag."
     },
     {
       "key": "同梱プリセットを表示しない",
@@ -3029,8 +3049,16 @@
       "value": "Stop"
     },
     {
+      "key": "統合先には自分自身や子オブジェクトを指定できません。",
+      "value": "Fletningsmålet må ikke være objektet selv eller dets underobjekter."
+    },
+    {
       "key": "置き場所の基準",
       "value": "Målreference"
+    },
+    {
+      "key": "置き換え先を指定してください。",
+      "value": "Angiv det objekt, der skal erstattes."
     },
     {
       "key": "肘・膝の曲げ方",

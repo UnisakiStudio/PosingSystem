@@ -1101,6 +1101,10 @@
       "value": "Verktyget saknar referensdata för avatarkorrigering."
     },
     {
+      "key": "このパラメーターの型を修正",
+      "value": "Rätta parameterns typ"
+    },
+    {
       "key": "このプリセットに変更する",
       "value": "Tillämpa den här förinställningen"
     },
@@ -1509,6 +1513,10 @@
       "value": "Språk för menyn i spelet"
     },
     {
+      "key": "コピーを作成して型を修正",
+      "value": "Skapa en kopia och rätta typen"
+    },
+    {
       "key": "コンパイルエラーの内容を読み取れませんでした。Consoleの検索欄を空にし、エラーの表示を有効にして、赤い行の先頭を確認してください。",
       "value": "Kompileringsfelen kunde inte läsas. Töm sökfältet i Console, slå på visning av fel och titta på den första röda raden."
     },
@@ -1783,6 +1791,10 @@
     {
       "key": "ポーズシステム",
       "value": "Posing System"
+    },
+    {
+      "key": "ポーズシステム側の名前と型は変更せず、もう一方の型を合わせてください。",
+      "value": "Anpassa den andra parameterns typ utan att ändra namnen eller typerna i possystemet."
     },
     {
       "key": "ポーズツールで次のエラーが出ました。対処方法を教えてください。",
@@ -2285,6 +2297,10 @@
       "value": "Kawaii Posing Tool (BOOTH)"
     },
     {
+      "key": "可愛い座りツールのメニューやコントローラーが使用中です。型を変更すると座り方を切り替えられなくなります。別のアバターで使用してください。",
+      "value": "En meny eller styrenhet för Kawaii Sitting används. Om typen ändras går det inte att byta sittställning. Använd verktyget på en annan avatar."
+    },
+    {
       "key": "右手指",
       "value": "Högerhandens fingrar"
     },
@@ -2311,6 +2327,10 @@
     {
       "key": "合成する調整アニメーションが存在しません。",
       "value": "Det finns ingen justeringsanimation att slå samman."
+    },
+    {
+      "key": "同じレイヤーを置き換える設定は1つだけにしてください。",
+      "value": "Behåll bara en ersättning per lager."
     },
     {
       "key": "同梱プリセットを表示しない",
@@ -3029,8 +3049,16 @@
       "value": "Stoppa"
     },
     {
+      "key": "統合先には自分自身や子オブジェクトを指定できません。",
+      "value": "Målet för sammanslagningen får inte vara objektet självt eller dess underobjekt."
+    },
+    {
       "key": "置き場所の基準",
       "value": "Målreferens"
+    },
+    {
+      "key": "置き換え先を指定してください。",
+      "value": "Ange objektet som ska ersättas."
     },
     {
       "key": "肘・膝の曲げ方",

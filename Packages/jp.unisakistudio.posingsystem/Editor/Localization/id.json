@@ -1101,6 +1101,10 @@
       "value": "Alat ini tidak memiliki data acuan koreksi avatar."
     },
     {
+      "key": "このパラメーターの型を修正",
+      "value": "Perbaiki tipe parameter ini"
+    },
+    {
       "key": "このプリセットに変更する",
       "value": "Terapkan prasetel ini"
     },
@@ -1509,6 +1513,10 @@
       "value": "Bahasa menu dalam gim"
     },
     {
+      "key": "コピーを作成して型を修正",
+      "value": "Buat salinan dan perbaiki tipe"
+    },
+    {
       "key": "コンパイルエラーの内容を読み取れませんでした。Consoleの検索欄を空にし、エラーの表示を有効にして、赤い行の先頭を確認してください。",
       "value": "Kesalahan kompilasi tidak dapat dibaca. Kosongkan kotak pencarian Console, aktifkan tampilan kesalahan, lalu periksa baris merah pertama."
     },
@@ -1783,6 +1791,10 @@
     {
       "key": "ポーズシステム",
       "value": "Posing System"
+    },
+    {
+      "key": "ポーズシステム側の名前と型は変更せず、もう一方の型を合わせてください。",
+      "value": "Sesuaikan tipe parameter lain tanpa mengubah nama atau tipe sistem pose."
     },
     {
       "key": "ポーズツールで次のエラーが出ました。対処方法を教えてください。",
@@ -2285,6 +2297,10 @@
       "value": "Kawaii Posing Tool (BOOTH)"
     },
     {
+      "key": "可愛い座りツールのメニューやコントローラーが使用中です。型を変更すると座り方を切り替えられなくなります。別のアバターで使用してください。",
+      "value": "Menu atau pengontrol Kawaii Sitting sedang digunakan. Mengubah tipe akan mencegah pergantian pose duduk. Gunakan alat ini pada avatar lain."
+    },
+    {
       "key": "右手指",
       "value": "Jari tangan kanan"
     },
@@ -2311,6 +2327,10 @@
     {
       "key": "合成する調整アニメーションが存在しません。",
       "value": "Tidak ada animasi penyesuaian untuk digabungkan."
+    },
+    {
+      "key": "同じレイヤーを置き換える設定は1つだけにしてください。",
+      "value": "Sisakan satu penggantian untuk setiap lapisan."
     },
     {
       "key": "同梱プリセットを表示しない",
@@ -3029,8 +3049,16 @@
       "value": "Hentikan"
     },
     {
+      "key": "統合先には自分自身や子オブジェクトを指定できません。",
+      "value": "Target penggabungan tidak boleh berupa objek ini atau turunannya."
+    },
+    {
       "key": "置き場所の基準",
       "value": "Acuan tujuan"
+    },
+    {
+      "key": "置き換え先を指定してください。",
+      "value": "Tentukan objek yang akan diganti."
     },
     {
       "key": "肘・膝の曲げ方",
