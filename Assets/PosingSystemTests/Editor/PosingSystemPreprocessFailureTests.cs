@@ -154,8 +154,8 @@ namespace jp.unisakistudio.posingsystemeditor.tests
                 }
                 Assert.That(failure, Is.InstanceOf<PosingSystemDiagnostics.DiagnosticException>());
                 Assert.That(failure.Message, Does.Contain("PS036").And.Contain(PosingSystemPreprocessLog.Summary));
-                // The failing callback is a script of this package.
-                Assert.That(failure.Message, Does.Contain("jp.unisakistudio.posingsystem").And.Contain(PosingSystemPreprocessLog.OwnAction));
+                // The test assembly is staged under Assets, outside the distributed package.
+                Assert.That(failure.Message, Does.Contain("Assets/PosingSystemTests").And.Contain(PosingSystemPreprocessLog.OtherAction));
                 Assert.That(failure.Message, Does.Contain("FailingPreprocessForTests").And.Not.Contain("Cancelling DisplayDialog"));
                 if (mode != "silent") Assert.That(failure.Message, Does.Contain(mode == "throw" ? "preprocess test failure" : "preprocess test error"));
 
@@ -164,7 +164,7 @@ namespace jp.unisakistudio.posingsystemeditor.tests
                 Assert.That(draft, Does.Contain("PS036"));
                 var line = System.Array.Find(draft.Split((char)10), l => l.StartsWith("[at-failure"));
                 Assert.That(line, Does.Match(@"^\[at-failure \d+s\] \[preprocess\] errors=\d+ exceptions=\d+ origin=" +
-                    @"jp\.unisakistudio\.posingsystem@\S+( type=\w+)?$"));
+                    @"Assets$"));
             }
             finally
             {
