@@ -151,6 +151,7 @@ namespace jp.unisakistudio.posingsystemeditor
                     Add("PS007", "胸のボーン（Chest）が割り当てられていません。", "胸の姿勢が崩れる場合は元モデルのRig > Configure > BodyのChestを確認してください。Upper Chestとは別の項目です。対応するボーンがない場合は無理に割り当てず、配布元の設定を確認してください。", MessageType.Warning, animator);
             }
 
+            PosingSystemConflicts.Collect(ps, avatar, issues);
             var markers = CommonAnimatorMarkers(ps);
             var marker = markers.FirstOrDefault(ActiveCommonMarker);
             if (marker == null)
@@ -182,7 +183,15 @@ namespace jp.unisakistudio.posingsystemeditor
                         recoverable ? MessageType.Warning : MessageType.Error, marker);
                 }
                 else if (merge.animator == null)
-                    Add("PS012", "共通ポージングAnimatorのAnimator参照が未設定です。", "プレビルド時に標準Controllerから復元を試みます。復元できない場合は、ゆにさきポーズシステムのパッケージを再取得してください。", MessageType.Warning, merge);
+                {
+                    var recoverable = false;
+#if NDMF && MODULAR_AVATAR
+                    recoverable = PosingSystemConverter.RecoveryController(merge) != null;
+#endif
+                    Add("PS012", "共通ポージングAnimatorのAnimator参照が未設定です。",
+                        recoverable ? "プレビルド時に標準Controllerから復元を試みます。復元できない場合は、ゆにさきポーズシステムのパッケージを再取得してください。" : RestoreTool,
+                        recoverable ? MessageType.Warning : MessageType.Error, merge);
+                }
                 else if (!(merge.animator is AnimatorController controller))
                     Add("PS013", "共通ポージングAnimatorに通常のAnimator Controller以外が設定されています。", "Animator Override Controllerはここでは使用できません。ツールの標準Controllerへ戻してください。" + RestoreTool, context: merge);
                 else if (!controller.layers.Any(l => l.name == "USSPS_Locomotion" && l.stateMachine != null) ||

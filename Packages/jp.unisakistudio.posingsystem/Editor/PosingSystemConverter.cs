@@ -1038,15 +1038,7 @@ namespace jp.unisakistudio.posingsystemeditor
                 return maMergeAnimator != null ? maMergeAnimator.animator as AnimatorController : null;
             }
 
-            var attached = maMergeAnimator.TryGetComponent<Animator>(out var animator)
-                ? animator.runtimeAnimatorController as AnimatorController : null;
-            var sourceMerge = PrefabUtility.GetCorrespondingObjectFromSource(maMergeAnimator);
-            var prefab = sourceMerge != null ? sourceMerge.animator as AnimatorController : null;
-            bool IsPoseController(AnimatorController candidate) => candidate != null &&
-                candidate.layers.Any(l => l.name == "USSPS_Locomotion" && l.stateMachine != null) &&
-                candidate.layers.Any(l => l.name == "USSPS_LocomotionType" && l.stateMachine != null);
-            var locomotionController = IsPoseController(attached) ? attached :
-                IsPoseController(prefab) ? prefab : FindDefaultLocomotionController();
+            var locomotionController = RecoveryController(maMergeAnimator);
             if (locomotionController)
             {
                 maMergeAnimator.animator = locomotionController;
@@ -1054,6 +1046,19 @@ namespace jp.unisakistudio.posingsystemeditor
                 ReportAnimatorRepair("PS012", maMergeAnimator, $"共通Animatorの参照切れを「{locomotionController.name}」から復元しました。");
             }
             return locomotionController;
+        }
+
+        internal static AnimatorController RecoveryController(ModularAvatarMergeAnimator maMergeAnimator)
+        {
+            var attached = maMergeAnimator.TryGetComponent<Animator>(out var animator)
+                ? animator.runtimeAnimatorController as AnimatorController : null;
+            var sourceMerge = PrefabUtility.GetCorrespondingObjectFromSource(maMergeAnimator);
+            var prefab = sourceMerge != null ? sourceMerge.animator as AnimatorController : null;
+            bool IsPoseController(AnimatorController candidate) => candidate != null &&
+                candidate.layers.Any(l => l.name == "USSPS_Locomotion" && l.stateMachine != null) &&
+                candidate.layers.Any(l => l.name == "USSPS_LocomotionType" && l.stateMachine != null);
+            return IsPoseController(attached) ? attached :
+                IsPoseController(prefab) ? prefab : FindDefaultLocomotionController();
         }
         public static ModularAvatarMergeAnimator GetCommonMergeAnimator(PosingSystem posingSystem, bool doRecover = false)
         {

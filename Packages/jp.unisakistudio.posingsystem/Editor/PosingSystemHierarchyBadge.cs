@@ -195,8 +195,9 @@ namespace jp.unisakistudio.posingsystemeditor
         internal static (bool IsWarning, bool IsError) GetDisplayStatus(PosingSystem posingSystem)
         {
             var status = GetStatus(posingSystem);
+            var error = status.IsError || (posingSystem != null && EditorUtility.scriptCompilationFailed && !EditorApplication.isCompiling);
             return (posingSystem != null && !posingSystem.hideHierarchyWarnings &&
-                (status.IsWarning || HasInspectorWarning(posingSystem)), status.IsError);
+                (status.IsWarning || HasInspectorWarning(posingSystem)), error);
         }
 
         internal static (bool IsWarning, bool IsError) GetStatus(PosingSystem posingSystem)
@@ -263,10 +264,13 @@ namespace jp.unisakistudio.posingsystemeditor
                     stream.GetChangeGameObjectOrComponentPropertiesEvent(i, out var change);
                     // Sampling a preview changes many bones; don't repeatedly diagnose those.
                     var obj = EditorUtility.InstanceIDToObject(change.instanceId);
-                    if (obj is PosingSystem || obj is Animator ||
+                    if (obj is GameObject || obj is PosingSystem || obj is Animator ||
                         obj is VRC.SDK3.Avatars.Components.VRCAvatarDescriptor ||
                         obj is nadena.dev.modular_avatar.core.ModularAvatarMenuItem ||
                         obj is nadena.dev.modular_avatar.core.ModularAvatarMenuInstaller ||
+                        obj is nadena.dev.modular_avatar.core.ModularAvatarParameters ||
+                        obj is nadena.dev.modular_avatar.core.ModularAvatarMergeArmature ||
+                        obj is nadena.dev.modular_avatar.core.ModularAvatarReplaceObject ||
                         obj is nadena.dev.modular_avatar.core.ModularAvatarMergeAnimator)
                     {
                         InvalidateAll();
