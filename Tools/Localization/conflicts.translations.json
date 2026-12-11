@@ -6,7 +6,8 @@
     "ポーズシステム側の名前と型は変更せず、もう一方の型を合わせてください。": "Match the other parameter’s type to the Posing System. Keep the system’s names and types unchanged.",
     "コピーを作成して型を修正": "Create a copy and fix the type",
     "このパラメーターの型を修正": "Fix this parameter’s type",
-    "可愛い座りツールのメニューやコントローラーが使用中です。型を変更すると座り方を切り替えられなくなります。別のアバターで使用してください。": "A Kawaii Sitting menu or controller is in use. Changing the type will prevent switching sitting poses. Use Kawaii Sitting on a separate avatar."
+    "可愛い座りツールとゆにさきポーズシステムは、どちらもBaseレイヤーを置き換えるため併用できません。": "Kawaii Sitting and Unisaki Posing System both replace the Base layer and cannot be used together.",
+    "同じアバターにはどちらか一方だけを導入してください。": "Use only one of these tools per avatar."
   },
   "ko": {
     "同じレイヤーを置き換える設定は1つだけにしてください。": "같은 레이어를 교체하는 설정은 하나만 남겨 주세요.",
@@ -15,7 +16,8 @@
     "ポーズシステム側の名前と型は変更せず、もう一方の型を合わせてください。": "포즈 시스템의 이름과 타입은 유지하고 다른 쪽의 타입을 맞추세요.",
     "コピーを作成して型を修正": "복사본을 만들어 타입 수정",
     "このパラメーターの型を修正": "이 파라미터의 타입 수정",
-    "可愛い座りツールのメニューやコントローラーが使用中です。型を変更すると座り方を切り替えられなくなります。別のアバターで使用してください。": "Kawaii Sitting 메뉴 또는 컨트롤러가 사용 중입니다. 타입을 바꾸면 앉는 자세를 전환할 수 없습니다. 별도의 아바타에서 사용하세요."
+    "可愛い座りツールとゆにさきポーズシステムは、どちらもBaseレイヤーを置き換えるため併用できません。": "귀여운 앉기 툴과 유니사키 포즈 시스템은 모두 Base 레이어를 교체하므로 함께 사용할 수 없습니다.",
+    "同じアバターにはどちらか一方だけを導入してください。": "한 아바타에는 두 도구 중 하나만 설치하세요."
   },
   "zh-Hans": {
     "同じレイヤーを置き換える設定は1つだけにしてください。": "每个层只能保留一个替换设置。",
@@ -24,7 +26,8 @@
     "ポーズシステム側の名前と型は変更せず、もう一方の型を合わせてください。": "保留姿势系统的名称和类型，修改另一方的参数类型使其一致。",
     "コピーを作成して型を修正": "创建副本并修正类型",
     "このパラメーターの型を修正": "修正此参数的类型",
-    "可愛い座りツールのメニューやコントローラーが使用中です。型を変更すると座り方を切り替えられなくなります。別のアバターで使用してください。": "正在使用 Kawaii Sitting 的菜单或控制器。修改类型后将无法切换坐姿。请在另一个虚拟形象上使用该工具。"
+    "可愛い座りツールとゆにさきポーズシステムは、どちらもBaseレイヤーを置き換えるため併用できません。": "可爱坐姿工具和 Unisaki 姿势系统都会替换 Base 层，无法同时使用。",
+    "同じアバターにはどちらか一方だけを導入してください。": "请在同一个虚拟形象上只安装其中一个工具。"
   },
   "zh-Hant": {
     "同じレイヤーを置き換える設定は1つだけにしてください。": "每個圖層只能保留一個取代設定。",
@@ -33,7 +36,8 @@
     "ポーズシステム側の名前と型は変更せず、もう一方の型を合わせてください。": "保留姿勢系統的名稱和類型，修改另一方的參數類型使其一致。",
     "コピーを作成して型を修正": "建立副本並修正類型",
     "このパラメーターの型を修正": "修正此參數的類型",
-    "可愛い座りツールのメニューやコントローラーが使用中です。型を変更すると座り方を切り替えられなくなります。別のアバターで使用してください。": "正在使用 Kawaii Sitting 的選單或控制器。變更類型後將無法切換坐姿。請在另一個虛擬化身上使用該工具。"
+    "可愛い座りツールとゆにさきポーズシステムは、どちらもBaseレイヤーを置き換えるため併用できません。": "可愛坐姿工具和 Unisaki 姿勢系統都會取代 Base 層，無法同時使用。",
+    "同じアバターにはどちらか一方だけを導入してください。": "請在同一個虛擬化身上只安裝其中一個工具。"
   },
   "de": {
     "同じレイヤーを置き換える設定は1つだけにしてください。": "Pro Ebene darf nur eine Ersetzung aktiv sein.",
@@ -42,7 +46,8 @@
     "ポーズシステム側の名前と型は変更せず、もう一方の型を合わせてください。": "Passe den anderen Parametertyp an. Namen und Typen im Posensystem bleiben unverändert.",
     "コピーを作成して型を修正": "Kopie erstellen und Typ korrigieren",
     "このパラメーターの型を修正": "Typ dieses Parameters korrigieren",
-    "可愛い座りツールのメニューやコントローラーが使用中です。型を変更すると座り方を切り替えられなくなります。別のアバターで使用してください。": "Ein Menü oder Controller von Kawaii Sitting wird verwendet. Nach dem Typwechsel ist kein Wechsel der Sitzpose mehr möglich. Nutze dafür einen anderen Avatar."
+    "可愛い座りツールとゆにさきポーズシステムは、どちらもBaseレイヤーを置き換えるため併用できません。": "Kawaii Sitting und Unisaki Posing System ersetzen beide die Base-Ebene und sind daher nicht miteinander kompatibel.",
+    "同じアバターにはどちらか一方だけを導入してください。": "Verwende pro Avatar nur eines der beiden Tools."
   },
   "fr": {
     "同じレイヤーを置き換える設定は1つだけにしてください。": "Ne gardez qu’un remplacement par calque.",
@@ -51,7 +56,8 @@
     "ポーズシステム側の名前と型は変更せず、もう一方の型を合わせてください。": "Ajustez le type de l’autre paramètre sans modifier les noms ni les types du système de poses.",
     "コピーを作成して型を修正": "Créer une copie et corriger le type",
     "このパラメーターの型を修正": "Corriger le type de ce paramètre",
-    "可愛い座りツールのメニューやコントローラーが使用中です。型を変更すると座り方を切り替えられなくなります。別のアバターで使用してください。": "Un menu ou contrôleur Kawaii Sitting est utilisé. Modifier le type empêchera de changer de position assise. Utilisez cet outil sur un autre avatar."
+    "可愛い座りツールとゆにさきポーズシステムは、どちらもBaseレイヤーを置き換えるため併用できません。": "Kawaii Sitting et Unisaki Posing System remplacent tous deux le calque Base et sont donc incompatibles.",
+    "同じアバターにはどちらか一方だけを導入してください。": "Utilisez un seul de ces outils par avatar."
   },
   "es": {
     "同じレイヤーを置き換える設定は1つだけにしてください。": "Deja un solo reemplazo por capa.",
@@ -60,7 +66,8 @@
     "ポーズシステム側の名前と型は変更せず、もう一方の型を合わせてください。": "Ajusta el tipo del otro parámetro sin cambiar los nombres ni los tipos del sistema de poses.",
     "コピーを作成して型を修正": "Crear una copia y corregir el tipo",
     "このパラメーターの型を修正": "Corregir el tipo de este parámetro",
-    "可愛い座りツールのメニューやコントローラーが使用中です。型を変更すると座り方を切り替えられなくなります。別のアバターで使用してください。": "Hay un menú o controlador de Kawaii Sitting en uso. Si cambias el tipo, no podrás alternar las posturas al sentarte. Usa la herramienta en otro avatar."
+    "可愛い座りツールとゆにさきポーズシステムは、どちらもBaseレイヤーを置き換えるため併用できません。": "Kawaii Sitting y Unisaki Posing System sustituyen la capa Base y no se pueden usar juntos.",
+    "同じアバターにはどちらか一方だけを導入してください。": "Usa solo una de estas herramientas por avatar."
   },
   "it": {
     "同じレイヤーを置き換える設定は1つだけにしてください。": "Mantieni una sola sostituzione per livello.",
@@ -69,7 +76,8 @@
     "ポーズシステム側の名前と型は変更せず、もう一方の型を合わせてください。": "Adegua il tipo dell’altro parametro senza cambiare nomi o tipi del sistema di pose.",
     "コピーを作成して型を修正": "Crea una copia e correggi il tipo",
     "このパラメーターの型を修正": "Correggi il tipo di questo parametro",
-    "可愛い座りツールのメニューやコントローラーが使用中です。型を変更すると座り方を切り替えられなくなります。別のアバターで使用してください。": "È in uso un menu o controller di Kawaii Sitting. Cambiare tipo impedirà di alternare le pose da seduti. Usa lo strumento su un altro avatar."
+    "可愛い座りツールとゆにさきポーズシステムは、どちらもBaseレイヤーを置き換えるため併用できません。": "Kawaii Sitting e Unisaki Posing System sostituiscono entrambi il livello Base e non possono essere usati insieme.",
+    "同じアバターにはどちらか一方だけを導入してください。": "Usa un solo strumento per avatar."
   },
   "pt": {
     "同じレイヤーを置き換える設定は1つだけにしてください。": "Mantém apenas uma substituição por camada.",
@@ -78,7 +86,8 @@
     "ポーズシステム側の名前と型は変更せず、もう一方の型を合わせてください。": "Ajusta o tipo do outro parâmetro sem alterar nomes ou tipos do sistema de poses.",
     "コピーを作成して型を修正": "Criar cópia e corrigir o tipo",
     "このパラメーターの型を修正": "Corrigir o tipo deste parâmetro",
-    "可愛い座りツールのメニューやコントローラーが使用中です。型を変更すると座り方を切り替えられなくなります。別のアバターで使用してください。": "Um menu ou controlador do Kawaii Sitting está em uso. Alterar o tipo impedirá a troca de poses sentadas. Usa a ferramenta noutro avatar."
+    "可愛い座りツールとゆにさきポーズシステムは、どちらもBaseレイヤーを置き換えるため併用できません。": "O Kawaii Sitting e o Unisaki Posing System substituem a camada Base e não podem ser utilizados em conjunto.",
+    "同じアバターにはどちらか一方だけを導入してください。": "Utilize apenas uma destas ferramentas por avatar."
   },
   "pt-BR": {
     "同じレイヤーを置き換える設定は1つだけにしてください。": "Mantenha apenas uma substituição por camada.",
@@ -87,7 +96,8 @@
     "ポーズシステム側の名前と型は変更せず、もう一方の型を合わせてください。": "Ajuste o tipo do outro parâmetro sem alterar nomes ou tipos do sistema de poses.",
     "コピーを作成して型を修正": "Criar cópia e corrigir o tipo",
     "このパラメーターの型を修正": "Corrigir o tipo deste parâmetro",
-    "可愛い座りツールのメニューやコントローラーが使用中です。型を変更すると座り方を切り替えられなくなります。別のアバターで使用してください。": "Um menu ou controlador do Kawaii Sitting está em uso. Alterar o tipo impedirá a troca de poses sentadas. Use a ferramenta em outro avatar."
+    "可愛い座りツールとゆにさきポーズシステムは、どちらもBaseレイヤーを置き換えるため併用できません。": "O Kawaii Sitting e o Unisaki Posing System substituem a camada Base e não podem ser usados juntos.",
+    "同じアバターにはどちらか一方だけを導入してください。": "Use apenas uma dessas ferramentas por avatar."
   },
   "ru": {
     "同じレイヤーを置き換える設定は1つだけにしてください。": "Оставьте только одну замену для каждого слоя.",
@@ -96,7 +106,8 @@
     "ポーズシステム側の名前と型は変更せず、もう一方の型を合わせてください。": "Согласуйте тип другого параметра, не меняя имена и типы системы поз.",
     "コピーを作成して型を修正": "Создать копию и исправить тип",
     "このパラメーターの型を修正": "Исправить тип этого параметра",
-    "可愛い座りツールのメニューやコントローラーが使用中です。型を変更すると座り方を切り替えられなくなります。別のアバターで使用してください。": "Используется меню или контроллер Kawaii Sitting. После смены типа переключать сидячие позы будет невозможно. Используйте инструмент на другом аватаре."
+    "可愛い座りツールとゆにさきポーズシステムは、どちらもBaseレイヤーを置き換えるため併用できません。": "Kawaii Sitting и Unisaki Posing System заменяют слой Base, поэтому их нельзя использовать вместе.",
+    "同じアバターにはどちらか一方だけを導入してください。": "Установите на аватар только один из этих инструментов."
   },
   "uk": {
     "同じレイヤーを置き換える設定は1つだけにしてください。": "Залиште лише одну заміну для кожного шару.",
@@ -105,7 +116,8 @@
     "ポーズシステム側の名前と型は変更せず、もう一方の型を合わせてください。": "Узгодьте тип іншого параметра, не змінюючи назв і типів системи поз.",
     "コピーを作成して型を修正": "Створити копію та виправити тип",
     "このパラメーターの型を修正": "Виправити тип цього параметра",
-    "可愛い座りツールのメニューやコントローラーが使用中です。型を変更すると座り方を切り替えられなくなります。別のアバターで使用してください。": "Використовується меню або контролер Kawaii Sitting. Після зміни типу перемикати сидячі пози буде неможливо. Використовуйте засіб на іншому аватарі."
+    "可愛い座りツールとゆにさきポーズシステムは、どちらもBaseレイヤーを置き換えるため併用できません。": "Kawaii Sitting і Unisaki Posing System замінюють шар Base, тому їх не можна використовувати разом.",
+    "同じアバターにはどちらか一方だけを導入してください。": "Установіть на аватар лише один із цих інструментів."
   },
   "pl": {
     "同じレイヤーを置き換える設定は1つだけにしてください。": "Pozostaw tylko jedno zastąpienie na warstwę.",
@@ -114,7 +126,8 @@
     "ポーズシステム側の名前と型は変更せず、もう一方の型を合わせてください。": "Dopasuj typ drugiego parametru, zachowując nazwy i typy systemu póz.",
     "コピーを作成して型を修正": "Utwórz kopię i popraw typ",
     "このパラメーターの型を修正": "Popraw typ tego parametru",
-    "可愛い座りツールのメニューやコントローラーが使用中です。型を変更すると座り方を切り替えられなくなります。別のアバターで使用してください。": "Menu lub kontroler Kawaii Sitting jest w użyciu. Zmiana typu uniemożliwi przełączanie pozycji siedzących. Użyj narzędzia na innym awatarze."
+    "可愛い座りツールとゆにさきポーズシステムは、どちらもBaseレイヤーを置き換えるため併用できません。": "Kawaii Sitting i Unisaki Posing System zastępują warstwę Base, więc nie można ich używać razem.",
+    "同じアバターにはどちらか一方だけを導入してください。": "Na jednym awatarze używaj tylko jednego z tych narzędzi."
   },
   "nl": {
     "同じレイヤーを置き換える設定は1つだけにしてください。": "Laat per laag maar één vervanging staan.",
@@ -123,7 +136,8 @@
     "ポーズシステム側の名前と型は変更せず、もう一方の型を合わせてください。": "Pas het type van de andere parameter aan. Behoud de namen en typen van het posesysteem.",
     "コピーを作成して型を修正": "Kopie maken en type corrigeren",
     "このパラメーターの型を修正": "Type van deze parameter corrigeren",
-    "可愛い座りツールのメニューやコントローラーが使用中です。型を変更すると座り方を切り替えられなくなります。別のアバターで使用してください。": "Een menu of controller van Kawaii Sitting is in gebruik. Na de typewijziging kun je niet meer van zithouding wisselen. Gebruik het hulpmiddel op een andere avatar."
+    "可愛い座りツールとゆにさきポーズシステムは、どちらもBaseレイヤーを置き換えるため併用できません。": "Kawaii Sitting en Unisaki Posing System vervangen allebei de Base-laag en kunnen niet samen worden gebruikt.",
+    "同じアバターにはどちらか一方だけを導入してください。": "Gebruik slechts één van deze tools per avatar."
   },
   "sv": {
     "同じレイヤーを置き換える設定は1つだけにしてください。": "Behåll bara en ersättning per lager.",
@@ -132,7 +146,8 @@
     "ポーズシステム側の名前と型は変更せず、もう一方の型を合わせてください。": "Anpassa den andra parameterns typ utan att ändra namnen eller typerna i possystemet.",
     "コピーを作成して型を修正": "Skapa en kopia och rätta typen",
     "このパラメーターの型を修正": "Rätta parameterns typ",
-    "可愛い座りツールのメニューやコントローラーが使用中です。型を変更すると座り方を切り替えられなくなります。別のアバターで使用してください。": "En meny eller styrenhet för Kawaii Sitting används. Om typen ändras går det inte att byta sittställning. Använd verktyget på en annan avatar."
+    "可愛い座りツールとゆにさきポーズシステムは、どちらもBaseレイヤーを置き換えるため併用できません。": "Kawaii Sitting och Unisaki Posing System ersätter båda lagret Base och kan inte användas tillsammans.",
+    "同じアバターにはどちらか一方だけを導入してください。": "Använd bara ett av verktygen per avatar."
   },
   "da": {
     "同じレイヤーを置き換える設定は1つだけにしてください。": "Behold kun én erstatning pr. lag.",
@@ -141,7 +156,8 @@
     "ポーズシステム側の名前と型は変更せず、もう一方の型を合わせてください。": "Tilpas den anden parameters type uden at ændre navne eller typer i posesystemet.",
     "コピーを作成して型を修正": "Opret en kopi og ret typen",
     "このパラメーターの型を修正": "Ret denne parameters type",
-    "可愛い座りツールのメニューやコントローラーが使用中です。型を変更すると座り方を切り替えられなくなります。別のアバターで使用してください。": "En menu eller controller fra Kawaii Sitting er i brug. Ændring af typen forhindrer skift af siddestilling. Brug værktøjet på en anden avatar."
+    "可愛い座りツールとゆにさきポーズシステムは、どちらもBaseレイヤーを置き換えるため併用できません。": "Kawaii Sitting og Unisaki Posing System erstatter begge Base-laget og kan ikke bruges sammen.",
+    "同じアバターにはどちらか一方だけを導入してください。": "Brug kun ét af værktøjerne pr. avatar."
   },
   "fi": {
     "同じレイヤーを置き換える設定は1つだけにしてください。": "Jätä vain yksi korvaus kullekin tasolle.",
@@ -150,7 +166,8 @@
     "ポーズシステム側の名前と型は変更せず、もう一方の型を合わせてください。": "Sovita toisen parametrin tyyppi muuttamatta asentojärjestelmän nimiä tai tyyppejä.",
     "コピーを作成して型を修正": "Luo kopio ja korjaa tyyppi",
     "このパラメーターの型を修正": "Korjaa tämän parametrin tyyppi",
-    "可愛い座りツールのメニューやコントローラーが使用中です。型を変更すると座り方を切り替えられなくなります。別のアバターで使用してください。": "Kawaii Sittingin valikko tai ohjain on käytössä. Tyypin muuttaminen estää istuma-asentojen vaihtamisen. Käytä työkalua toisella avatarilla."
+    "可愛い座りツールとゆにさきポーズシステムは、どちらもBaseレイヤーを置き換えるため併用できません。": "Kawaii Sitting ja Unisaki Posing System korvaavat molemmat Base-tason, joten niitä ei voi käyttää yhdessä.",
+    "同じアバターにはどちらか一方だけを導入してください。": "Käytä kullakin avatarilla vain yhtä näistä työkaluista."
   },
   "nb": {
     "同じレイヤーを置き換える設定は1つだけにしてください。": "Behold bare én erstatning per lag.",
@@ -159,7 +176,8 @@
     "ポーズシステム側の名前と型は変更せず、もう一方の型を合わせてください。": "Tilpass typen til den andre parameteren uten å endre navn eller typer i positursystemet.",
     "コピーを作成して型を修正": "Opprett kopi og rett typen",
     "このパラメーターの型を修正": "Rett typen til denne parameteren",
-    "可愛い座りツールのメニューやコントローラーが使用中です。型を変更すると座り方を切り替えられなくなります。別のアバターで使用してください。": "En meny eller kontroller fra Kawaii Sitting er i bruk. Hvis du endrer typen, kan du ikke bytte sittestilling. Bruk verktøyet på en annen avatar."
+    "可愛い座りツールとゆにさきポーズシステムは、どちらもBaseレイヤーを置き換えるため併用できません。": "Kawaii Sitting og Unisaki Posing System erstatter begge Base-laget og kan ikke brukes sammen.",
+    "同じアバターにはどちらか一方だけを導入してください。": "Bruk bare ett av verktøyene per avatar."
   },
   "cs": {
     "同じレイヤーを置き換える設定は1つだけにしてください。": "Pro každou vrstvu ponechte pouze jedno nahrazení.",
@@ -168,7 +186,8 @@
     "ポーズシステム側の名前と型は変更せず、もう一方の型を合わせてください。": "Upravte typ druhého parametru a ponechte názvy i typy systému póz beze změny.",
     "コピーを作成して型を修正": "Vytvořit kopii a opravit typ",
     "このパラメーターの型を修正": "Opravit typ tohoto parametru",
-    "可愛い座りツールのメニューやコントローラーが使用中です。型を変更すると座り方を切り替えられなくなります。別のアバターで使用してください。": "Používá se nabídka nebo ovladač Kawaii Sitting. Změna typu znemožní přepínání pozic vsedě. Použijte nástroj na jiném avataru."
+    "可愛い座りツールとゆにさきポーズシステムは、どちらもBaseレイヤーを置き換えるため併用できません。": "Kawaii Sitting a Unisaki Posing System nahrazují vrstvu Base, takže je nelze použít společně.",
+    "同じアバターにはどちらか一方だけを導入してください。": "Na jednom avataru používejte pouze jeden z těchto nástrojů."
   },
   "tr": {
     "同じレイヤーを置き換える設定は1つだけにしてください。": "Her katman için yalnızca bir değiştirme ayarı bırakın.",
@@ -177,7 +196,8 @@
     "ポーズシステム側の名前と型は変更せず、もう一方の型を合わせてください。": "Poz sisteminin ad ve türlerini değiştirmeden diğer parametrenin türünü eşleştirin.",
     "コピーを作成して型を修正": "Kopya oluştur ve türü düzelt",
     "このパラメーターの型を修正": "Bu parametrenin türünü düzelt",
-    "可愛い座りツールのメニューやコントローラーが使用中です。型を変更すると座り方を切り替えられなくなります。別のアバターで使用してください。": "Kawaii Sitting menüsü veya denetleyicisi kullanımda. Türü değiştirirseniz oturma pozları arasında geçiş yapamazsınız. Aracı başka bir avatarda kullanın."
+    "可愛い座りツールとゆにさきポーズシステムは、どちらもBaseレイヤーを置き換えるため併用できません。": "Kawaii Sitting ve Unisaki Posing System, Base katmanını değiştirdiği için birlikte kullanılamaz.",
+    "同じアバターにはどちらか一方だけを導入してください。": "Her avatarda bu araçlardan yalnızca birini kullanın."
   },
   "id": {
     "同じレイヤーを置き換える設定は1つだけにしてください。": "Sisakan satu penggantian untuk setiap lapisan.",
@@ -186,7 +206,8 @@
     "ポーズシステム側の名前と型は変更せず、もう一方の型を合わせてください。": "Sesuaikan tipe parameter lain tanpa mengubah nama atau tipe sistem pose.",
     "コピーを作成して型を修正": "Buat salinan dan perbaiki tipe",
     "このパラメーターの型を修正": "Perbaiki tipe parameter ini",
-    "可愛い座りツールのメニューやコントローラーが使用中です。型を変更すると座り方を切り替えられなくなります。別のアバターで使用してください。": "Menu atau pengontrol Kawaii Sitting sedang digunakan. Mengubah tipe akan mencegah pergantian pose duduk. Gunakan alat ini pada avatar lain."
+    "可愛い座りツールとゆにさきポーズシステムは、どちらもBaseレイヤーを置き換えるため併用できません。": "Kawaii Sitting dan Unisaki Posing System sama-sama mengganti layer Base sehingga tidak dapat digunakan bersamaan.",
+    "同じアバターにはどちらか一方だけを導入してください。": "Gunakan hanya satu alat ini pada setiap avatar."
   },
   "vi": {
     "同じレイヤーを置き換える設定は1つだけにしてください。": "Chỉ giữ một thiết lập thay thế cho mỗi lớp.",
@@ -195,7 +216,8 @@
     "ポーズシステム側の名前と型は変更せず、もう一方の型を合わせてください。": "Điều chỉnh kiểu của tham số còn lại, giữ nguyên tên và kiểu của hệ thống tư thế.",
     "コピーを作成して型を修正": "Tạo bản sao và sửa kiểu",
     "このパラメーターの型を修正": "Sửa kiểu tham số này",
-    "可愛い座りツールのメニューやコントローラーが使用中です。型を変更すると座り方を切り替えられなくなります。別のアバターで使用してください。": "Menu hoặc bộ điều khiển Kawaii Sitting đang được dùng. Đổi kiểu sẽ khiến bạn không thể chuyển tư thế ngồi. Hãy dùng công cụ trên avatar khác."
+    "可愛い座りツールとゆにさきポーズシステムは、どちらもBaseレイヤーを置き換えるため併用できません。": "Kawaii Sitting và Unisaki Posing System đều thay thế lớp Base nên không thể dùng cùng nhau.",
+    "同じアバターにはどちらか一方だけを導入してください。": "Chỉ cài một trong hai công cụ trên mỗi avatar."
   },
   "th": {
     "同じレイヤーを置き換える設定は1つだけにしてください。": "ให้มีการแทนที่เพียงหนึ่งรายการต่อเลเยอร์",
@@ -204,7 +226,8 @@
     "ポーズシステム側の名前と型は変更せず、もう一方の型を合わせてください。": "ปรับชนิดพารามิเตอร์อีกฝั่งให้ตรงกันโดยคงชื่อและชนิดในระบบท่าโพสไว้",
     "コピーを作成して型を修正": "สร้างสำเนาและแก้ไขชนิด",
     "このパラメーターの型を修正": "แก้ไขชนิดพารามิเตอร์นี้",
-    "可愛い座りツールのメニューやコントローラーが使用中です。型を変更すると座り方を切り替えられなくなります。別のアバターで使用してください。": "กำลังใช้เมนูหรือตัวควบคุม Kawaii Sitting การเปลี่ยนชนิดจะทำให้สลับท่านั่งไม่ได้ โปรดใช้เครื่องมือนี้กับอวาตาร์อื่น"
+    "可愛い座りツールとゆにさきポーズシステムは、どちらもBaseレイヤーを置き換えるため併用できません。": "Kawaii Sitting และ Unisaki Posing System ต่างก็แทนที่เลเยอร์ Base จึงไม่สามารถใช้ร่วมกันได้",
+    "同じアバターにはどちらか一方だけを導入してください。": "ติดตั้งเพียงเครื่องมือเดียวต่ออวาตาร์"
   },
   "ar": {
     "同じレイヤーを置き換える設定は1つだけにしてください。": "أبقِ استبدالًا واحدًا فقط لكل طبقة.",
@@ -213,7 +236,8 @@
     "ポーズシステム側の名前と型は変更せず、もう一方の型を合わせてください。": "طابِق نوع المعلمة الأخرى دون تغيير أسماء نظام الوضعيات أو أنواعه.",
     "コピーを作成して型を修正": "إنشاء نسخة وتصحيح النوع",
     "このパラメーターの型を修正": "تصحيح نوع هذه المعلمة",
-    "可愛い座りツールのメニューやコントローラーが使用中です。型を変更すると座り方を切り替えられなくなります。別のアバターで使用してください。": "هناك قائمة أو وحدة تحكم من Kawaii Sitting قيد الاستخدام. سيمنع تغيير النوع تبديل وضعيات الجلوس. استخدم الأداة على أفاتار آخر."
+    "可愛い座りツールとゆにさきポーズシステムは、どちらもBaseレイヤーを置き換えるため併用できません。": "تستبدل كل من Kawaii Sitting وUnisaki Posing System طبقة Base، لذا لا يمكن استخدامهما معًا.",
+    "同じアバターにはどちらか一方だけを導入してください。": "استخدم أداة واحدة فقط لكل صورة رمزية."
   },
   "he": {
     "同じレイヤーを置き換える設定は1つだけにしてください。": "יש להשאיר החלפה אחת בלבד לכל שכבה.",
@@ -222,7 +246,8 @@
     "ポーズシステム側の名前と型は変更せず、もう一方の型を合わせてください。": "יש להתאים את סוג הפרמטר האחר בלי לשנות שמות או סוגים במערכת התנוחות.",
     "コピーを作成して型を修正": "יצירת עותק ותיקון הסוג",
     "このパラメーターの型を修正": "תיקון סוג הפרמטר הזה",
-    "可愛い座りツールのメニューやコントローラーが使用中です。型を変更すると座り方を切り替えられなくなります。別のアバターで使用してください。": "תפריט או בקר של Kawaii Sitting נמצא בשימוש. שינוי הסוג ימנע מעבר בין תנוחות ישיבה. יש להשתמש בכלי באווטאר אחר."
+    "可愛い座りツールとゆにさきポーズシステムは、どちらもBaseレイヤーを置き換えるため併用できません。": "גם Kawaii Sitting וגם Unisaki Posing System מחליפים את שכבת Base ולכן אי אפשר להשתמש בהם יחד.",
+    "同じアバターにはどちらか一方だけを導入してください。": "יש להתקין רק אחד מהכלים בכל אווטאר."
   },
   "hi": {
     "同じレイヤーを置き換える設定は1つだけにしてください。": "हर लेयर के लिए सिर्फ़ एक प्रतिस्थापन रखें।",
@@ -231,7 +256,8 @@
     "ポーズシステム側の名前と型は変更せず、もう一方の型を合わせてください。": "पोज़ सिस्टम के नाम और प्रकार बदले बिना दूसरे पैरामीटर का प्रकार मिलाएँ।",
     "コピーを作成して型を修正": "कॉपी बनाकर प्रकार ठीक करें",
     "このパラメーターの型を修正": "इस पैरामीटर का प्रकार ठीक करें",
-    "可愛い座りツールのメニューやコントローラーが使用中です。型を変更すると座り方を切り替えられなくなります。別のアバターで使用してください。": "Kawaii Sitting का मेन्यू या कंट्रोलर इस्तेमाल हो रहा है। प्रकार बदलने से बैठने के पोज़ बदलना बंद हो जाएगा। इसे दूसरे अवतार पर इस्तेमाल करें।"
+    "可愛い座りツールとゆにさきポーズシステムは、どちらもBaseレイヤーを置き換えるため併用できません。": "Kawaii Sitting और Unisaki Posing System दोनों Base लेयर को बदलते हैं, इसलिए इन्हें एक साथ इस्तेमाल नहीं किया जा सकता।",
+    "同じアバターにはどちらか一方だけを導入してください。": "हर अवतार पर इनमें से केवल एक टूल इंस्टॉल करें।"
   },
   "bn": {
     "同じレイヤーを置き換える設定は1つだけにしてください。": "প্রতি লেয়ারে শুধু একটি প্রতিস্থাপন রাখুন।",
@@ -240,7 +266,8 @@
     "ポーズシステム側の名前と型は変更せず、もう一方の型を合わせてください。": "পোজ সিস্টেমের নাম ও ধরন না বদলে অন্য প্যারামিটারের ধরন মেলান।",
     "コピーを作成して型を修正": "কপি তৈরি করে ধরন ঠিক করুন",
     "このパラメーターの型を修正": "এই প্যারামিটারের ধরন ঠিক করুন",
-    "可愛い座りツールのメニューやコントローラーが使用中です。型を変更すると座り方を切り替えられなくなります。別のアバターで使用してください。": "Kawaii Sitting-এর মেনু বা কন্ট্রোলার ব্যবহার হচ্ছে। ধরন বদলালে বসার ভঙ্গি পাল্টানো যাবে না। অন্য অবতারে টুলটি ব্যবহার করুন।"
+    "可愛い座りツールとゆにさきポーズシステムは、どちらもBaseレイヤーを置き換えるため併用できません。": "Kawaii Sitting এবং Unisaki Posing System দুটোই Base লেয়ার প্রতিস্থাপন করে, তাই এগুলো একসঙ্গে ব্যবহার করা যায় না।",
+    "同じアバターにはどちらか一方だけを導入してください。": "প্রতি অবতারে এই দুটি টুলের মধ্যে কেবল একটি ইনস্টল করুন।"
   },
   "ta": {
     "同じレイヤーを置き換える設定は1つだけにしてください。": "ஒவ்வொரு அடுக்கிலும் ஒரு மாற்றீட்டை மட்டும் வைத்திருக்கவும்.",
@@ -249,7 +276,8 @@
     "ポーズシステム側の名前と型は変更せず、もう一方の型を合わせてください。": "போஸ் அமைப்பின் பெயர்களையும் வகைகளையும் மாற்றாமல் மற்ற அளவுருவின் வகையைப் பொருத்தவும்.",
     "コピーを作成して型を修正": "நகலை உருவாக்கி வகையைச் சரிசெய்",
     "このパラメーターの型を修正": "இந்த அளவுருவின் வகையைச் சரிசெய்",
-    "可愛い座りツールのメニューやコントローラーが使用中です。型を変更すると座り方を切り替えられなくなります。別のアバターで使用してください。": "Kawaii Sitting மெனு அல்லது கட்டுப்படுத்தி பயன்பாட்டில் உள்ளது. வகையை மாற்றினால் அமரும் நிலைகளை மாற்ற முடியாது. கருவியை வேறு அவதாரில் பயன்படுத்தவும்."
+    "可愛い座りツールとゆにさきポーズシステムは、どちらもBaseレイヤーを置き換えるため併用できません。": "Kawaii Sitting மற்றும் Unisaki Posing System இரண்டும் Base அடுக்கை மாற்றுவதால் அவற்றை ஒன்றாகப் பயன்படுத்த முடியாது.",
+    "同じアバターにはどちらか一方だけを導入してください。": "ஒவ்வொரு அவதாரத்திலும் இவற்றில் ஒரு கருவியை மட்டும் நிறுவவும்."
   },
   "te": {
     "同じレイヤーを置き換える設定は1つだけにしてください。": "ప్రతి లేయర్‌కు ఒకే భర్తీని ఉంచండి.",
@@ -258,6 +286,7 @@
     "ポーズシステム側の名前と型は変更せず、もう一方の型を合わせてください。": "పోజ్ సిస్టమ్ పేర్లు, రకాలు మార్చకుండా మరో పారామీటర్ రకాన్ని సరిపోల్చండి.",
     "コピーを作成して型を修正": "కాపీని సృష్టించి రకాన్ని సరిచేయండి",
     "このパラメーターの型を修正": "ఈ పారామీటర్ రకాన్ని సరిచేయండి",
-    "可愛い座りツールのメニューやコントローラーが使用中です。型を変更すると座り方を切り替えられなくなります。別のアバターで使用してください。": "Kawaii Sitting మెనూ లేదా కంట్రోలర్ వాడుకలో ఉంది. రకాన్ని మారిస్తే కూర్చునే భంగిమలను మార్చలేరు. ఈ సాధనాన్ని వేరే అవతార్‌పై ఉపయోగించండి."
+    "可愛い座りツールとゆにさきポーズシステムは、どちらもBaseレイヤーを置き換えるため併用できません。": "Kawaii Sitting, Unisaki Posing System రెండూ Base లేయర్‌ను భర్తీ చేస్తాయి కాబట్టి వాటిని కలిపి ఉపయోగించలేరు.",
+    "同じアバターにはどちらか一方だけを導入してください。": "ఒక్కో అవతార్‌లో ఈ రెండింటిలో ఒక సాధనాన్ని మాత్రమే ఇన్‌స్టాల్ చేయండి."
   }
 }

@@ -409,11 +409,8 @@ namespace jp.unisakistudio.posingsystemeditor
             {
                 foreach (var existProduct in existProducts)
                 {
-                    if (existProduct == "可愛い座りツール")
-                    {
-                        PosingSystemTextGUI.LayoutHelpBox(PosingSystemLocalization.Text("可愛い座りツールのメニューやコントローラーが使用中です。型を変更すると座り方を切り替えられなくなります。別のアバターで使用してください。"), MessageType.Error);
-                    }
-                    else PosingSystemTextGUI.LayoutHelpBox(PosingSystemLocalization.Format("{0}の設定がアバターに残っています！ 不具合が発生する可能性があるので、自動で設定を取り除く機能を使用してください。また、アバター購入時にBaseLayerに設定されていたLocomotion用のAnimatorControllerがある場合は、恐れ入りますが手動で復元してお使いください。", existProduct), MessageType.Error);
+                    if (existProduct != "可愛い座りツール")
+                        PosingSystemTextGUI.LayoutHelpBox(PosingSystemLocalization.Format("{0}の設定がアバターに残っています！ 不具合が発生する可能性があるので、自動で設定を取り除く機能を使用してください。また、アバター購入時にBaseLayerに設定されていたLocomotion用のAnimatorControllerがある場合は、恐れ入りますが手動で復元してお使いください。", existProduct), MessageType.Error);
 
                     if (PosingSystemTextGUI.LayoutButton(PosingSystemLocalization.Format("{0}の設定を取り除く", existProduct)) &&
                         PosingSystemLocalization.Dialog(PosingSystemLocalization.Text("旧版のアバター設定を取り除きます"), PosingSystemLocalization.Format("{0}の旧設定を取り除きます。ツールを通常アンインストールするための操作ではありません。調整内容を確認できるよう、先にプロジェクトをバックアップしてください。", existProduct), "バックアップ済み・取り除く", "キャンセル"))
@@ -1040,6 +1037,35 @@ namespace jp.unisakistudio.posingsystemeditor
             ),
         };
 
+        internal static bool HasKawaiiSitting(VRC.SDK3.Avatars.Components.VRCAvatarDescriptor avatar)
+        {
+            if (avatar == null) return false;
+            var controller = avatar.baseAnimationLayers?.FirstOrDefault(layer =>
+                layer.type == VRC.SDK3.Avatars.Components.VRCAvatarDescriptor.AnimLayerType.Base).animatorController;
+            if (controller != null)
+            {
+                var guid = AssetDatabase.AssetPathToGUID(AssetDatabase.GetAssetPath(controller));
+                if (controller.name.Contains("KawaiiSitting_Locomotion") ||
+                    guid == "1dff99db8849ff74ba64daea5517470b" || guid == "b1bcede4572c470439bcb79267489b44") return true;
+            }
+
+            // Only follow menus linked to this avatar. A project asset or a shared parameter name is insufficient.
+            var visited = new HashSet<VRC.SDK3.Avatars.ScriptableObjects.VRCExpressionsMenu>();
+            bool Linked(VRC.SDK3.Avatars.ScriptableObjects.VRCExpressionsMenu menu)
+            {
+                if (menu == null || !visited.Add(menu)) return false;
+                var path = AssetDatabase.GetAssetPath(menu);
+                var guid = AssetDatabase.AssetPathToGUID(path);
+                var name = string.IsNullOrEmpty(path) ? menu.name : Path.GetFileNameWithoutExtension(path);
+                if (guid == "90513d6f21d61bf43acf807437a0e30c" || guid == "f2037eb39e1479e4faf76c05555e4cda" ||
+                    name.IndexOf("KawaiiSitting_ExpressionsMenu", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                    name.IndexOf("KawaiiSitting_FootHeight_ExpressionsMenu", StringComparison.OrdinalIgnoreCase) >= 0) return true;
+                return menu.controls != null && menu.controls.Any(c => c != null &&
+                    c.type == VRC.SDK3.Avatars.ScriptableObjects.VRCExpressionsMenu.Control.ControlType.SubMenu && Linked(c.subMenu));
+            }
+            return Linked(avatar.expressionsMenu);
+        }
+
         public static List<string> CheckExistProduct(VRC.SDK3.Avatars.Components.VRCAvatarDescriptor avatar)
         {
             var existProducts = new List<string>();
@@ -1049,6 +1075,11 @@ namespace jp.unisakistudio.posingsystemeditor
 
             foreach (var productDefine in productDefines)
             {
+                if (productDefine.name == "可愛い座りツール")
+                {
+                    if (HasKawaiiSitting(avatar)) existProducts.Add(productDefine.name);
+                    continue;
+                }
                 bool isExistProduct = false;
                 // AnimatorControllerが商品のか調べる
                 if (baseController != null)
@@ -1109,9 +1140,6 @@ namespace jp.unisakistudio.posingsystemeditor
                 {
                     foreach (var parameter in avatar.expressionParameters.parameters)
                     {
-                        // A name alone cannot identify Kawaii Sitting. Check the actual type in PS089.
-                        if (productDefine.name == "可愛い座りツール" && parameter != null &&
-                            (parameter.name == "SitShallow" || parameter.name == "SitDeep")) continue;
                         if (parameter != null && productDefine.checkExpressionParametersNames.IndexOf(parameter.name) != -1)
                         {
                             isExistProduct = true;

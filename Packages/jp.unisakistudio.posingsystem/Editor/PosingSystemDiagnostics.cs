@@ -153,7 +153,11 @@ namespace jp.unisakistudio.posingsystemeditor
             }
 
             PosingSystemConflicts.Collect(ps, avatar, issues);
-            foreach (var conflict in PosingSystemParameterConflicts.Find(ps))
+            var sitting = PosingSystemEditor.HasKawaiiSitting(avatar);
+            if (sitting)
+                Add("PS090", "可愛い座りツールとゆにさきポーズシステムは、どちらもBaseレイヤーを置き換えるため併用できません。",
+                    "同じアバターにはどちらか一方だけを導入してください。", MessageType.Error, avatar);
+            foreach (var conflict in PosingSystemParameterConflicts.Find(ps, sitting))
             {
                 conflict.Issue.CanRepairParameter = conflict.Repairable;
                 issues.Add(conflict.Issue);

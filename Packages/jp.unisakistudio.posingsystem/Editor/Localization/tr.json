@@ -2297,8 +2297,8 @@
       "value": "Kawaii Posing Tool (BOOTH)"
     },
     {
-      "key": "可愛い座りツールのメニューやコントローラーが使用中です。型を変更すると座り方を切り替えられなくなります。別のアバターで使用してください。",
-      "value": "Kawaii Sitting menüsü veya denetleyicisi kullanımda. Türü değiştirirseniz oturma pozları arasında geçiş yapamazsınız. Aracı başka bir avatarda kullanın."
+      "key": "可愛い座りツールとゆにさきポーズシステムは、どちらもBaseレイヤーを置き換えるため併用できません。",
+      "value": "Kawaii Sitting ve Unisaki Posing System, Base katmanını değiştirdiği için birlikte kullanılamaz."
     },
     {
       "key": "右手指",
@@ -2327,6 +2327,10 @@
     {
       "key": "合成する調整アニメーションが存在しません。",
       "value": "Birleştirilecek düzeltme animasyonu yok."
+    },
+    {
+      "key": "同じアバターにはどちらか一方だけを導入してください。",
+      "value": "Her avatarda bu araçlardan yalnızca birini kullanın."
     },
     {
       "key": "同じレイヤーを置き換える設定は1つだけにしてください。",

@@ -9,7 +9,7 @@ using VRC.SDK3.Avatars.ScriptableObjects;
 
 namespace jp.unisakistudio.posingsystemeditor.tests
 {
-    public class PosingSystemConflictTests
+    public class PosingSystemConflictTests : SharedLanguagePreferenceTestBase
     {
         private GameObject root, other;
         private VRCAvatarDescriptor avatar;
@@ -33,6 +33,59 @@ namespace jp.unisakistudio.posingsystemeditor.tests
 
         [TearDown]
         public void TearDown() => Object.DestroyImmediate(root);
+
+        [Test]
+        public void KawaiiSittingBaseIsAnErrorInEveryLanguageAndPreventsStaleRepairs()
+        {
+            var ma = other.AddComponent<ModularAvatarParameters>();
+            ma.parameters.Add(new ParameterConfig { nameOrPrefix = "SitDeep", syncType = ParameterSyncType.Float });
+            var warning = PosingSystemDiagnostics.Collect(ps).Single(i => i.Code == "PS089");
+            var controller = new UnityEditor.Animations.AnimatorController { name = "KawaiiSitting_Locomotion" };
+            try
+            {
+                avatar.baseAnimationLayers = new[] { new VRCAvatarDescriptor.CustomAnimLayer {
+                    type = VRCAvatarDescriptor.AnimLayerType.Base, animatorController = controller } };
+                var issues = PosingSystemDiagnostics.Collect(ps);
+                var issue = issues.Single(i => i.Code == "PS090");
+                Assert.AreEqual(MessageType.Error, issue.Severity);
+                Assert.IsFalse(issues.Any(i => i.Code == "PS089"));
+                Assert.IsFalse(PosingSystemParameterConflicts.Repair(ps, warning));
+                Assert.AreEqual(ParameterSyncType.Float, ma.parameters[0].syncType);
+                StringAssert.Contains("PS090", issue.Message);
+                foreach (var code in PosingSystemLocalization.Codes)
+                {
+                    EditorPrefs.SetString("jp.unisakistudio.posingsystem.language", code);
+                    StringAssert.Contains("Base", issue.Message, code);
+                    if (code == "ja") continue;
+                    StringAssert.DoesNotContain(issue.Summary, issue.Message, code);
+                    StringAssert.DoesNotContain(issue.Action, issue.Message, code);
+                }
+                controller.name = "Another";
+                Assert.IsFalse(PosingSystemDiagnostics.Collect(ps).Any(i => i.Code == "PS090"));
+            }
+            finally { Object.DestroyImmediate(controller); }
+        }
+
+        [Test]
+        public void OnlyLinkedSittingMenusCountEvenWhenMenusAreCyclic()
+        {
+            var menu = ScriptableObject.CreateInstance<VRCExpressionsMenu>();
+            var nested = ScriptableObject.CreateInstance<VRCExpressionsMenu>();
+            try
+            {
+                nested.name = "KawaiiSitting_ExpressionsMenu";
+                avatar.expressionsMenu = menu;
+                menu.controls = new System.Collections.Generic.List<VRCExpressionsMenu.Control> {
+                    new VRCExpressionsMenu.Control { type = VRCExpressionsMenu.Control.ControlType.SubMenu, subMenu = menu }
+                };
+                Assert.IsFalse(PosingSystemEditor.HasKawaiiSitting(avatar));
+                menu.controls.Add(new VRCExpressionsMenu.Control { type = VRCExpressionsMenu.Control.ControlType.SubMenu, subMenu = nested });
+                Assert.IsTrue(PosingSystemEditor.HasKawaiiSitting(avatar));
+                Assert.Contains("可愛い座りツール", PosingSystemEditor.CheckExistProduct(avatar));
+                Assert.AreEqual(MessageType.Error, PosingSystemDiagnostics.Collect(ps).Single(i => i.Code == "PS090").Severity);
+            }
+            finally { Object.DestroyImmediate(menu); Object.DestroyImmediate(nested); }
+        }
 
         [Test]
         public void OnlyTwoReplacementsOfTheSameLayerBlock()

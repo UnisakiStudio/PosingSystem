@@ -56,6 +56,9 @@ namespace jp.unisakistudio.posingsystemeditor
                 "VirtualLoveType" or "KawaiiPosing_IsDown" or "HeadTrackingLock" or "HandTrackingLock" or "LocomotionLock";
 
         internal static IEnumerable<Conflict> Find(PosingSystem ps)
+            => Find(ps, PosingSystemEditor.HasKawaiiSitting(ps.GetAvatar()));
+
+        internal static IEnumerable<Conflict> Find(PosingSystem ps, bool sitting)
         {
             var avatar = ps.GetAvatar();
             if (avatar == null) yield break;
@@ -76,6 +79,7 @@ namespace jp.unisakistudio.posingsystemeditor
 
             Conflict Compare(string name, string actual, Object source, int index, string label, bool direct)
             {
+                if (sitting && (name == "SitShallow" || name == "SitDeep")) return null;
                 if (name == null || !types.TryGetValue(name, out var expected) || expected.ToString() == actual) return null;
                 return new Conflict {
                     Name = name, Expected = expected, Source = source, Index = index,
