@@ -37,5 +37,50 @@ namespace jp.unisakistudio.posingsystemeditor.tests
                 if (other != null) Object.DestroyImmediate(other);
             }
         }
+
+        [Test]
+        public void OnlyOurPreviewIsIgnoredWhenLookingForControllerUsers()
+        {
+            var path = AssetDatabase.GenerateUniqueAssetPath("Assets/USSPS_PreviewOwnership.controller");
+            var avatar = new GameObject("Owner");
+            var other = new GameObject("PreviewAvatarRoot");
+            try
+            {
+                var controller = AnimatorController.CreateAnimatorControllerAtPath(path);
+                var metadata = ScriptableObject.CreateInstance<PosingSystemGeneratedAsset>();
+                AssetDatabase.AddObjectToAsset(metadata, controller);
+                AssetDatabase.SaveAssetIfDirty(controller);
+                avatar.AddComponent<VRCAvatarDescriptor>();
+                var ps = avatar.AddComponent<PosingSystem>();
+                avatar.AddComponent<ModularAvatarMergeAnimator>().animator = controller;
+
+                var clone = Object.Instantiate(avatar, PosingSystemEditor.GetPreviewAvatarRoot());
+                PosingSystemEditor.SetPreviewAvatarVisibility(clone, false);
+                ps.previewAvatarObject = clone;
+                Assert.AreSame(controller, clone.GetComponent<ModularAvatarMergeAnimator>().animator);
+                Assert.IsFalse(PosingSystemGeneratedControllers.HasOtherUsers(metadata, avatar));
+
+                other.SetActive(false);
+                var external = other.AddComponent<ModularAvatarMergeAnimator>();
+                external.animator = controller;
+                Assert.IsTrue(PosingSystemGeneratedControllers.HasOtherUsers(metadata, avatar));
+                external.animator = null;
+
+                other.hideFlags = HideFlags.HideAndDontSave;
+                other.AddComponent<Animator>().runtimeAnimatorController = controller;
+                Assert.IsTrue(PosingSystemGeneratedControllers.HasOtherUsers(metadata, avatar));
+
+                PosingSystemEditor.CleanupAllPreviewAvatars();
+                Assert.IsNull(ps.previewAvatarObject);
+                Assert.IsTrue(other != null);
+            }
+            finally
+            {
+                PosingSystemEditor.CleanupAllPreviewAvatars();
+                if (other != null) Object.DestroyImmediate(other);
+                Object.DestroyImmediate(avatar);
+                AssetDatabase.DeleteAsset(path);
+            }
+        }
     }
 }

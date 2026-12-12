@@ -347,15 +347,19 @@ namespace jp.unisakistudio.posingsystemeditor
         internal static bool HasOtherUsers(PosingSystemGeneratedAsset metadata, GameObject avatar)
         {
             var path = AssetDatabase.GetAssetPath(metadata);
-            // Loaded copies (including unsaved scenes and inactive objects) are authoritative.
+            // The thumbnail preview is a temporary copy of the avatar, including its MA references.
+            // Keep all other loaded copies authoritative, even when inactive or in an unsaved scene.
+            var previewRoot = PosingSystemEditor.FindPreviewAvatarRoot();
+            bool IsPreview(Component component) => previewRoot != null && component.transform.IsChildOf(previewRoot);
+
             foreach (var merge in Resources.FindObjectsOfTypeAll<ModularAvatarMergeAnimator>())
                 if (!EditorUtility.IsPersistent(merge) && merge.gameObject.scene.IsValid() &&
-                    !BelongsTo(merge, avatar) && AssetDatabase.GetAssetPath(merge.animator) == path)
+                    !BelongsTo(merge, avatar) && !IsPreview(merge) && AssetDatabase.GetAssetPath(merge.animator) == path)
                     return true;
             foreach (var component in Resources.FindObjectsOfTypeAll<Component>())
             {
                 if (component == null || component is Transform || EditorUtility.IsPersistent(component) ||
-                    BelongsTo(component, avatar)) continue;
+                    BelongsTo(component, avatar) || IsPreview(component)) continue;
                 if (PosingSystemControllerGraph.References(component).Any(o => AssetDatabase.GetAssetPath(o) == path))
                     return true;
             }
