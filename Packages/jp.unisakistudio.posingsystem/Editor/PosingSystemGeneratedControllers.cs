@@ -315,6 +315,7 @@ namespace jp.unisakistudio.posingsystemeditor
                         AssetDatabase.SaveAssetIfDirty(metadata);
                         TryCollectIds(out ids);
                     }
+                    metadata.currentObjectCount = generated.Length;
                     metadata.generatedLocalIds = ids.OrderBy(id => id).ToArray();
                     EditorUtility.SetDirty(metadata);
                     AssetDatabase.SaveAssetIfDirty(metadata);

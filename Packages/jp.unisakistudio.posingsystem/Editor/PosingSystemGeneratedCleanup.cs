@@ -44,23 +44,48 @@ namespace jp.unisakistudio.posingsystemeditor
                     AssetDatabase.AssetPathToGUID(scene.path) != guid) return;
                 try
                 {
-                    var paths = Candidates(guid);
-                    if (paths.Length == 0 || GuardReason() != null) return;
-                    foreach (var decision in Analyze(scene.path, paths))
+                    // Check Undo and unsaved edits before loading even one candidate controller.
+                    var indexed = IndexedPaths(guid);
+                    if (indexed.Length == 0 || GuardReason() != null) return;
+                    var paths = VerifiedCandidates(guid, indexed);
+                    if (paths.Length == 0 || HasMissingScripts(scene)) return;
+
+                    // All decisions belong to one synchronous pass. Stop if any import callback
+                    // changes an input other than the file being cleaned.
+                    var changes = new HashSet<string>();
+                    void TrackChanges(string path) => changes.Add(path);
+                    CleanupAssetChanges.Changed += TrackChanges;
+                    try
                     {
-                        if (!decision.DeleteFile && decision.Unused.Length == 0) continue;
-                        // A failed component import can temporarily hide serialized references from Unity.
-                        if (scene.GetRootGameObjects().SelectMany(root => root.GetComponentsInChildren<Transform>(true))
-                            .Any(t => GameObjectUtility.GetMonoBehavioursWithMissingScriptCount(t.gameObject) != 0)) return;
-                        // No delayed deletion based on an old snapshot. Recheck all evidence now.
-                        if (GuardReason() != null) return;
-                        var fresh = Analyze(scene.path, Candidates(guid)).FirstOrDefault(d => d.Path == decision.Path);
-                        if (fresh != null) Apply(fresh);
+                        var decisions = AnalyzeVerified(scene.path, paths);
+                        var applied = false;
+                        foreach (var decision in decisions)
+                        {
+                            if (!decision.DeleteFile && decision.Unused.Length == 0) continue;
+                            if (changes.Count != 0 || GuardReason() != null ||
+                                !scene.IsValid() || !scene.isLoaded || AssetDatabase.AssetPathToGUID(scene.path) != guid) return;
+                            // Import callbacks may also create transient references without dirtying a file.
+                            if (applied)
+                            {
+                                if (HasMissingScripts(scene)) return;
+                                var live = LiveReferences();
+                                if (decision.DeleteFile ? live.Any(o => AssetDatabase.GetAssetPath(o) == decision.Path)
+                                    : decision.Unused.Any(live.Contains)) continue;
+                            }
+                            Apply(decision);
+                            applied = true;
+                            changes.Remove(decision.Path);
+                        }
                     }
+                    finally { CleanupAssetChanges.Changed -= TrackChanges; }
                 }
                 catch (Exception ex) { Debug.LogWarning("[PosingSystem] " + PosingSystemLocalization.Format("生成物の整理を保留しました: {0}", PosingSystemLocalization.TextMessage(ex.Message))); }
             };
         }
+
+        static bool HasMissingScripts(Scene scene) =>
+            scene.GetRootGameObjects().SelectMany(root => root.GetComponentsInChildren<Transform>(true))
+                .Any(t => GameObjectUtility.GetMonoBehavioursWithMissingScriptCount(t.gameObject) != 0);
 
         internal static void OnSaved(Scene scene)
         {
@@ -109,14 +134,20 @@ namespace jp.unisakistudio.posingsystemeditor
             Schedule(scene);
         }
 
-        internal static string[] Candidates(string sceneGuid)
+        internal static string[] Candidates(string sceneGuid) => VerifiedCandidates(sceneGuid, IndexedPaths(sceneGuid));
+
+        static string[] IndexedPaths(string sceneGuid)
         {
             // Filter indexed paths before loading subassets. The generated root may have moved.
             var sceneDirectory = "/Scenes/" + sceneGuid + "/";
             return AssetDatabase.FindAssets("t:PosingSystemGeneratedAsset").Select(AssetDatabase.GUIDToAssetPath)
                 .Distinct().Where(path => path.StartsWith("Assets/", StringComparison.Ordinal) &&
-                    path.Contains(sceneDirectory) && path.EndsWith(".controller", StringComparison.Ordinal))
-                .Where(path => {
+                    path.Contains(sceneDirectory) && path.EndsWith(".controller", StringComparison.Ordinal)).ToArray();
+        }
+
+        static string[] VerifiedCandidates(string sceneGuid, string[] paths)
+        {
+            return paths.Where(path => {
                     var data = AssetDatabase.LoadAllAssetsAtPath(path).OfType<PosingSystemGeneratedAsset>().SingleOrDefault();
                     return data != null && data.formatVersion == 1 && data.ownerKind == "Scenes" &&
                         data.ownerGuid == sceneGuid && !string.IsNullOrEmpty(data.assetId) &&
@@ -162,21 +193,36 @@ namespace jp.unisakistudio.posingsystemeditor
             if (string.IsNullOrEmpty(sceneGuid)) throw new InvalidOperationException(PosingSystemLocalization.TextMessage("所有シーンを確認できません。"));
             var allowed = Candidates(sceneGuid).ToHashSet();
             if (candidates.Any(p => !allowed.Contains(p))) throw new InvalidOperationException(PosingSystemLocalization.TextMessage("管理対象外の生成物です。"));
-            var candidateSet = candidates.ToHashSet();
-            var assets = AssetDatabase.GetAllAssetPaths().Where(p => !candidateSet.Contains(p) &&
-                (p.StartsWith("Assets/") || p.StartsWith("Packages/")) && !AssetDatabase.IsValidFolder(p)).ToArray();
-            // Every file is a root in this check. Direct edges suffice (including edges between
-            // generated files below) and avoid repeatedly walking the entire dependency graph.
-            var usedFiles = AssetDatabase.GetDependencies(assets, false).ToHashSet();
-            var externallyUsedFiles = AssetDatabase.GetDependencies(assets.Where(p => p != scenePath).ToArray(), false).ToHashSet();
-            foreach (var path in candidates)
-                foreach (var dependency in AssetDatabase.GetDependencies(path, false).Where(p => p != path))
-                { usedFiles.Add(dependency); externallyUsedFiles.Add(dependency); }
+            return AnalyzeVerified(scenePath, candidates);
+        }
 
-            var liveRoots = Resources.FindObjectsOfTypeAll<Object>().Where(o => !EditorUtility.IsPersistent(o) &&
+        static HashSet<Object> LiveReferences()
+        {
+            var roots = Resources.FindObjectsOfTypeAll<Object>().Where(o => !EditorUtility.IsPersistent(o) &&
                 (o is GameObject || o is Component || o is ScriptableObject ||
                  o is RuntimeAnimatorController || o is Motion || o is AvatarMask)).ToArray();
-            var live = EditorUtility.CollectDependencies(liveRoots).ToHashSet();
+            return EditorUtility.CollectDependencies(roots).ToHashSet();
+        }
+
+        static List<Decision> AnalyzeVerified(string scenePath, string[] candidates)
+        {
+            var candidateSet = candidates.ToHashSet();
+            var sceneReferences = AssetDatabase.GetDependencies(scenePath, false).ToHashSet();
+            // A controller still referenced by its owner with no previous generation
+            // to prune needs no project-wide search. Unknown / legacy counts take the full path.
+            if (candidates.All(path => sceneReferences.Contains(path) && HasOnlyCurrentGeneration(path)))
+                return candidates.Select(path => new Decision { Path = path, Reason = "使用中" }).ToList();
+
+            var assets = AssetDatabase.GetAllAssetPaths().Where(p => p != scenePath && !candidateSet.Contains(p) &&
+                (p.StartsWith("Assets/") || p.StartsWith("Packages/")) && !AssetDatabase.IsValidFolder(p)).ToArray();
+            var externallyUsedFiles = AssetDatabase.GetDependencies(assets, false).ToHashSet();
+            foreach (var path in candidates)
+                foreach (var dependency in AssetDatabase.GetDependencies(path, false))
+                    if (dependency != path) externallyUsedFiles.Add(dependency);
+            var usedFiles = new HashSet<string>(externallyUsedFiles);
+            usedFiles.UnionWith(sceneReferences);
+
+            var live = LiveReferences();
             foreach (var obj in live) { var path = AssetDatabase.GetAssetPath(obj); if (path.Length > 0) usedFiles.Add(path); }
             var result = new List<Decision>();
             foreach (var path in candidates)
@@ -188,7 +234,7 @@ namespace jp.unisakistudio.posingsystemeditor
                 var generated = data.generatedLocalIds.ToHashSet();
                 bool WasGenerated(Object obj) => obj != null &&
                     AssetDatabase.TryGetGUIDAndLocalFileIdentifier(obj, out string _, out long id) && generated.Contains(id);
-                if (contents.Any(o => o != null && o != data && !WasGenerated(o)))
+                if (contents.Any(o => o == null || (o != data && !WasGenerated(o))))
                 { decision.Reason = "生成元を確認できない追加データあり"; continue; }
                 if (!usedFiles.Contains(path)) { decision.DeleteFile = true; decision.Reason = "保存済み・編集中の参照なし"; continue; }
                 if (externallyUsedFiles.Contains(path)) { decision.Reason = "別アセットから参照あり"; continue; }
@@ -200,6 +246,13 @@ namespace jp.unisakistudio.posingsystemeditor
                 decision.Reason = decision.Unused.Length > 0 ? "ファイル内の未参照生成物" : "使用中";
             }
             return result;
+        }
+
+        private static bool HasOnlyCurrentGeneration(string path)
+        {
+            var data = AssetDatabase.LoadAssetAtPath<PosingSystemGeneratedAsset>(path);
+            return data != null && data.currentObjectCount > 0 &&
+                data.generatedLocalIds?.Length == data.currentObjectCount;
         }
 
         // Called only with freshly checked evidence. Tests exercise this on their own asset folder;
@@ -226,6 +279,18 @@ namespace jp.unisakistudio.posingsystemeditor
                 data.generatedLocalIds = data.generatedLocalIds.Except(removedIds).ToArray();
                 EditorUtility.SetDirty(data); AssetDatabase.SaveAssetIfDirty(data);
             }
+        }
+    }
+
+    internal sealed class CleanupAssetChanges : AssetPostprocessor
+    {
+        internal static event Action<string> Changed;
+        private static void OnPostprocessAllAssets(string[] imported, string[] deleted,
+            string[] moved, string[] movedFrom)
+        {
+            if (Changed == null) return;
+            foreach (var paths in new[] { imported, deleted, moved, movedFrom })
+                foreach (var path in paths) Changed(path);
         }
     }
 }
