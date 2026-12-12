@@ -20,7 +20,6 @@ namespace jp.unisakistudio.posingsystemeditor
         public const int RightElbowMuscleIndex = 51;
 
         private const float CurveEpsilon = 0.00001f;
-        private const string GeneratedRoot = "Assets/UnisakiStudio/GeneratedResources";
 
         /// <summary>Transient knee limits. Comparison previews supply the target avatar's baseline,
         /// rather than reusing the reference avatar's generated adjustment data.</summary>
@@ -210,7 +209,8 @@ namespace jp.unisakistudio.posingsystemeditor
                 bends.rightElbow - profile.rightElbowBendDegrees);
 
             var signature = BuildSignature(animator, profile);
-            var clip = SaveGeneratedClip(posingSystem, animator, adjustments);
+            var clip = SaveGeneratedClip(posingSystem, adjustments,
+                PosingSystemEditor.GetGeneratedFolderPath() + "/AvatarAdjustments");
             if (clip == null)
             {
                 message = "アバター固有補正アニメーションを保存できませんでした。";
@@ -222,7 +222,7 @@ namespace jp.unisakistudio.posingsystemeditor
             posingSystem.avatarSpecificAdjustmentSignature = signature;
             posingSystem.avatarSpecificLeftKneeBendDegrees = bends.leftKnee;
             posingSystem.avatarSpecificRightKneeBendDegrees = bends.rightKnee;
-            EditorUtility.SetDirty(posingSystem);
+            PosingSystemEditorChangeUtility.MarkChanged(posingSystem);
 
             var adjustedCount = adjustments.Count(value => Mathf.Abs(value) > CurveEpsilon);
             message = $"{animator.gameObject.name} 用の補正を生成しました（{adjustedCount} Muscle）。";
@@ -478,51 +478,71 @@ namespace jp.unisakistudio.posingsystemeditor
             muscles[index] = Mathf.Min(muscles[index], maximum);
         }
 
-        private static AnimationClip SaveGeneratedClip(
-            PosingSystem posingSystem,
-            Animator animator,
-            IReadOnlyList<float> adjustments)
+        // Clips can be shared by duplicated avatars, prefabs or closed scenes. Never rewrite one
+        // in place. Identical offsets can safely reuse the same asset, including a legacy clip.
+        internal static AnimationClip SaveGeneratedClip(
+            PosingSystem posingSystem, IReadOnlyList<float> adjustments, string folder)
         {
-            var avatarFolder = SanitizeFileName(animator.gameObject.name);
-            var productFolder = SanitizeFileName(posingSystem.GetType().Name);
-            var folder = $"{GeneratedRoot}/{avatarFolder}/{productFolder}";
-            EnsureAssetFolder(folder);
-            var path = $"{folder}/AvatarSpecificPoseAdjustment.anim";
-
-            var clip = AssetDatabase.LoadAssetAtPath<AnimationClip>(path);
-            if (clip == null)
-            {
-                clip = new AnimationClip { name = "AvatarSpecificPoseAdjustment" };
-                AssetDatabase.CreateAsset(clip, path);
-            }
-            else
-            {
-                foreach (var binding in AnimationUtility.GetCurveBindings(clip))
-                {
-                    AnimationUtility.SetEditorCurve(clip, binding, null);
-                }
-            }
-
+            var values = new Dictionary<string, float>();
+            var key = new System.Text.StringBuilder();
             for (var i = 0; i < adjustments.Count && i < HumanTrait.MuscleCount; i++)
             {
-                if (Mathf.Abs(adjustments[i]) <= CurveEpsilon)
-                {
-                    continue;
-                }
-
-                var binding = EditorCurveBinding.FloatCurve(
-                    string.Empty,
-                    typeof(Animator),
-                    HumanTrait.MuscleName[i]);
-                AnimationUtility.SetEditorCurve(clip, binding,
-                    AnimationCurve.Constant(0f, 1f / 60f, adjustments[i]));
+                var value = adjustments[i];
+                if (Mathf.Abs(value) <= CurveEpsilon) continue;
+                var muscle = HumanTrait.MuscleName[i];
+                values.Add(muscle, value);
+                key.Append(muscle).Append('=').Append(value.ToString("R", System.Globalization.CultureInfo.InvariantCulture)).Append(';');
             }
 
-            clip.frameRate = 60f;
-            EditorUtility.SetDirty(clip);
-            AssetDatabase.SaveAssets();
-            AssetDatabase.ImportAsset(path);
-            return AssetDatabase.LoadAssetAtPath<AnimationClip>(path);
+            bool Matches(AnimationClip candidate)
+            {
+                if (candidate == null || !EditorUtility.IsPersistent(candidate) || candidate.frameRate != 60f ||
+                    AnimationUtility.GetObjectReferenceCurveBindings(candidate).Length != 0 ||
+                    AnimationUtility.GetAnimationEvents(candidate).Length != 0) return false;
+                var bindings = AnimationUtility.GetCurveBindings(candidate);
+                if (bindings.Length != values.Count) return false;
+                foreach (var binding in bindings)
+                {
+                    if (binding.type != typeof(Animator) || binding.path != string.Empty ||
+                        !values.TryGetValue(binding.propertyName, out var value)) return false;
+                    var curve = AnimationUtility.GetEditorCurve(candidate, binding);
+                    if (curve == null || curve.length != 2 || curve[0].time != 0f ||
+                        !Mathf.Approximately(curve[1].time, 1f / 60f) ||
+                        curve[0].value != value || curve[1].value != value ||
+                        curve[0].outTangent != 0f || curve[1].inTangent != 0f) return false;
+                }
+                return true;
+            }
+
+            var current = posingSystem.avatarSpecificAdjustmentClip;
+            if (Matches(current)) return current;
+            EnsureAssetFolder(folder);
+            if (!AssetDatabase.IsValidFolder(folder)) return null;
+            var stem = $"{folder}/AvatarSpecificPoseAdjustment_{Hash128.Compute(key.ToString())}";
+            var path = stem + ".anim";
+            // A user may have edited the clip or placed a different asset at its old path.
+            for (var suffix = 1; File.Exists(path) || !string.IsNullOrEmpty(AssetDatabase.AssetPathToGUID(path)); suffix++)
+            {
+                var existing = AssetDatabase.LoadAssetAtPath<AnimationClip>(path);
+                if (Matches(existing)) return existing;
+                path = $"{stem}_{suffix}.anim";
+            }
+
+            var clip = new AnimationClip { name = "AvatarSpecificPoseAdjustment", frameRate = 60f };
+            try
+            {
+                foreach (var pair in values)
+                {
+                    var binding = EditorCurveBinding.FloatCurve(string.Empty, typeof(Animator), pair.Key);
+                    AnimationUtility.SetEditorCurve(clip, binding, AnimationCurve.Constant(0f, 1f / 60f, pair.Value));
+                }
+                AssetDatabase.CreateAsset(clip, path);
+                return AssetDatabase.GetAssetPath(clip) == path ? clip : null;
+            }
+            finally
+            {
+                if (!EditorUtility.IsPersistent(clip)) UnityEngine.Object.DestroyImmediate(clip);
+            }
         }
 
         private static GameObject GetAvatarRoot(PosingSystem posingSystem)
@@ -713,7 +733,9 @@ namespace jp.unisakistudio.posingsystemeditor
                 var profilePath = AssetDatabase.GetAssetPath(profile);
                 Add(AssetDatabase.AssetPathToGUID(profilePath));
                 Add(AssetDatabase.GetAssetDependencyHash(profilePath).ToString());
-                return hash.ToString("X8");
+                // Recheck old clips once. The old name-based path might have been overwritten
+                // by a different avatar while this component still held the expected signature.
+                return "v2-" + hash.ToString("X8");
             }
         }
 
@@ -728,20 +750,6 @@ namespace jp.unisakistudio.posingsystemeditor
             var name = Path.GetFileName(folder);
             EnsureAssetFolder(parent);
             AssetDatabase.CreateFolder(parent, name);
-        }
-
-        private static string SanitizeFileName(string value)
-        {
-            if (string.IsNullOrWhiteSpace(value))
-            {
-                return "Avatar";
-            }
-
-            foreach (var invalid in Path.GetInvalidFileNameChars())
-            {
-                value = value.Replace(invalid, '_');
-            }
-            return value.Trim();
         }
 
         private struct LimbBends
