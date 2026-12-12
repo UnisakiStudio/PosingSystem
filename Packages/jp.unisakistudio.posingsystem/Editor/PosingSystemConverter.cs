@@ -3573,6 +3573,7 @@ namespace jp.unisakistudio.posingsystemeditor
 
         public static void TakeScreenshot(PosingSystem posingSystem, bool force = false, bool drypreview = true)
         {
+            using var timing = PosingSystemProfiling.Sample("Posing: Images.Total");
             // NDMFのビルドパス内では OnPreprocessAvatar を起動しないため、preprocessを回避するドライプレビューのみ許可
             if (_isExecutingNdMfPass)
             {
@@ -3655,6 +3656,7 @@ namespace jp.unisakistudio.posingsystemeditor
                         {
                             thumbnailBuild = new ThumbnailBuild(srcAvatar.gameObject, posingSystem, clone, motions);
                             // Every installed tool takes part in this step. When one of them fails, say which.
+                            using (PosingSystemProfiling.Sample("Posing: Images.Preprocess"))
                             using (var log = new PosingSystemPreprocessLog())
                                 if (!VRC.SDKBase.Editor.BuildPipeline.VRCBuildPipelineCallbacks.OnPreprocessAvatar(clone))
                                     throw log.Failure(posingSystem);
@@ -3739,7 +3741,7 @@ namespace jp.unisakistudio.posingsystemeditor
                         }
                     }
                 }
-                AssetDatabase.SaveAssets();
+                using (PosingSystemProfiling.Sample("Posing: Images.SaveAssets")) AssetDatabase.SaveAssets();
                 screenshotCompleted = true;
             }
             finally
@@ -3935,6 +3937,7 @@ namespace jp.unisakistudio.posingsystemeditor
 
         internal static void TakeIconScreenshot(PosingSystem.BaseAnimationDefine animation, PosingSystem posingSystem, Camera camera, GameObject previewAvatarObject, bool force, AnimationClip builtClip)
         {
+            using var timing = PosingSystemProfiling.Sample("Posing: Images.Pose");
             var animationDefine = animation as PosingSystem.AnimationDefine;
             if (force == false && animation.previewImage != null)
             {
@@ -4121,7 +4124,7 @@ namespace jp.unisakistudio.posingsystemeditor
 
                 var renderTexture = new RenderTexture(iconSize, iconSize, 24, RenderTextureFormat.ARGB32);
                 camera.targetTexture = renderTexture;
-                camera.Render();
+                using (PosingSystemProfiling.Sample("Posing: Images.Render")) camera.Render();
 
                 // previewImageがnull、サイズが異なる、または圧縮フォーマットの場合は新規作成
                 // （圧縮済みテクスチャにはReadPixelsで書き込めないため）
@@ -4147,10 +4150,10 @@ namespace jp.unisakistudio.posingsystemeditor
                     animation.previewImage.name = (animation as PosingSystem.OverrideAnimationDefine).stateType.ToString();
                 }
 
-                animation.previewImage.ReadPixels(new Rect(0, 0, iconSize, iconSize), 0, 0);
+                using (PosingSystemProfiling.Sample("Posing: Images.ReadPixels")) animation.previewImage.ReadPixels(new Rect(0, 0, iconSize, iconSize), 0, 0);
                 animation.previewImage.Apply();
                 if (animationDefine != null && animationDefine.isRollover) PosingSystemRolloverIcon.Stamp(animation.previewImage);
-                animation.previewImage.Compress(true);
+                using (PosingSystemProfiling.Sample("Posing: Images.Compress")) animation.previewImage.Compress(true);
 
                 // RenderTextureを解放（順序重要：activeをnull→targetTextureをnull→Release→Destroy）
                 RenderTexture.active = null;

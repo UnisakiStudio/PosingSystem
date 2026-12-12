@@ -462,6 +462,7 @@ namespace jp.unisakistudio.posingsystemeditor
 
         public static void Prebuild(PosingSystem posingSystem)
         {
+            using var timing = PosingSystemProfiling.Sample("Posing: Prebuild");
             LegacyRolloverPoseMigration.Apply(posingSystem);
             PosingSystemDiagnostics.ThrowIfInvalid(posingSystem);
             // 複製元の画像パックを再利用する前に所有者を確認する。
@@ -817,6 +818,7 @@ namespace jp.unisakistudio.posingsystemeditor
 
         public static void RenewAvatar(PosingSystem posingSystem)
         {
+            using var timing = PosingSystemProfiling.Sample("Posing: RenewAvatar");
             if (posingSystem.previewAvatarObject != null)
             {
                 GameObject.DestroyImmediate(posingSystem.previewAvatarObject);
@@ -863,7 +865,7 @@ namespace jp.unisakistudio.posingsystemeditor
                 foreach (var image in before.OfType<Texture2D>())
                     if (image != null && !keep.Contains(image)) AssetDatabase.RemoveObjectFromAsset(image);
                 EditorUtility.SetDirty(oldPack);
-                AssetDatabase.SaveAssetIfDirty(oldPack);
+                using (PosingSystemProfiling.Sample("Posing: Images.SavePack")) AssetDatabase.SaveAssetIfDirty(oldPack);
             }
 
             posingSystem.savedInstanceId = UnityEditor.GlobalObjectId.GetGlobalObjectIdSlow(posingSystem).ToString();

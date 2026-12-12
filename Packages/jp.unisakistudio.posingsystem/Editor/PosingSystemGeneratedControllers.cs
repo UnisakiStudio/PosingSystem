@@ -245,7 +245,9 @@ namespace jp.unisakistudio.posingsystemeditor
                     if (old == null) continue;
                     used.Add(old); remap[controller] = old;
                 }
-                var targets = reusable ? PosingSystemGraphReuse.Match(graph, existing, remap) : remap;
+                Dictionary<Object, Object> targets;
+                using (PosingSystemProfiling.Sample("Posing: Session.Match"))
+                    targets = reusable ? PosingSystemGraphReuse.Match(graph, existing, remap) : remap;
                 // Skip the write only if the entire result (including the controller roots,
                 // their assignments and ownership) already exists. Changed roots still get Undo.
                 if (reusable && targets.Count == graph.Count && controllers.Length == previousControllers.Length &&
@@ -327,7 +329,7 @@ namespace jp.unisakistudio.posingsystemeditor
                     metadata.currentObjectCount = generated.Length;
                     metadata.generatedLocalIds = ids.OrderBy(id => id).ToArray();
                     EditorUtility.SetDirty(metadata);
-                    AssetDatabase.SaveAssetIfDirty(metadata);
+                    using (PosingSystemProfiling.Sample("Posing: Session.Save")) AssetDatabase.SaveAssetIfDirty(metadata);
                     foreach (var merge in merges)
                     {
                         var working = merge.animator;
