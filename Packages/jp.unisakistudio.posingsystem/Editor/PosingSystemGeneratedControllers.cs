@@ -166,8 +166,17 @@ namespace jp.unisakistudio.posingsystemeditor
                 preserveCustomController = existing != null ? existing.preserveCustomController :
                     compiled == null && !PosingSystemControllerGeneration.IsStandardTemplate(mainSource);
                 var cloneSources = compiled == null ? sources : sources.Where(c => c != mainSource).ToList();
+                var previousPath = destination == null && existing != null ? AssetDatabase.GetAssetPath(existing) : null;
                 foreach (var pair in PosingSystemControllerGraph.Clone(cloneSources))
-                { copies.Add(pair.Key, pair.Value); temporary.Add(pair.Value); }
+                {
+                    // Clone clears temporary flags. Preserve the saved subasset's visibility
+                    // on prebuild so that cloning alone cannot manufacture a changed generation.
+                    if (previousPath != null && pair.Key.hideFlags == HideFlags.HideInHierarchy &&
+                        AssetDatabase.GetAssetPath(pair.Key) == previousPath)
+                        pair.Value.hideFlags = HideFlags.HideInHierarchy;
+                    copies.Add(pair.Key, pair.Value);
+                    temporary.Add(pair.Value);
+                }
                 if (compiled != null)
                 {
                     PosingSystemControllerGeneration.MarkCompiled(avatar, mainMerges);

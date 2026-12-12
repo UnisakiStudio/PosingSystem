@@ -148,6 +148,23 @@ namespace jp.unisakistudio.posingsystemeditor.tests
         }
 
         [Test]
+        public void PrebuildRetainsHiddenGeneratedSubassetsWithoutAnotherGeneration()
+        {
+            PosingSystemGeneratedControllers.Convert(ps, null, _ => {
+                var working = (AnimatorController)merge.animator;
+                working.layers[0].stateMachine.states[0].state.hideFlags = HideFlags.HideInHierarchy;
+            });
+            var controller = (AnimatorController)merge.animator;
+            var state = controller.layers[0].stateMachine.states[0].state;
+            var data = PosingSystemGeneratedControllers.Metadata(controller);
+            var stamp = data.committedUtc;
+            PosingSystemGeneratedControllers.Convert(ps, null, _ => { });
+            Assert.AreSame(state, controller.layers[0].stateMachine.states[0].state);
+            Assert.AreEqual(HideFlags.HideInHierarchy, state.hideFlags);
+            Assert.AreEqual(stamp, data.committedUtc);
+        }
+
+        [Test]
         public void RootOnlyLayerChangeIsSavedAndDetachedFromOtherUsers()
         {
             var original = Generate();
