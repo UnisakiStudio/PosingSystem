@@ -24,13 +24,16 @@ namespace jp.unisakistudio.posingsystemeditor
             "int", "unsigned int", "float", "double", "bool", "char", "UInt8", "SInt8", "UInt16", "SInt16",
             "SInt64", "UInt64", "long long", "unsigned long long", "string" };
 
-        internal static bool MayHoldReferences(SerializedProperty property)
+        private static bool MayHoldReferences(SerializedProperty property, ref HashSet<long> visited)
         {
             switch (property.propertyType)
             {
                 case SerializedPropertyType.Generic:
                     return !property.isArray || !PlainElements.Contains(property.arrayElementType);
                 case SerializedPropertyType.ManagedReference:
+                    // IDs belong to one serialized host. Shared references and cycles need only one visit.
+                    visited ??= new HashSet<long>();
+                    return visited.Add(property.managedReferenceId);
                 case SerializedPropertyType.ExposedReference:
                     return true;
                 default:
@@ -42,10 +45,11 @@ namespace jp.unisakistudio.posingsystemeditor
         {
             using var serialized = new SerializedObject(obj);
             var it = serialized.GetIterator();
+            HashSet<long> visited = null;
             var enter = true;
             while (it.Next(enter))
             {
-                enter = MayHoldReferences(it);
+                enter = MayHoldReferences(it, ref visited);
                 if (it.propertyType == SerializedPropertyType.ObjectReference && it.objectReferenceValue != null)
                     yield return it.objectReferenceValue;
             }
@@ -80,11 +84,12 @@ namespace jp.unisakistudio.posingsystemeditor
             if (HasNoGraphReferences(obj)) return;
             using var serialized = new SerializedObject(obj);
             var it = serialized.GetIterator();
+            HashSet<long> visited = null;
             var enter = true;
             var changed = false;
             while (it.Next(enter))
             {
-                enter = MayHoldReferences(it);
+                enter = MayHoldReferences(it, ref visited);
                 if (it.propertyType != SerializedPropertyType.ObjectReference) continue;
                 var value = it.objectReferenceValue;
                 if (value == null || !map.TryGetValue(value, out var replacement) || replacement == value) continue;
