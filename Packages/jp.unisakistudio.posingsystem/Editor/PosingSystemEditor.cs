@@ -831,7 +831,14 @@ namespace jp.unisakistudio.posingsystemeditor
                 posingSystem.previewAvatarObject = null;
             }
             if (IsAndroidBuildTarget() || posingSystem.isIconDisabled) return;
-            // Render into fresh textures. Keep the previous subassets attached until the entire update succeeds.
+            RenewThumbnails(posingSystem, reuseUnchanged, PosingSystemConverter.TakePrebuildScreenshots);
+        }
+
+        // The whole set is one update. Keep every old subasset until the final photo and
+        // menu assignment succeed, even if earlier captures have already added new assets.
+        internal static void RenewThumbnails(PosingSystem posingSystem, bool reuseUnchanged,
+            Action<PosingSystem, PosingSystemThumbnailReuse> capture)
+        {
             var oldPack = posingSystem.thumbnailPackObject;
             var oldOwner = posingSystem.savedInstanceId;
             var poses = posingSystem.defines.Where(d => d?.animations != null)
@@ -849,7 +856,7 @@ namespace jp.unisakistudio.posingsystemeditor
                 pictures = new PosingSystemThumbnailReuse(posingSystem, poses,
                     reuseUnchanged && oldPack != null && oldPack == posingSystem.thumbnailPackObject);
                 foreach (var pose in poses) pose.previewImage = null;
-                PosingSystemConverter.TakePrebuildScreenshots(posingSystem, pictures);
+                capture(posingSystem, pictures);
                 PosingSystemConverter.SetMenuIcon(posingSystem);
             }
             catch
@@ -861,11 +868,19 @@ namespace jp.unisakistudio.posingsystemeditor
                 for (int i = 0; i < poses.Length; i++) poses[i].previewImage = previous[i];
                 if (pack != null && pack != oldPack)
                     AssetDatabase.DeleteAsset(AssetDatabase.GetAssetPath(pack));
+                bool removedSubasset = false;
                 foreach (var image in failed)
                     if (image != null && !before.Contains(image) && !previous.Contains(image) &&
                         (!EditorUtility.IsPersistent(image) || (pack != null && AssetDatabase.GetAssetPath(image) == AssetDatabase.GetAssetPath(pack))))
+                    {
+                        removedSubasset |= EditorUtility.IsPersistent(image);
                         UnityEngine.Object.DestroyImmediate(image, true);
-                if (oldPack != null) AssetDatabase.SaveAssetIfDirty(oldPack);
+                    }
+                if (removedSubasset && oldPack != null && oldPack == pack)
+                {
+                    EditorUtility.SetDirty(oldPack);
+                    AssetDatabase.SaveAssetIfDirty(oldPack);
+                }
                 throw;
             }
             if (oldPack != null && oldPack == posingSystem.thumbnailPackObject)

@@ -3742,7 +3742,7 @@ namespace jp.unisakistudio.posingsystemeditor
                         continue;
                     }
 
-                    TakeIconScreenshot(animation, posingSystem, camera, clone, force);
+                    TakeIconScreenshotCore(animation, posingSystem, camera, clone, force, null, pictures);
                     if (animation.previewImage != null && !AssetDatabase.IsSubAsset(animation.previewImage))
                     {
                         if (posingSystem.thumbnailPackObject != null)
@@ -3948,7 +3948,7 @@ namespace jp.unisakistudio.posingsystemeditor
         internal static void TakeIconScreenshot(PosingSystem.BaseAnimationDefine animation, PosingSystem posingSystem, Camera camera, GameObject previewAvatarObject, bool force, AnimationClip builtClip)
             => TakeIconScreenshotCore(animation, posingSystem, camera, previewAvatarObject, force, builtClip, null);
 
-        private static void TakeIconScreenshotCore(PosingSystem.BaseAnimationDefine animation, PosingSystem posingSystem,
+        internal static void TakeIconScreenshotCore(PosingSystem.BaseAnimationDefine animation, PosingSystem posingSystem,
             Camera camera, GameObject previewAvatarObject, bool force, AnimationClip builtClip, PosingSystemThumbnailReuse pictures)
         {
             using var timing = PosingSystemProfiling.Sample("Posing: Images.Pose");
@@ -4005,6 +4005,9 @@ namespace jp.unisakistudio.posingsystemeditor
                 return;
             }
 
+            RenderTexture renderTexture = null;
+            var previousActive = RenderTexture.active;
+            var previousTarget = camera != null ? camera.targetTexture : null;
             try
             {
                 workingAvatar.SetActive(true);
@@ -4138,7 +4141,7 @@ namespace jp.unisakistudio.posingsystemeditor
 
                 if (pictures != null && pictures.TryReuse(animationDefine, builtClip, camera, iconSize)) return;
 
-                var renderTexture = new RenderTexture(iconSize, iconSize, 24, RenderTextureFormat.ARGB32);
+                renderTexture = new RenderTexture(iconSize, iconSize, 24, RenderTextureFormat.ARGB32);
                 camera.targetTexture = renderTexture;
                 using (PosingSystemProfiling.Sample("Posing: Images.Render")) camera.Render();
 
@@ -4171,19 +4174,21 @@ namespace jp.unisakistudio.posingsystemeditor
                 if (animationDefine != null && animationDefine.isRollover) PosingSystemRolloverIcon.Stamp(animation.previewImage);
                 using (PosingSystemProfiling.Sample("Posing: Images.Compress")) animation.previewImage.Compress(true);
                 pictures?.Rendered(animationDefine);
-
-                // RenderTextureを解放（順序重要：activeをnull→targetTextureをnull→Release→Destroy）
-                RenderTexture.active = null;
-                camera.targetTexture = null;
-                renderTexture.Release();
-                Object.DestroyImmediate(renderTexture);
             }
-            catch (System.Exception e)
+            // The editor update must see the exception so it can restore the old thumbnail pack.
+            catch (System.Exception e) when (pictures == null)
             {
                 Debug.LogError($"[PosingSystem] スクリーンショット撮影中にエラーが発生しました: {e.Message}\n{e.StackTrace}");
             }
             finally
             {
+                if (renderTexture != null)
+                {
+                    RenderTexture.active = previousActive;
+                    if (camera != null) camera.targetTexture = previousTarget;
+                    renderTexture.Release();
+                    Object.DestroyImmediate(renderTexture);
+                }
                 AnimationMode.StopAnimationMode();
 
                 // 一時クローンの場合は削除
