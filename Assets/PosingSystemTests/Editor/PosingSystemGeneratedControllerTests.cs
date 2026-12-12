@@ -323,6 +323,91 @@ namespace jp.unisakistudio.posingsystemeditor.tests
         }
 
         [Test]
+        public void FirstSceneSave_ClosedPrefabKeepsGuidAndLocalIdAndLaterWriteDetaches()
+        {
+            var unsaved = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Additive);
+            scenes.Add(unsaved);
+            SceneManager.MoveGameObjectToScene(avatar, unsaved);
+            var original = Generate(marker: "BeforeFirstSave");
+            var oldPath = AssetDatabase.GetAssetPath(original);
+            Assert.That(oldPath, Does.Contain("/Unsaved/"));
+            Assert.IsTrue(AssetDatabase.TryGetGUIDAndLocalFileIdentifier(original, out string guid, out long id));
+            var prefabPath = folder + "/Closed.prefab";
+            Assert.IsNotNull(PrefabUtility.SaveAsPrefabAsset(avatar, prefabPath));
+            Assert.That(AssetDatabase.GetDependencies(prefabPath, false), Does.Contain(oldPath));
+
+            PosingSystemGeneratedCleanup.Suspend = false;
+            try { Assert.IsTrue(EditorSceneManager.SaveScene(unsaved, folder + "/WithPrefab.unity")); }
+            finally { PosingSystemGeneratedCleanup.Suspend = true; }
+
+            var moved = AssetDatabase.GUIDToAssetPath(guid);
+            Assert.That(moved, Does.Contain("/Scenes/" + AssetDatabase.AssetPathToGUID(unsaved.path) + "/"));
+            Assert.That(AssetDatabase.GetAssetPath(original), Is.EqualTo(moved));
+            Assert.That(AssetDatabase.GetDependencies(prefabPath, false), Does.Contain(moved));
+            Assert.That(PosingSystemGeneratedControllers.Metadata(original).ownerKind, Is.EqualTo("Scenes"));
+
+            var changed = Generate(marker: "OnlyOnSceneOwner");
+            Assert.That(AssetDatabase.GetAssetPath(changed), Is.Not.EqualTo(moved));
+            Assert.That(changed.parameters.Any(p => p.name == "OnlyOnSceneOwner"), Is.True);
+            var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(prefabPath);
+            var retained = (AnimatorController)prefab.GetComponent<ModularAvatarMergeAnimator>().animator;
+            Assert.IsTrue(AssetDatabase.TryGetGUIDAndLocalFileIdentifier(retained, out string retainedGuid, out long retainedId));
+            Assert.That(retainedGuid, Is.EqualTo(guid));
+            Assert.That(retainedId, Is.EqualTo(id));
+            Assert.That(retained.parameters.Any(p => p.name == "BeforeFirstSave"), Is.True);
+            Assert.That(retained.parameters.Any(p => p.name == "OnlyOnSceneOwner"), Is.False);
+        }
+
+        [TestCase("scene")]
+        [TestCase("path")]
+        [TestCase("missing-id")]
+        [TestCase("foreign-controller")]
+        public void FirstSceneSave_UnprovenOwnershipKeepsFileWhereItWas(string mismatch)
+        {
+            var unsaved = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Additive);
+            scenes.Add(unsaved);
+            SceneManager.MoveGameObjectToScene(avatar, unsaved);
+            var original = Generate();
+            var data = PosingSystemGeneratedControllers.Metadata(original);
+            var path = AssetDatabase.GetAssetPath(original);
+            Assert.That(path, Does.Contain("/Unsaved/"));
+            Assert.IsTrue(AssetDatabase.TryGetGUIDAndLocalFileIdentifier(original, out string guid, out long id));
+            if (mismatch == "scene")
+            {
+                // The metadata and folder agree with each other, but belong to another scene.
+                SceneManager.MoveGameObjectToScene(avatar, scene);
+            }
+            else if (mismatch == "path")
+            {
+                var moved = folder + "/ManuallyMoved.controller";
+                Assert.That(AssetDatabase.MoveAsset(path, moved), Is.Empty);
+                path = moved;
+            }
+            else
+            {
+                if (mismatch == "missing-id") data.assetId = "";
+                else data.controllers = new[] { original, template };
+                EditorUtility.SetDirty(data);
+                AssetDatabase.SaveAssetIfDirty(data);
+            }
+            var prior = EditorJsonUtility.ToJson(PosingSystemGeneratedControllers.Metadata(merge.animator));
+            PosingSystemGeneratedCleanup.Suspend = false;
+            try
+            {
+                if (mismatch == "scene") Assert.IsTrue(EditorSceneManager.SaveScene(scene));
+                else Assert.IsTrue(EditorSceneManager.SaveScene(unsaved, folder + "/Mismatched.unity"));
+            }
+            finally { PosingSystemGeneratedCleanup.Suspend = true; }
+            // Moving the file can reimport its main object. Its serialized identity
+            // and the owner's metadata must survive even if the managed wrapper changed.
+            Assert.That(AssetDatabase.GetAssetPath(merge.animator), Is.EqualTo(path));
+            Assert.IsTrue(AssetDatabase.TryGetGUIDAndLocalFileIdentifier(merge.animator, out string afterGuid, out long afterId));
+            Assert.That(afterGuid, Is.EqualTo(guid));
+            Assert.That(afterId, Is.EqualTo(id));
+            Assert.That(EditorJsonUtility.ToJson(PosingSystemGeneratedControllers.Metadata(merge.animator)), Is.EqualTo(prior));
+        }
+
+        [Test]
         public void FirstSceneSave_MovesFileAndPreservesAllObjectReferences()
         {
             var unsaved=EditorSceneManager.NewScene(NewSceneSetup.EmptyScene,NewSceneMode.Additive);scenes.Add(unsaved);

@@ -235,7 +235,13 @@ namespace jp.unisakistudio.posingsystemeditor
                         AssetDatabase.GetAssetPath(m.animator) == path)) continue;
                 if (firstSave)
                 {
-                    if (PosingSystemGeneratedControllers.HasOtherUsers(item, avatar)) continue;
+                    // Only relocate our own newly generated file. MoveAsset keeps its
+                    // GUID and local IDs, including references from closed scenes and prefabs.
+                    // A later write still has to check every user and detach if shared.
+                    if (owner.Kind != "Scenes" || item.ownerGuid != session + "-" + scene.handle ||
+                        !path.Contains("/Unsaved/" + item.ownerGuid + "/") || string.IsNullOrEmpty(item.assetId) ||
+                        !PosingSystemGraphReuse.OwnsControllers(item, AssetDatabase.LoadMainAssetAtPath(path) as UnityEditor.Animations.AnimatorController) ||
+                        PosingSystemGeneratedControllers.HasLoadedUsers(path, avatar)) continue;
                     var newPath = PosingSystemGeneratedControllers.NewPath(owner, avatar.name);
                     var error = AssetDatabase.MoveAsset(path, newPath);
                     if (!string.IsNullOrEmpty(error)) { Debug.LogWarning("[PosingSystem] " + PosingSystemLocalization.Format("生成物の移動を保留しました: {0}", PosingSystemLocalization.TextMessage(error))); continue; }
