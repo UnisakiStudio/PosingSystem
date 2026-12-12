@@ -39,48 +39,160 @@ namespace jp.unisakistudio.posingsystemeditor
             var guid = AssetDatabase.AssetPathToGUID(scene.path);
             if (!Pending.Add(guid)) return;
             EditorApplication.delayCall += () => {
-                Pending.Remove(guid);
-                if (Suspend || !scene.IsValid() || !scene.isLoaded ||
-                    AssetDatabase.AssetPathToGUID(scene.path) != guid) return;
-                try
-                {
-                    // Check Undo and unsaved edits before loading even one candidate controller.
-                    var indexed = IndexedPaths(guid);
-                    if (indexed.Length == 0 || GuardReason() != null) return;
-                    var paths = VerifiedCandidates(guid, indexed);
-                    if (paths.Length == 0 || HasMissingScripts(scene)) return;
-
-                    // All decisions belong to one synchronous pass. Stop if any import callback
-                    // changes an input other than the file being cleaned.
-                    var changes = new HashSet<string>();
-                    void TrackChanges(string path) => changes.Add(path);
-                    CleanupAssetChanges.Changed += TrackChanges;
-                    try
-                    {
-                        var decisions = AnalyzeVerified(scene.path, paths);
-                        var applied = false;
-                        foreach (var decision in decisions)
-                        {
-                            if (!decision.DeleteFile && decision.Unused.Length == 0) continue;
-                            if (changes.Count != 0 || GuardReason() != null ||
-                                !scene.IsValid() || !scene.isLoaded || AssetDatabase.AssetPathToGUID(scene.path) != guid) return;
-                            // Import callbacks may also create transient references without dirtying a file.
-                            if (applied)
-                            {
-                                if (HasMissingScripts(scene)) return;
-                                var live = LiveReferences();
-                                if (decision.DeleteFile ? live.Any(o => AssetDatabase.GetAssetPath(o) == decision.Path)
-                                    : decision.Unused.Any(live.Contains)) continue;
-                            }
-                            Apply(decision);
-                            applied = true;
-                            changes.Remove(decision.Path);
-                        }
-                    }
-                    finally { CleanupAssetChanges.Changed -= TrackChanges; }
-                }
-                catch (Exception ex) { Debug.LogWarning("[PosingSystem] " + PosingSystemLocalization.Format("生成物の整理を保留しました: {0}", PosingSystemLocalization.TextMessage(ex.Message))); }
+                if (Suspend) { Pending.Remove(guid); return; }
+                Queue.Enqueue((scene, guid));
+                if (Working) return;
+                Working = true;
+                EditorApplication.update += Step;
             };
+        }
+
+        // Opening or saving a scene must not synchronously sweep old projects. Keep only
+        // one scan in flight, coalesce repeat requests and discard stale evidence.
+        static readonly Queue<(Scene scene, string guid)> Queue = new();
+        static IEnumerator<bool> work;
+        internal static bool Working { get; private set; }
+
+        internal static void Step()
+        {
+            try
+            {
+                if (work == null)
+                {
+                    var (scene, guid) = Queue.Peek();
+                    work = Scan(scene, guid).GetEnumerator();
+                }
+                if (work.MoveNext()) return;
+            }
+            catch (Exception ex) { Debug.LogWarning("[PosingSystem] " + PosingSystemLocalization.Format("生成物の整理を保留しました: {0}", PosingSystemLocalization.TextMessage(ex.Message))); }
+            work?.Dispose();
+            work = null;
+            Pending.Remove(Queue.Dequeue().guid);
+            if (Queue.Count != 0) return;
+            EditorApplication.update -= Step;
+            Working = false;
+        }
+
+        internal static string[] NeedsInspection(string[] indexed, HashSet<string> inScene)
+        {
+            // Old releases did not record the number of current nodes. A live file
+            // with no proven history can wait until the next successful conversion.
+            // Never load all subassets just to discover whether a prune is needed.
+            var history = Resources.FindObjectsOfTypeAll<PosingSystemGeneratedAsset>()
+                .Where(d => d != null && d.currentObjectCount > 0 &&
+                    d.generatedLocalIds?.Length > d.currentObjectCount)
+                .Select(AssetDatabase.GetAssetPath).ToHashSet();
+            return indexed.Where(p => !inScene.Contains(p) || history.Contains(p)).ToArray();
+        }
+
+        static bool OnlyGenerated(string path)
+        {
+            var contents = AssetDatabase.LoadAllAssetsAtPath(path);
+            var owner = contents.OfType<PosingSystemGeneratedAsset>().SingleOrDefault();
+            if (owner == null || owner.generatedLocalIds == null) return false;
+            var ids = owner.generatedLocalIds.ToHashSet();
+            return contents.All(o => o != null && (o == owner ||
+                (AssetDatabase.TryGetGUIDAndLocalFileIdentifier(o, out string _, out long id) && ids.Contains(id))));
+        }
+
+        static IEnumerable<bool> Scan(Scene scene, string guid)
+        {
+            bool Busy() => Suspend || !scene.IsValid() || !scene.isLoaded || scene.isDirty ||
+                EditorApplication.isUpdating || EditorApplication.isCompiling ||
+                EditorApplication.isPlayingOrWillChangePlaymode || PosingSystemGeneratedControllers.IsGenerating ||
+                BuildPipeline.isBuildingPlayer || EditorUtility.scriptCompilationFailed;
+            if (Busy() || AssetDatabase.AssetPathToGUID(scene.path) != guid) yield break;
+            var indexed = IndexedPaths(guid);
+            if (indexed.Length == 0) yield break;
+            var candidates = NeedsInspection(indexed, AssetDatabase.GetDependencies(scene.path, false).ToHashSet());
+            if (candidates.Length == 0 || GuardReason() != null || HasMissingScripts(scene)) yield break;
+
+            var version = AssetDatabase.GlobalArtifactDependencyVersion;
+            var changes = new HashSet<string>();
+            bool Stale() => Busy() || changes.Count != 0 || version != AssetDatabase.GlobalArtifactDependencyVersion;
+            void Changed(string path) => changes.Add(path);
+            void Saved(Scene saved) => Changed(saved.path);
+            CleanupAssetChanges.Changed += Changed;
+            CleanupSaves.Changed += Changed;
+            EditorSceneManager.sceneSaved += Saved;
+            try
+            {
+                // A file with added user objects cannot be cleaned. Reject small
+                // candidates now, before a project-wide query. For large controllers
+                // first look for cheap proof of use (scene/prefab references).
+                var eligible = new List<string>();
+                var timer = System.Diagnostics.Stopwatch.StartNew();
+                foreach (var path in candidates)
+                {
+                    var file = new System.IO.FileInfo(path);
+                    if (!file.Exists || file.Length > 1024 * 1024 || OnlyGenerated(path)) eligible.Add(path);
+                    if (timer.ElapsedMilliseconds < 6) continue;
+                    yield return true;
+                    if (Stale()) yield break;
+                    timer.Restart();
+                }
+                candidates = eligible.ToArray();
+                if (candidates.Length == 0 || Stale()) yield break;
+                var external = new HashSet<string>();
+                var pending = candidates.ToHashSet();
+                var batch = new List<string>(32);
+                var clock = System.Diagnostics.Stopwatch.StartNew();
+                // Include the other candidates as possible referrers. Unity can report
+                // a file as its own dependency, so check those paths separately.
+                // Check scenes and prefabs first. They often prove a file is still
+                // needed before we touch any large legacy controllers.
+                var paths = AssetDatabase.GetAllAssetPaths();
+                foreach (var path in paths.OrderBy(p => p.EndsWith(".unity", StringComparison.OrdinalIgnoreCase) ||
+                             p.EndsWith(".prefab", StringComparison.OrdinalIgnoreCase) ? 0 :
+                             p.EndsWith(".controller", StringComparison.OrdinalIgnoreCase) ? 2 : 1))
+                {
+                    if (path != scene.path && !pending.Contains(path) &&
+                        (path.StartsWith("Assets/") || path.StartsWith("Packages/")) && !AssetDatabase.IsValidFolder(path))
+                        batch.Add(path);
+                    if (batch.Count == 32 || (batch.Count > 0 && path.EndsWith(".controller", StringComparison.OrdinalIgnoreCase)))
+                    {
+                        external.UnionWith(AssetDatabase.GetDependencies(batch.ToArray(), false));
+                        batch.Clear();
+                        if (pending.All(external.Contains)) yield break;
+                    }
+                    if (clock.ElapsedMilliseconds < 6) continue;
+                    yield return true;
+                    if (Stale()) yield break;
+                    clock.Restart();
+                }
+                if (batch.Count != 0) external.UnionWith(AssetDatabase.GetDependencies(batch.ToArray(), false));
+                foreach (var path in candidates)
+                {
+                    foreach (var dep in AssetDatabase.GetDependencies(path, false))
+                        if (dep != path) external.Add(dep);
+                    if (clock.ElapsedMilliseconds < 6) continue;
+                    yield return true;
+                    if (Stale()) yield break;
+                    clock.Restart();
+                }
+                foreach (var path in candidates)
+                {
+                    if (external.Contains(path)) continue;
+                    yield return true;
+                    // Never carry a deletion decision across an Editor update. Recheck
+                    // owners, unsaved edits, Undo, imports and live references together.
+                    bool Invalid() => Stale() || AssetDatabase.AssetPathToGUID(scene.path) != guid;
+                    if (Invalid() || GuardReason() != null || HasMissingScripts(scene)) yield break;
+                    if (VerifiedCandidates(guid, new[] { path }).Length == 0) continue;
+                    var decision = AnalyzeVerified(scene.path, new[] { path }, external).Single();
+                    if (!decision.DeleteFile && decision.Unused.Length == 0) continue;
+                    if (Invalid() || GuardReason() != null) yield break;
+                    Apply(decision);
+                    changes.Remove(path);
+                    version = AssetDatabase.GlobalArtifactDependencyVersion;
+                }
+            }
+            finally
+            {
+                CleanupAssetChanges.Changed -= Changed;
+                CleanupSaves.Changed -= Changed;
+                EditorSceneManager.sceneSaved -= Saved;
+            }
         }
 
         static bool HasMissingScripts(Scene scene) =>
@@ -204,7 +316,7 @@ namespace jp.unisakistudio.posingsystemeditor
             return EditorUtility.CollectDependencies(roots).ToHashSet();
         }
 
-        static List<Decision> AnalyzeVerified(string scenePath, string[] candidates)
+        static List<Decision> AnalyzeVerified(string scenePath, string[] candidates, HashSet<string> external = null)
         {
             var candidateSet = candidates.ToHashSet();
             var sceneReferences = AssetDatabase.GetDependencies(scenePath, false).ToHashSet();
@@ -213,12 +325,16 @@ namespace jp.unisakistudio.posingsystemeditor
             if (candidates.All(path => sceneReferences.Contains(path) && HasOnlyCurrentGeneration(path)))
                 return candidates.Select(path => new Decision { Path = path, Reason = "使用中" }).ToList();
 
-            var assets = AssetDatabase.GetAllAssetPaths().Where(p => p != scenePath && !candidateSet.Contains(p) &&
-                (p.StartsWith("Assets/") || p.StartsWith("Packages/")) && !AssetDatabase.IsValidFolder(p)).ToArray();
-            var externallyUsedFiles = AssetDatabase.GetDependencies(assets, false).ToHashSet();
-            foreach (var path in candidates)
-                foreach (var dependency in AssetDatabase.GetDependencies(path, false))
-                    if (dependency != path) externallyUsedFiles.Add(dependency);
+            var externallyUsedFiles = external;
+            if (externallyUsedFiles == null)
+            {
+                var assets = AssetDatabase.GetAllAssetPaths().Where(p => p != scenePath && !candidateSet.Contains(p) &&
+                    (p.StartsWith("Assets/") || p.StartsWith("Packages/")) && !AssetDatabase.IsValidFolder(p)).ToArray();
+                externallyUsedFiles = AssetDatabase.GetDependencies(assets, false).ToHashSet();
+                foreach (var path in candidates)
+                    foreach (var dependency in AssetDatabase.GetDependencies(path, false))
+                        if (dependency != path) externallyUsedFiles.Add(dependency);
+            }
             var usedFiles = new HashSet<string>(externallyUsedFiles);
             usedFiles.UnionWith(sceneReferences);
 
@@ -279,6 +395,16 @@ namespace jp.unisakistudio.posingsystemeditor
                 data.generatedLocalIds = data.generatedLocalIds.Except(removedIds).ToArray();
                 EditorUtility.SetDirty(data); AssetDatabase.SaveAssetIfDirty(data);
             }
+        }
+    }
+
+    internal sealed class CleanupSaves : AssetModificationProcessor
+    {
+        internal static event Action<string> Changed;
+        static string[] OnWillSaveAssets(string[] paths)
+        {
+            if (Changed != null) foreach (var path in paths) Changed?.Invoke(path);
+            return paths;
         }
     }
 

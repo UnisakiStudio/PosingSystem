@@ -472,6 +472,51 @@ namespace jp.unisakistudio.posingsystemeditor.tests
         }
 
         [Test]
+        public void Cleanup_UnknownCountSkipsLiveFileButInspectsUnreferencedFile()
+        {
+            var main = Generate();
+            var path = AssetDatabase.GetAssetPath(main);
+            var data = PosingSystemGeneratedControllers.Metadata(main);
+            data.currentObjectCount = 0; // Files created before this field existed.
+            EditorUtility.SetDirty(data);
+            AssetDatabase.SaveAssetIfDirty(data);
+            Assert.IsTrue(EditorSceneManager.SaveScene(scene));
+            var references = AssetDatabase.GetDependencies(scene.path, false).ToHashSet();
+            Assert.That(references, Does.Contain(path));
+            Assert.That(PosingSystemGeneratedCleanup.NeedsInspection(new[] { path }, references), Is.Empty);
+
+            Object.DestroyImmediate(avatar);
+            Assert.IsTrue(EditorSceneManager.SaveScene(scene));
+            references = AssetDatabase.GetDependencies(scene.path, false).ToHashSet();
+            Assert.That(references, Does.Not.Contain(path));
+            Assert.That(PosingSystemGeneratedCleanup.NeedsInspection(new[] { path }, references),
+                Is.EqualTo(new[] { path }), "An unreferenced file still needs the full safety checks.");
+        }
+
+        [Test]
+        public void Cleanup_ReferencedFileNeedsInspectionOnlyWithKnownHistory()
+        {
+            var main = Generate();
+            var path = AssetDatabase.GetAssetPath(main);
+            Assert.IsTrue(EditorSceneManager.SaveScene(scene));
+            var references = AssetDatabase.GetDependencies(scene.path, false).ToHashSet();
+            Assert.That(references, Does.Contain(path));
+            var data = PosingSystemGeneratedControllers.Metadata(main);
+            Assert.That(data.currentObjectCount, Is.Positive);
+            Assert.That(data.generatedLocalIds.Length, Is.EqualTo(data.currentObjectCount));
+            Assert.That(PosingSystemGeneratedCleanup.NeedsInspection(new[] { path }, references), Is.Empty);
+
+            PosingSystemGeneratedControllers.Convert(ps, null, _ =>
+                ((AnimatorController)merge.animator).layers[0].stateMachine.AddState("Recorded history"));
+            Assert.That(merge.animator, Is.SameAs(main));
+            data = PosingSystemGeneratedControllers.Metadata(main);
+            Assert.That(data.currentObjectCount, Is.Positive);
+            Assert.That(data.generatedLocalIds.Length, Is.GreaterThan(data.currentObjectCount));
+            Assert.That(PosingSystemGeneratedCleanup.NeedsInspection(new[] { path }, references),
+                Is.EqualTo(new[] { path }));
+        }
+
+        [Test]
         public void Cleanup_ProtectsUndoAndDirtyScenes_AndNeverIncludesLegacyFiles()
         {
             Generate();Assert.That(PosingSystemGeneratedCleanup.GuardReason(),Is.Not.Null);
