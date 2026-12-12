@@ -78,6 +78,7 @@ namespace jp.unisakistudio.posingsystemeditor
         const string REGKEY = @"SOFTWARE\UnisakiStudio";
         const string APPKEY = "posingsystem";
         private bool isPosingSystemLicensed = false;
+        private const string PreviewRootKey = "jp.unisakistudio.posingsystem.previewRootId";
         private static Transform previewAvatarRoot;
 
         protected IDisposable UseInspectorLanguage(PosingSystem system) => PosingSystemLocalization.ForInspector(system);
@@ -101,8 +102,6 @@ namespace jp.unisakistudio.posingsystemeditor
             PrefabUtility.prefabInstanceUpdated += LegacyRolloverPoseMigration.ApplyToHierarchy;
             EditorApplication.playModeStateChanged += OnPlayModeStateChanged;
 
-            // アップデート前のバージョンがシーンへ保存したPreviewAvatarRootも、
-            // スクリプト再読込後に確実に回収する。
             EditorApplication.delayCall += CleanupAllPreviewAvatars;
             EditorApplication.delayCall += LegacyRolloverPoseMigration.ApplyToOpenScenes;
             EditorApplication.delayCall += PosingSystemAvatarAdjustmentInspector.ScheduleAllInOpenScenes;
@@ -159,55 +158,50 @@ namespace jp.unisakistudio.posingsystemeditor
 
         private void DeleteUnusedPreviewAvatar()
         {
+            var root = FindPreviewAvatarRoot();
+            if (root == null) return;
+
             // 非アクティブなPosingSystemも含め、参照されていない一時プレビューを回収する。
             var usingPreviewAvatars = Resources.FindObjectsOfTypeAll<PosingSystem>()
-                .Where(posingSystem => posingSystem != null && posingSystem.gameObject.scene.IsValid())
-                .Select(posingSystem => posingSystem.previewAvatarObject)
-                .Where(preview => preview != null)
+                .Where(ps => ps != null && ps.gameObject.scene.IsValid() && ps.previewAvatarObject != null)
+                .Select(ps => ps.previewAvatarObject)
                 .ToHashSet();
-            var deletePreviewAvatars = new List<GameObject>();
-            var root = FindPreviewAvatarRoot();
-            if (root == null)
+            for (var i = root.childCount - 1; i >= 0; i--)
             {
-                return;
-            }
-            foreach (Transform previewAvatarTransform in root)
-            {
-                if (!usingPreviewAvatars.Contains(previewAvatarTransform.gameObject))
-                {
-                    deletePreviewAvatars.Add(previewAvatarTransform.gameObject);
-                }
-            }
-            while (deletePreviewAvatars.Count > 0)
-            {
-                var deletePreviewAvatar = deletePreviewAvatars.First();
-                deletePreviewAvatars.Remove(deletePreviewAvatar);
-                GameObject.DestroyImmediate(deletePreviewAvatar);
+                var preview = root.GetChild(i).gameObject;
+                if (!usingPreviewAvatars.Contains(preview))
+                    UnityEngine.Object.DestroyImmediate(preview);
             }
         }
 
         public static Transform GetPreviewAvatarRoot()
         {
-            if (previewAvatarRoot == null)
-            {
-                previewAvatarRoot = FindPreviewAvatarRoot();
-            }
-            if (previewAvatarRoot == null)
-            {
-                var rootObject = new GameObject("PreviewAvatarRoot");
-                rootObject.hideFlags = HideFlags.HideAndDontSave;
-                previewAvatarRoot = rootObject.transform;
-            }
+            var root = FindPreviewAvatarRoot();
+            if (root != null) return root;
+
+            var rootObject = new GameObject("PreviewAvatarRoot") { hideFlags = HideFlags.HideAndDontSave };
+            previewAvatarRoot = rootObject.transform;
+            SessionState.SetInt(PreviewRootKey, previewAvatarRoot.GetInstanceID());
             return previewAvatarRoot;
         }
 
-        private static Transform FindPreviewAvatarRoot()
+        internal static Transform FindPreviewAvatarRoot()
         {
-            return Resources.FindObjectsOfTypeAll<GameObject>()
-                .Where(gameObject => gameObject != null && !EditorUtility.IsPersistent(gameObject))
-                .Where(gameObject => gameObject.name == "PreviewAvatarRoot")
-                .Select(gameObject => gameObject.transform)
-                .FirstOrDefault();
+            // Scene objects can have the same name. Recover only the temporary root created in this Editor session.
+            if (previewAvatarRoot == null)
+            {
+                var id = SessionState.GetInt(PreviewRootKey, 0);
+                if (id == 0) return null;
+                previewAvatarRoot = EditorUtility.InstanceIDToObject(id) as Transform;
+            }
+            if (previewAvatarRoot != null && previewAvatarRoot.parent == null &&
+                previewAvatarRoot.gameObject.hideFlags == HideFlags.HideAndDontSave &&
+                !EditorUtility.IsPersistent(previewAvatarRoot))
+                return previewAvatarRoot;
+
+            SessionState.EraseInt(PreviewRootKey);
+            previewAvatarRoot = null;
+            return null;
         }
 
         public static void SetPreviewAvatarVisibility(GameObject previewAvatar, bool visible)
@@ -227,26 +221,17 @@ namespace jp.unisakistudio.posingsystemeditor
 
         public static void CleanupAllPreviewAvatars()
         {
-            foreach (var posingSystem in Resources.FindObjectsOfTypeAll<PosingSystem>()
-                         .Where(posingSystem => posingSystem != null && posingSystem.gameObject.scene.IsValid()))
-            {
-                posingSystem.previewAvatarObject = null;
-            }
+            var root = FindPreviewAvatarRoot();
+            if (root == null) return;
 
-            var roots = Resources.FindObjectsOfTypeAll<GameObject>()
-                .Where(gameObject => gameObject != null && !EditorUtility.IsPersistent(gameObject))
-                .Where(gameObject => gameObject.name == "PreviewAvatarRoot")
-                .ToArray();
-            foreach (var root in roots)
+            foreach (var ps in Resources.FindObjectsOfTypeAll<PosingSystem>())
             {
-                // 旧バージョンのPreviewAvatarRootはシーン保存対象だったため、削除をシーン変更として記録する。
-                if ((root.hideFlags & HideFlags.DontSaveInEditor) == 0 && root.scene.IsValid())
-                {
-                    EditorSceneManager.MarkSceneDirty(root.scene);
-                }
-                UnityEngine.Object.DestroyImmediate(root);
+                if (ps != null && ps.previewAvatarObject != null && ps.previewAvatarObject.transform.IsChildOf(root))
+                    ps.previewAvatarObject = null;
             }
+            SessionState.EraseInt(PreviewRootKey);
             previewAvatarRoot = null;
+            UnityEngine.Object.DestroyImmediate(root.gameObject);
         }
 
         internal static bool IsAndroidBuildTarget()
