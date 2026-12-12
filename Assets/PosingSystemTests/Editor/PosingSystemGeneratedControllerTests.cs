@@ -712,6 +712,36 @@ namespace jp.unisakistudio.posingsystemeditor.tests
             Undo.PerformUndo();
         }
 
+        [TestCase("new")]
+        [TestCase("changed")]
+        [TestCase("moved")]
+        public void SharedController_ChangedOrNewSavedReferenceStillForcesDetach(string change)
+        {
+            var first = Generate(marker: "First");
+            var location = folder + "/Container.asset";
+            var other = ScriptableObject.CreateInstance<PosingSystemGeneratedAsset>();
+            other.controllers = Array.Empty<AnimatorController>();
+            if (change != "new") AssetDatabase.CreateAsset(other, location);
+            Assert.That(Generate(marker: "Second"), Is.SameAs(first));
+            Assert.That(Generate(marker: "Third"), Is.SameAs(first));
+            if (change == "new") AssetDatabase.CreateAsset(other, location);
+            if (change == "moved")
+            {
+                var destination = folder + "/Relocated.asset";
+                Assert.That(AssetDatabase.MoveAsset(location, destination), Is.Empty);
+                location = destination;
+                other = AssetDatabase.LoadAssetAtPath<PosingSystemGeneratedAsset>(location);
+            }
+            other.controllers = new[] { first };
+            EditorUtility.SetDirty(other);
+            AssetDatabase.SaveAssetIfDirty(other);
+            Assert.That(AssetDatabase.GetDependencies(location, false), Does.Contain(AssetDatabase.GetAssetPath(first)));
+            var different = Generate(marker: "AfterExternalReference");
+            Assert.That(AssetDatabase.GetAssetPath(different), Is.Not.EqualTo(AssetDatabase.GetAssetPath(first)));
+            Assert.That(other.controllers.Single(), Is.EqualTo(first));
+            Assert.That(first.parameters.Any(p => p.name == "AfterExternalReference"), Is.False);
+        }
+
         [Test]
         public void NonMaAnimatorReference_AlsoForcesCopyBeforeWrite()
         {

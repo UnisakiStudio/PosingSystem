@@ -411,15 +411,50 @@ namespace jp.unisakistudio.posingsystemeditor
             return false;
         }
 
+        // Only one controller is cached, and only for the lifetime of this domain.
+        // A clean result for a file belongs to its exact location and import hash.
+        // Never use this optimization to authorize deletion or skip checking live users.
+        static string checkedController, checkedGuid;
+        static Dictionary<string, Hash128> independent = new(StringComparer.Ordinal);
+
+        static PosingSystemGeneratedControllers()
+        {
+            void Invalidate(string path) => independent.Remove(path);
+            CleanupAssetChanges.Changed += Invalidate;
+            CleanupSaves.Changed += Invalidate;
+            EditorSceneManager.sceneSaved += scene => Invalidate(scene.path);
+        }
+
         internal static bool HasOtherUsers(PosingSystemGeneratedAsset metadata, GameObject avatar)
         {
             var path = AssetDatabase.GetAssetPath(metadata);
             if (HasLoadedUsers(path, avatar)) return true;
             var stage = PrefabStageUtility.GetPrefabStage(avatar);
             var ownerPath = stage != null ? stage.assetPath : avatar.scene.path;
-            var otherAssets = AssetDatabase.GetAllAssetPaths().Where(p => p != path && p != ownerPath &&
-                (p.StartsWith("Assets/") || p.StartsWith("Packages/")) && !AssetDatabase.IsValidFolder(p)).ToArray();
-            return AssetDatabase.GetDependencies(otherAssets, false).Contains(path);
+            string guid = AssetDatabase.AssetPathToGUID(path);
+            if (string.IsNullOrEmpty(guid)) return true;
+            var same = path == checkedController && guid == checkedGuid;
+            var previous = independent;
+            var next = new Dictionary<string, Hash128>(same ? previous.Count : 0, StringComparer.Ordinal);
+            var inspect = new List<string>();
+            // Re-enumerate the project on every write. New and moved files, changed
+            // dependencies, imports, and files with no usable hash require a fresh check.
+            foreach (var asset in AssetDatabase.GetAllAssetPaths())
+            {
+                if (asset == path || asset == ownerPath ||
+                    !(asset.StartsWith("Assets/", StringComparison.Ordinal) || asset.StartsWith("Packages/", StringComparison.Ordinal)) ||
+                    AssetDatabase.IsValidFolder(asset)) continue;
+                var hash = AssetDatabase.GetAssetDependencyHash(asset);
+                if (hash.isValid) next[asset] = hash;
+                if (!same || !hash.isValid || !previous.TryGetValue(asset, out var stored) || hash != stored)
+                    inspect.Add(asset);
+            }
+            if (inspect.Count != 0 && AssetDatabase.GetDependencies(inspect.ToArray(), false).Contains(path))
+                return true;
+            checkedGuid = guid;
+            checkedController = path;
+            independent = next;
+            return false;
         }
     }
 }
