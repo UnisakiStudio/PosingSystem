@@ -62,7 +62,7 @@ namespace jp.unisakistudio.posingsystemeditor
             };
         }
 
-        static void OnSaved(Scene scene)
+        internal static void OnSaved(Scene scene)
         {
             try { UpdateSavedOwner(scene); }
             catch (Exception ex) { Debug.LogWarning("[PosingSystem] " + PosingSystemLocalization.Format("生成物の所有情報の更新を保留しました: {0}", PosingSystemLocalization.TextMessage(ex.Message))); }
@@ -70,30 +70,41 @@ namespace jp.unisakistudio.posingsystemeditor
 
         static void UpdateSavedOwner(Scene scene)
         {
-            if (Suspend || PosingSystemGeneratedControllers.IsGenerating || EditorSceneManager.IsPreviewScene(scene)) return;
-            // First save gives an unsaved scene a GUID. Moving its file preserves all subasset IDs.
-            foreach (var root in scene.GetRootGameObjects())
-            foreach (var avatar in root.GetComponentsInChildren<VRC.SDK3.Avatars.Components.VRCAvatarDescriptor>(true))
+            if (Suspend || PosingSystemGeneratedControllers.IsGenerating || !scene.IsValid() ||
+                !scene.isLoaded || string.IsNullOrEmpty(scene.path) || EditorSceneManager.IsPreviewScene(scene)) return;
+
+            // Only assets generated in this Editor session can need a first-save move or an ID update.
+            // Look up their owners before touching any MA references. Other avatars and third-party
+            // controllers do not need to be opened when the user saves a scene.
+            var session = PosingSystemGeneratedControllers.SessionId;
+            foreach (var item in Resources.FindObjectsOfTypeAll<PosingSystemGeneratedAsset>())
             {
-                var owner = new PosingSystemGeneratedControllers.Owner(avatar.gameObject);
-                var metadata = avatar.GetComponentsInChildren<nadena.dev.modular_avatar.core.ModularAvatarMergeAnimator>(true)
-                    .Select(m => PosingSystemGeneratedControllers.Metadata(m.animator)).Where(m => m != null).Distinct().ToArray();
-                foreach (var item in metadata)
+                if (item == null || item.formatVersion != 1 || item.editorSession != session ||
+                    !EditorUtility.IsPersistent(item)) continue;
+                var avatar = EditorUtility.InstanceIDToObject(item.ownerInstanceId) as GameObject;
+                if (avatar == null || avatar.scene != scene) continue;
+                var owner = new PosingSystemGeneratedControllers.Owner(avatar);
+                bool firstSave = item.ownerKind == "Unsaved";
+                if (!firstSave)
                 {
-                    if (item.editorSession != PosingSystemGeneratedControllers.SessionId ||
-                        item.ownerInstanceId != avatar.gameObject.GetInstanceID()) continue;
-                    if (item.ownerKind == "Unsaved")
-                    {
-                        if (PosingSystemGeneratedControllers.HasOtherUsers(item, avatar.gameObject)) continue;
-                        var oldPath = AssetDatabase.GetAssetPath(item);
-                        var newPath = PosingSystemGeneratedControllers.NewPath(owner, avatar.name);
-                        var error = AssetDatabase.MoveAsset(oldPath, newPath);
-                        if (!string.IsNullOrEmpty(error)) { Debug.LogWarning("[PosingSystem] " + PosingSystemLocalization.Format("生成物の移動を保留しました: {0}", PosingSystemLocalization.TextMessage(error))); continue; }
-                    }
-                    else if (item.ownerKind != owner.Kind || item.ownerGuid != owner.Guid) continue; // Save As: never steal the old scene's file.
-                    owner.Write(item);
-                    AssetDatabase.SaveAssetIfDirty(item);
+                    if (item.ownerKind != owner.Kind || item.ownerGuid != owner.Guid) continue;
+                    if (item.ownerGlobalId == owner.GlobalId && item.ownerName == avatar.name &&
+                        item.ownerPath == owner.Path) continue;
                 }
+
+                var path = AssetDatabase.GetAssetPath(item);
+                if (string.IsNullOrEmpty(path) || !avatar.GetComponentsInChildren<nadena.dev.modular_avatar.core.ModularAvatarMergeAnimator>(true)
+                    .Any(m => m.animator != null && PosingSystemGeneratedControllers.BelongsTo(m, avatar) &&
+                        AssetDatabase.GetAssetPath(m.animator) == path)) continue;
+                if (firstSave)
+                {
+                    if (PosingSystemGeneratedControllers.HasOtherUsers(item, avatar)) continue;
+                    var newPath = PosingSystemGeneratedControllers.NewPath(owner, avatar.name);
+                    var error = AssetDatabase.MoveAsset(path, newPath);
+                    if (!string.IsNullOrEmpty(error)) { Debug.LogWarning("[PosingSystem] " + PosingSystemLocalization.Format("生成物の移動を保留しました: {0}", PosingSystemLocalization.TextMessage(error))); continue; }
+                }
+                owner.Write(item);
+                AssetDatabase.SaveAssetIfDirty(item);
             }
             Schedule(scene);
         }

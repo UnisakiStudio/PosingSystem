@@ -134,6 +134,27 @@ namespace jp.unisakistudio.posingsystemeditor.tests
             Assert.That(template.parameters.Any(p=>p.name=="First"), Is.False);
         }
 
+        [Test]
+        public void SavingUnchangedOwnerDoesNotFlushTheController()
+        {
+            var controller = Generate();
+            var metadata = PosingSystemGeneratedControllers.Metadata(controller);
+            PosingSystemGeneratedCleanup.Suspend = false;
+            try
+            {
+                EditorSceneManager.SaveScene(scene);
+                EditorUtility.SetDirty(metadata);
+                // SaveScene itself may flush unrelated dirty assets. Isolate the handler.
+                Assert.IsTrue(EditorUtility.IsDirty(metadata));
+                PosingSystemGeneratedCleanup.OnSaved(scene);
+                Assert.IsTrue(EditorUtility.IsDirty(metadata), "No implicit save of a dirty subasset.");
+                avatar.name = "Updated owner";
+                EditorSceneManager.SaveScene(scene);
+                Assert.AreEqual(avatar.name, metadata.ownerName);
+            }
+            finally { PosingSystemGeneratedCleanup.Suspend = true; }
+        }
+
         [TestCase(false)]
         [TestCase(true)]
         public void DuplicateAvatar_DetachesBeforeEitherOwnerIsEdited(bool editOriginal)
