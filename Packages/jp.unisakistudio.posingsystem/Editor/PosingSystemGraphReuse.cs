@@ -51,7 +51,8 @@ namespace jp.unisakistudio.posingsystemeditor
 
             // Pairing by type and name only narrows the search. The full serialized
             // comparison below decides whether the two objects can actually be shared.
-            var available = PairingOrder(PosingSystemControllerGraph.Collect(previous.controllers, Owned))
+            var current = PosingSystemControllerGraph.Collect(previous.controllers, Owned);
+            var available = PairingOrder(current)
                 .GroupBy(o => (o.GetType(), o.name))
                 .ToDictionary(g => g.Key, g => new Queue<Object>(g));
             foreach (var obj in PairingOrder(graph))
@@ -72,11 +73,72 @@ namespace jp.unisakistudio.posingsystemeditor
                 if (!matches.Remove(node) || !parents.TryGetValue(node, out var incoming)) continue;
                 foreach (var parent in incoming) changed.Enqueue(parent);
             }
+            if (matches.Count < graph.Count && ids.Count > current.Count)
+                MatchHistory(graph, matches, current, AssetDatabase.LoadAllAssetsAtPath(path).Where(Owned));
             return matches;
         }
 
+        // On A -> B -> A the original A may still be needed by Undo. Reattach it read-only
+        // when its entire reference graph agrees, including cycles and shared descendants.
+        private static void MatchHistory(HashSet<Object> graph, Dictionary<Object, Object> matches,
+            HashSet<Object> current, IEnumerable<Object> owned)
+        {
+            var history = owned.Where(o => !(o is AnimatorController) && !current.Contains(o) &&
+                !EditorUtility.IsDirty(o)).ToHashSet();
+            if (history.Count == 0) return;
+            var available = history.ToLookup(o => (o.GetType(), o.name));
+            var pending = new List<Object>();
+            // Ambiguous names and long histories must not turn a miss into an exhaustive
+            // search. After a few graph passes, unmatched nodes use the normal write path.
+            var remaining = Math.Max(64, graph.Count * 4);
+
+            bool Pair(Object fresh, Object old)
+            {
+                if (!graph.Contains(fresh)) return fresh == old;
+                if (matches.TryGetValue(fresh, out var mapped)) return mapped == old;
+                if (--remaining < 0 || old == null || fresh.GetType() != old.GetType() || fresh.name != old.name ||
+                    !history.Remove(old)) return false;
+                matches.Add(fresh, old);
+                pending.Add(fresh);
+                return true;
+            }
+
+            bool TryBranch(Object fresh, Object old)
+            {
+                pending.Clear();
+                if (!Pair(fresh, old)) return false;
+                // Reserve a node before following edges so a back edge must agree with
+                // its existing pairing. A failed branch releases all reservations.
+                for (var i = 0; i < pending.Count; i++)
+                {
+                    var node = pending[i];
+                    if (Equivalent(node, matches[node], matches, null, Pair)) continue;
+                    foreach (var added in pending)
+                    {
+                        history.Add(matches[added]);
+                        matches.Remove(added);
+                    }
+                    return false;
+                }
+                return true;
+            }
+
+            // Prefer owners over their children. Do not search every anonymous transition
+            // against every old transition; its parent already supplies the exact slot.
+            foreach (var node in graph.Where(o => o is AnimatorStateMachine || o is AnimatorState || o is Motion)
+                         .OrderBy(o => o is AnimatorStateMachine ? 0 : o is AnimatorState ? 1 : 2))
+            {
+                if (matches.ContainsKey(node)) continue;
+                foreach (var candidate in available[(node.GetType(), node.name)])
+                {
+                    if (--remaining < 0) return;
+                    if (history.Contains(candidate) && TryBranch(node, candidate)) break;
+                }
+            }
+        }
+
         private static bool Equivalent(Object fresh, Object original, Dictionary<Object, Object> matches,
-            Dictionary<Object, List<Object>> parents)
+            Dictionary<Object, List<Object>> parents, Func<Object, Object, bool> pair = null)
         {
             using var candidate = new SerializedObject(fresh);
             using var stored = new SerializedObject(original);
@@ -92,8 +154,17 @@ namespace jp.unisakistudio.posingsystemeditor
                     enter = PosingSystemControllerGraph.MayHoldReferences(it, ref visited);
                     if (it.propertyType != SerializedPropertyType.ObjectReference) continue;
                     var value = it.objectReferenceValue;
-                    if (value == null || !matches.TryGetValue(value, out var old)) continue;
+                    if (value == null) continue;
+                    if (!matches.TryGetValue(value, out var old))
+                    {
+                        if (pair == null || EditorUtility.IsPersistent(value)) continue;
+                        var slot = stored.FindProperty(it.propertyPath);
+                        if (slot == null || slot.propertyType != SerializedPropertyType.ObjectReference ||
+                            !pair(value, slot.objectReferenceValue)) return false;
+                        if (!matches.TryGetValue(value, out old)) continue;
+                    }
                     it.objectReferenceValue = old;
+                    if (parents == null) continue;
                     if (!parents.TryGetValue(value, out var incoming)) parents[value] = incoming = new List<Object>();
                     incoming.Add(fresh);
                 }
