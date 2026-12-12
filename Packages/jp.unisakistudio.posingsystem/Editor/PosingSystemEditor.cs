@@ -496,7 +496,7 @@ namespace jp.unisakistudio.posingsystemeditor
                 if (prebuild) Prebuild(posingSystem);
                 else PosingSystemDiagnostics.ThrowIfInvalid(posingSystem);
                 stage = "アイコンの更新";
-                RenewAvatar(posingSystem);
+                RenewAvatarCore(posingSystem, reuseUnchanged: prebuild);
                 return true;
             }
             catch (ExitGUIException) { throw; }
@@ -817,6 +817,9 @@ namespace jp.unisakistudio.posingsystemeditor
         }
 
         public static void RenewAvatar(PosingSystem posingSystem)
+            => RenewAvatarCore(posingSystem, reuseUnchanged: false);
+
+        private static void RenewAvatarCore(PosingSystem posingSystem, bool reuseUnchanged)
         {
             using var timing = PosingSystemProfiling.Sample("Posing: RenewAvatar");
             if (posingSystem.previewAvatarObject != null)
@@ -835,12 +838,15 @@ namespace jp.unisakistudio.posingsystemeditor
             var previous = poses.Select(p => p.previewImage).ToArray();
             var before = oldPack == null ? Array.Empty<UnityEngine.Object>() :
                 AssetDatabase.LoadAllAssetRepresentationsAtPath(AssetDatabase.GetAssetPath(oldPack));
+            PosingSystemThumbnailReuse pictures = null;
             try
             {
                 CreateThumbnailPack(posingSystem);
                 if (posingSystem.thumbnailPackObject == null) throw new InvalidOperationException("PosingSystemThumbnailPack");
+                pictures = new PosingSystemThumbnailReuse(posingSystem, poses,
+                    reuseUnchanged && oldPack != null && oldPack == posingSystem.thumbnailPackObject);
                 foreach (var pose in poses) pose.previewImage = null;
-                PosingSystemConverter.TakeScreenshot(posingSystem, true, false);
+                PosingSystemConverter.TakePrebuildScreenshots(posingSystem, pictures);
                 PosingSystemConverter.SetMenuIcon(posingSystem);
             }
             catch
@@ -862,12 +868,21 @@ namespace jp.unisakistudio.posingsystemeditor
             if (oldPack != null && oldPack == posingSystem.thumbnailPackObject)
             {
                 var keep = new HashSet<Texture2D>(poses.Select(p => p.previewImage));
+                bool changed = !pictures.AllReused;
                 foreach (var image in before.OfType<Texture2D>())
-                    if (image != null && !keep.Contains(image)) AssetDatabase.RemoveObjectFromAsset(image);
-                EditorUtility.SetDirty(oldPack);
-                using (PosingSystemProfiling.Sample("Posing: Images.SavePack")) AssetDatabase.SaveAssetIfDirty(oldPack);
+                    if (image != null && !keep.Contains(image))
+                    {
+                        AssetDatabase.RemoveObjectFromAsset(image);
+                        changed = true;
+                    }
+                if (changed)
+                {
+                    EditorUtility.SetDirty(oldPack);
+                    using (PosingSystemProfiling.Sample("Posing: Images.SavePack")) AssetDatabase.SaveAssetIfDirty(oldPack);
+                }
             }
 
+            pictures.Commit();
             posingSystem.savedInstanceId = UnityEditor.GlobalObjectId.GetGlobalObjectIdSlow(posingSystem).ToString();
             posingSystem.previousErrorCheckTime = DateTime.MinValue;
             PosingSystemEditorChangeUtility.MarkChanged(posingSystem);

@@ -3572,12 +3572,20 @@ namespace jp.unisakistudio.posingsystemeditor
         }
 
         public static void TakeScreenshot(PosingSystem posingSystem, bool force = false, bool drypreview = true)
+            => TakeScreenshotCore(posingSystem, force, drypreview, null);
+
+        internal static void TakePrebuildScreenshots(PosingSystem posingSystem, PosingSystemThumbnailReuse pictures)
+            => TakeScreenshotCore(posingSystem, true, false, pictures);
+
+        private static void TakeScreenshotCore(PosingSystem posingSystem, bool force, bool drypreview,
+            PosingSystemThumbnailReuse pictures)
         {
             using var timing = PosingSystemProfiling.Sample("Posing: Images.Total");
             // NDMFのビルドパス内では OnPreprocessAvatar を起動しないため、preprocessを回避するドライプレビューのみ許可
             if (_isExecutingNdMfPass)
             {
                 drypreview = true;
+                pictures = null;
             }
             if (IsAndroidBuildTarget())
             {
@@ -3697,6 +3705,8 @@ namespace jp.unisakistudio.posingsystemeditor
 
             try
             {
+                // Only the actual result of this run's SDK/NDMF preprocessing is eligible.
+                pictures?.Prepare(clone);
                 for (int i = 0; i < posingSystem.defines.Count; i++)
                 {
                     for (int j = 0; j < posingSystem.defines[i].animations.Count; j++)
@@ -3713,7 +3723,7 @@ namespace jp.unisakistudio.posingsystemeditor
                         }
 
                         motions.TryGetValue(animation, out var builtClip);
-                        TakeIconScreenshot(animation, posingSystem, camera, clone, force, builtClip);
+                        TakeIconScreenshotCore(animation, posingSystem, camera, clone, force, builtClip, pictures);
                         if (animation.previewImage != null && !AssetDatabase.IsSubAsset(animation.previewImage))
                         {
                             if (posingSystem.thumbnailPackObject != null)
@@ -3741,7 +3751,7 @@ namespace jp.unisakistudio.posingsystemeditor
                         }
                     }
                 }
-                using (PosingSystemProfiling.Sample("Posing: Images.SaveAssets")) AssetDatabase.SaveAssets();
+                if (pictures == null || !pictures.AllReused) using (PosingSystemProfiling.Sample("Posing: Images.SaveAssets")) AssetDatabase.SaveAssets();
                 screenshotCompleted = true;
             }
             finally
@@ -3936,6 +3946,10 @@ namespace jp.unisakistudio.posingsystemeditor
             => TakeIconScreenshot(animation, posingSystem, camera, previewAvatarObject, force, null);
 
         internal static void TakeIconScreenshot(PosingSystem.BaseAnimationDefine animation, PosingSystem posingSystem, Camera camera, GameObject previewAvatarObject, bool force, AnimationClip builtClip)
+            => TakeIconScreenshotCore(animation, posingSystem, camera, previewAvatarObject, force, builtClip, null);
+
+        private static void TakeIconScreenshotCore(PosingSystem.BaseAnimationDefine animation, PosingSystem posingSystem,
+            Camera camera, GameObject previewAvatarObject, bool force, AnimationClip builtClip, PosingSystemThumbnailReuse pictures)
         {
             using var timing = PosingSystemProfiling.Sample("Posing: Images.Pose");
             var animationDefine = animation as PosingSystem.AnimationDefine;
@@ -4122,6 +4136,8 @@ namespace jp.unisakistudio.posingsystemeditor
 
                 var iconSize = posingSystem.isIconSmall ? 64 : 256;
 
+                if (pictures != null && pictures.TryReuse(animationDefine, builtClip, camera, iconSize)) return;
+
                 var renderTexture = new RenderTexture(iconSize, iconSize, 24, RenderTextureFormat.ARGB32);
                 camera.targetTexture = renderTexture;
                 using (PosingSystemProfiling.Sample("Posing: Images.Render")) camera.Render();
@@ -4154,6 +4170,7 @@ namespace jp.unisakistudio.posingsystemeditor
                 animation.previewImage.Apply();
                 if (animationDefine != null && animationDefine.isRollover) PosingSystemRolloverIcon.Stamp(animation.previewImage);
                 using (PosingSystemProfiling.Sample("Posing: Images.Compress")) animation.previewImage.Compress(true);
+                pictures?.Rendered(animationDefine);
 
                 // RenderTextureを解放（順序重要：activeをnull→targetTextureをnull→Release→Destroy）
                 RenderTexture.active = null;
