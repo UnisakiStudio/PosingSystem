@@ -55,14 +55,12 @@ namespace jp.unisakistudio.posingsystemeditor
             }
         }
 
-        // A clip refers to other objects only through object-reference curves and event
-        // parameters (its float curves name at most the script of the animated component).
-        // Nearly every generated clip has neither, and a prebuild with all features holds
-        // thousands of them: walking their curve bindings took longer than everything else
-        // when a prebuild was repeated.
+        // A float-only clip can still refer to an additive reference pose. Keep that edge
+        // when collecting, cloning and pruning a graph, but skip curve walks for plain clips.
         internal static bool HasNoGraphReferences(Object obj) =>
             obj is AnimationClip clip && AnimationUtility.GetObjectReferenceCurveBindings(clip).Length == 0 &&
-            AnimationUtility.GetAnimationEvents(clip).Length == 0;
+            AnimationUtility.GetAnimationEvents(clip).Length == 0 &&
+            AnimationUtility.GetAnimationClipSettings(clip).additiveReferencePoseClip == null;
 
         internal static HashSet<Object> Collect(IEnumerable<Object> roots, Func<Object, bool> include)
         {
