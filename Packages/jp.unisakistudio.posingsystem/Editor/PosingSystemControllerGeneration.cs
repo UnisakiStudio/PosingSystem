@@ -43,6 +43,7 @@ namespace jp.unisakistudio.posingsystemeditor
                 hash == PosingSystemControllerCompiler.ReferenceSha256;
         }
         private static readonly Dictionary<GameObject, Scope> Scopes = new();
+        internal static bool HasScope(GameObject avatar) => Scopes.ContainsKey(avatar);
 
         // NDMF owns this state for one build; no static build/merge references survive it.
         internal sealed class BuildState

@@ -383,7 +383,7 @@ namespace jp.unisakistudio.posingsystemeditor
                 PosingSystemEditor.SanitizeAssetFileName(name, "Avatar") + "_" + Guid.NewGuid().ToString("N") + ".controller");
         }
 
-        static bool HasLoadedUsers(string path, GameObject avatar)
+        internal static bool HasLoadedUsers(string path, GameObject avatar)
         {
             // The thumbnail preview is a temporary copy of the avatar, including its MA references.
             // Keep all other loaded copies authoritative, even when inactive or in an unsaved scene.

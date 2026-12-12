@@ -467,8 +467,11 @@ namespace jp.unisakistudio.posingsystemeditor
             PosingSystemDiagnostics.ThrowIfInvalid(posingSystem);
             // 複製元の画像パックを再利用する前に所有者を確認する。
             CheckAndDeleteThumbnailPack(posingSystem);
+            if (PosingSystemPrebuildReuse.CanReuse(posingSystem)) return;
+            PosingSystemPrebuildReuse.Forget();
             PosingSystemConverter.ConvertToModularAvatarComponents(posingSystem);
             PosingSystemEditorChangeUtility.MarkChanged(posingSystem);
+            PosingSystemPrebuildReuse.Remember(posingSystem);
         }
 
         internal static void SetWarningIgnored(PosingSystem posingSystem, PosingSystem.WarningType warning, bool ignored)
@@ -886,6 +889,7 @@ namespace jp.unisakistudio.posingsystemeditor
             posingSystem.savedInstanceId = UnityEditor.GlobalObjectId.GetGlobalObjectIdSlow(posingSystem).ToString();
             posingSystem.previousErrorCheckTime = DateTime.MinValue;
             PosingSystemEditorChangeUtility.MarkChanged(posingSystem);
+            PosingSystemPrebuildReuse.RememberImages(posingSystem);
         }
 
         public static List<(string name, List<string> animatorControllerNames, List<string> checkExpressionParametersNames, List<string> expressionParametersNames, List<string> expressionsMenuNames, List<string> prefabsNames)> productDefines = new List<(string name, List<string> animatorControllerNames, List<string> checkExpressionParametersNames, List<string> expressionParametersNames, List<string> expressionsMenuNames, List<string> prefabsNames)>
