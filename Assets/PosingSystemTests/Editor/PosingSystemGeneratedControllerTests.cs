@@ -135,6 +135,68 @@ namespace jp.unisakistudio.posingsystemeditor.tests
         }
 
         [Test]
+        public void InconsistentControllerOwnershipAllocatesASeparateFile()
+        {
+            var original = Generate();
+            var metadata = PosingSystemGeneratedControllers.Metadata(original);
+            metadata.controllers = new[] { original, template };
+            var external = EditorJsonUtility.ToJson(template);
+            var replacement = Generate(marker:"Separate");
+            Assert.AreNotEqual(AssetDatabase.GetAssetPath(original), AssetDatabase.GetAssetPath(replacement));
+            Assert.AreEqual(external, EditorJsonUtility.ToJson(template));
+            Assert.IsFalse(original.parameters.Any(p => p.name == "Separate"));
+        }
+
+        [Test]
+        public void RootOnlyLayerChangeIsSavedAndDetachedFromOtherUsers()
+        {
+            var original = Generate();
+            var other = new GameObject("Other").AddComponent<Animator>();
+            other.runtimeAnimatorController = original;
+            var oldName = original.layers[0].name;
+            PosingSystemGeneratedControllers.Convert(ps, null, _ => {
+                var working = (AnimatorController)merge.animator;
+                var layers = working.layers;
+                layers[0].name = "Changed layer";
+                working.layers = layers;
+            });
+            Assert.AreSame(original, other.runtimeAnimatorController);
+            Assert.AreEqual(oldName, original.layers[0].name);
+            Assert.AreEqual("Changed layer", ((AnimatorController)merge.animator).layers[0].name);
+        }
+
+        [Test]
+        public void IdenticalBuildRetainsNodesButChangedStatePreservesTheUndoGraph()
+        {
+            var controller = Generate();
+            var path = AssetDatabase.GetAssetPath(controller);
+            var machine = controller.layers[0].stateMachine;
+            var old = machine.states[0].state;
+            var count = AssetDatabase.LoadAllAssetsAtPath(path).Length;
+            var metadata = PosingSystemGeneratedControllers.Metadata(controller);
+            var committed = metadata.committedUtc;
+            Generate();
+            Assert.AreEqual(committed, metadata.committedUtc, "The unchanged controller was saved again.");
+            Assert.AreSame(machine, controller.layers[0].stateMachine);
+            Assert.AreEqual(count, AssetDatabase.LoadAllAssetsAtPath(path).Length);
+
+            Undo.IncrementCurrentGroup();
+            var previousSpeed = old.speed;
+            PosingSystemGeneratedControllers.Convert(ps, null, _ => {
+                var working = (AnimatorController)merge.animator;
+                working.layers[0].stateMachine.states[0].state.speed = previousSpeed + 1;
+            });
+            Assert.AreEqual(previousSpeed, old.speed);
+            Assert.AreEqual(previousSpeed + 1, controller.layers[0].stateMachine.states[0].state.speed);
+            Undo.FlushUndoRecordObjects();
+            Undo.PerformUndo();
+            Assert.AreSame(machine, controller.layers[0].stateMachine);
+            Assert.AreEqual(previousSpeed, controller.layers[0].stateMachine.states[0].state.speed);
+            Undo.PerformRedo();
+            Assert.AreEqual(previousSpeed + 1, controller.layers[0].stateMachine.states[0].state.speed);
+        }
+
+        [Test]
         public void SavingUnchangedOwnerDoesNotFlushTheController()
         {
             var controller = Generate();
@@ -555,7 +617,13 @@ namespace jp.unisakistudio.posingsystemeditor.tests
         [Test]
         public void Cleanup_PrunesOnlyUnreachableGeneratedObjectsAcrossAllControllers()
         {
-            ps.features.breathing=true;var main=Generate();Generate(marker:"Again");
+            ps.features.breathing=true;var main=Generate();
+            // Leave an actual old generation behind. A controller parameter alone
+            // no longer needs a second copy of the entire state machine.
+            PosingSystemGeneratedControllers.Convert(ps, null, _ => {
+                var working = (AnimatorController)merge.animator;
+                working.layers[0].stateMachine.AddState("New state");
+            });
             var path=AssetDatabase.GetAssetPath(main);EditorSceneManager.SaveScene(scene);
             var data=PosingSystemGeneratedControllers.Metadata(main);
             var reachable=PosingSystemControllerGraph.Collect(data.controllers,o=>AssetDatabase.GetAssetPath(o)==path);

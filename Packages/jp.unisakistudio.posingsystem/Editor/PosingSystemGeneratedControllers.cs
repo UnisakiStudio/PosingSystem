@@ -225,10 +225,8 @@ namespace jp.unisakistudio.posingsystemeditor
                 }
 
                 var owner = new Owner(avatar);
-                bool reusable;
-                using (PosingSystemProfiling.Sample("Posing: HasOtherUsers")) reusable = owner.Matches(existing) && !HasOtherUsers(existing, avatar);
-                var path = reusable ? AssetDatabase.GetAssetPath(existing) : NewPath(owner, avatar.name);
-                var previousControllers = reusable ? existing.controllers.Where(c => c != null).ToArray() : Array.Empty<AnimatorController>();
+                var reusable = owner.Matches(existing) && PosingSystemGraphReuse.OwnsControllers(existing, mainSource);
+                var previousControllers = reusable ? existing.controllers : Array.Empty<AnimatorController>();
                 var remap = new Dictionary<Object, Object>();
                 var used = new HashSet<AnimatorController>();
                 foreach (var controller in controllers)
@@ -238,6 +236,33 @@ namespace jp.unisakistudio.posingsystemeditor
                     if (old == null) continue;
                     used.Add(old); remap[controller] = old;
                 }
+                var targets = reusable ? PosingSystemGraphReuse.Match(graph, existing, remap) : remap;
+                // Skip the write only if the entire result (including the controller roots,
+                // their assignments and ownership) already exists. Changed roots still get Undo.
+                if (reusable && targets.Count == graph.Count && controllers.Length == previousControllers.Length &&
+                    existing.editorSession == SessionId && existing.ownerInstanceId == avatar.GetInstanceID() &&
+                    existing.ownerGlobalId == owner.GlobalId && existing.ownerPath == owner.Path &&
+                    existing.ownerName == avatar.name && existing.preserveCustomController == preserveCustomController &&
+                    controllers.Select(c => targets[c]).SequenceEqual(previousControllers) &&
+                    merges.All(m => original.TryGetValue(m, out var old) && old == targets[m.animator] &&
+                        PrefabUtility.GetCorrespondingObjectFromSource(m)?.animator != old) &&
+                    controllers.All(c => PosingSystemGraphReuse.SameController(c, targets)) &&
+                    !HasLoadedUsers(AssetDatabase.GetAssetPath(existing), avatar))
+                {
+                    foreach (var merge in merges) merge.animator = original[merge];
+                    committed = true;
+                    return;
+                }
+                // No project-wide scan was needed for a read-only match. Before any
+                // write, detach the entire graph if another owner still uses this file.
+                using (PosingSystemProfiling.Sample("Posing: HasOtherUsers"))
+                    if (reusable && HasOtherUsers(existing, avatar))
+                    {
+                        reusable = false;
+                        remap.Clear();
+                        targets.Clear();
+                    }
+                var path = reusable ? AssetDatabase.GetAssetPath(existing) : NewPath(owner, avatar.name);
                 var backups = remap.Values.ToDictionary(o => o, o => EditorJsonUtility.ToJson(o));
                 var metadataBackup = reusable ? EditorJsonUtility.ToJson(existing) : null;
                 var added = new List<Object>();
@@ -255,9 +280,11 @@ namespace jp.unisakistudio.posingsystemeditor
                         metadata.assetId = Guid.NewGuid().ToString("N");
                         AssetDatabase.AddObjectToAsset(metadata, main); added.Add(metadata);
                     }
-                    foreach (var obj in graph) PosingSystemControllerGraph.Remap(obj, remap);
                     foreach (var obj in graph)
-                        if (!remap.ContainsKey(obj) && !EditorUtility.IsPersistent(obj))
+                        if (!targets.ContainsKey(obj) || obj is AnimatorController)
+                            PosingSystemControllerGraph.Remap(obj, targets);
+                    foreach (var obj in graph)
+                        if (!targets.ContainsKey(obj) && !EditorUtility.IsPersistent(obj))
                         { AssetDatabase.AddObjectToAsset(obj, path); added.Add(obj); }
                     // Keep old graph objects for Undo. Cleanup removes unreachable objects only when
                     // both Undo and Redo are empty and external references have been checked.
@@ -272,7 +299,7 @@ namespace jp.unisakistudio.posingsystemeditor
                     // normally be recorded before the file is written. Writing first and again
                     // afterwards saved the whole generated controller twice (seconds on every
                     // prebuild); that remains the fallback when an id is not available yet.
-                    var generated = graph.Select(o => remap.TryGetValue(o, out var mapped) ? mapped : o).ToArray();
+                    var generated = graph.Select(o => targets.TryGetValue(o, out var mapped) ? mapped : o).ToArray();
                     bool TryCollectIds(out HashSet<long> collected)
                     {
                         collected = new HashSet<long>(metadata.generatedLocalIds ?? Array.Empty<long>());
@@ -344,9 +371,8 @@ namespace jp.unisakistudio.posingsystemeditor
                 PosingSystemEditor.SanitizeAssetFileName(name, "Avatar") + "_" + Guid.NewGuid().ToString("N") + ".controller");
         }
 
-        internal static bool HasOtherUsers(PosingSystemGeneratedAsset metadata, GameObject avatar)
+        static bool HasLoadedUsers(string path, GameObject avatar)
         {
-            var path = AssetDatabase.GetAssetPath(metadata);
             // The thumbnail preview is a temporary copy of the avatar, including its MA references.
             // Keep all other loaded copies authoritative, even when inactive or in an unsaved scene.
             var previewRoot = PosingSystemEditor.FindPreviewAvatarRoot();
@@ -370,6 +396,13 @@ namespace jp.unisakistudio.posingsystemeditor
                 if (EditorUtility.CollectDependencies(new Object[] { obj }).Any(o => AssetDatabase.GetAssetPath(o) == path))
                     return true;
             }
+            return false;
+        }
+
+        internal static bool HasOtherUsers(PosingSystemGeneratedAsset metadata, GameObject avatar)
+        {
+            var path = AssetDatabase.GetAssetPath(metadata);
+            if (HasLoadedUsers(path, avatar)) return true;
             var stage = PrefabStageUtility.GetPrefabStage(avatar);
             var ownerPath = stage != null ? stage.assetPath : avatar.scene.path;
             var otherAssets = AssetDatabase.GetAllAssetPaths().Where(p => p != path && p != ownerPath &&

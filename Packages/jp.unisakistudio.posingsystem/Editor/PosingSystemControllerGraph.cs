@@ -24,7 +24,7 @@ namespace jp.unisakistudio.posingsystemeditor
             "int", "unsigned int", "float", "double", "bool", "char", "UInt8", "SInt8", "UInt16", "SInt16",
             "SInt64", "UInt64", "long long", "unsigned long long", "string" };
 
-        private static bool MayHoldReferences(SerializedProperty property, ref HashSet<long> visited)
+        internal static bool MayHoldReferences(SerializedProperty property, ref HashSet<long> visited)
         {
             switch (property.propertyType)
             {
