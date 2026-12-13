@@ -3888,6 +3888,8 @@ namespace jp.unisakistudio.posingsystemeditor
                 for (int j = 0; j < posingSystem.defines[i].animations.Count; j++)
                 {
                     var animation = posingSystem.defines[i].animations[j];
+                    // Disabled poses keep their old value, which can now select a different pose.
+                    if (!animation.enabled) continue;
                     if (controlHash.TryGetValue((posingSystem.defines[i].paramName, animation.typeParameterValue), out var controls))
                         foreach (var control in controls) control.icon =
                             animation.isCustomIcon && !animation.isRollover ? animation.icon : animation.previewImage;

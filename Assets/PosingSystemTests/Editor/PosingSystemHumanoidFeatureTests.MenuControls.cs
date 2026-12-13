@@ -7,12 +7,55 @@ using UnityEngine;
 using UnityEngine.Animations;
 using UnityEngine.Playables;
 using VRC.SDK3.Avatars.Components;
+using VRC.SDK3.Avatars.ScriptableObjects;
 using VRC.SDKBase;
 
 namespace jp.unisakistudio.posingsystemeditor.tests
 {
     public partial class PosingSystemHumanoidFeatureTests
     {
+        [TestCase(false)]
+        [TestCase(true)]
+        public void MenuIcons_IgnoreDisabledPoseAfterValueIsReassigned(bool custom)
+        {
+            if (UnityEditor.EditorUserBuildSettings.activeBuildTarget == UnityEditor.BuildTarget.Android)
+                Assert.Ignore("Pose icons are disabled on Android.");
+            var menu = ScriptableObject.CreateInstance<VRCExpressionsMenu>();
+            assets.Add(menu);
+            root.AddComponent<VRCAvatarDescriptor>().expressionsMenu = menu;
+            var child = new GameObject("Settings");
+            child.transform.SetParent(root.transform, false);
+            var ps = child.AddComponent<PosingSystem>();
+            ps.SubmenuRoot = child.transform;
+            PosingSystem.AnimationDefine Pose(string label, Texture2D image) => new(null, label)
+            {
+                isCustomIcon = custom, icon = custom ? image : null, previewImage = custom ? null : image
+            };
+            var disabled = Pose("Disabled", Texture2D.blackTexture);
+            var active = Pose("Active", Texture2D.whiteTexture);
+            const string key = "SitSleepUp";
+            ps.defines = new() { new("Sleep", "Sleep", key, 30, "Sleep", new() { disabled, active }) };
+            PosingSystemConverter.ResetTypeAndSyncedParameter(ps);
+            var oldValue = disabled.typeParameterValue;
+            Assert.That(active.typeParameterValue, Is.Not.EqualTo(oldValue));
+            disabled.enabled = false;
+            ps.defines[0].animations.Reverse();
+            PosingSystemConverter.ResetTypeAndSyncedParameter(ps);
+            Assert.That(active.typeParameterValue, Is.EqualTo(oldValue));
+            PosingSystemConverter.CreatePosingMenuObjects(ps);
+            var ma = child.GetComponentsInChildren<ModularAvatarMenuItem>(true)
+                .Single(i => i.Control.parameter?.name == key).Control;
+            Assert.That(ma.name, Is.EqualTo("Active"));
+            var sdk = new VRCExpressionsMenu.Control
+            {
+                type = ma.type, parameter = new() { name = key }, value = oldValue
+            };
+            menu.controls = new() { sdk };
+            PosingSystemConverter.SetMenuIcon(ps);
+            Assert.That(ma.icon, Is.SameAs(Texture2D.whiteTexture));
+            Assert.That(sdk.icon, Is.SameAs(Texture2D.whiteTexture));
+        }
+
         [TestCase(false)]
         [TestCase(true)]
         public void FloorHeight_DerivesActivationFromLocalHeight_AndPhotoExitReleasesFeet(bool isLocal)
