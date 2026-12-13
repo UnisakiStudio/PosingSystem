@@ -1,5 +1,9 @@
 # Ändringshistorik
 
+## [3.3.2] - 2026-12-04
+
+- Åtgärdade automatisk huvudlåsning vid vändning och menyplaceringen för poser som bytt namn eller har samma namn. Förbättrade varningar vid rörelseimport och rensningen efter installation.
+
 ## [3.3.1] - 2026-12-01
 
 - I inställningskontrollen kan du stänga av Auto-Footsteps eller starta ett förbygge. Saknade avatar- och menyreferenser, problem med inställningarna för att vända sig och kompileringsfel visas före bygget. Externa verktyg namnges när felkällan är känd.

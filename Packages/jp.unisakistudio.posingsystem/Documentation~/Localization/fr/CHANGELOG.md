@@ -1,5 +1,9 @@
 # Historique des modifications
 
+## [3.3.2] - 2026-12-04
+
+- Correction du verrouillage automatique de la tête pendant les retournements et du placement des poses renommées ou homonymes dans le menu. Amélioration des messages d’importation et du nettoyage après installation.
+
 ## [3.3.1] - 2026-12-01
 
 - La vérification des réglages permet de désactiver Auto-Footsteps ou de lancer la précompilation. Elle signale avant la génération les références manquantes de l’avatar et des menus, les problèmes de retournement et les erreurs de compilation. L’outil externe est indiqué si l’origine de l’erreur est connue.

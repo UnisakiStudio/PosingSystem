@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "source_sha256": "63c80f4007555b8d725151390b2be0e2c5e938cf92ea051be42f8c63be8991a2",
+  "source_sha256": "42fbf714a500647ca9ec6adc1743c0c680cf7946333346c95bd016906a69290e",
   "translator": "AI contextual translation",
   "translations": {
     "8d1a87061e3c580f": "## Manual e historial de cambios",
@@ -301,6 +301,7 @@
     "9610f3956324da0e": "Cool Posing incluye 69 poses para escritorio y VR de tres puntos: 17 de pie/agachadas, 16 en silla o borde, 17 sentadas en el suelo, 12 boca arriba y 7 boca abajo.",
     "b1aa2e5026bce424": "- Se ha corregido un problema por el que, al activar «Mantener la cabeza visible en Modo foto», los interruptores del menú que el avatar trae de origen dejaban de funcionar y las expresiones faciales cambiadas con gestos de la mano no volvían a la normalidad. Ocurría en avatares con Write Defaults activado.\n- Se ha corregido un problema por el que el simple hecho de añadir la herramienta de poses podía hacer que los interruptores del menú que el avatar trae de origen dejaran de funcionar o que las expresiones faciales no volvieran a la normalidad. Ocurría en avatares que mezclan Write Defaults activado y desactivado.",
     "338429053d70b34c": "- Puedes colocar el mismo elemento en varios menús. Al llevar su última copia a la papelera se desactiva la función correspondiente. Vuelve a activarla en la pestaña de funciones para recuperar el elemento.",
-    "b765835f8cfc0123": "- Desde la comprobación de ajustes puedes desactivar Auto-Footsteps o iniciar la precompilación. Antes de compilar se señalan referencias ausentes del avatar y los menús, problemas al configurar el giro en la cama y errores de compilación. Si se conoce el origen, se identifica la herramienta externa."
+    "b765835f8cfc0123": "- Desde la comprobación de ajustes puedes desactivar Auto-Footsteps o iniciar la precompilación. Antes de compilar se señalan referencias ausentes del avatar y los menús, problemas al configurar el giro en la cama y errores de compilación. Si se conoce el origen, se identifica la herramienta externa.",
+    "fa8bd2314a1f35ba": "- Se corrigieron el bloqueo automático de la cabeza al darse la vuelta y la ubicación en el menú de las poses renombradas o con nombres repetidos. Se mejoraron los avisos de importación y la limpieza tras la instalación."
   }
 }

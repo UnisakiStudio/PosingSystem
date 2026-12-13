@@ -1,5 +1,9 @@
 # Riwayat perubahan
 
+## [3.3.2] - 2026-12-04
+
+- Memperbaiki penguncian kepala otomatis saat berguling dan posisi menu untuk pose yang diganti namanya atau bernama sama. Peringatan impor gerakan dan pembersihan berkas setelah instalasi diperbaiki.
+
 ## [3.3.1] - 2026-12-01
 
 - Pemeriksaan pengaturan kini dapat menonaktifkan Auto-Footsteps atau memulai prabuild. Referensi avatar dan menu yang hilang, masalah pengaturan berguling serta kesalahan kompilasi ditampilkan sebelum build. Alat eksternal disebutkan jika sumber kesalahan diketahui.

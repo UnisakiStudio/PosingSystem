@@ -1,5 +1,9 @@
 # Histórico de alterações
 
+## [3.3.2] - 2026-12-04
+
+- Corrigimos a fixação automática da cabeça ao virar de lado e a posição no menu de poses renomeadas ou com nomes iguais. Melhoramos os avisos de importação e a limpeza dos arquivos de instalação.
+
 ## [3.3.1] - 2026-12-01
 
 - A verificação de configurações permite desativar o Auto-Footsteps ou iniciar a pré-compilação. Antes da compilação, são indicadas referências ausentes no avatar e nos menus, problemas na configuração do movimento de virar de lado e erros de compilação. A ferramenta externa é identificada quando a origem do erro é conhecida.

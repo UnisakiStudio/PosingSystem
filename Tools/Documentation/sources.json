@@ -37,9 +37,11 @@
       "product": "PosingSystem",
       "kind": "changelog",
       "source": "PosingSystem/Packages/jp.unisakistudio.posingsystem/CHANGELOG.md",
-      "source_sha256": "a9afa640f6e559dad86d4b571dc5f1118dec0e7999560da986090fe08a027993",
+      "source_sha256": "9a1a8ae13f67f2684dd99767ff34b660c52cb0c6e797fc9b8c918783812e11d7",
       "blocks": [
         "3e9e4ae5e303de21",
+        "de50a60ac940fe25",
+        "fa8bd2314a1f35ba",
         "1aba2c158a7edf68",
         "b765835f8cfc0123",
         "c2575b220f9d0277",
@@ -3179,7 +3181,23 @@
       "contexts": [
         "PosingSystem/changelog"
       ]
+    },
+    "de50a60ac940fe25": {
+      "language": "ja",
+      "text": "## [3.3.2] - 2026-12-04",
+      "invariant": true,
+      "contexts": [
+        "PosingSystem/changelog"
+      ]
+    },
+    "fa8bd2314a1f35ba": {
+      "language": "ja",
+      "text": "- 寝返り中の自動頭固定と、改名・同名ポーズのメニュー配置を修正しました。モーション取り込み時の案内とインストーラーの後片付けを改善しました。",
+      "invariant": false,
+      "contexts": [
+        "PosingSystem/changelog"
+      ]
     }
   },
-  "source_sha256": "63c80f4007555b8d725151390b2be0e2c5e938cf92ea051be42f8c63be8991a2"
+  "source_sha256": "42fbf714a500647ca9ec6adc1743c0c680cf7946333346c95bd016906a69290e"
 }

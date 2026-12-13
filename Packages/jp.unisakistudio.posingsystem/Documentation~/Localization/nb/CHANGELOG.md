@@ -1,5 +1,9 @@
 # Endringslogg
 
+## [3.3.2] - 2026-12-04
+
+- Rettet automatisk hodelåsing ved vending og menyplasseringen til positurer som har fått nytt navn eller har samme navn. Forbedret varsler ved import av bevegelser og oppryddingen etter installasjon.
+
 ## [3.3.1] - 2026-12-01
 
 - Fra innstillingskontrollen kan du slå av Auto-Footsteps eller starte forhåndsbygging. Manglende avatar- og menyreferanser, problemer med innstillinger for å snu seg og kompileringsfeil vises før bygging. Eksterne verktøy navngis når feilkilden er kjent.

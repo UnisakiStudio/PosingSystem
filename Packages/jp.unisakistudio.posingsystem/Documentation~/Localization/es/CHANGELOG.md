@@ -1,5 +1,9 @@
 # Historial de cambios
 
+## [3.3.2] - 2026-12-04
+
+- Se corrigieron el bloqueo automático de la cabeza al darse la vuelta y la ubicación en el menú de las poses renombradas o con nombres repetidos. Se mejoraron los avisos de importación y la limpieza tras la instalación.
+
 ## [3.3.1] - 2026-12-01
 
 - Desde la comprobación de ajustes puedes desactivar Auto-Footsteps o iniciar la precompilación. Antes de compilar se señalan referencias ausentes del avatar y los menús, problemas al configurar el giro en la cama y errores de compilación. Si se conoce el origen, se identifica la herramienta externa.

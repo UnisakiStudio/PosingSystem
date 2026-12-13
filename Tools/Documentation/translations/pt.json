@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "source_sha256": "63c80f4007555b8d725151390b2be0e2c5e938cf92ea051be42f8c63be8991a2",
+  "source_sha256": "42fbf714a500647ca9ec6adc1743c0c680cf7946333346c95bd016906a69290e",
   "translator": "AI contextual translation",
   "translations": {
     "8d1a87061e3c580f": "## Manual e histórico de alterações",
@@ -301,6 +301,7 @@
     "9610f3956324da0e": "Cool Posing tem 69 poses para desktop e VR de três pontos: 17 em pé/agachadas, 16 em cadeira/borda, 17 sentadas no chão, 12 de costas e 7 de bruços.",
     "b1aa2e5026bce424": "- Corrigido um problema em que, ao ativar «Manter cabeça visível no Modo foto», os interruptores do menu que o avatar já trazia deixavam de funcionar e as expressões faciais alteradas por gestos das mãos não voltavam ao normal. Ocorria em avatares com Write Defaults ativado.\n- Corrigido um problema em que apenas adicionar a ferramenta de poses podia fazer com que os interruptores do menu que o avatar já trazia deixassem de funcionar ou que as expressões faciais não voltassem ao normal. Ocorria em avatares que misturam Write Defaults ativado e desativado.",
     "338429053d70b34c": "- Pode colocar o mesmo item em vários menus. Ao arrastar a última cópia para o lixo, a função correspondente é desativada. Volte a ativá-la no separador de funções para repor o item.",
-    "b765835f8cfc0123": "- A verificação das definições permite desativar o Auto-Footsteps ou iniciar a pré-compilação. Antes da compilação, assinala referências em falta no avatar e nos menus, problemas ao configurar o movimento de virar de lado e erros de compilação. A ferramenta externa é identificada quando a origem do erro é conhecida."
+    "b765835f8cfc0123": "- A verificação das definições permite desativar o Auto-Footsteps ou iniciar a pré-compilação. Antes da compilação, assinala referências em falta no avatar e nos menus, problemas ao configurar o movimento de virar de lado e erros de compilação. A ferramenta externa é identificada quando a origem do erro é conhecida.",
+    "fa8bd2314a1f35ba": "- Corrigidos o bloqueio automático da cabeça ao virar de lado e a posição no menu das poses com nomes alterados ou repetidos. Melhorados os avisos de importação e a limpeza após a instalação."
   }
 }

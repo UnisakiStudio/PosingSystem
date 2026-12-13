@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "source_sha256": "63c80f4007555b8d725151390b2be0e2c5e938cf92ea051be42f8c63be8991a2",
+  "source_sha256": "42fbf714a500647ca9ec6adc1743c0c680cf7946333346c95bd016906a69290e",
   "translator": "AI contextual translation",
   "translations": {
     "8d1a87061e3c580f": "## Guida e cronologia delle modifiche",
@@ -301,6 +301,7 @@
     "9610f3956324da0e": "Cool Posing offre 69 pose per desktop e VR a tre punti: 17 in piedi o accovacciate, 16 sedute su sedia o su un bordo, 17 sedute a terra, 12 supine e 7 prone.",
     "b1aa2e5026bce424": "- Risolto un problema per cui, attivando «Tenere visibile la testa in Modalità foto», gli interruttori del menu già presente nell’avatar smettevano di funzionare e le espressioni facciali cambiate con i gesti della mano non tornavano più alla normalità. Si verificava sugli avatar con Write Defaults attivo.\n- Risolto un problema per cui la sola aggiunta dello strumento di posa poteva far smettere di funzionare gli interruttori del menu già presente nell’avatar o impedire alle espressioni facciali di tornare alla normalità. Si verificava sugli avatar in cui Write Defaults attivo e disattivo sono mescolati.",
     "338429053d70b34c": "- Puoi inserire la stessa voce in più menu. Se trascini l’ultima copia nel cestino, la funzione corrispondente si disattiva. Riattivala nella scheda delle funzioni per ripristinare la voce.",
-    "b765835f8cfc0123": "- Dal controllo delle impostazioni puoi disattivare Auto-Footsteps o avviare la precompilazione. Prima della compilazione vengono segnalati riferimenti mancanti di avatar e menu, problemi di configurazione della rotazione da sdraiati ed errori di compilazione. Se la fonte è nota, viene indicato lo strumento esterno."
+    "b765835f8cfc0123": "- Dal controllo delle impostazioni puoi disattivare Auto-Footsteps o avviare la precompilazione. Prima della compilazione vengono segnalati riferimenti mancanti di avatar e menu, problemi di configurazione della rotazione da sdraiati ed errori di compilazione. Se la fonte è nota, viene indicato lo strumento esterno.",
+    "fa8bd2314a1f35ba": "- Corretti il blocco automatico della testa durante la rotazione sul fianco e la disposizione nel menu delle pose rinominate o omonime. Migliorati gli avvisi di importazione e la pulizia dopo l’installazione."
   }
 }

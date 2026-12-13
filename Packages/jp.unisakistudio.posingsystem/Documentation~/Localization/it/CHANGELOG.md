@@ -1,5 +1,9 @@
 # Cronologia delle modifiche
 
+## [3.3.2] - 2026-12-04
+
+- Corretti il blocco automatico della testa durante la rotazione sul fianco e la disposizione nel menu delle pose rinominate o omonime. Migliorati gli avvisi di importazione e la pulizia dopo l’installazione.
+
 ## [3.3.1] - 2026-12-01
 
 - Dal controllo delle impostazioni puoi disattivare Auto-Footsteps o avviare la precompilazione. Prima della compilazione vengono segnalati riferimenti mancanti di avatar e menu, problemi di configurazione della rotazione da sdraiati ed errori di compilazione. Se la fonte è nota, viene indicato lo strumento esterno.

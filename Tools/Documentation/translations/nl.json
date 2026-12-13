@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "source_sha256": "63c80f4007555b8d725151390b2be0e2c5e938cf92ea051be42f8c63be8991a2",
+  "source_sha256": "42fbf714a500647ca9ec6adc1743c0c680cf7946333346c95bd016906a69290e",
   "translator": "AI contextual translation",
   "translations": {
     "8d1a87061e3c580f": "## Handleiding en wijzigingsgeschiedenis",
@@ -301,6 +301,7 @@
     "9610f3956324da0e": "Cool Posing biedt 69 poses voor desktop/driepunt-VR: 17 staand/hurkend, 16 stoel/randzitten, 17 op de vloer, 12 rug- en 7 buiklagen.",
     "b1aa2e5026bce424": "- Probleem opgelost waarbij, wanneer Hoofd zichtbaar houden in Fotomodus was ingeschakeld, de aan/uit-schakelaars in het eigen menu van de avatar niet meer werkten en gezichtsuitdrukkingen die met handgebaren waren veranderd niet meer terugkeerden naar normaal. Het trad op bij avatars met Write Defaults ingeschakeld.\n- Probleem opgelost waarbij alleen al het toevoegen van het posehulpmiddel ertoe kon leiden dat de aan/uit-schakelaars in het eigen menu van de avatar niet meer werkten of gezichtsuitdrukkingen niet meer terugkeerden naar normaal. Het trad op bij avatars waarin Write Defaults aan en uit door elkaar worden gebruikt.",
     "338429053d70b34c": "- Je kunt hetzelfde item in meerdere menu’s plaatsen. Sleep je het laatste exemplaar naar de prullenbak, dan wordt de bijbehorende functie uitgeschakeld. Schakel deze weer in op het tabblad met functies om het item terug te zetten.",
-    "b765835f8cfc0123": "- Bij de instellingencontrole kun je Auto-Footsteps uitzetten of een prebuild starten. Ontbrekende avatar- en menuverwijzingen, problemen met de instellingen voor omrollen en compilatiefouten worden vóór de build gemeld. Als de bron bekend is, wordt het externe hulpmiddel genoemd."
+    "b765835f8cfc0123": "- Bij de instellingencontrole kun je Auto-Footsteps uitzetten of een prebuild starten. Ontbrekende avatar- en menuverwijzingen, problemen met de instellingen voor omrollen en compilatiefouten worden vóór de build gemeld. Als de bron bekend is, wordt het externe hulpmiddel genoemd.",
+    "fa8bd2314a1f35ba": "- Automatische hoofdvergrendeling bij het omrollen en de menupositie van hernoemde poses of poses met dezelfde naam zijn hersteld. De importmeldingen en het opruimen na installatie zijn verbeterd."
   }
 }
