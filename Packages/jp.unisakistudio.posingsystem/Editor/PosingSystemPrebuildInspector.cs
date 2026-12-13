@@ -1,5 +1,6 @@
 using jp.unisakistudio.posingsystem;
 using System.Collections.Generic;
+using System.Linq;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
 using UnityEditor;
@@ -12,6 +13,46 @@ namespace jp.unisakistudio.posingsystemeditor
         internal enum BuildState { AvatarRequired, NotBuilt, Outdated, Ready }
         private bool showImages;
         private bool showDetails;
+        private PosingSystem checkedOwner;
+        private Object checkedPack;
+        private int checkedRevision;
+        private bool deleteEnabled;
+
+        // Only the Inspector may use the cached answer. Recheck after the confirmation
+        // dialog, including inactive copies that may still be using the same thumbnails.
+        private bool DeleteEnabled(PosingSystem ps)
+        {
+            if (checkedOwner != ps || checkedPack != ps.thumbnailPackObject ||
+                checkedRevision != PosingSystemHierarchyBadge.Revision)
+            {
+                checkedOwner = ps;
+                checkedPack = ps.thumbnailPackObject;
+                checkedRevision = PosingSystemHierarchyBadge.Revision;
+                deleteEnabled = CanDeleteThumbnailPack(ps);
+            }
+            return deleteEnabled;
+        }
+
+        internal static bool CanDeleteThumbnailPack(PosingSystem ps)
+        {
+            if (ps == null || EditorApplication.isPlaying || string.IsNullOrEmpty(ps.gameObject.scene.path) ||
+                !(ps.thumbnailPackObject is PosingSystemThumbnailPack pack) || pack == null ||
+                !AssetDatabase.IsMainAsset(pack) ||
+                !AssetDatabase.GetAssetPath(pack).StartsWith("Assets/", System.StringComparison.Ordinal)) return false;
+            var id = GlobalObjectId.GetGlobalObjectIdSlow(ps);
+            if (id.targetObjectId == 0 || id.ToString() != ps.savedInstanceId) return false;
+            return !PosingSystemEditor.OtherThumbnailUsers(ps).Any();
+        }
+
+        internal static bool TryDeleteThumbnailPack(PosingSystem ps)
+        {
+            if (!CanDeleteThumbnailPack(ps)) return false;
+            if (!AssetDatabase.DeleteAsset(AssetDatabase.GetAssetPath(ps.thumbnailPackObject))) return false;
+            // Deleting a file is irreversible through Unity Undo. Do not record a dangling reference.
+            PosingSystemEditor.DetachThumbnailPack(ps);
+            PosingSystemEditorChangeUtility.MarkChanged(ps);
+            return true;
+        }
 
         // Called on request. Only schema paths from the current DTO can leave the editor,
         // never avatar, custom pose or asset names from either snapshot.
@@ -148,16 +189,12 @@ namespace jp.unisakistudio.posingsystemeditor
                     {
                         using (new EditorGUI.DisabledScope(true))
                             PosingSystemTextGUI.LayoutObjectField(PosingSystemLocalization.Text("画像ファイル"), ps.thumbnailPackObject, typeof(PosingSystemThumbnailPack), false);
-                        using (new EditorGUI.DisabledScope(ps.thumbnailPackObject == null))
+                        using (new EditorGUI.DisabledScope(!DeleteEnabled(ps)))
                         {
                             if (PosingSystemTextGUI.LayoutButton(PosingSystemLocalization.Text("削除"), GUILayout.Width(44)) && PosingSystemLocalization.Dialog(PosingSystemLocalization.Text("アイコン画像ファイルを削除"),
                                     PosingSystemLocalization.Text("生成済みの画像ファイルを削除します。削除後は「アイコンを撮り直す」で再生成できます。"), "削除する", "キャンセル"))
                             {
-                                Undo.RecordObject(ps, "Delete thumbnail pack");
-                                AssetDatabase.DeleteAsset(AssetDatabase.GetAssetPath(ps.thumbnailPackObject));
-                                ps.thumbnailPackObject = null;
-                                EditorUtility.SetDirty(ps);
-                                AssetDatabase.SaveAssets();
+                                TryDeleteThumbnailPack(ps);
                                 serialized.Update();
                             }
                         }

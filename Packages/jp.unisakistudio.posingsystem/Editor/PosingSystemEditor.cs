@@ -841,10 +841,7 @@ namespace jp.unisakistudio.posingsystemeditor
         {
             var oldPack = posingSystem.thumbnailPackObject;
             var oldOwner = posingSystem.savedInstanceId;
-            var poses = posingSystem.defines.Where(d => d?.animations != null)
-                .SelectMany(d => d.animations.Cast<PosingSystem.BaseAnimationDefine>())
-                .Concat((posingSystem.overrideDefines ?? new List<PosingSystem.OverrideAnimationDefine>()).Cast<PosingSystem.BaseAnimationDefine>())
-                .Where(p => p != null).Distinct().ToArray();
+            var poses = ThumbnailPoses(posingSystem).Distinct().ToArray();
             var previous = poses.Select(p => p.previewImage).ToArray();
             var before = oldPack == null ? Array.Empty<UnityEngine.Object>() :
                 AssetDatabase.LoadAllAssetRepresentationsAtPath(AssetDatabase.GetAssetPath(oldPack));
@@ -885,7 +882,13 @@ namespace jp.unisakistudio.posingsystemeditor
             }
             if (oldPack != null && oldPack == posingSystem.thumbnailPackObject)
             {
-                var keep = new HashSet<Texture2D>(poses.Select(p => p.previewImage));
+                // 複製元を先に撮り直す場合も、他のアバターが参照中の画像は残す。
+                var keep = new HashSet<Texture2D>();
+                foreach (var pose in poses.Concat(OtherThumbnailUsers(posingSystem).SelectMany(ThumbnailPoses)))
+                {
+                    keep.Add(pose.previewImage);
+                    if (pose is PosingSystem.AnimationDefine animation) keep.Add(animation.icon);
+                }
                 bool changed = !pictures.AllReused;
                 foreach (var image in before.OfType<Texture2D>())
                     if (image != null && !keep.Contains(image))
@@ -1414,9 +1417,18 @@ namespace jp.unisakistudio.posingsystemeditor
             return false;
         }
         
+        internal static IEnumerable<PosingSystem> OtherThumbnailUsers(PosingSystem owner)
+        {
+            if (owner.thumbnailPackObject == null) yield break;
+            foreach (var other in Resources.FindObjectsOfTypeAll<PosingSystem>())
+                if (other != null && other != owner && other.thumbnailPackObject == owner.thumbnailPackObject)
+                    yield return other;
+        }
+
         public static void ClearThumbnailPack(PosingSystem posingSystem)
         {
             CheckAndDeleteThumbnailPack(posingSystem);
+            if (OtherThumbnailUsers(posingSystem).Any()) return;
             // 既にあるなら一度すべてのアニメーションのプレビュー画像を削除            
             if (posingSystem.thumbnailPackObject != null)
             {
@@ -1463,24 +1475,33 @@ namespace jp.unisakistudio.posingsystemeditor
                 return;
             }
 
-            // アイコン画像作成時のアバターと違うなら、アイコン画像は全部削除する
+            // 複製元のファイルを残し、この設定から参照だけを外す。
             var savedInstanceId = UnityEditor.GlobalObjectId.GetGlobalObjectIdSlow(posingSystem).ToString();
             if (savedInstanceId != posingSystem.savedInstanceId)
             {
                 posingSystem.savedInstanceId = savedInstanceId;
-                posingSystem.thumbnailPackObject = null;
-
-                if (posingSystem.defines != null)
-                    foreach (var define in posingSystem.defines)
-                    {
-                        if (define?.animations == null) continue;
-                        foreach (var pose in define.animations)
-                            if (pose != null) pose.previewImage = null;
-                    }
-                if (posingSystem.overrideDefines != null)
-                    foreach (var pose in posingSystem.overrideDefines)
-                        if (pose != null) pose.previewImage = null;
+                DetachThumbnailPack(posingSystem);
             }
+        }
+
+        internal static void DetachThumbnailPack(PosingSystem posingSystem)
+        {
+            posingSystem.thumbnailPackObject = null;
+            foreach (var pose in ThumbnailPoses(posingSystem)) pose.previewImage = null;
+        }
+
+        static IEnumerable<PosingSystem.BaseAnimationDefine> ThumbnailPoses(PosingSystem posingSystem)
+        {
+            if (posingSystem.defines != null)
+                foreach (var define in posingSystem.defines)
+                {
+                    if (define?.animations == null) continue;
+                    foreach (var pose in define.animations)
+                        if (pose != null) yield return pose;
+                }
+            if (posingSystem.overrideDefines != null)
+                foreach (var pose in posingSystem.overrideDefines)
+                    if (pose != null) yield return pose;
         }
 
         public static string GetGeneratedFolderPath()

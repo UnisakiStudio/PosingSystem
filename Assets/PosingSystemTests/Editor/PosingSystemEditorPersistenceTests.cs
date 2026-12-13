@@ -100,6 +100,112 @@ namespace jp.unisakistudio.posingsystemeditor.tests
         private static SerializedProperty Name(SerializedObject serialized, int index) => serialized.FindProperty("defines")
             .GetArrayElementAtIndex(0).FindPropertyRelative("animations").GetArrayElementAtIndex(index).FindPropertyRelative("displayName");
 
+        [Test] public void ThumbnailDeletion_ProtectsBothSidesOfADuplicateUntilTheySeparate()
+        {
+            var path = folder + "/Original.asset";
+            var pack = ScriptableObject.CreateInstance<PosingSystemThumbnailPack>();
+            AssetDatabase.CreateAsset(pack, path);
+            var image = new Texture2D(2, 2);
+            AssetDatabase.AddObjectToAsset(image, pack);
+            EditorUtility.SetDirty(pack);
+            AssetDatabase.SaveAssetIfDirty(pack);
+            ps.thumbnailPackObject = pack;
+            var pose = ps.defines[0].animations[0];
+            pose.previewImage = image;
+            pose.icon = Texture2D.whiteTexture;
+            ps.overrideDefines = new List<PosingSystem.OverrideAnimationDefine> {
+                new PosingSystem.OverrideAnimationDefine { previewImage = image } };
+            ps.savedInstanceId = GlobalObjectId.GetGlobalObjectIdSlow(ps).ToString();
+            Assert.IsFalse(PosingSystemPrebuildInspector.TryDeleteThumbnailPack(ps), "Unsaved scene");
+            Assert.IsTrue(EditorSceneManager.SaveScene(scene, folder + "/Test.unity"));
+            ps.savedInstanceId = GlobalObjectId.GetGlobalObjectIdSlow(ps).ToString();
+            Assert.IsTrue(PosingSystemPrebuildInspector.CanDeleteThumbnailPack(ps));
+            var copy = Object.Instantiate(root);
+            try
+            {
+                var other = copy.GetComponentInChildren<PosingSystem>();
+                Assert.IsFalse(PosingSystemPrebuildInspector.CanDeleteThumbnailPack(other));
+                Assert.IsFalse(PosingSystemPrebuildInspector.TryDeleteThumbnailPack(other));
+                copy.SetActive(false);
+                Assert.IsFalse(PosingSystemPrebuildInspector.TryDeleteThumbnailPack(ps), "Inactive copy still references pack");
+                Assert.AreSame(pack, AssetDatabase.LoadAssetAtPath<PosingSystemThumbnailPack>(path));
+                // A reloaded Texture2D may have a different managed wrapper.
+                Assert.IsTrue(image != null && image == other.defines[0].animations[0].previewImage);
+                Assert.IsTrue(image == pose.previewImage);
+                PosingSystemEditor.CheckAndDeleteThumbnailPack(other);
+                Assert.IsNull(other.thumbnailPackObject);
+                Assert.IsTrue(PosingSystemPrebuildInspector.TryDeleteThumbnailPack(ps));
+                Assert.IsTrue(AssetDatabase.LoadAssetAtPath<PosingSystemThumbnailPack>(path) == null);
+                Assert.IsNull(ps.thumbnailPackObject);
+                Assert.IsNull(pose.previewImage);
+                Assert.IsNull(ps.overrideDefines[0].previewImage);
+                Assert.AreSame(Texture2D.whiteTexture, pose.icon);
+            }
+            finally { Object.DestroyImmediate(copy); }
+        }
+
+        [Test] public void ThumbnailDeletion_RejectsMissingOwnershipAndUnrelatedAssets()
+        {
+            Assert.IsTrue(EditorSceneManager.SaveScene(scene, folder + "/Test.unity"));
+            var path = folder + "/Unrelated.asset";
+            var main = new Texture2D(2, 2);
+            AssetDatabase.CreateAsset(main, path);
+            var pack = ScriptableObject.CreateInstance<PosingSystemThumbnailPack>();
+            AssetDatabase.AddObjectToAsset(pack, main);
+            ps.savedInstanceId = GlobalObjectId.GetGlobalObjectIdSlow(ps).ToString();
+            ps.thumbnailPackObject = main;
+            Assert.IsFalse(PosingSystemPrebuildInspector.TryDeleteThumbnailPack(ps));
+            ps.thumbnailPackObject = pack;
+            Assert.IsFalse(PosingSystemPrebuildInspector.TryDeleteThumbnailPack(ps));
+            Assert.IsTrue(main != null && main == AssetDatabase.LoadMainAssetAtPath(path));
+            var own = ScriptableObject.CreateInstance<PosingSystemThumbnailPack>();
+            AssetDatabase.CreateAsset(own, folder + "/Own.asset");
+            ps.thumbnailPackObject = own;
+            ps.savedInstanceId = "";
+            Assert.IsFalse(PosingSystemPrebuildInspector.TryDeleteThumbnailPack(ps));
+            Assert.AreSame(own, ps.thumbnailPackObject);
+        }
+
+        [TestCase(false)]
+        [TestCase(true)]
+        public void SharedThumbnails_OriginalKeepsTheDuplicatesImages(bool clear)
+        {
+            var path = folder + "/Shared.asset";
+            var pack = ScriptableObject.CreateInstance<PosingSystemThumbnailPack>();
+            AssetDatabase.CreateAsset(pack, path);
+            var pose = ps.defines[0].animations[0];
+            var old = pose.previewImage = new Texture2D(2, 2) { name = "Shared" };
+            AssetDatabase.AddObjectToAsset(old, pack);
+            EditorUtility.SetDirty(pack);
+            AssetDatabase.SaveAssetIfDirty(pack);
+            ps.thumbnailPackObject = pack;
+            Assert.IsTrue(EditorSceneManager.SaveScene(scene, folder + "/Shared.unity"));
+            ps.savedInstanceId = GlobalObjectId.GetGlobalObjectIdSlow(ps).ToString();
+            var copy = Object.Instantiate(root);
+            try
+            {
+                var other = copy.GetComponentInChildren<PosingSystem>();
+                copy.SetActive(false);
+                if (clear) PosingSystemEditor.ClearThumbnailPack(ps);
+                else
+                {
+                    for (int i = 0; i < 2; i++)
+                        PosingSystemEditor.RenewThumbnails(ps, false, (owner, _) =>
+                        {
+                            pose.previewImage = new Texture2D(2, 2) { name = "Replacement" };
+                            AssetDatabase.AddObjectToAsset(pose.previewImage, owner.thumbnailPackObject);
+                        });
+                    Assert.IsTrue(pose.previewImage != null && pose.previewImage != old);
+                }
+                Assert.IsTrue(old != null && other.defines[0].animations[0].previewImage == old);
+                Assert.AreEqual(path, AssetDatabase.GetAssetPath(old), "The image on the copy must stay persistent.");
+                Assert.AreSame(pack, other.thumbnailPackObject);
+                Assert.AreEqual(clear ? 1 : 2, AssetDatabase.LoadAllAssetRepresentationsAtPath(path).OfType<Texture2D>().Count(),
+                    "Keep the shared image and only the latest replacement.");
+            }
+            finally { Object.DestroyImmediate(copy); }
+        }
+
         [Test] public void CopiedAvatarRefreshingImages_PreservesOriginalThumbnailAndCustomIcon()
         {
             var pack = ScriptableObject.CreateInstance<PosingSystemThumbnailPack>();
