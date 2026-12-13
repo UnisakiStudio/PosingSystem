@@ -1258,7 +1258,7 @@
     },
     {
       "key": "まだプレビルドしていません。",
-      "value": "Prebuild er endnu ikke kørt."
+      "value": "Forberegningen er endnu ikke udført."
     },
     {
       "key": "まだプレビルドしていません。「プレビルドを更新」で姿勢データを生成できます。",
@@ -1738,7 +1738,7 @@
     },
     {
       "key": "プレビルドする",
-      "value": "Kør prebuild"
+      "value": "Start forberegning"
     },
     {
       "key": "プレビルドの更新について相談したいです。",

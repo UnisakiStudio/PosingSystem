@@ -6,7 +6,7 @@
 
 ## [3.3.1] - 2026-12-01
 
-- V kontrole nastavení lze vypnout Auto-Footsteps nebo spustit předběžné sestavení. Před sestavením se zobrazují chybějící odkazy avatara a nabídek, potíže s nastavením přetáčení a chyby kompilace. U známého zdroje se uvádí příslušný externí nástroj.
+- V kontrole nastavení lze vypnout Auto-Footsteps nebo spustit předgenerování. Před sestavením se zobrazují chybějící odkazy avatara a nabídek, potíže s nastavením přetáčení a chyby kompilace. U známého zdroje se uvádí příslušný externí nástroj.
 
 ## [3.3.0] - 2026-11-30
 

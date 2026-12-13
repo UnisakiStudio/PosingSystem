@@ -29,8 +29,8 @@
   "cs": {
     "Auto-Footstepsがオンです。ポーズ中に足が勝手に足踏みして、姿勢が崩れることがあります。": "Auto-Footsteps je zapnuté. Avatar může během pózy přešlapovat na místě a narušit tak její podobu.",
     "Auto-Footstepsをオフにする": "Vypnout Auto-Footsteps",
-    "プレビルドする": "Spustit předběžné sestavení",
-    "まだプレビルドしていません。": "Předběžné sestavení dosud neproběhlo.",
+    "プレビルドする": "Spustit předgenerování",
+    "まだプレビルドしていません。": "Předgenerování dosud neproběhlo.",
     "対象のオブジェクトで Missing Script を確認し、元のスクリプトやパッケージを復元してください。": "Vyberte objekt, zkontrolujte komponentu Missing Script a obnovte původní skript nebo balíček.",
     "対象のメニュー項目を確認し、開く先のサブメニューを指定してください。": "Zkontrolujte položku nabídky a přiřaďte podnabídku, kterou má otevřít.",
     "寝返り機能をオンにしていますが、寝返りを設定した姿勢がありません。": "Přetáčení je zapnuté, ale není nastavené u žádné pózy."
@@ -38,8 +38,8 @@
   "da": {
     "Auto-Footstepsがオンです。ポーズ中に足が勝手に足踏みして、姿勢が崩れることがあります。": "Auto-Footsteps er slået til. Avataren kan træde på stedet under en positur, så posituren ændrer sig.",
     "Auto-Footstepsをオフにする": "Slå Auto-Footsteps fra",
-    "プレビルドする": "Kør prebuild",
-    "まだプレビルドしていません。": "Prebuild er endnu ikke kørt.",
+    "プレビルドする": "Start forberegning",
+    "まだプレビルドしていません。": "Forberegningen er endnu ikke udført.",
     "対象のオブジェクトで Missing Script を確認し、元のスクリプトやパッケージを復元してください。": "Vælg objektet, kontrollér Missing Script, og gendan det oprindelige script eller den oprindelige pakke.",
     "対象のメニュー項目を確認し、開く先のサブメニューを指定してください。": "Kontrollér menupunktet, og tildel den undermenu, det skal åbne.",
     "寝返り機能をオンにしていますが、寝返りを設定した姿勢がありません。": "Rulning er slået til, men ingen positur er indstillet til at bruge den."
@@ -47,8 +47,8 @@
   "de": {
     "Auto-Footstepsがオンです。ポーズ中に足が勝手に足踏みして、姿勢が崩れることがあります。": "Auto-Footsteps ist aktiviert. Der Avatar kann während einer Pose auf der Stelle treten und dadurch seine Haltung verändern.",
     "Auto-Footstepsをオフにする": "Auto-Footsteps ausschalten",
-    "プレビルドする": "Prebuild starten",
-    "まだプレビルドしていません。": "Der Prebuild wurde noch nicht ausgeführt.",
+    "プレビルドする": "Vorberechnung starten",
+    "まだプレビルドしていません。": "Die Vorberechnung wurde noch nicht ausgeführt.",
     "対象のオブジェクトで Missing Script を確認し、元のスクリプトやパッケージを復元してください。": "Wähle das Objekt aus, prüfe die Komponente Missing Script und stelle das ursprüngliche Skript oder Paket wieder her.",
     "対象のメニュー項目を確認し、開く先のサブメニューを指定してください。": "Prüfe den Menüeintrag und weise ihm das zu öffnende Untermenü zu.",
     "寝返り機能をオンにしていますが、寝返りを設定した姿勢がありません。": "Das Umdrehen ist aktiviert, aber für keine Pose eingerichtet."
@@ -56,8 +56,8 @@
   "es": {
     "Auto-Footstepsがオンです。ポーズ中に足が勝手に足踏みして、姿勢が崩れることがあります。": "Auto-Footsteps está activado. El avatar puede dar pasos en el sitio durante una pose y perder la postura.",
     "Auto-Footstepsをオフにする": "Desactivar Auto-Footsteps",
-    "プレビルドする": "Ejecutar la precompilación",
-    "まだプレビルドしていません。": "Aún no se ha ejecutado la precompilación.",
+    "プレビルドする": "Iniciar el precálculo",
+    "まだプレビルドしていません。": "Aún no se ha realizado el precálculo.",
     "対象のオブジェクトで Missing Script を確認し、元のスクリプトやパッケージを復元してください。": "Selecciona el objeto, revisa el componente Missing Script y restaura el script o paquete original.",
     "対象のメニュー項目を確認し、開く先のサブメニューを指定してください。": "Revisa el elemento del menú y asígnale el submenú que debe abrir.",
     "寝返り機能をオンにしていますが、寝返りを設定した姿勢がありません。": "La función de darse la vuelta está activada, pero no se ha configurado en ninguna pose."
@@ -74,8 +74,8 @@
   "fr": {
     "Auto-Footstepsがオンです。ポーズ中に足が勝手に足踏みして、姿勢が崩れることがあります。": "Auto-Footsteps est activé. Votre avatar peut piétiner pendant une pose et perdre sa posture.",
     "Auto-Footstepsをオフにする": "Désactiver Auto-Footsteps",
-    "プレビルドする": "Lancer la précompilation",
-    "まだプレビルドしていません。": "La précompilation n’a pas encore été effectuée.",
+    "プレビルドする": "Lancer le précalcul",
+    "まだプレビルドしていません。": "Le précalcul n’a pas encore été effectué.",
     "対象のオブジェクトで Missing Script を確認し、元のスクリプトやパッケージを復元してください。": "Sélectionnez l’objet, vérifiez le composant Missing Script et restaurez le script ou le paquet d’origine.",
     "対象のメニュー項目を確認し、開く先のサブメニューを指定してください。": "Vérifiez l’élément de menu et attribuez-lui le sous-menu à ouvrir.",
     "寝返り機能をオンにしていますが、寝返りを設定した姿勢がありません。": "Le retournement est activé, mais aucune pose n’est configurée pour l’utiliser."
@@ -83,8 +83,8 @@
   "he": {
     "Auto-Footstepsがオンです。ポーズ中に足が勝手に足踏みして、姿勢が崩れることがあります。": "Auto-Footsteps פעיל. האווטאר עלול לצעוד במקום במהלך תנוחה וכך לשנות אותה.",
     "Auto-Footstepsをオフにする": "כיבוי Auto-Footsteps",
-    "プレビルドする": "הפעלת בנייה מוקדמת",
-    "まだプレビルドしていません。": "הבנייה המוקדמת עדיין לא בוצעה.",
+    "プレビルドする": "הפעלת חישוב מקדים",
+    "まだプレビルドしていません。": "החישוב המקדים עדיין לא בוצע.",
     "対象のオブジェクトで Missing Script を確認し、元のスクリプトやパッケージを復元してください。": "יש לבחור את האובייקט, לבדוק את רכיב Missing Script ולשחזר את הסקריפט או החבילה המקוריים.",
     "対象のメニュー項目を確認し、開く先のサブメニューを指定してください。": "יש לבדוק את פריט התפריט ולהקצות לו את תפריט המשנה שאמור להיפתח.",
     "寝返り機能をオンにしていますが、寝返りを設定した姿勢がありません。": "אפשרות ההתהפכות מופעלת, אך אף תנוחה לא הוגדרה להשתמש בה."
@@ -110,8 +110,8 @@
   "it": {
     "Auto-Footstepsがオンです。ポーズ中に足が勝手に足踏みして、姿勢が崩れることがあります。": "Auto-Footsteps è attivo. L’avatar potrebbe fare passi sul posto durante una posa, alterandola.",
     "Auto-Footstepsをオフにする": "Disattiva Auto-Footsteps",
-    "プレビルドする": "Avvia la precompilazione",
-    "まだプレビルドしていません。": "La precompilazione non è ancora stata eseguita.",
+    "プレビルドする": "Avvia il precalcolo",
+    "まだプレビルドしていません。": "Il precalcolo non è ancora stato eseguito.",
     "対象のオブジェクトで Missing Script を確認し、元のスクリプトやパッケージを復元してください。": "Seleziona l’oggetto, controlla il componente Missing Script e ripristina lo script o il pacchetto originale.",
     "対象のメニュー項目を確認し、開く先のサブメニューを指定してください。": "Controlla la voce di menu e assegna il sottomenu da aprire.",
     "寝返り機能をオンにしていますが、寝返りを設定した姿勢がありません。": "La funzione per girarsi è attiva, ma non è stata configurata per nessuna posa."
@@ -137,8 +137,8 @@
   "nl": {
     "Auto-Footstepsがオンです。ポーズ中に足が勝手に足踏みして、姿勢が崩れることがあります。": "Auto-Footsteps staat aan. De avatar kan tijdens een pose op de plaats stappen, waardoor de houding verandert.",
     "Auto-Footstepsをオフにする": "Auto-Footsteps uitschakelen",
-    "プレビルドする": "Prebuild uitvoeren",
-    "まだプレビルドしていません。": "De prebuild is nog niet uitgevoerd.",
+    "プレビルドする": "Voorberekening starten",
+    "まだプレビルドしていません。": "De voorberekening is nog niet uitgevoerd.",
     "対象のオブジェクトで Missing Script を確認し、元のスクリプトやパッケージを復元してください。": "Selecteer het object, controleer de component Missing Script en herstel het oorspronkelijke script of pakket.",
     "対象のメニュー項目を確認し、開く先のサブメニューを指定してください。": "Controleer het menu-item en wijs het submenu toe dat het moet openen.",
     "寝返り機能をオンにしていますが、寝返りを設定した姿勢がありません。": "Omdraaien is ingeschakeld, maar voor geen enkele pose ingesteld."
@@ -155,8 +155,8 @@
   "pt": {
     "Auto-Footstepsがオンです。ポーズ中に足が勝手に足踏みして、姿勢が崩れることがあります。": "O Auto-Footsteps está ativo. O avatar pode dar passos no mesmo sítio durante uma pose e perder a postura.",
     "Auto-Footstepsをオフにする": "Desativar Auto-Footsteps",
-    "プレビルドする": "Executar a pré-compilação",
-    "まだプレビルドしていません。": "A pré-compilação ainda não foi executada.",
+    "プレビルドする": "Iniciar o pré-cálculo",
+    "まだプレビルドしていません。": "O pré-cálculo ainda não foi efetuado.",
     "対象のオブジェクトで Missing Script を確認し、元のスクリプトやパッケージを復元してください。": "Selecione o objeto, verifique o componente Missing Script e restaure o script ou pacote original.",
     "対象のメニュー項目を確認し、開く先のサブメニューを指定してください。": "Verifique o item de menu e atribua o submenu que deve abrir.",
     "寝返り機能をオンにしていますが、寝返りを設定した姿勢がありません。": "A função de virar o corpo está ativa, mas não foi configurada em nenhuma pose."
@@ -164,8 +164,8 @@
   "pt-BR": {
     "Auto-Footstepsがオンです。ポーズ中に足が勝手に足踏みして、姿勢が崩れることがあります。": "O Auto-Footsteps está ativado. O avatar pode dar passos no lugar durante uma pose e perder a postura.",
     "Auto-Footstepsをオフにする": "Desativar Auto-Footsteps",
-    "プレビルドする": "Executar a pré-compilação",
-    "まだプレビルドしていません。": "A pré-compilação ainda não foi executada.",
+    "プレビルドする": "Iniciar o pré-cálculo",
+    "まだプレビルドしていません。": "O pré-cálculo ainda não foi realizado.",
     "対象のオブジェクトで Missing Script を確認し、元のスクリプトやパッケージを復元してください。": "Selecione o objeto, verifique o componente Missing Script e restaure o script ou pacote original.",
     "対象のメニュー項目を確認し、開く先のサブメニューを指定してください。": "Verifique o item de menu e atribua o submenu que ele deve abrir.",
     "寝返り機能をオンにしていますが、寝返りを設定した姿勢がありません。": "A função de virar o corpo está ativada, mas nenhuma pose foi configurada para usá-la."
@@ -173,8 +173,8 @@
   "ru": {
     "Auto-Footstepsがオンです。ポーズ中に足が勝手に足踏みして、姿勢が崩れることがあります。": "Auto-Footsteps включён. Во время позы аватар может начать шагать на месте, из-за чего поза нарушится.",
     "Auto-Footstepsをオフにする": "Отключить Auto-Footsteps",
-    "プレビルドする": "Запустить предварительную сборку",
-    "まだプレビルドしていません。": "Предварительная сборка ещё не выполнялась.",
+    "プレビルドする": "Запустить предсборку",
+    "まだプレビルドしていません。": "Предсборка ещё не выполнялась.",
     "対象のオブジェクトで Missing Script を確認し、元のスクリプトやパッケージを復元してください。": "Выберите объект, проверьте компонент Missing Script и восстановите исходный скрипт или пакет.",
     "対象のメニュー項目を確認し、開く先のサブメニューを指定してください。": "Проверьте пункт меню и назначьте подменю, которое он должен открывать.",
     "寝返り機能をオンにしていますが、寝返りを設定した姿勢がありません。": "Функция переворота включена, но не настроена ни для одной позы."
@@ -182,8 +182,8 @@
   "sv": {
     "Auto-Footstepsがオンです。ポーズ中に足が勝手に足踏みして、姿勢が崩れることがあります。": "Auto-Footsteps är på. Avataren kan trampa på stället under en pose så att kroppsställningen ändras.",
     "Auto-Footstepsをオフにする": "Stäng av Auto-Footsteps",
-    "プレビルドする": "Kör förbygget",
-    "まだプレビルドしていません。": "Förbygget har ännu inte körts.",
+    "プレビルドする": "Starta förberäkning",
+    "まだプレビルドしていません。": "Förberäkningen har ännu inte utförts.",
     "対象のオブジェクトで Missing Script を確認し、元のスクリプトやパッケージを復元してください。": "Välj objektet, kontrollera komponenten Missing Script och återställ det ursprungliga skriptet eller paketet.",
     "対象のメニュー項目を確認し、開く先のサブメニューを指定してください。": "Kontrollera menyalternativet och ange vilken undermeny det ska öppna.",
     "寝返り機能をオンにしていますが、寝返りを設定した姿勢がありません。": "Vändning är aktiverad, men ingen pose har ställts in för att använda den."
@@ -218,8 +218,8 @@
   "tr": {
     "Auto-Footstepsがオンです。ポーズ中に足が勝手に足踏みして、姿勢が崩れることがあります。": "Auto-Footsteps açık. Avatar poz sırasında yerinde adım atabilir ve bu, duruşunu bozabilir.",
     "Auto-Footstepsをオフにする": "Auto-Footsteps özelliğini kapat",
-    "プレビルドする": "Ön derlemeyi başlat",
-    "まだプレビルドしていません。": "Ön derleme henüz çalıştırılmadı.",
+    "プレビルドする": "Ön oluşturmayı başlat",
+    "まだプレビルドしていません。": "Ön oluşturma henüz yapılmadı.",
     "対象のオブジェクトで Missing Script を確認し、元のスクリプトやパッケージを復元してください。": "Nesneyi seçip Missing Script bileşenini denetleyin ve özgün betiği veya paketi geri yükleyin.",
     "対象のメニュー項目を確認し、開く先のサブメニューを指定してください。": "Menü öğesini denetleyin ve açması gereken alt menüyü atayın.",
     "寝返り機能をオンにしていますが、寝返りを設定した姿勢がありません。": "Yatakta dönme özelliği açık, ancak hiçbir poz için ayarlanmamış."
@@ -236,8 +236,8 @@
   "vi": {
     "Auto-Footstepsがオンです。ポーズ中に足が勝手に足踏みして、姿勢が崩れることがあります。": "Auto-Footsteps đang bật. Avatar có thể tự bước tại chỗ khi tạo dáng, làm lệch tư thế.",
     "Auto-Footstepsをオフにする": "Tắt Auto-Footsteps",
-    "プレビルドする": "Chạy tiền biên dịch",
-    "まだプレビルドしていません。": "Chưa chạy tiền biên dịch.",
+    "プレビルドする": "Bắt đầu tạo trước",
+    "まだプレビルドしていません。": "Chưa thực hiện bước tạo trước.",
     "対象のオブジェクトで Missing Script を確認し、元のスクリプトやパッケージを復元してください。": "Chọn đối tượng, kiểm tra thành phần Missing Script rồi khôi phục script hoặc gói ban đầu.",
     "対象のメニュー項目を確認し、開く先のサブメニューを指定してください。": "Kiểm tra mục menu và gán menu con mà mục này cần mở.",
     "寝返り機能をオンにしていますが、寝返りを設定した姿勢がありません。": "Tính năng trở mình đang bật nhưng chưa được thiết lập cho tư thế nào."
@@ -254,8 +254,8 @@
   "zh-Hant": {
     "Auto-Footstepsがオンです。ポーズ中に足が勝手に足踏みして、姿勢が崩れることがあります。": "Auto-Footsteps 已開啟。擺姿勢時，虛擬化身可能會自行原地踏步，導致姿勢走樣。",
     "Auto-Footstepsをオフにする": "關閉 Auto-Footsteps",
-    "プレビルドする": "執行預建置",
-    "まだプレビルドしていません。": "尚未執行預建置。",
+    "プレビルドする": "執行預先建置",
+    "まだプレビルドしていません。": "尚未執行預先建置。",
     "対象のオブジェクトで Missing Script を確認し、元のスクリプトやパッケージを復元してください。": "在目標物件上檢查 Missing Script 元件，並還原原始腳本或套件。",
     "対象のメニュー項目を確認し、開く先のサブメニューを指定してください。": "檢查選單項目，並指定要開啟的子選單。",
     "寝返り機能をオンにしていますが、寝返りを設定した姿勢がありません。": "已開啟翻身功能，但尚未為任何姿勢設定翻身。"

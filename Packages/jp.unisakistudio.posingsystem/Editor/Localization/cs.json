@@ -1258,7 +1258,7 @@
     },
     {
       "key": "まだプレビルドしていません。",
-      "value": "Předběžné sestavení dosud neproběhlo."
+      "value": "Předgenerování dosud neproběhlo."
     },
     {
       "key": "まだプレビルドしていません。「プレビルドを更新」で姿勢データを生成できます。",
@@ -1738,7 +1738,7 @@
     },
     {
       "key": "プレビルドする",
-      "value": "Spustit předběžné sestavení"
+      "value": "Spustit předgenerování"
     },
     {
       "key": "プレビルドの更新について相談したいです。",

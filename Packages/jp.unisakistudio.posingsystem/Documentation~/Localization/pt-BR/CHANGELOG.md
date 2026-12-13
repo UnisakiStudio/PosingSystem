@@ -6,7 +6,7 @@
 
 ## [3.3.1] - 2026-12-01
 
-- A verificação de configurações permite desativar o Auto-Footsteps ou iniciar a pré-compilação. Antes da compilação, são indicadas referências ausentes no avatar e nos menus, problemas na configuração do movimento de virar de lado e erros de compilação. A ferramenta externa é identificada quando a origem do erro é conhecida.
+- A verificação de configurações permite desativar o Auto-Footsteps ou iniciar o pré-cálculo. Antes da compilação, são indicadas referências ausentes no avatar e nos menus, problemas na configuração do movimento de virar de lado e erros de compilação. A ferramenta externa é identificada quando a origem do erro é conhecida.
 
 ## [3.3.0] - 2026-11-30
 

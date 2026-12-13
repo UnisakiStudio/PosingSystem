@@ -1258,7 +1258,7 @@
     },
     {
       "key": "まだプレビルドしていません。",
-      "value": "Aún no se ha ejecutado la precompilación."
+      "value": "Aún no se ha realizado el precálculo."
     },
     {
       "key": "まだプレビルドしていません。「プレビルドを更新」で姿勢データを生成できます。",
@@ -1738,7 +1738,7 @@
     },
     {
       "key": "プレビルドする",
-      "value": "Ejecutar la precompilación"
+      "value": "Iniciar el precálculo"
     },
     {
       "key": "プレビルドの更新について相談したいです。",

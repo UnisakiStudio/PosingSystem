@@ -6,7 +6,7 @@
 
 ## [3.3.1] - 2026-12-01
 
-- In der Einstellungsprüfung lässt sich Auto-Footsteps ausschalten oder ein Prebuild starten. Fehlende Avatar- und Menüverweise, Probleme mit der Drehung im Liegen und Kompilierfehler werden vor dem Build angezeigt. Bei bekannter Fehlerquelle wird das externe Tool genannt.
+- In der Einstellungsprüfung lässt sich Auto-Footsteps ausschalten oder eine Vorberechnung starten. Fehlende Avatar- und Menüverweise, Probleme mit der Drehung im Liegen und Kompilierfehler werden vor dem Build angezeigt. Bei bekannter Fehlerquelle wird das externe Tool genannt.
 
 ## [3.3.0] - 2026-11-30
 

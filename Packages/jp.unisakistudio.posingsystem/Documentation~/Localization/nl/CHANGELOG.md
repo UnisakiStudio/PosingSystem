@@ -6,7 +6,7 @@
 
 ## [3.3.1] - 2026-12-01
 
-- Bij de instellingencontrole kun je Auto-Footsteps uitzetten of een prebuild starten. Ontbrekende avatar- en menuverwijzingen, problemen met de instellingen voor omrollen en compilatiefouten worden vóór de build gemeld. Als de bron bekend is, wordt het externe hulpmiddel genoemd.
+- Bij de instellingencontrole kun je Auto-Footsteps uitzetten of een voorberekening starten. Ontbrekende avatar- en menuverwijzingen, problemen met de instellingen voor omrollen en compilatiefouten worden vóór de build gemeld. Als de bron bekend is, wordt het externe hulpmiddel genoemd.
 
 ## [3.3.0] - 2026-11-30
 

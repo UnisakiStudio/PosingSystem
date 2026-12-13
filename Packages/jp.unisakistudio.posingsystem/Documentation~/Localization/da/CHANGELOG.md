@@ -6,7 +6,7 @@
 
 ## [3.3.1] - 2026-12-01
 
-- I indstillingstjekket kan du slå Auto-Footsteps fra eller starte et prebuild. Før bygning vises manglende avatar- og menureferencer, problemer med rulning og kompileringsfejl. Eksterne værktøjer navngives, når fejlkilden er kendt.
+- I indstillingstjekket kan du slå Auto-Footsteps fra eller starte en forberegning. Før bygning vises manglende avatar- og menureferencer, problemer med rulning og kompileringsfejl. Eksterne værktøjer navngives, når fejlkilden er kendt.
 
 ## [3.3.0] - 2026-11-30
 

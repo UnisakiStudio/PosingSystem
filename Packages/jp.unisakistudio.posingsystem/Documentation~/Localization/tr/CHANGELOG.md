@@ -6,7 +6,7 @@
 
 ## [3.3.1] - 2026-12-01
 
-- Ayar denetiminden Auto-Footsteps özelliğini kapatabilir veya ön derlemeyi başlatabilirsiniz. Derlemeden önce eksik avatar ve menü başvuruları, yatarken dönme ayarlarıyla ilgili sorunlar ve derleme hataları gösterilir. Hatanın kaynağı biliniyorsa harici aracın adı belirtilir.
+- Ayar denetiminden Auto-Footsteps özelliğini kapatabilir veya ön oluşturmayı başlatabilirsiniz. Derlemeden önce eksik avatar ve menü başvuruları, yatarken dönme ayarlarıyla ilgili sorunlar ve derleme hataları gösterilir. Hatanın kaynağı biliniyorsa harici aracın adı belirtilir.
 
 ## [3.3.0] - 2026-11-30
 
