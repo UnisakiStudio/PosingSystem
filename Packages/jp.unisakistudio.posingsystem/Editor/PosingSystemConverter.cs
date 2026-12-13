@@ -1271,11 +1271,29 @@ namespace jp.unisakistudio.posingsystemeditor
         {
             using var languageScope = PosingSystemLocalization.ForInspector(posingSystem);
             PosingSystemDiagnostics.ThrowIfInvalid(posingSystem);
-            PosingSystemGeneratedControllers.Convert(posingSystem, assetSaver,
-                saver => ConvertToModularAvatarComponentsCore(posingSystem, saver));
+            string snapshot = null;
+            try
+            {
+                PosingSystemGeneratedControllers.Convert(posingSystem, assetSaver,
+                    saver => snapshot = ConvertToModularAvatarComponentsCore(posingSystem, saver));
+            }
+            catch
+            {
+                // The menu may already have changed even if the controller was rolled back.
+                // Keep the invalidation on prefab instances when the scene is saved.
+                if (assetSaver == null && posingSystem != null && !EditorUtility.IsPersistent(posingSystem) &&
+                    string.IsNullOrEmpty(posingSystem.data))
+                    PosingSystemEditorChangeUtility.MarkChanged(posingSystem);
+                throw;
+            }
+
+            // Only a committed controller can be reused by the next NDMF build.
+            posingSystem.data = snapshot;
+            PosingSystemHierarchyBadge.Invalidate(posingSystem);
+            EditorUtility.SetDirty(posingSystem);
         }
 
-        private static void ConvertToModularAvatarComponentsCore(PosingSystem posingSystem, IAssetSaver assetSaver)
+        private static string ConvertToModularAvatarComponentsCore(PosingSystem posingSystem, IAssetSaver assetSaver)
         {
             PosingSystemDiagnostics.ThrowIfInvalid(posingSystem);
             var avatar = posingSystem.GetAvatar();
@@ -1324,13 +1342,8 @@ namespace jp.unisakistudio.posingsystemeditor
                 SetMenuIcon(posingSystem);
             }
 
-            // 変更を保存
-            using (PosingSystemProfiling.Sample("Posing: GetDefineSerializeJson")) posingSystem.data = GetDefineSerializeJson(posingSystem);
-
-            PosingSystemHierarchyBadge.Invalidate(posingSystem);
-
-            // PosingSystemオブジェクトをDirtyにしてシーンの保存対象にする
-            EditorUtility.SetDirty(posingSystem);
+            // Serialize before commit so serialization failures also roll back the controller.
+            using (PosingSystemProfiling.Sample("Posing: GetDefineSerializeJson")) return GetDefineSerializeJson(posingSystem);
         }
 
         /// <summary>

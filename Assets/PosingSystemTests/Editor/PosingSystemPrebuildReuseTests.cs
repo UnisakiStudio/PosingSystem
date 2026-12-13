@@ -12,22 +12,67 @@ namespace jp.unisakistudio.posingsystemeditor.tests
 {
     public partial class PosingSystemHumanoidFeatureTests
     {
-        PosingSystem BuildReusablePose(out AnimationClip clip, out ModularAvatarMenuItem item)
+        const string ReusablePoseLabel = "ReuseTestPose";
+
+        PosingSystem NewReusablePose(out AnimationClip clip)
         {
             var ps = DefaultIdleSettings(false, false);
             EnsureDefaultIdleTestFolder();
             clip = Clip();
             // Unity can rename the main clip to match its filename during import.
             // The menu label is an independent input, so set it explicitly.
-            const string label = "ReuseTestPose";
             AssetDatabase.CreateAsset(clip, testFolder + "/Pose.anim");
             ps.defines.Add(new PosingSystem.LayerDefine("Sleep", "Sleep", "SitSleepUp", 30, "Sleep",
-                new List<PosingSystem.AnimationDefine> { new() { displayName = label, animationClip = clip } }));
+                new List<PosingSystem.AnimationDefine> { new() { displayName = ReusablePoseLabel, animationClip = clip } }));
+            return ps;
+        }
+
+        PosingSystem BuildReusablePose(out AnimationClip clip, out ModularAvatarMenuItem item)
+        {
+            var ps = NewReusablePose(out clip);
             PrebuildPersistedSettings(ps);
             Assert.That(PosingSystemPrebuildReuse.CanReuse(ps), Is.True, "A completed ordinary prebuild must be reusable.");
             item = root.GetComponentsInChildren<ModularAvatarMenuItem>(true)
-                .Single(m => m.Control?.name == label && m.Control.parameter?.name == "SitSleepUp");
+                .Single(m => m.Control?.name == ReusablePoseLabel && m.Control.parameter?.name == "SitSleepUp");
             return ps;
+        }
+
+        [TestCase(false)]
+        [TestCase(true)]
+        public void PrebuildReuse_FailedControllerCommitRequiresConversionEvenAfterRevertingSettings(bool prebuilt)
+        {
+            var ps = NewReusablePose(out var clip);
+            if (prebuilt) PrebuildPersistedSettings(ps);
+            var original = PosingSystemConverter.GetCommonMergeAnimator(ps).animator;
+            var edits = ps.defines[0].animations;
+            edits.Add(new PosingSystem.AnimationDefine(clip, "Additional"));
+            Assert.That(PosingSystemConverter.IsPosingSystemDataUpdated(ps), Is.True);
+
+            const string failure = "Interrupted controller commit";
+            var observer = PosingSystemProfiling.Timed;
+            try
+            {
+                PosingSystemProfiling.Timed = (sample, elapsed) =>
+                {
+                    if (sample == "Posing: Session.Match") throw new System.InvalidOperationException(failure);
+                };
+                var error = Assert.Throws<System.InvalidOperationException>(() => PosingSystemEditor.Prebuild(ps));
+                Assert.That(error.Message, Is.EqualTo(failure));
+            }
+            finally { PosingSystemProfiling.Timed = observer; }
+
+            Assert.That(PosingSystemConverter.GetCommonMergeAnimator(ps).animator, Is.SameAs(original));
+            Assert.That(PosingSystemPrebuildReuse.CanReuse(ps), Is.False);
+            Assert.That(PosingSystemConverter.IsPosingSystemDataUpdated(ps), Is.True);
+            Assert.That(PosingSystemConverter.ShouldReportPrebuildUpdateWarning(ps), Is.False,
+                "A failed generation must take the automatic conversion path on upload.");
+            edits.RemoveAt(edits.Count - 1);
+            Assert.That(PosingSystemConverter.IsPosingSystemDataUpdated(ps), Is.True,
+                "The old controller was restored but the generated menu still contains the edit.");
+            PrebuildPersistedSettings(ps);
+            Assert.That(PosingSystemConverter.IsPosingSystemDataUpdated(ps), Is.False);
+            Assert.That(root.GetComponentsInChildren<ModularAvatarMenuItem>(true)
+                .Any(m => m.Control?.name == "Additional"), Is.False);
         }
 
         [Test]
