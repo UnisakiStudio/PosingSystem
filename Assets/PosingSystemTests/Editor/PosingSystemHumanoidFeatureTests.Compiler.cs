@@ -64,8 +64,10 @@ namespace jp.unisakistudio.posingsystemeditor.tests
                 using (new PosingSystemControllerGeneration.Scope(root, optimize))
                     PosingSystemConverter.ConvertToModularAvatarComponents(ps, context.AssetSaver);
                 var controller = (AnimatorController)PosingSystemConverter.GetCommonMergeAnimator(ps).animator;
+                // Preserve teardown order without a linear search per generated object.
+                var tracked = new HashSet<Object>(assets);
                 foreach (var obj in PosingSystemControllerGraph.Collect(new[] { controller }, o => PosingSystemControllerGraph.IsGraphObject(o) && !EditorUtility.IsPersistent(o)))
-                    if (!assets.Contains(obj)) assets.Add(obj);
+                    if (tracked.Add(obj)) assets.Add(obj);
                 return controller;
             }
             finally { context.DeactivateAllExtensionContexts(); }
