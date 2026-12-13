@@ -1,5 +1,11 @@
 # Wijzigingsgeschiedenis
 
+## [3.3.3] - 2026-12-14
+
+- Unity loopt minder lang vast bij het opslaan of wijzigen van instellingen in scènes met veel oude gegenereerde bestanden. Bij een nieuwe voorberekening worden stappen met ongewijzigde invoer overgeslagen.
+- Bij het dupliceren van een avatar of een mislukte opname gaan geen poseafbeeldingen meer verloren. Uitgeschakelde poses overschrijven geen andere afbeeldingen meer. Als het opslaan mislukt, worden de gegevens bij de volgende build opnieuw gegenereerd.
+- Conflicterende vervangingen in Modular Avatar en de incompatibele Kawaii Sitting worden vooraf gedetecteerd. Bij afwijkende parametertypen verschijnt een waarschuwing met een herstelknop voor ondersteunde instellingen. PS036 toont de foutcodes en oorzaken die NDMF doorgeeft.
+
 ## [3.3.2] - 2026-12-04
 
 - Automatische hoofdvergrendeling bij het omrollen en de menupositie van hernoemde poses of poses met dezelfde naam zijn hersteld. De importmeldingen en het opruimen na installatie zijn verbeterd.

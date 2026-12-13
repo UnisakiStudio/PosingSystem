@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "source_sha256": "42fbf714a500647ca9ec6adc1743c0c680cf7946333346c95bd016906a69290e",
+  "source_sha256": "ee102c5d0008800d1e6688fceb71efe975e35c5b8f042e4c0efa71fc566ef725",
   "translator": "AI contextual translation",
   "translations": {
     "8d1a87061e3c580f": "## Documentation and changelog",
@@ -297,7 +297,8 @@
     "b1aa2e5026bce424": "- Fixed an issue where, with Keep your head visible in Photo Mode turned on, the toggles in the avatar's own menu stopped working and facial expressions changed by hand gestures did not return to normal. It occurred on avatars with Write Defaults on.\n- Fixed an issue where just adding the posing tool could stop the toggles in the avatar's own menu from working or keep facial expressions from returning to normal. It occurred on avatars that mix Write Defaults on and off.",
     "338429053d70b34c": "- You can place the same item in several menus. Dropping its last copy in the trash turns the corresponding feature off. Turn it back on in the Features tab to restore the item.",
     "b765835f8cfc0123": "- Settings checks now let you disable Auto-Footsteps or start a prebuild. They flag missing avatar and menu references, rollover configuration issues and compilation errors before building, and identify external tools when the error source is known.",
-    "fa8bd2314a1f35ba": "- Fixed automatic head locking during rollovers and menu placement for renamed poses or poses with identical names. Improved motion import warnings and installer cleanup."
+    "fa8bd2314a1f35ba": "- Fixed automatic head locking during rollovers and menu placement for renamed poses or poses with identical names. Improved motion import warnings and installer cleanup.",
+    "cd666f62596a687e": "- Reduced long pauses in Unity when saving scenes or changing settings with many old generated files. Repeated prebuilds now skip work when inputs are unchanged.\n- Fixed missing pose images after duplicating an avatar or a failed capture. Disabled poses no longer overwrite other images. If saving fails, the next build regenerates the data.\n- Added early checks for conflicting Modular Avatar replacements and the incompatible Kawaii Sitting. A warning flags parameter type mismatches and offers a fix button for supported settings. PS036 shows error codes and causes when available from NDMF."
   },
   "review": {
     "method": "AI contextual review with existing English catalog label cross-check",

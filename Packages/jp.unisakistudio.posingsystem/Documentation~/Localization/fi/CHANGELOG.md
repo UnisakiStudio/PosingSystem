@@ -1,5 +1,11 @@
 # Muutosloki
 
+## [3.3.3] - 2026-12-14
+
+- Lyhennettiin Unityn pitkiä taukoja, kun tallennetaan tai muutetaan asetuksia näkymissä, joissa on paljon vanhoja luotuja tiedostoja. Esikoonti ohittaa vaiheet, joiden lähtötiedot eivät ole muuttuneet.
+- Korjattiin asentokuvien katoaminen avatarin kopioinnin tai epäonnistuneen kuvauksen jälkeen. Käytöstä poistetut asennot eivät enää korvaa muita kuvia. Jos tallennus epäonnistuu, tiedot luodaan uudelleen seuraavan koonnin aikana.
+- Modular Avatarin ristiriitaiset korvaukset ja yhteensopimaton Kawaii Sitting havaitaan ennakolta. Parametrityyppien eroista näytetään varoitus ja tuetuille asetuksille korjauspainike. PS036 näyttää NDMF:n ilmoittamat virhekoodit ja syyt.
+
 ## [3.3.2] - 2026-12-04
 
 - Korjattu pään automaattinen lukitus kyljelle käännyttäessä sekä uudelleennimettyjen ja samannimisten asentojen sijainti valikossa. Liikkeiden tuontivaroituksia ja asennuksen jälkeistä tiedostojen siivousta parannettiin.

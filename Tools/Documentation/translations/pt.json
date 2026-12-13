@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "source_sha256": "42fbf714a500647ca9ec6adc1743c0c680cf7946333346c95bd016906a69290e",
+  "source_sha256": "ee102c5d0008800d1e6688fceb71efe975e35c5b8f042e4c0efa71fc566ef725",
   "translator": "AI contextual translation",
   "translations": {
     "8d1a87061e3c580f": "## Manual e histórico de alterações",
@@ -302,6 +302,7 @@
     "b1aa2e5026bce424": "- Corrigido um problema em que, ao ativar «Manter cabeça visível no Modo foto», os interruptores do menu que o avatar já trazia deixavam de funcionar e as expressões faciais alteradas por gestos das mãos não voltavam ao normal. Ocorria em avatares com Write Defaults ativado.\n- Corrigido um problema em que apenas adicionar a ferramenta de poses podia fazer com que os interruptores do menu que o avatar já trazia deixassem de funcionar ou que as expressões faciais não voltassem ao normal. Ocorria em avatares que misturam Write Defaults ativado e desativado.",
     "338429053d70b34c": "- Pode colocar o mesmo item em vários menus. Ao arrastar a última cópia para o lixo, a função correspondente é desativada. Volte a ativá-la no separador de funções para repor o item.",
     "b765835f8cfc0123": "- A verificação das definições permite desativar o Auto-Footsteps ou iniciar o pré-cálculo. Antes da compilação, assinala referências em falta no avatar e nos menus, problemas ao configurar o movimento de virar de lado e erros de compilação. A ferramenta externa é identificada quando a origem do erro é conhecida.",
-    "fa8bd2314a1f35ba": "- Corrigidos o bloqueio automático da cabeça ao virar de lado e a posição no menu das poses com nomes alterados ou repetidos. Melhorados os avisos de importação e a limpeza após a instalação."
+    "fa8bd2314a1f35ba": "- Corrigidos o bloqueio automático da cabeça ao virar de lado e a posição no menu das poses com nomes alterados ou repetidos. Melhorados os avisos de importação e a limpeza após a instalação.",
+    "cd666f62596a687e": "- Reduzimos os bloqueios do Unity ao guardar ou alterar definições em cenas com muitos ficheiros gerados anteriormente. O pré-cálculo evita repetir tarefas quando os dados não mudaram.\n- Corrigimos a perda de imagens de poses ao duplicar um avatar ou quando falha uma captura. As poses desativadas já não substituem outras imagens. Se a gravação falhar, os dados são gerados de novo na compilação seguinte.\n- Os conflitos de substituição do Modular Avatar e a ferramenta incompatível Kawaii Sitting são detetados antecipadamente. Um aviso assinala diferenças nos tipos de parâmetros e apresenta um botão para corrigir as definições suportadas. PS036 mostra os códigos de erro e as causas fornecidos pelo NDMF."
   }
 }

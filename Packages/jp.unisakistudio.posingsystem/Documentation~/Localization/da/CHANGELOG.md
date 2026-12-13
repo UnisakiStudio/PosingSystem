@@ -1,5 +1,11 @@
 # Ændringshistorik
 
+## [3.3.3] - 2026-12-14
+
+- Unity går i kortere tid i stå ved lagring og ændring af indstillinger i scener med mange gamle genererede filer. Ved gentagen forberegning springes trin med uændrede input over.
+- Rettet en fejl, hvor billeder af positurer forsvandt efter kopiering af en avatar eller en mislykket optagelse. Deaktiverede positurer overskriver ikke længere andre billeder. Hvis lagring mislykkes, gendannes data ved næste build.
+- Modstridende erstatninger i Modular Avatar og det inkompatible Kawaii Sitting registreres på forhånd. Der vises en advarsel ved uoverensstemmelser i parametertyper og en knap til at rette understøttede indstillinger. PS036 viser fejlkoder og årsager fra NDMF, når de er tilgængelige.
+
 ## [3.3.2] - 2026-12-04
 
 - Rettede automatisk låsning af hovedet ved vending og menuplacering af omdøbte stillinger eller stillinger med samme navn. Forbedrede advarsler ved import af bevægelser og oprydning efter installation.

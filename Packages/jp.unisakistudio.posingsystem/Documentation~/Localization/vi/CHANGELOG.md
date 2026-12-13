@@ -1,5 +1,11 @@
 # Lịch sử thay đổi
 
+## [3.3.3] - 2026-12-14
+
+- Đã giảm thời gian Unity bị treo khi lưu hoặc thay đổi cài đặt trong cảnh có nhiều tệp được tạo từ trước. Khi tạo trước lần nữa, các bước có đầu vào không đổi sẽ được bỏ qua.
+- Đã khắc phục lỗi mất ảnh tư thế khi nhân bản avatar hoặc chụp ảnh không thành công. Tư thế bị tắt không còn ghi đè lên ảnh khác. Nếu lưu thất bại, dữ liệu sẽ được tạo lại ở lần dựng tiếp theo.
+- Hệ thống phát hiện sớm các thao tác thay thế xung đột trong Modular Avatar và công cụ không tương thích Kawaii Sitting. Khi kiểu tham số không khớp, hệ thống hiển thị cảnh báo và nút sửa cho các cài đặt được hỗ trợ. PS036 hiển thị mã lỗi và nguyên nhân khi NDMF cung cấp.
+
 ## [3.3.2] - 2026-12-04
 
 - Đã sửa lỗi tự động cố định đầu khi trở mình và vị trí trong menu của các tư thế được đổi tên hoặc trùng tên. Cải thiện cảnh báo khi nhập chuyển động và việc dọn tệp sau khi cài đặt.

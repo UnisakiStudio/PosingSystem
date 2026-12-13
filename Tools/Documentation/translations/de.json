@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "source_sha256": "42fbf714a500647ca9ec6adc1743c0c680cf7946333346c95bd016906a69290e",
+  "source_sha256": "ee102c5d0008800d1e6688fceb71efe975e35c5b8f042e4c0efa71fc566ef725",
   "translator": "AI contextual translation",
   "translations": {
     "8d1a87061e3c580f": "## Anleitung und Änderungsverlauf",
@@ -302,6 +302,7 @@
     "b1aa2e5026bce424": "- Ein Problem wurde behoben, bei dem mit aktiviertem „Kopf im Fotomodus sichtbar halten“ die Ein/Aus-Schalter im eigenen Menü des Avatars nicht mehr funktionierten und per Handgeste geänderte Gesichtsausdrücke nicht mehr in den Normalzustand zurückkehrten. Es trat bei Avataren mit aktiviertem Write Defaults auf.\n- Ein Problem wurde behoben, bei dem schon das bloße Hinzufügen des Posenwerkzeugs dazu führen konnte, dass die Ein/Aus-Schalter im eigenen Menü des Avatars nicht mehr funktionierten oder Gesichtsausdrücke nicht mehr in den Normalzustand zurückkehrten. Es trat bei Avataren auf, in denen Write Defaults teils aktiviert und teils deaktiviert ist.",
     "338429053d70b34c": "- Ein Eintrag kann in mehreren Menüs stehen. Ziehst du das letzte Exemplar in den Papierkorb, wird die zugehörige Funktion deaktiviert. Aktiviere sie im Funktionsreiter erneut, um den Eintrag wiederherzustellen.",
     "b765835f8cfc0123": "- In der Einstellungsprüfung lässt sich Auto-Footsteps ausschalten oder eine Vorberechnung starten. Fehlende Avatar- und Menüverweise, Probleme mit der Drehung im Liegen und Kompilierfehler werden vor dem Build angezeigt. Bei bekannter Fehlerquelle wird das externe Tool genannt.",
-    "fa8bd2314a1f35ba": "- Die automatische Kopfverriegelung beim Umdrehen und die Menüplatzierung umbenannter oder gleichnamiger Posen wurden korrigiert. Hinweise beim Bewegungsimport und das Aufräumen nach der Installation wurden verbessert."
+    "fa8bd2314a1f35ba": "- Die automatische Kopfverriegelung beim Umdrehen und die Menüplatzierung umbenannter oder gleichnamiger Posen wurden korrigiert. Hinweise beim Bewegungsimport und das Aufräumen nach der Installation wurden verbessert.",
+    "cd666f62596a687e": "- Unity reagiert beim Speichern und Ändern von Einstellungen in Szenen mit vielen alten generierten Dateien schneller. Die Vorberechnung überspringt bei unveränderten Eingaben nun unnötige Arbeitsschritte.\n- Nach dem Duplizieren eines Avatars oder einer fehlgeschlagenen Aufnahme bleiben die Posenbilder erhalten. Deaktivierte Posen überschreiben keine anderen Bilder mehr. Schlägt das Speichern fehl, werden die Daten beim nächsten Build neu erzeugt.\n- Konflikte beim Ersetzen mit Modular Avatar und das inkompatible Kawaii Sitting werden frühzeitig erkannt. Bei abweichenden Parametertypen erscheint eine Warnung, bei unterstützten Einstellungen auch eine Schaltfläche zur Korrektur. PS036 zeigt die von NDMF gemeldeten Fehlercodes und Ursachen an."
   }
 }

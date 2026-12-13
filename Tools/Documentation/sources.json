@@ -37,9 +37,11 @@
       "product": "PosingSystem",
       "kind": "changelog",
       "source": "PosingSystem/Packages/jp.unisakistudio.posingsystem/CHANGELOG.md",
-      "source_sha256": "9a1a8ae13f67f2684dd99767ff34b660c52cb0c6e797fc9b8c918783812e11d7",
+      "source_sha256": "9157930292f18e613cffc0d9fe3c5941034c24f1fbe0206a0da4fe3438e2c700",
       "blocks": [
         "3e9e4ae5e303de21",
+        "511b4b6074a3adb9",
+        "cd666f62596a687e",
         "de50a60ac940fe25",
         "fa8bd2314a1f35ba",
         "1aba2c158a7edf68",
@@ -3197,7 +3199,23 @@
       "contexts": [
         "PosingSystem/changelog"
       ]
+    },
+    "511b4b6074a3adb9": {
+      "language": "ja",
+      "text": "## [3.3.3] - 2026-12-14",
+      "invariant": true,
+      "contexts": [
+        "PosingSystem/changelog"
+      ]
+    },
+    "cd666f62596a687e": {
+      "language": "ja",
+      "text": "- 古い生成ファイルが多いシーンで、保存や設定変更時にUnityが長時間止まる問題を改善しました。プレビルドを繰り返す際に、変更のない処理を省くようにしました。\n- アバターの複製や撮影失敗でポーズ画像が消える問題と、無効なポーズが別の画像を上書きする問題を修正しました。保存に失敗した場合は次のビルドで再生成します。\n- Modular Avatarの置換競合や併用できない「可愛い座りツール」を事前に検出します。パラメーターの型違いを警告し、対応する設定はボタンで修正できます。PS036にNDMFから取得できたエラーコードと原因を表示します。",
+      "invariant": false,
+      "contexts": [
+        "PosingSystem/changelog"
+      ]
     }
   },
-  "source_sha256": "42fbf714a500647ca9ec6adc1743c0c680cf7946333346c95bd016906a69290e"
+  "source_sha256": "ee102c5d0008800d1e6688fceb71efe975e35c5b8f042e4c0efa71fc566ef725"
 }

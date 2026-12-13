@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "source_sha256": "42fbf714a500647ca9ec6adc1743c0c680cf7946333346c95bd016906a69290e",
+  "source_sha256": "ee102c5d0008800d1e6688fceb71efe975e35c5b8f042e4c0efa71fc566ef725",
   "translator": "AI contextual translation",
   "translations": {
     "8d1a87061e3c580f": "## Hướng dẫn và lịch sử thay đổi",
@@ -302,6 +302,7 @@
     "b1aa2e5026bce424": "- Đã sửa lỗi khi bật “Giữ đầu hiển thị trong chế độ chụp”, các mục bật/tắt trong menu vốn có của avatar không còn hoạt động và biểu cảm khuôn mặt thay đổi bằng cử chỉ tay không trở lại bình thường. Lỗi xảy ra trên avatar bật Write Defaults.\n- Đã sửa lỗi chỉ cần thêm công cụ tạo dáng là các mục bật/tắt trong menu vốn có của avatar có thể không còn hoạt động hoặc biểu cảm khuôn mặt không trở lại bình thường. Lỗi xảy ra trên avatar có Write Defaults bật và tắt lẫn lộn.",
     "338429053d70b34c": "- Bạn có thể đặt cùng một mục trong nhiều menu. Kéo bản cuối cùng vào thùng rác sẽ tắt tính năng tương ứng. Bật lại tính năng trong thẻ tính năng để khôi phục mục.",
     "b765835f8cfc0123": "- Trong phần kiểm tra cài đặt, bạn có thể tắt Auto-Footsteps hoặc bắt đầu tạo trước. Trước khi dựng, công cụ báo các tham chiếu bị thiếu của avatar và menu, lỗi cài đặt lật người và lỗi biên dịch. Nếu xác định được nguồn lỗi, tên công cụ bên ngoài sẽ được hiển thị.",
-    "fa8bd2314a1f35ba": "- Đã sửa lỗi tự động cố định đầu khi trở mình và vị trí trong menu của các tư thế được đổi tên hoặc trùng tên. Cải thiện cảnh báo khi nhập chuyển động và việc dọn tệp sau khi cài đặt."
+    "fa8bd2314a1f35ba": "- Đã sửa lỗi tự động cố định đầu khi trở mình và vị trí trong menu của các tư thế được đổi tên hoặc trùng tên. Cải thiện cảnh báo khi nhập chuyển động và việc dọn tệp sau khi cài đặt.",
+    "cd666f62596a687e": "- Đã giảm thời gian Unity bị treo khi lưu hoặc thay đổi cài đặt trong cảnh có nhiều tệp được tạo từ trước. Khi tạo trước lần nữa, các bước có đầu vào không đổi sẽ được bỏ qua.\n- Đã khắc phục lỗi mất ảnh tư thế khi nhân bản avatar hoặc chụp ảnh không thành công. Tư thế bị tắt không còn ghi đè lên ảnh khác. Nếu lưu thất bại, dữ liệu sẽ được tạo lại ở lần dựng tiếp theo.\n- Hệ thống phát hiện sớm các thao tác thay thế xung đột trong Modular Avatar và công cụ không tương thích Kawaii Sitting. Khi kiểu tham số không khớp, hệ thống hiển thị cảnh báo và nút sửa cho các cài đặt được hỗ trợ. PS036 hiển thị mã lỗi và nguyên nhân khi NDMF cung cấp."
   }
 }

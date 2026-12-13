@@ -1,5 +1,11 @@
 # Historie změn
 
+## [3.3.3] - 2026-12-14
+
+- Zkrátili jsme prodlevy Unity při ukládání a změnách nastavení ve scénách s mnoha dříve vygenerovanými soubory. Opakované předgenerování přeskakuje kroky s nezměněnými vstupy.
+- Opravili jsme mizení obrázků póz po duplikaci avatara nebo neúspěšném snímání. Vypnuté pózy již nepřepisují jiné obrázky. Pokud ukládání selže, data se při příštím sestavení vygenerují znovu.
+- Kontrola předem odhalí konfliktní náhrady v Modular Avatar a nekompatibilní nástroj Kawaii Sitting. Při neshodě typů parametrů se zobrazí upozornění a u podporovaných nastavení také tlačítko pro opravu. PS036 zobrazuje chybové kódy a příčiny, pokud je NDMF poskytne.
+
 ## [3.3.2] - 2026-12-04
 
 - Opraveno automatické zamykání hlavy při přetáčení a umístění přejmenovaných či stejně pojmenovaných póz v nabídce. Vylepšena upozornění při importu pohybů a úklid souborů po instalaci.

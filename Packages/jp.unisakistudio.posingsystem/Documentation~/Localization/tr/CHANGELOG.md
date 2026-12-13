@@ -1,5 +1,11 @@
 # Değişiklik geçmişi
 
+## [3.3.3] - 2026-12-14
+
+- Daha önce oluşturulmuş çok sayıda dosya içeren sahnelerde kaydetme ve ayar değiştirme sırasında Unity'nin uzun süre donması azaltıldı. Ön oluşturma tekrarlandığında girdileri değişmeyen adımlar atlanır.
+- Avatar kopyalandığında veya çekim başarısız olduğunda poz görsellerinin kaybolması düzeltildi. Devre dışı pozlar artık başka görsellerin üzerine yazmıyor. Kaydetme başarısız olursa veriler sonraki derlemede yeniden oluşturulur.
+- Modular Avatar'daki çakışan değiştirme işlemleri ve uyumsuz Kawaii Sitting önceden algılanır. Parametre türleri uyuşmadığında uyarı, desteklenen ayarlar için de düzeltme düğmesi gösterilir. PS036, NDMF tarafından sağlanan hata kodlarını ve nedenlerini gösterir.
+
 ## [3.3.2] - 2026-12-04
 
 - Yana dönerken başın otomatik sabitlenmesi ve yeniden adlandırılan veya aynı adı taşıyan pozların menüdeki konumu düzeltildi. Hareket içe aktarma uyarıları ve kurulum sonrası dosya temizliği iyileştirildi.

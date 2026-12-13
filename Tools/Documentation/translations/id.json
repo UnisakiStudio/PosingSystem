@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "source_sha256": "42fbf714a500647ca9ec6adc1743c0c680cf7946333346c95bd016906a69290e",
+  "source_sha256": "ee102c5d0008800d1e6688fceb71efe975e35c5b8f042e4c0efa71fc566ef725",
   "translator": "AI contextual translation",
   "translations": {
     "8d1a87061e3c580f": "## Panduan dan riwayat perubahan",
@@ -302,6 +302,7 @@
     "b1aa2e5026bce424": "- Memperbaiki masalah ketika “Tetap tampilkan kepala dalam mode foto” diaktifkan, tombol hidup/mati pada menu bawaan avatar tidak berfungsi dan ekspresi wajah yang diubah dengan gestur tangan tidak kembali normal. Masalah ini terjadi pada avatar dengan Write Defaults aktif.\n- Memperbaiki masalah ketika hanya dengan menambahkan alat pose, tombol hidup/mati pada menu bawaan avatar bisa tidak berfungsi atau ekspresi wajah tidak kembali normal. Masalah ini terjadi pada avatar yang mencampur Write Defaults aktif dan nonaktif.",
     "338429053d70b34c": "- Item yang sama dapat ditempatkan di beberapa menu. Menyeret salinan terakhir ke tempat sampah akan menonaktifkan fitur terkait. Aktifkan kembali fitur tersebut di tab fitur untuk memulihkan item.",
     "b765835f8cfc0123": "- Pemeriksaan pengaturan kini dapat menonaktifkan Auto-Footsteps atau memulai prabuild. Referensi avatar dan menu yang hilang, masalah pengaturan berguling serta kesalahan kompilasi ditampilkan sebelum build. Alat eksternal disebutkan jika sumber kesalahan diketahui.",
-    "fa8bd2314a1f35ba": "- Memperbaiki penguncian kepala otomatis saat berguling dan posisi menu untuk pose yang diganti namanya atau bernama sama. Peringatan impor gerakan dan pembersihan berkas setelah instalasi diperbaiki."
+    "fa8bd2314a1f35ba": "- Memperbaiki penguncian kepala otomatis saat berguling dan posisi menu untuk pose yang diganti namanya atau bernama sama. Peringatan impor gerakan dan pembersihan berkas setelah instalasi diperbaiki.",
+    "cd666f62596a687e": "- Waktu Unity berhenti merespons saat menyimpan atau mengubah pengaturan dalam scene dengan banyak file hasil pembuatan lama telah berkurang. Prabuild berikutnya melewati langkah yang masukannya tidak berubah.\n- Gambar pose tidak lagi hilang setelah avatar diduplikasi atau pengambilan gambar gagal. Pose yang dinonaktifkan tidak lagi menimpa gambar lain. Jika penyimpanan gagal, data dibuat ulang pada build berikutnya.\n- Konflik penggantian di Modular Avatar dan alat Kawaii Sitting yang tidak kompatibel terdeteksi lebih awal. Peringatan muncul jika tipe parameter tidak cocok, disertai tombol perbaikan untuk pengaturan yang didukung. PS036 menampilkan kode dan penyebab kesalahan jika tersedia dari NDMF."
   }
 }

@@ -1,5 +1,11 @@
 # Riwayat perubahan
 
+## [3.3.3] - 2026-12-14
+
+- Waktu Unity berhenti merespons saat menyimpan atau mengubah pengaturan dalam scene dengan banyak file hasil pembuatan lama telah berkurang. Prabuild berikutnya melewati langkah yang masukannya tidak berubah.
+- Gambar pose tidak lagi hilang setelah avatar diduplikasi atau pengambilan gambar gagal. Pose yang dinonaktifkan tidak lagi menimpa gambar lain. Jika penyimpanan gagal, data dibuat ulang pada build berikutnya.
+- Konflik penggantian di Modular Avatar dan alat Kawaii Sitting yang tidak kompatibel terdeteksi lebih awal. Peringatan muncul jika tipe parameter tidak cocok, disertai tombol perbaikan untuk pengaturan yang didukung. PS036 menampilkan kode dan penyebab kesalahan jika tersedia dari NDMF.
+
 ## [3.3.2] - 2026-12-04
 
 - Memperbaiki penguncian kepala otomatis saat berguling dan posisi menu untuk pose yang diganti namanya atau bernama sama. Peringatan impor gerakan dan pembersihan berkas setelah instalasi diperbaiki.

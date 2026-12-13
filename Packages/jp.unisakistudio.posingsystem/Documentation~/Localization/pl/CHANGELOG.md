@@ -1,5 +1,11 @@
 # Historia zmian
 
+## [3.3.3] - 2026-12-14
+
+- Skrócono przestoje Unity podczas zapisywania i zmiany ustawień w scenach z wieloma wcześniej wygenerowanymi plikami. Ponowne budowanie wstępne pomija kroki, dla których dane wejściowe się nie zmieniły.
+- Naprawiono znikanie obrazów póz po skopiowaniu awatara lub nieudanym wykonaniu zdjęcia. Wyłączone pozy nie nadpisują już innych obrazów. W razie błędu zapisu dane zostaną wygenerowane ponownie przy następnym budowaniu.
+- Wcześniej wykrywane są konflikty zastępowania w Modular Avatar i niezgodne narzędzie Kawaii Sitting. Przy niezgodności typów parametrów pojawia się ostrzeżenie oraz przycisk naprawy obsługiwanych ustawień. PS036 wyświetla kody błędów i przyczyny przekazane przez NDMF.
+
 ## [3.3.2] - 2026-12-04
 
 - Poprawiono automatyczną blokadę głowy podczas obracania się oraz rozmieszczenie w menu póz po zmianie nazwy lub o identycznych nazwach. Ulepszono komunikaty importu ruchów i porządkowanie plików po instalacji.

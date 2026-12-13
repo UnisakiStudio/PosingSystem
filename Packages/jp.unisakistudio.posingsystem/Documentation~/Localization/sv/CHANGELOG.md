@@ -1,5 +1,11 @@
 # Ändringshistorik
 
+## [3.3.3] - 2026-12-14
+
+- Unity låser sig kortare tid när du sparar eller ändrar inställningar i scener med många gamla genererade filer. Vid upprepad förberäkning hoppas steg med oförändrade indata över.
+- Åtgärdade ett fel där posbilder försvann när en avatar duplicerades eller en bildtagning misslyckades. Inaktiverade poser skriver inte längre över andra bilder. Om det inte går att spara skapas data på nytt vid nästa bygge.
+- Motstridiga ersättningar i Modular Avatar och det inkompatibla verktyget Kawaii Sitting upptäcks i förväg. Olika parametertyper ger en varning med en knapp för att rätta inställningar som stöds. PS036 visar felkoder och orsaker när NDMF anger dem.
+
 ## [3.3.2] - 2026-12-04
 
 - Åtgärdade automatisk huvudlåsning vid vändning och menyplaceringen för poser som bytt namn eller har samma namn. Förbättrade varningar vid rörelseimport och rensningen efter installation.

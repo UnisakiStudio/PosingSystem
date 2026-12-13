@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "source_sha256": "42fbf714a500647ca9ec6adc1743c0c680cf7946333346c95bd016906a69290e",
+  "source_sha256": "ee102c5d0008800d1e6688fceb71efe975e35c5b8f042e4c0efa71fc566ef725",
   "translator": "AI contextual translation",
   "translations": {
     "8d1a87061e3c580f": "## Návod a historie změn",
@@ -302,6 +302,7 @@
     "b1aa2e5026bce424": "- Opraven problém, kdy po zapnutí „Ponechat hlavu viditelnou v režimu focení“ přestávaly fungovat přepínače ve vlastní nabídce avatara a výrazy obličeje změněné gesty rukou se nevracely do normálu. Vyskytoval se u avatarů se zapnutým Write Defaults.\n- Opraven problém, kdy samotné přidání nástroje pro pózy mohlo způsobit, že přepínače ve vlastní nabídce avatara přestaly fungovat nebo se výrazy obličeje nevracely do normálu. Vyskytoval se u avatarů, ve kterých se mísí zapnuté a vypnuté Write Defaults.",
     "338429053d70b34c": "- Stejnou položku můžete umístit do více nabídek. Přetažením poslední kopie do koše vypnete příslušnou funkci. Znovu ji zapněte na kartě funkcí a položka se obnoví.",
     "b765835f8cfc0123": "- V kontrole nastavení lze vypnout Auto-Footsteps nebo spustit předgenerování. Před sestavením se zobrazují chybějící odkazy avatara a nabídek, potíže s nastavením přetáčení a chyby kompilace. U známého zdroje se uvádí příslušný externí nástroj.",
-    "fa8bd2314a1f35ba": "- Opraveno automatické zamykání hlavy při přetáčení a umístění přejmenovaných či stejně pojmenovaných póz v nabídce. Vylepšena upozornění při importu pohybů a úklid souborů po instalaci."
+    "fa8bd2314a1f35ba": "- Opraveno automatické zamykání hlavy při přetáčení a umístění přejmenovaných či stejně pojmenovaných póz v nabídce. Vylepšena upozornění při importu pohybů a úklid souborů po instalaci.",
+    "cd666f62596a687e": "- Zkrátili jsme prodlevy Unity při ukládání a změnách nastavení ve scénách s mnoha dříve vygenerovanými soubory. Opakované předgenerování přeskakuje kroky s nezměněnými vstupy.\n- Opravili jsme mizení obrázků póz po duplikaci avatara nebo neúspěšném snímání. Vypnuté pózy již nepřepisují jiné obrázky. Pokud ukládání selže, data se při příštím sestavení vygenerují znovu.\n- Kontrola předem odhalí konfliktní náhrady v Modular Avatar a nekompatibilní nástroj Kawaii Sitting. Při neshodě typů parametrů se zobrazí upozornění a u podporovaných nastavení také tlačítko pro opravu. PS036 zobrazuje chybové kódy a příčiny, pokud je NDMF poskytne."
   }
 }

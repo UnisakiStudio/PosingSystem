@@ -1,5 +1,11 @@
 # Änderungsverlauf
 
+## [3.3.3] - 2026-12-14
+
+- Unity reagiert beim Speichern und Ändern von Einstellungen in Szenen mit vielen alten generierten Dateien schneller. Die Vorberechnung überspringt bei unveränderten Eingaben nun unnötige Arbeitsschritte.
+- Nach dem Duplizieren eines Avatars oder einer fehlgeschlagenen Aufnahme bleiben die Posenbilder erhalten. Deaktivierte Posen überschreiben keine anderen Bilder mehr. Schlägt das Speichern fehl, werden die Daten beim nächsten Build neu erzeugt.
+- Konflikte beim Ersetzen mit Modular Avatar und das inkompatible Kawaii Sitting werden frühzeitig erkannt. Bei abweichenden Parametertypen erscheint eine Warnung, bei unterstützten Einstellungen auch eine Schaltfläche zur Korrektur. PS036 zeigt die von NDMF gemeldeten Fehlercodes und Ursachen an.
+
 ## [3.3.2] - 2026-12-04
 
 - Die automatische Kopfverriegelung beim Umdrehen und die Menüplatzierung umbenannter oder gleichnamiger Posen wurden korrigiert. Hinweise beim Bewegungsimport und das Aufräumen nach der Installation wurden verbessert.

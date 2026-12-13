@@ -1,5 +1,11 @@
 # Histórico de alterações
 
+## [3.3.3] - 2026-12-14
+
+- Reduzimos os bloqueios do Unity ao guardar ou alterar definições em cenas com muitos ficheiros gerados anteriormente. O pré-cálculo evita repetir tarefas quando os dados não mudaram.
+- Corrigimos a perda de imagens de poses ao duplicar um avatar ou quando falha uma captura. As poses desativadas já não substituem outras imagens. Se a gravação falhar, os dados são gerados de novo na compilação seguinte.
+- Os conflitos de substituição do Modular Avatar e a ferramenta incompatível Kawaii Sitting são detetados antecipadamente. Um aviso assinala diferenças nos tipos de parâmetros e apresenta um botão para corrigir as definições suportadas. PS036 mostra os códigos de erro e as causas fornecidos pelo NDMF.
+
 ## [3.3.2] - 2026-12-04
 
 - Corrigidos o bloqueio automático da cabeça ao virar de lado e a posição no menu das poses com nomes alterados ou repetidos. Melhorados os avisos de importação e a limpeza após a instalação.

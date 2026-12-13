@@ -1,5 +1,11 @@
 # Changelog
 
+## [3.3.3] - 2026-12-14
+
+- Reduced long pauses in Unity when saving scenes or changing settings with many old generated files. Repeated prebuilds now skip work when inputs are unchanged.
+- Fixed missing pose images after duplicating an avatar or a failed capture. Disabled poses no longer overwrite other images. If saving fails, the next build regenerates the data.
+- Added early checks for conflicting Modular Avatar replacements and the incompatible Kawaii Sitting. A warning flags parameter type mismatches and offers a fix button for supported settings. PS036 shows error codes and causes when available from NDMF.
+
 ## [3.3.2] - 2026-12-04
 
 - Fixed automatic head locking during rollovers and menu placement for renamed poses or poses with identical names. Improved motion import warnings and installer cleanup.
