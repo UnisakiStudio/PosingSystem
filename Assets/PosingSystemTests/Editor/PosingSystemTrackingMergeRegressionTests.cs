@@ -311,15 +311,16 @@ namespace jp.unisakistudio.posingsystemeditor.tests
             VirtualControllerContext controllerContext)
         {
             var method = typeof(PosingSystemConverter).GetMethod(
-                methodName,
-                BindingFlags.Static | BindingFlags.NonPublic,
-                null,
-                new[] { typeof(VRCAvatarDescriptor), typeof(VirtualControllerContext) },
-                null);
-            Assert.That(method, Is.Not.Null);
+                methodName, BindingFlags.Static | BindingFlags.NonPublic);
+            Assert.That(method, Is.Not.Null, methodName);
+            // These cases cover the original merge with automatic foot locking disabled.
+            // Released versions before that option take only the avatar and controller context.
+            var withFootLockOption = methodName == "MergeLocomotionControl" && method.GetParameters().Length == 3;
             try
             {
-                method.Invoke(null, new object[] { avatar, controllerContext });
+                method.Invoke(null, withFootLockOption
+                    ? new object[] { avatar, controllerContext, false }
+                    : new object[] { avatar, controllerContext });
             }
             catch (TargetInvocationException exception)
             {
