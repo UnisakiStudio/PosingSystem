@@ -1420,8 +1420,11 @@ namespace jp.unisakistudio.posingsystemeditor
         internal static IEnumerable<PosingSystem> OtherThumbnailUsers(PosingSystem owner)
         {
             if (owner.thumbnailPackObject == null) yield break;
+            // 撮影後に残る自分たちの作業用クローンだけを除外する。非表示の実アバターは保護する。
+            var previewRoot = FindPreviewAvatarRoot();
             foreach (var other in Resources.FindObjectsOfTypeAll<PosingSystem>())
-                if (other != null && other != owner && other.thumbnailPackObject == owner.thumbnailPackObject)
+                if (other != null && other != owner && other.thumbnailPackObject == owner.thumbnailPackObject &&
+                    (previewRoot == null || !other.transform.IsChildOf(previewRoot)))
                     yield return other;
         }
 

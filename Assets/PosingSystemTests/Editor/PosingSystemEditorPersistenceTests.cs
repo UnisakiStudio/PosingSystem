@@ -144,6 +144,33 @@ namespace jp.unisakistudio.posingsystemeditor.tests
             finally { Object.DestroyImmediate(copy); }
         }
 
+        [Test] public void ThumbnailDeletion_IgnoresOnlyTheToolsOwnPreviewHierarchy()
+        {
+            var pack = ScriptableObject.CreateInstance<PosingSystemThumbnailPack>();
+            AssetDatabase.CreateAsset(pack, folder + "/Preview.asset");
+            ps.thumbnailPackObject = pack;
+            Assert.IsTrue(EditorSceneManager.SaveScene(scene, folder + "/Preview.unity"));
+            ps.savedInstanceId = GlobalObjectId.GetGlobalObjectIdSlow(ps).ToString();
+            var hadPreview = PosingSystemEditor.FindPreviewAvatarRoot() != null;
+            var preview = PosingSystemEditor.GetPreviewAvatarRoot();
+            var clone = Object.Instantiate(root, preview);
+            try
+            {
+                Assert.AreEqual(pack, clone.GetComponentInChildren<PosingSystem>(true).thumbnailPackObject);
+                Assert.IsTrue(PosingSystemPrebuildInspector.CanDeleteThumbnailPack(ps));
+                clone.transform.SetParent(null);
+                clone.name = "PreviewAvatarRoot";
+                clone.SetActive(false);
+                Assert.IsFalse(PosingSystemPrebuildInspector.TryDeleteThumbnailPack(ps));
+                Assert.IsTrue(pack != null);
+            }
+            finally
+            {
+                Object.DestroyImmediate(clone);
+                if (!hadPreview && preview != null && preview.childCount == 0) Object.DestroyImmediate(preview.gameObject);
+            }
+        }
+
         [Test] public void ThumbnailDeletion_RejectsMissingOwnershipAndUnrelatedAssets()
         {
             Assert.IsTrue(EditorSceneManager.SaveScene(scene, folder + "/Test.unity"));
