@@ -43,6 +43,9 @@ namespace jp.unisakistudio.posingsystemeditor.tests
             var sides = entries.Select(p => p.rolloverSideAnimation).ToArray();
             Assert.That(originals, Has.Length.EqualTo(85));
             foreach (var pose in entries) pose.animationClip = null;
+            // A saved scene records missing references as overrides on the instance.
+            // Without the overrides, Undo reloads the pristine prefab instead.
+            PrefabUtility.RecordPrefabInstancePropertyModifications(system);
             var issues = PosingSystemDiagnostics.Collect(system);
             Assert.That(issues.Count(i => i.Code == "PS025"), Is.EqualTo(85));
             Assert.That(issues.Count(i => i.Code == "PS070"), Is.EqualTo(3));
@@ -55,6 +58,7 @@ namespace jp.unisakistudio.posingsystemeditor.tests
             Assert.That(All(system).Select(p => p.rolloverSideAnimation), Is.EqualTo(sides));
             Assert.That(PosingSystemDiagnostics.Collect(system).Any(i => i.Code == "PS025" || i.Code == "PS070"), Is.False);
             Assert.That(PosingSystemPoseRecovery.Restore(system), Is.Zero);
+            Undo.IncrementCurrentGroup();
             Undo.PerformUndo();
             Assert.That(All(system).Count(p => !p.animationClip), Is.EqualTo(85));
             Undo.PerformRedo();
@@ -85,7 +89,13 @@ namespace jp.unisakistudio.posingsystemeditor.tests
                 pose.rolloverSideAnimation = null;
             }
             Assert.That(PosingSystemPoseRecovery.Restore(system), Is.EqualTo(size), guid);
-            Assert.That(All(system).Select(p => (p.animationClip, p.rolloverSideAnimation)), Is.EqualTo(clips), guid);
+            // Unity's serialized null objects compare equal to null using its == operator.
+            var restored = All(system);
+            for (int i = 0; i < clips.Length; ++i)
+            {
+                Assert.That(restored[i].animationClip == clips[i].animationClip, guid + "/" + i);
+                Assert.That(restored[i].rolloverSideAnimation == clips[i].rolloverSideAnimation, guid + "/" + i);
+            }
             RemoveAvatar();
         }
 

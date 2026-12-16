@@ -15,7 +15,7 @@ using Object = UnityEngine.Object;
 
 namespace jp.unisakistudio.posingsystemeditor.tests
 {
-    public class PosingSystemPresetDefinesCacheTests
+    public class PosingSystemPresetDefinesCacheTests : SharedLanguagePreferenceTestBase
     {
         private Type cacheType;
         private string folder;
@@ -397,6 +397,8 @@ namespace jp.unisakistudio.posingsystemeditor.tests
         [Test]
         public void AvatarGroup_AppearsFirstAndRespectsSearchAndBundledVisibility()
         {
+            // The labels below are Japanese. Restore the previous preference in the shared teardown.
+            PosingSystemLocalization.Select("ja");
             var keys = new[] { "PosingSystem.Presets.Avatar", "PosingSystem.Presets.User", "PosingSystem.Presets.Official" };
             var expansion = keys.Select(key => SessionState.GetBool(key, key != keys[2])).ToArray();
             try
