@@ -1,5 +1,9 @@
 # Änderungsverlauf
 
+## [3.3.4] - Unreleased
+
+- Wenn du eine Pose aus ihrer ursprünglichen Gruppe verschiebst oder herauskopierst, kannst du sie jetzt ohne zusätzliches Untermenü auswählen. Öffne wie bisher das Menü der Gruppe, die du mit „Kopfhöhe ignorieren“ festlegen möchtest.
+
 ## [3.3.3] - 2026-12-14
 
 - Unity reagiert beim Speichern und Ändern von Einstellungen in Szenen mit vielen alten generierten Dateien schneller. Die Vorberechnung überspringt bei unveränderten Eingaben nun unnötige Arbeitsschritte.

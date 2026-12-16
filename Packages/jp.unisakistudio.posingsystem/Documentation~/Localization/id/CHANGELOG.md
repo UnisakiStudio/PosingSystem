@@ -1,5 +1,9 @@
 # Riwayat perubahan
 
+## [3.3.4] - Unreleased
+
+- Sekarang Anda dapat memilih pose yang dipindahkan atau disalin ke luar grup asalnya tanpa membuka submenu tambahan. Seperti sebelumnya, buka menu grup yang ingin Anda kunci dengan opsi “Abaikan tinggi kepala”.
+
 ## [3.3.3] - 2026-12-14
 
 - Waktu Unity berhenti merespons saat menyimpan atau mengubah pengaturan dalam scene dengan banyak file hasil pembuatan lama telah berkurang. Prabuild berikutnya melewati langkah yang masukannya tidak berubah.

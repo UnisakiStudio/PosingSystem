@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "source_sha256": "ee102c5d0008800d1e6688fceb71efe975e35c5b8f042e4c0efa71fc566ef725",
+  "source_sha256": "55185a9ab047790d4695ab873376b02e6e92b0420e39ce2c16bee3d172d1c4a8",
   "translator": "AI contextual translation",
   "translations": {
     "8d1a87061e3c580f": "## Manual e histórico de alterações",
@@ -303,6 +303,7 @@
     "338429053d70b34c": "- Você pode colocar o mesmo item em vários menus. Arrastar a última cópia para a lixeira desativa a função correspondente. Ative-a novamente na aba de funções para restaurar o item.",
     "b765835f8cfc0123": "- A verificação de configurações permite desativar o Auto-Footsteps ou iniciar o pré-cálculo. Antes da compilação, são indicadas referências ausentes no avatar e nos menus, problemas na configuração do movimento de virar de lado e erros de compilação. A ferramenta externa é identificada quando a origem do erro é conhecida.",
     "fa8bd2314a1f35ba": "- Corrigimos a fixação automática da cabeça ao virar de lado e a posição no menu de poses renomeadas ou com nomes iguais. Melhoramos os avisos de importação e a limpeza dos arquivos de instalação.",
-    "cd666f62596a687e": "- Reduzimos os travamentos do Unity ao salvar ou alterar configurações em cenas com muitos arquivos gerados anteriormente. O pré-cálculo evita repetir tarefas quando os dados não mudaram.\n- Corrigimos a perda de imagens de poses ao duplicar um avatar ou quando a captura falha. As poses desativadas não sobrescrevem mais outras imagens. Se houver falha ao salvar, os dados serão gerados novamente na próxima compilação.\n- A verificação prévia detecta conflitos de substituição do Modular Avatar e a ferramenta incompatível Kawaii Sitting. Um aviso indica diferenças nos tipos de parâmetros e oferece um botão para corrigir as configurações compatíveis. PS036 mostra os códigos de erro e as causas fornecidos pelo NDMF."
+    "cd666f62596a687e": "- Reduzimos os travamentos do Unity ao salvar ou alterar configurações em cenas com muitos arquivos gerados anteriormente. O pré-cálculo evita repetir tarefas quando os dados não mudaram.\n- Corrigimos a perda de imagens de poses ao duplicar um avatar ou quando a captura falha. As poses desativadas não sobrescrevem mais outras imagens. Se houver falha ao salvar, os dados serão gerados novamente na próxima compilação.\n- A verificação prévia detecta conflitos de substituição do Modular Avatar e a ferramenta incompatível Kawaii Sitting. Um aviso indica diferenças nos tipos de parâmetros e oferece um botão para corrigir as configurações compatíveis. PS036 mostra os códigos de erro e as causas fornecidos pelo NDMF.",
+    "2f9c4184c2350d7a": "- Agora você pode selecionar uma pose movida ou copiada para fora do grupo original sem abrir outro submenu. Como antes, abra o menu do grupo que deseja fixar com “Ignorar altura da cabeça”."
   }
 }

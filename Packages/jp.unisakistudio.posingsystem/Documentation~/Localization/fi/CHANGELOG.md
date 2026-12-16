@@ -1,5 +1,9 @@
 # Muutosloki
 
+## [3.3.4] - Unreleased
+
+- Kun siirrät tai kopioit asennon alkuperäisen ryhmän ulkopuolelle, voit nyt valita sen avaamatta ylimääräistä alivalikkoa. Avaa kuten ennenkin sen ryhmän valikko, jonka haluat lukita toiminnolla ”Ohita pään korkeus”.
+
 ## [3.3.3] - 2026-12-14
 
 - Lyhennettiin Unityn pitkiä taukoja, kun tallennetaan tai muutetaan asetuksia näkymissä, joissa on paljon vanhoja luotuja tiedostoja. Esikoonti ohittaa vaiheet, joiden lähtötiedot eivät ole muuttuneet.

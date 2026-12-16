@@ -1,5 +1,9 @@
 # Historia zmian
 
+## [3.3.4] - Unreleased
+
+- Pozę przeniesioną lub skopiowaną poza pierwotną grupę można teraz wybrać bez otwierania dodatkowego podmenu. Tak jak wcześniej otwórz menu grupy, którą chcesz zablokować za pomocą opcji „Ignoruj wysokość głowy”.
+
 ## [3.3.3] - 2026-12-14
 
 - Skrócono przestoje Unity podczas zapisywania i zmiany ustawień w scenach z wieloma wcześniej wygenerowanymi plikami. Ponowne budowanie wstępne pomija kroki, dla których dane wejściowe się nie zmieniły.

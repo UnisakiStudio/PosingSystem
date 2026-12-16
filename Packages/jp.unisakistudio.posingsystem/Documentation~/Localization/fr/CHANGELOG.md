@@ -1,5 +1,9 @@
 # Historique des modifications
 
+## [3.3.4] - Unreleased
+
+- Vous pouvez désormais sélectionner une pose déplacée ou copiée hors de son groupe d’origine sans ouvrir de sous-menu supplémentaire. Comme auparavant, ouvrez le menu du groupe à verrouiller avec « Ignorer la hauteur de tête ».
+
 ## [3.3.3] - 2026-12-14
 
 - Réduction des blocages de Unity lors de l’enregistrement ou de la modification des réglages dans les scènes contenant de nombreux anciens fichiers générés. Le précalcul évite désormais de répéter les opérations inutiles.

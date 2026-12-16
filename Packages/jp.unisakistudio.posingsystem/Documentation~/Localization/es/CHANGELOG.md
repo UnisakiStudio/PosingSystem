@@ -1,5 +1,9 @@
 # Historial de cambios
 
+## [3.3.4] - Unreleased
+
+- Ahora puedes seleccionar una pose que hayas movido o copiado fuera de su grupo original sin abrir otro submenú. Como antes, abre el menú del grupo que quieras fijar con «Ignorar altura de cabeza».
+
 ## [3.3.3] - 2026-12-14
 
 - Se han reducido los bloqueos de Unity al guardar o cambiar ajustes en escenas con muchos archivos generados anteriormente. El precálculo omite las tareas que no hace falta repetir.

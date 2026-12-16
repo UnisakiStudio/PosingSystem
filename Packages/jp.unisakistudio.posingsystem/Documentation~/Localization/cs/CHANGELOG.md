@@ -1,5 +1,9 @@
 # Historie změn
 
+## [3.3.4] - Unreleased
+
+- Pózu přesunutou nebo zkopírovanou mimo původní skupinu teď můžete vybrat bez otevírání další podnabídky. Stejně jako dříve otevřete nabídku skupiny, kterou chcete uzamknout pomocí volby „Ignorovat výšku hlavy“.
+
 ## [3.3.3] - 2026-12-14
 
 - Zkrátili jsme prodlevy Unity při ukládání a změnách nastavení ve scénách s mnoha dříve vygenerovanými soubory. Opakované předgenerování přeskakuje kroky s nezměněnými vstupy.

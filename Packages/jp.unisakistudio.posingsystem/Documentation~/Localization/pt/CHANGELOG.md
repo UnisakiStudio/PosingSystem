@@ -1,5 +1,9 @@
 # Histórico de alterações
 
+## [3.3.4] - Unreleased
+
+- Já pode selecionar uma pose movida ou copiada para fora do grupo original sem abrir outro submenu. Como antes, abra o menu do grupo que pretende fixar com «Ignorar altura da cabeça».
+
 ## [3.3.3] - 2026-12-14
 
 - Reduzimos os bloqueios do Unity ao guardar ou alterar definições em cenas com muitos ficheiros gerados anteriormente. O pré-cálculo evita repetir tarefas quando os dados não mudaram.

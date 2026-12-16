@@ -1,5 +1,9 @@
 # Lịch sử thay đổi
 
+## [3.3.4] - Unreleased
+
+- Giờ đây, bạn có thể chọn tư thế đã di chuyển hoặc sao chép ra ngoài nhóm ban đầu mà không cần mở thêm menu con. Như trước đây, hãy mở menu của nhóm bạn muốn cố định bằng tùy chọn “Bỏ qua độ cao đầu”.
+
 ## [3.3.3] - 2026-12-14
 
 - Đã giảm thời gian Unity bị treo khi lưu hoặc thay đổi cài đặt trong cảnh có nhiều tệp được tạo từ trước. Khi tạo trước lần nữa, các bước có đầu vào không đổi sẽ được bỏ qua.

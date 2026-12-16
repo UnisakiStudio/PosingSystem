@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "source_sha256": "ee102c5d0008800d1e6688fceb71efe975e35c5b8f042e4c0efa71fc566ef725",
+  "source_sha256": "55185a9ab047790d4695ab873376b02e6e92b0420e39ce2c16bee3d172d1c4a8",
   "translator": "AI contextual translation",
   "translations": {
     "8d1a87061e3c580f": "## Brukerveiledning og endringslogg",
@@ -303,6 +303,7 @@
     "338429053d70b34c": "- Samme element kan plasseres i flere menyer. Når du drar den siste kopien til papirkurven, slås den tilhørende funksjonen av. Slå den på igjen på funksjonsfanen for å gjenopprette elementet.",
     "b765835f8cfc0123": "- Fra innstillingskontrollen kan du slå av Auto-Footsteps eller starte forhåndsbygging. Manglende avatar- og menyreferanser, problemer med innstillinger for å snu seg og kompileringsfeil vises før bygging. Eksterne verktøy navngis når feilkilden er kjent.",
     "fa8bd2314a1f35ba": "- Rettet automatisk hodelåsing ved vending og menyplasseringen til positurer som har fått nytt navn eller har samme navn. Forbedret varsler ved import av bevegelser og oppryddingen etter installasjon.",
-    "cd666f62596a687e": "- Unity stopper opp i kortere tid ved lagring og endring av innstillinger i scener med mange gamle genererte filer. Ved gjentatt forhåndsbygging hoppes trinn med uendrede inndata over.\n- Rettet en feil der bilder av positurer forsvant etter duplisering av en avatar eller et mislykket opptak. Deaktiverte positurer overskriver ikke lenger andre bilder. Hvis lagringen mislykkes, genereres dataene på nytt ved neste bygging.\n- Motstridende erstatninger i Modular Avatar og det inkompatible Kawaii Sitting oppdages på forhånd. Ulike parametertyper utløser et varsel med en knapp for å rette innstillinger som støttes. PS036 viser feilkoder og årsaker fra NDMF når de er tilgjengelige."
+    "cd666f62596a687e": "- Unity stopper opp i kortere tid ved lagring og endring av innstillinger i scener med mange gamle genererte filer. Ved gjentatt forhåndsbygging hoppes trinn med uendrede inndata over.\n- Rettet en feil der bilder av positurer forsvant etter duplisering av en avatar eller et mislykket opptak. Deaktiverte positurer overskriver ikke lenger andre bilder. Hvis lagringen mislykkes, genereres dataene på nytt ved neste bygging.\n- Motstridende erstatninger i Modular Avatar og det inkompatible Kawaii Sitting oppdages på forhånd. Ulike parametertyper utløser et varsel med en knapp for å rette innstillinger som støttes. PS036 viser feilkoder og årsaker fra NDMF når de er tilgjengelige.",
+    "2f9c4184c2350d7a": "- Når du flytter eller kopierer en positur ut av den opprinnelige gruppen, kan du nå velge den uten å åpne en ekstra undermeny. Åpne som før menyen til gruppen du vil låse med «Ignorer hodehøyde»."
   }
 }

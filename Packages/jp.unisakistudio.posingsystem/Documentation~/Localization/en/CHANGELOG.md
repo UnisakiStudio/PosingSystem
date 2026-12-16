@@ -1,5 +1,9 @@
 # Changelog
 
+## [3.3.4] - Unreleased
+
+- You can now select a pose you moved or copied outside its original group without opening an extra submenu. As before, open the menu of the group you want to lock with “Ignore Head Height”.
+
 ## [3.3.3] - 2026-12-14
 
 - Reduced long pauses in Unity when saving scenes or changing settings with many old generated files. Repeated prebuilds now skip work when inputs are unchanged.

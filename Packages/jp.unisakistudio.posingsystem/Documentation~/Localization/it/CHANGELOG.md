@@ -1,5 +1,9 @@
 # Cronologia delle modifiche
 
+## [3.3.4] - Unreleased
+
+- Ora puoi selezionare una posa spostata o copiata fuori dal gruppo originale senza aprire un altro sottomenu. Come prima, apri il menu del gruppo che vuoi bloccare con «Ignora altezza della testa».
+
 ## [3.3.3] - 2026-12-14
 
 - Ridotti i blocchi di Unity durante il salvataggio e la modifica delle impostazioni nelle scene con molti file generati in passato. Il precalcolo evita di ripetere le operazioni se i dati non sono cambiati.

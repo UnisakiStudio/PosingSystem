@@ -1,5 +1,9 @@
 # Değişiklik geçmişi
 
+## [3.3.4] - Unreleased
+
+- Asıl grubunun dışına taşıdığınız veya kopyaladığınız bir pozu artık ek bir alt menü açmadan seçebilirsiniz. “Baş yüksekliğini yok say” seçeneğiyle sabitlemek istediğiniz grubun menüsünü eskisi gibi açın.
+
 ## [3.3.3] - 2026-12-14
 
 - Daha önce oluşturulmuş çok sayıda dosya içeren sahnelerde kaydetme ve ayar değiştirme sırasında Unity'nin uzun süre donması azaltıldı. Ön oluşturma tekrarlandığında girdileri değişmeyen adımlar atlanır.

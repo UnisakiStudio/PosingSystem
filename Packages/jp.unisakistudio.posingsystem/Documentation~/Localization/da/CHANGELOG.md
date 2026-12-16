@@ -1,5 +1,9 @@
 # Ændringshistorik
 
+## [3.3.4] - Unreleased
+
+- Når du flytter eller kopierer en positur ud af den oprindelige gruppe, kan du nu vælge den uden at åbne en ekstra undermenu. Åbn som før menuen for den gruppe, du vil låse med »Ignorér hovedhøjde«.
+
 ## [3.3.3] - 2026-12-14
 
 - Unity går i kortere tid i stå ved lagring og ændring af indstillinger i scener med mange gamle genererede filer. Ved gentagen forberegning springes trin med uændrede input over.

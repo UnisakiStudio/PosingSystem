@@ -1,5 +1,9 @@
 # Ändringshistorik
 
+## [3.3.4] - Unreleased
+
+- När du flyttar eller kopierar en pose utanför den ursprungliga gruppen kan du nu välja den utan att öppna en extra undermeny. Öppna som tidigare menyn för den grupp du vill låsa med ”Ignorera huvudhöjd”.
+
 ## [3.3.3] - 2026-12-14
 
 - Unity låser sig kortare tid när du sparar eller ändrar inställningar i scener med många gamla genererade filer. Vid upprepad förberäkning hoppas steg med oförändrade indata över.

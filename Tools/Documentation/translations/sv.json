@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "source_sha256": "ee102c5d0008800d1e6688fceb71efe975e35c5b8f042e4c0efa71fc566ef725",
+  "source_sha256": "55185a9ab047790d4695ab873376b02e6e92b0420e39ce2c16bee3d172d1c4a8",
   "translator": "AI contextual translation",
   "translations": {
     "8d1a87061e3c580f": "## Handbok och ändringshistorik",
@@ -303,6 +303,7 @@
     "338429053d70b34c": "- Samma objekt kan placeras i flera menyer. Om du drar den sista kopian till papperskorgen stängs motsvarande funktion av. Slå på den igen på funktionsfliken för att återställa objektet.",
     "b765835f8cfc0123": "- I inställningskontrollen kan du stänga av Auto-Footsteps eller starta en förberäkning. Saknade avatar- och menyreferenser, problem med inställningarna för att vända sig och kompileringsfel visas före bygget. Externa verktyg namnges när felkällan är känd.",
     "fa8bd2314a1f35ba": "- Åtgärdade automatisk huvudlåsning vid vändning och menyplaceringen för poser som bytt namn eller har samma namn. Förbättrade varningar vid rörelseimport och rensningen efter installation.",
-    "cd666f62596a687e": "- Unity låser sig kortare tid när du sparar eller ändrar inställningar i scener med många gamla genererade filer. Vid upprepad förberäkning hoppas steg med oförändrade indata över.\n- Åtgärdade ett fel där posbilder försvann när en avatar duplicerades eller en bildtagning misslyckades. Inaktiverade poser skriver inte längre över andra bilder. Om det inte går att spara skapas data på nytt vid nästa bygge.\n- Motstridiga ersättningar i Modular Avatar och det inkompatibla verktyget Kawaii Sitting upptäcks i förväg. Olika parametertyper ger en varning med en knapp för att rätta inställningar som stöds. PS036 visar felkoder och orsaker när NDMF anger dem."
+    "cd666f62596a687e": "- Unity låser sig kortare tid när du sparar eller ändrar inställningar i scener med många gamla genererade filer. Vid upprepad förberäkning hoppas steg med oförändrade indata över.\n- Åtgärdade ett fel där posbilder försvann när en avatar duplicerades eller en bildtagning misslyckades. Inaktiverade poser skriver inte längre över andra bilder. Om det inte går att spara skapas data på nytt vid nästa bygge.\n- Motstridiga ersättningar i Modular Avatar och det inkompatibla verktyget Kawaii Sitting upptäcks i förväg. Olika parametertyper ger en varning med en knapp för att rätta inställningar som stöds. PS036 visar felkoder och orsaker när NDMF anger dem.",
+    "2f9c4184c2350d7a": "- När du flyttar eller kopierar en pose utanför den ursprungliga gruppen kan du nu välja den utan att öppna en extra undermeny. Öppna som tidigare menyn för den grupp du vill låsa med ”Ignorera huvudhöjd”."
   }
 }
