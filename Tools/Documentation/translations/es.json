@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "source_sha256": "fff0276126fb3d3b968e4839d090849bf730127235ecc254865d3bbfe1cbb179",
+  "source_sha256": "08e125591c0de802f426874e302cc339580683efa3d65c3f9bcb0319aab734a3",
   "translator": "AI contextual translation",
   "translations": {
     "8d1a87061e3c580f": "## Manual e historial de cambios",
@@ -116,13 +116,6 @@
     "e253458e404fc481": "## Distribución de preajustes",
     "53cc68de3d14d0a8": "Información sobre datos creados con el ajuste de animación.",
     "f4ef9376ed9cd551": "Puedes distribuir y vender libremente los archivos de animación de ajuste creados con esta función\ny los preajustes configurados con ellos, sin solicitar permiso a Unisaki Studio.\nCompártelos, por ejemplo, con tus avatares o como preajustes de avatares no incluidos.",
-    "ba382276ae9f85bc": "## Productos con integración incluida",
-    "b950e8b85376edeb": "Nuestro negocio creó unilateralmente los ajustes de integración. No solicitamos permiso a los autores porque consideramos que no era necesario.\nSolicita su distribución o retirada mediante mensajes a la tienda.\nLa integración requiere comprar y descargar el producto correspondiente.\nSi hay problemas con estos ajustes, contacta con nuestra tienda y no con los autores de los otros productos.",
-    "06199ef6659abdd6": "«可愛い座りツール»\nhttps://yunisaki.booth.pm/items/3611536",
-    "f3cabd1a27727efb": "«添い寝ツール»\nhttps://yunisaki.booth.pm/items/3670993",
-    "982263fc8aef1ea5": "«少女モーション集vol.1», de ゆにみのアトリエ\nhttps://unimirai.booth.pm/items/3512020",
-    "494db904a61d12f3": "«VRC想定移動モーション（無料配布）», de カトのVRC道具屋\nhttps://booth.pm/ja/items/1285101",
-    "ea5c179dc93c0964": "«ごろ寝システムEX», de minminmart\nhttps://minminmart.booth.pm/items/4233545",
     "d348b83f3263a191": "## Condiciones de uso",
     "79fe530ae7a9ba8d": "Esta herramienta solo puede usarse aceptando las siguientes condiciones, elaboradas con la licencia VN3.",
     "db0d66ed5299cb77": "[Condiciones de uso (japonés)](https://drive.google.com/file/d/1LN2gW2eokOAUarazWuXySI4LFcoINX5S/view?usp=sharing)",

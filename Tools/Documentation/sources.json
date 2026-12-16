@@ -146,7 +146,7 @@
       "product": "KawaiiPosing",
       "kind": "readme",
       "source": "KawaiiPosing/Packages/jp.unisakistudio.kawaiiposing/README.md",
-      "source_sha256": "d6a138a98580984a8bda37ba9b013b83240600c2a2aedf92f64a7d03f0c31b91",
+      "source_sha256": "3de09d6810c42b53dbdc2592f0f36b6d0b0414e38ce03526f39006dad4b5587e",
       "blocks": [
         "c6f4f4db27e61f12",
         "63ac3178b7280bc1",
@@ -201,13 +201,6 @@
         "e253458e404fc481",
         "53cc68de3d14d0a8",
         "f4ef9376ed9cd551",
-        "ba382276ae9f85bc",
-        "b950e8b85376edeb",
-        "06199ef6659abdd6",
-        "f3cabd1a27727efb",
-        "982263fc8aef1ea5",
-        "494db904a61d12f3",
-        "ea5c179dc93c0964",
         "d348b83f3263a191",
         "79fe530ae7a9ba8d",
         "db0d66ed5299cb77",
@@ -1690,62 +1683,6 @@
     "f4ef9376ed9cd551": {
       "language": "ja",
       "text": "この機能を使って作成した調整アニメーションファイル、およびそれを設定した状態で作成したプリセットについては、\nゆにさきスタジオに許諾を得ずご自由に配布、販売することができます。\nご自身の自作アバター配付時や、ツールに同封していないアバターのプリセットなど、是非共有してください。",
-      "invariant": false,
-      "contexts": [
-        "KawaiiPosing/readme"
-      ]
-    },
-    "ba382276ae9f85bc": {
-      "language": "ja",
-      "text": "## 連携設定同封商品",
-      "invariant": false,
-      "contexts": [
-        "KawaiiPosing/readme"
-      ]
-    },
-    "b950e8b85376edeb": {
-      "language": "ja",
-      "text": "※連携設定は一方的に弊ショップが作成しているもので、該当商品の作者からの許可は不要と考えて取っていません。\n連携設定の配布の希望や配布停止の申し出についてはショップのメッセージからお願いします。\n連携設定は連携する商品の購入・ダウンロードが必要です。\n設定に関して問題が生じた場合には各商品の作者ではなく弊ショップへご連絡ください。",
-      "invariant": false,
-      "contexts": [
-        "KawaiiPosing/readme"
-      ]
-    },
-    "06199ef6659abdd6": {
-      "language": "ja",
-      "text": "『可愛い座りツール』\nhttps://yunisaki.booth.pm/items/3611536",
-      "invariant": false,
-      "contexts": [
-        "KawaiiPosing/readme"
-      ]
-    },
-    "f3cabd1a27727efb": {
-      "language": "ja",
-      "text": "『添い寝ツール』\nhttps://yunisaki.booth.pm/items/3670993",
-      "invariant": false,
-      "contexts": [
-        "KawaiiPosing/readme"
-      ]
-    },
-    "982263fc8aef1ea5": {
-      "language": "ja",
-      "text": "『少女モーション集vol.1』 by ゆにみのアトリエ\nhttps://unimirai.booth.pm/items/3512020",
-      "invariant": false,
-      "contexts": [
-        "KawaiiPosing/readme"
-      ]
-    },
-    "494db904a61d12f3": {
-      "language": "ja",
-      "text": "『VRC想定移動モーション（無料配布）』 by カトのVRC道具屋\nhttps://booth.pm/ja/items/1285101",
-      "invariant": false,
-      "contexts": [
-        "KawaiiPosing/readme"
-      ]
-    },
-    "ea5c179dc93c0964": {
-      "language": "ja",
-      "text": "『ごろ寝システムEX』 by minminmart\nhttps://minminmart.booth.pm/items/4233545",
       "invariant": false,
       "contexts": [
         "KawaiiPosing/readme"
@@ -3235,5 +3172,5 @@
       ]
     }
   },
-  "source_sha256": "fff0276126fb3d3b968e4839d090849bf730127235ecc254865d3bbfe1cbb179"
+  "source_sha256": "08e125591c0de802f426874e302cc339580683efa3d65c3f9bcb0319aab734a3"
 }

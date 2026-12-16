@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "source_sha256": "fff0276126fb3d3b968e4839d090849bf730127235ecc254865d3bbfe1cbb179",
+  "source_sha256": "08e125591c0de802f426874e302cc339580683efa3d65c3f9bcb0319aab734a3",
   "translator": "AI contextual translation",
   "translations": {
     "8d1a87061e3c580f": "## Brukerveiledning og endringslogg",
@@ -116,13 +116,6 @@
     "e253458e404fc481": "## Distribusjon av forhåndsinnstillinger",
     "53cc68de3d14d0a8": "Dette gjelder data opprettet med animasjonsjustering.",
     "f4ef9376ed9cd551": "Justeringsanimasjoner opprettet med funksjonen og forhåndsinnstillinger opprettet med disse tilordnet kan distribueres og selges fritt uten tillatelse fra Unisaki Studio. Del gjerne med egne avatarer eller som forhåndsinnstillinger for avatarer som ikke følger med verktøyet.",
-    "ba382276ae9f85bc": "## Produkter med medfølgende samordning",
-    "b950e8b85376edeb": "※ Butikken har laget samordningsinnstillingene selvstendig. Vi har ikke innhentet tillatelse fra produktforfatterne siden vi vurderer at det ikke kreves. Kontakt butikken via melding om ønsket distribusjon eller stans av samordningsinnstillinger. Kjøp/nedlasting av samordnet produkt kreves. Ved innstillingsproblemer kontaktes vår butikk, ikke andre produkters forfattere.",
-    "06199ef6659abdd6": "«可愛い座りツール»\nhttps://yunisaki.booth.pm/items/3611536",
-    "f3cabd1a27727efb": "«添い寝ツール»\nhttps://yunisaki.booth.pm/items/3670993",
-    "982263fc8aef1ea5": "«少女モーション集vol.1» av ゆにみのアトリエ\nhttps://unimirai.booth.pm/items/3512020",
-    "494db904a61d12f3": "«VRC想定移動モーション（無料配布）» av カトのVRC道具屋\nhttps://booth.pm/ja/items/1285101",
-    "ea5c179dc93c0964": "«ごろ寝システムEX» av minminmart\nhttps://minminmart.booth.pm/items/4233545",
     "d348b83f3263a191": "## Bruksvilkår",
     "79fe530ae7a9ba8d": "Verktøyet kan bare brukes av dem som godkjenner følgende vilkår laget med VN3-lisensen.",
     "db0d66ed5299cb77": "[Bruksvilkår (japansk)](https://drive.google.com/file/d/1LN2gW2eokOAUarazWuXySI4LFcoINX5S/view?usp=sharing)",

@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "source_sha256": "fff0276126fb3d3b968e4839d090849bf730127235ecc254865d3bbfe1cbb179",
+  "source_sha256": "08e125591c0de802f426874e302cc339580683efa3d65c3f9bcb0319aab734a3",
   "translator": "AI contextual translation",
   "translations": {
     "8d1a87061e3c580f": "## Documentation and changelog",
@@ -116,13 +116,6 @@
     "e253458e404fc481": "## Distributing presets",
     "53cc68de3d14d0a8": "The following applies to data created with Animation adjustment.",
     "f4ef9376ed9cd551": "You may freely distribute or sell adjustment animation files created with this feature, and presets created with those files assigned, without obtaining permission from Unisaki Studio. Please share them, for example with your own avatar distributions or as presets for avatars not bundled with the tool.",
-    "ba382276ae9f85bc": "## Products with included integration settings",
-    "b950e8b85376edeb": "Our shop independently creates these integration settings. We consider the corresponding authors' permission unnecessary and have not requested it. Contact the shop by message to request distribution or removal of integration settings. You must purchase/download the integrated product separately. For problems with these settings, contact our shop rather than the other product's author.",
-    "06199ef6659abdd6": "可愛い座りツール\nhttps://yunisaki.booth.pm/items/3611536",
-    "f3cabd1a27727efb": "添い寝ツール\nhttps://yunisaki.booth.pm/items/3670993",
-    "982263fc8aef1ea5": "少女モーション集vol.1 by ゆにみのアトリエ\nhttps://unimirai.booth.pm/items/3512020",
-    "494db904a61d12f3": "VRC想定移動モーション（無料配布） by カトのVRC道具屋\nhttps://booth.pm/ja/items/1285101",
-    "ea5c179dc93c0964": "ごろ寝システムEX by minminmart\nhttps://minminmart.booth.pm/items/4233545",
     "d348b83f3263a191": "## Terms of use",
     "79fe530ae7a9ba8d": "This tool may be used only by users who agree to the following terms, created using the VN3 license.",
     "db0d66ed5299cb77": "[Terms of use (Japanese)](https://drive.google.com/file/d/1LN2gW2eokOAUarazWuXySI4LFcoINX5S/view?usp=sharing)",
