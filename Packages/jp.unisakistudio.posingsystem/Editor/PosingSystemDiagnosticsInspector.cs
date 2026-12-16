@@ -13,6 +13,7 @@ namespace jp.unisakistudio.posingsystemeditor
         private bool showNotes;
         private bool showMissing;
         private int recoverable;
+        private bool missingSource;
         private int missing;
         private bool showPreferences;
         private int checkedRevision = -1;
@@ -60,6 +61,8 @@ namespace jp.unisakistudio.posingsystemeditor
                 issues = PosingSystemDiagnostics.Collect(ps);
                 missing = issues.Count(IsMissing);
                 recoverable = missing == 0 ? 0 : PosingSystemPoseRecovery.Count(ps);
+                missingSource = missing > 1 && recoverable == 0 && PosingSystemPoseRecovery.CanEdit(ps) &&
+                    !PosingSystemPoseRecovery.Original(ps);
                 checkedTarget = ps.GetInstanceID();
                 checkedDirtyCount = EditorUtility.GetDirtyCount(ps);
                 checkedRevision = PosingSystemHierarchyBadge.Revision;
@@ -211,7 +214,7 @@ namespace jp.unisakistudio.posingsystemeditor
                     "アニメーションが見つからないポーズが{0}件あります。", missing));
             if (recoverable == 0)
             {
-                if (missing > 1)
+                if (missingSource)
                     PosingSystemTextGUI.LayoutHelpBox(PosingSystemLocalization.Text(
                         "復元元が見つかりません。商品が正しくインストールされているか確認してください。"), MessageType.Warning);
                 return;

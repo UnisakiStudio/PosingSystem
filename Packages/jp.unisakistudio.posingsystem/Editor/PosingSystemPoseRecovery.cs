@@ -12,7 +12,7 @@ namespace jp.unisakistudio.posingsystemeditor
     {
         // Look up the product, not a local prefab variant or the common base prefab.
         // A fully unpacked object still has its product component and variant.
-        private static PosingSystem Original(PosingSystem target)
+        internal static PosingSystem Original(PosingSystem target)
         {
             var guid = target.GetType().FullName switch
             {
@@ -48,10 +48,13 @@ namespace jp.unisakistudio.posingsystemeditor
             }
         }
 
+        internal static bool CanEdit(PosingSystem system) =>
+            system && !EditorApplication.isPlayingOrWillChangePlaymode && !EditorUtility.IsPersistent(system) &&
+            system.gameObject.scene.IsValid() && !EditorSceneManager.IsPreviewScene(system.gameObject.scene);
+
         private static IEnumerable<(Pose target, Pose source)> Candidates(PosingSystem system)
         {
-            if (!system || EditorApplication.isPlayingOrWillChangePlaymode || EditorUtility.IsPersistent(system) ||
-                !system.gameObject.scene.IsValid() || EditorSceneManager.IsPreviewScene(system.gameObject.scene)) yield break;
+            if (!CanEdit(system)) yield break;
             var original = Original(system);
             if (!original) yield break;
 
