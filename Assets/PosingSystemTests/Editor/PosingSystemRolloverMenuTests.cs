@@ -37,6 +37,59 @@ namespace jp.unisakistudio.posingsystemeditor.tests
         }
 
         [Test]
+        public void MovedAndCopiedPosesWithTheSameNameRemainDirectTogglesAfterBuild()
+        {
+            var product = Item(root.transform, "Product");
+            product.gameObject.AddComponent<ModularAvatarMenuInstaller>();
+            product.Control.type = VRCExpressionsMenu.Control.ControlType.SubMenu;
+            product.MenuSource = SubmenuSource.Children;
+            ps.SubmenuRoot = new GameObject("Pose menus").transform;
+            ps.SubmenuRoot.SetParent(product.transform, false);
+            var group = Item(ps.SubmenuRoot, "Sitting");
+            group.Control.type = VRCExpressionsMenu.Control.ControlType.SubMenu;
+            group.MenuSource = SubmenuSource.Children;
+            group.Control.parameter.name = "USSPS_LastMenu";
+            group.Control.value = 22;
+            var layer = new PosingSystem.LayerDefine("", "", "SitDeep", 22, "Sitting", new());
+            ps.defines.Add(layer);
+            ModularAvatarMenuItem AddPose(string id, int value)
+            {
+                layer.animations.Add(new PosingSystem.AnimationDefine
+                    { displayName = "Relax", menuEntryId = id, enabled = true, typeParameterValue = value });
+                var item = Item(group.transform, "Relax");
+                item.Control.parameter.name = "SitDeep";
+                item.Control.value = value;
+                return item;
+            }
+            var moved = AddPose("first", 3);
+            var original = AddPose("second", 7);
+            ps.menuMoves.Add(new PosingSystem.MenuMove { item = "@pose/first", parent = "" });
+            ps.menuMoves.Add(new PosingSystem.MenuMove { operation = "folder", item = "@box", parent = "", folderName = "Favorites" });
+            ps.menuMoves.Add(new PosingSystem.MenuMove { operation = "copy", item = "@placed/copy", source = "@pose/second", parent = "@box" });
+
+            PosingSystemMenuLayout.Apply(ps);
+
+            void CheckToggle(ModularAvatarMenuItem item, Transform parent, float value)
+            {
+                Assert.That(item.transform.parent, Is.EqualTo(parent));
+                Assert.That(item.Control.type, Is.EqualTo(VRCExpressionsMenu.Control.ControlType.Toggle));
+                Assert.That(item.Control.name, Is.EqualTo("Relax"));
+                Assert.That(item.Control.parameter.name, Is.EqualTo("SitDeep"));
+                Assert.That(item.Control.value, Is.EqualTo(value));
+            }
+            CheckToggle(moved, product.transform, 3);
+            CheckToggle(original, group.transform, 7);
+            var folder = product.transform.Find("Favorites");
+            Assert.That(folder.childCount, Is.EqualTo(1));
+            var copy = folder.GetChild(0).GetComponent<ModularAvatarMenuItem>();
+            Assert.That(copy, Is.Not.EqualTo(original));
+            CheckToggle(copy, folder, 7);
+            Assert.That(group.Control.type, Is.EqualTo(VRCExpressionsMenu.Control.ControlType.SubMenu));
+            Assert.That(group.Control.parameter.name, Is.EqualTo("USSPS_LastMenu"));
+            Assert.That(group.Control.value, Is.EqualTo(22f));
+        }
+
+        [Test]
         public void NewPoseAppearsInATrashedPoseTypeInPreviewAndBuild()
         {
             var product = Item(root.transform, "Product");

@@ -3819,13 +3819,13 @@ namespace jp.unisakistudio.posingsystemeditor
             var defineParamNames = posingSystem.defines.Select(define => define.paramName);
             var checkedSubMenus = new HashSet<int>();
             var controlHash = new Dictionary<(string paramName, int value), HashSet<VRC.SDK3.Avatars.ScriptableObjects.VRCExpressionsMenu.Control>>();
-            void RegisterIcon(VRC.SDK3.Avatars.ScriptableObjects.VRCExpressionsMenu.Control key,
-                VRC.SDK3.Avatars.ScriptableObjects.VRCExpressionsMenu.Control target)
+            void RegisterIcon(VRC.SDK3.Avatars.ScriptableObjects.VRCExpressionsMenu.Control control)
             {
-                if (key?.parameter?.name == null || !defineParamNames.Contains(key.parameter.name)) return;
-                var id = (key.parameter.name, (int)key.value);
+                if (control?.type != VRC.SDK3.Avatars.ScriptableObjects.VRCExpressionsMenu.Control.ControlType.Toggle ||
+                    control.parameter?.name == null || !defineParamNames.Contains(control.parameter.name)) return;
+                var id = (control.parameter.name, (int)control.value);
                 if (!controlHash.TryGetValue(id, out var controls)) controlHash.Add(id, controls = new());
-                controls.Add(target);
+                controls.Add(control);
             }
 
             // メニューから本システムのメニューアイテムを探す
@@ -3838,9 +3838,6 @@ namespace jp.unisakistudio.posingsystemeditor
                         return;
                     }
                     int subMenuInstanceId = control.subMenu.GetInstanceID();
-                    if (control.parameter?.name == "USSPS_LastMenu" && control.subMenu.controls.Count == 1 &&
-                        control.subMenu.controls[0].name == control.name)
-                        RegisterIcon(control.subMenu.controls[0], control);
                     if (checkedSubMenus.Contains(subMenuInstanceId))
                     {
                         return;
@@ -3853,20 +3850,7 @@ namespace jp.unisakistudio.posingsystemeditor
                     return;
                 }
 
-                // Toggleならパラメータ名でチェック
-                if (control.type == VRC.SDK3.Avatars.ScriptableObjects.VRCExpressionsMenu.Control.ControlType.Toggle)
-                {
-                    if (control.parameter == null)
-                    {
-                        return;
-                    }
-                    if (!defineParamNames.Contains(control.parameter.name))
-                    {
-                        return;
-                    }
-
-                    RegisterIcon(control, control);
-                }
+                RegisterIcon(control);
             }
 
             if (srcAvatar.expressionsMenu)
@@ -3879,7 +3863,7 @@ namespace jp.unisakistudio.posingsystemeditor
 
             foreach (var menuItem in posingSystem.GetActiveAvatarChildren<ModularAvatarMenuItem>())
             {
-                RegisterIcon(menuItem.Control, menuItem.Control);
+                RegisterIcon(menuItem.Control);
             }
 
 

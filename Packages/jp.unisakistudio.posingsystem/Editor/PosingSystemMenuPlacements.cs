@@ -297,33 +297,5 @@ namespace jp.unisakistudio.posingsystemeditor
                     Duplicate(id + "/" + Uri.EscapeDataString(child.Path), child, null, entry);
             return entry;
         }
-
-        private void PreservePoseContext()
-        {
-            foreach (var pose in byPath.Values.Where(e => e?.Category != null && e.Menu != null))
-            {
-                var group = Source(pose.Category)?.Menu;
-                if (group == null) continue;
-                // A VRChat submenu sets its parameter while open. Outside its original type,
-                // retain that contract with a one-pose submenu before the normal toggle.
-                bool hasContext = false;
-                for (var p = pose.Parent; p != null; p = p.Parent)
-                {
-                    var control = p.Menu?.Control;
-                    if (control?.parameter?.name != "USSPS_LastMenu") continue;
-                    hasContext = control.value == group.Control.value;
-                    break;
-                }
-                if (hasContext) continue;
-                var toggle = pose.Menu.transform;
-                var wrapper = new GameObject(pose.Name).AddComponent<ModularAvatarMenuItem>();
-                wrapper.transform.SetParent(toggle.parent, false);
-                wrapper.transform.SetSiblingIndex(toggle.GetSiblingIndex());
-                EditorUtility.CopySerialized(group, wrapper);
-                wrapper.label = wrapper.Control.name = pose.Name;
-                wrapper.Control.icon = pose.Menu.Control.icon;
-                toggle.SetParent(wrapper.transform, false);
-            }
-        }
     }
 }

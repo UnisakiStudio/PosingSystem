@@ -67,7 +67,7 @@ namespace jp.unisakistudio.posingsystemeditor
             if (ps.menuMoves != null)
                 foreach (var move in ps.menuMoves)
                     if (move != null) layout.Replay(move);
-            if (build) layout.PreservePoseContext();
+            // Only actual pose groups set USSPS_LastMenu. Keep individual shortcuts as direct toggles.
             return layout;
         }
 
