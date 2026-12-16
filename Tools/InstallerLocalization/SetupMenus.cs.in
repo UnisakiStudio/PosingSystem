@@ -157,6 +157,9 @@ namespace UnisakiStudio.Setup
             var installed = new List<string>();
             foreach (var pair in entries.Where(e => e.Value.HasAction))
             {
+                // Older product packages still declare these MenuItems. Include them in
+                // the native cleanup above, but never register them again in any language.
+                if (pair.Key.StartsWith("GameObject/ゆにさきスタジオ/他商品連携用Prefabs/", StringComparison.Ordinal)) continue;
                 var entry = pair.Value;
                 var path = PathFor(pair.Key, language);
                 if (installed.Contains(path)) continue;

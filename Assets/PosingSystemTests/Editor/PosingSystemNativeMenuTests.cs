@@ -13,12 +13,13 @@ namespace jp.unisakistudio.posingsystemeditor.tests
         private const string SessionKey = "jp.unisakistudio.posingsystem.localized-menu-paths";
         private const BindingFlags Flags = BindingFlags.Static | BindingFlags.Public | BindingFlags.NonPublic;
         private static MethodInfo Native(string name) => typeof(Menu).GetMethods(Flags).Single(m => m.Name == name);
-        private static string[] Tools() => (string[])Native("ExtractSubmenus").Invoke(null, new object[] { "Tools" });
+        private static string[] Commands(string root) => (string[])Native("ExtractSubmenus").Invoke(null, new object[] { root });
+        private static string[] Tools() => Commands("Tools");
         private static void Add(string path, Action callback) => Native("AddMenuItem").Invoke(null,
             new object[] { path, "", false, 200, callback, (Func<bool>)(() => true) });
         private static void RemoveIfPresent(string path)
         {
-            if (Tools().Contains(path)) Native("RemoveMenuItem").Invoke(null, new object[] { path });
+            if (Commands(path.Split('/')[0]).Contains(path)) Native("RemoveMenuItem").Invoke(null, new object[] { path });
         }
 
         [Test]
@@ -78,6 +79,41 @@ namespace jp.unisakistudio.posingsystemeditor.tests
             finally { RemoveIfPresent(path); LocalizedMenus.Rebuild(); }
         }
 
+        private const string RetiredGroup = "GameObject/ゆにさきスタジオ/他商品連携用Prefabs";
+
+        [Test]
+        public void RebuildRemovesRetiredPrefabCommandsOnStartupAndAfterSetupHandoff()
+        {
+            const string source = RetiredGroup + "/VRC想定移動モーション(無料配布)追加";
+            var translated = LocalizedMenus.PathFor(source, "en");
+            var executions = 0;
+            try
+            {
+                // Simulate the static MenuItem from Kawaii Posing 3.2.0 before any session paths exist.
+                SessionState.SetString(SessionKey, "");
+                if (!Commands("GameObject").Contains(source)) Add(source, () => executions++);
+                Assert.That(Commands("GameObject"), Does.Contain(source));
+                LocalizedMenus.Rebuild("ja");
+                Assert.That(Commands("GameObject"), Does.Not.Contain(source));
+
+                // An older setup helper in Assets previously registered a translated copy.
+                Add(translated, () => executions++);
+                SessionState.SetString(SessionKey, translated);
+                SessionState.SetString(SessionKey + ".owner", "Assembly-CSharp-Editor");
+                LocalizedMenus.Rebuild("en");
+                Assert.That(Commands("GameObject"), Does.Not.Contain(translated));
+                Assert.That(SessionState.GetString(SessionKey, ""), Does.Not.Contain(translated));
+                Assert.That(SessionState.GetString(SessionKey + ".owner", ""), Is.EqualTo(typeof(LocalizedMenus).Assembly.GetName().Name));
+                Assert.That(executions, Is.Zero);
+            }
+            finally
+            {
+                RemoveIfPresent(source);
+                RemoveIfPresent(translated);
+                LocalizedMenus.Rebuild();
+            }
+        }
+
         [Test]
         public void ThirtyLanguageSwitchesDoNotAccumulateNativeCommands()
         {
@@ -88,11 +124,16 @@ namespace jp.unisakistudio.posingsystemeditor.tests
                 "Tools/ゆにさきスタジオ/Consoleのエラーについて相談する"
             };
             var known = new HashSet<string>(sources.SelectMany(source => Language.Codes.Select(code => LocalizedMenus.PathFor(source, code))));
+            var retired = Language.Codes.Select(code => LocalizedMenus.PathFor(RetiredGroup, code) + "/").Distinct().ToArray();
             try
             {
                 foreach (var code in Language.Codes.Concat(new[] { "en", "ja", "en" }))
                 {
                     LocalizedMenus.Rebuild(code);
+                    var gameObjects = Commands("GameObject");
+                    Assert.That(gameObjects.Where(path => retired.Any(prefix => path.StartsWith(prefix, StringComparison.Ordinal))), Is.Empty, code);
+                    Assert.That(gameObjects, Does.Contain(LocalizedMenus.PathFor("GameObject/ゆにさきスタジオ/可愛いポーズツール追加", code)), code);
+                    Assert.That(gameObjects, Does.Contain(LocalizedMenus.PathFor("GameObject/ゆにさきスタジオ/カッコいいポーズツール追加", code)), code);
                     var actual = Tools();
                     foreach (var source in sources)
                         Assert.That(actual, Does.Contain(LocalizedMenus.PathFor(source, code)), code + "/" + source);
