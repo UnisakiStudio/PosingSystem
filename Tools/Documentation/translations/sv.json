@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "source_sha256": "55185a9ab047790d4695ab873376b02e6e92b0420e39ce2c16bee3d172d1c4a8",
+  "source_sha256": "fff0276126fb3d3b968e4839d090849bf730127235ecc254865d3bbfe1cbb179",
   "translator": "AI contextual translation",
   "translations": {
     "8d1a87061e3c580f": "## Handbok och ändringshistorik",
@@ -304,6 +304,6 @@
     "b765835f8cfc0123": "- I inställningskontrollen kan du stänga av Auto-Footsteps eller starta en förberäkning. Saknade avatar- och menyreferenser, problem med inställningarna för att vända sig och kompileringsfel visas före bygget. Externa verktyg namnges när felkällan är känd.",
     "fa8bd2314a1f35ba": "- Åtgärdade automatisk huvudlåsning vid vändning och menyplaceringen för poser som bytt namn eller har samma namn. Förbättrade varningar vid rörelseimport och rensningen efter installation.",
     "cd666f62596a687e": "- Unity låser sig kortare tid när du sparar eller ändrar inställningar i scener med många gamla genererade filer. Vid upprepad förberäkning hoppas steg med oförändrade indata över.\n- Åtgärdade ett fel där posbilder försvann när en avatar duplicerades eller en bildtagning misslyckades. Inaktiverade poser skriver inte längre över andra bilder. Om det inte går att spara skapas data på nytt vid nästa bygge.\n- Motstridiga ersättningar i Modular Avatar och det inkompatibla verktyget Kawaii Sitting upptäcks i förväg. Olika parametertyper ger en varning med en knapp för att rätta inställningar som stöds. PS036 visar felkoder och orsaker när NDMF anger dem.",
-    "2f9c4184c2350d7a": "- När du flyttar eller kopierar en pose utanför den ursprungliga gruppen kan du nu välja den utan att öppna en extra undermeny. Öppna som tidigare menyn för den grupp du vill låsa med ”Ignorera huvudhöjd”."
+    "6792da5faa590b70": "- När du flyttar eller kopierar en pose utanför den ursprungliga gruppen kan du nu välja den utan att öppna en extra undermeny. Öppna som tidigare menyn för den grupp du vill låsa med ”Ignorera huvudhöjd”.\n- Vi har avvecklat integrationerna med andra produkter och tagit bort ”Produktintegrationer” från Unity-menyn.\n- Om en standardpose saknar animering kan du nu återställa referensen under ”Kontrollera inställningar”."
   }
 }

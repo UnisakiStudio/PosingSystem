@@ -1329,6 +1329,10 @@
       "value": "Není přiřazena animace."
     },
     {
+      "key": "アニメーションが見つからないポーズが{0}件あります。",
+      "value": "Pózy bez animace ({0})"
+    },
+    {
       "key": "アニメーションの調整は現在停止中です",
       "value": "Úprava animace je zastavena."
     },
@@ -2401,6 +2405,10 @@
       "value": "Autorská data určující cíle rukou a chodidel pro každou zahrnutou pózu. Vytvořte jeden soubor na produkt; je oddělený od nastavení konkrétního avatara."
     },
     {
+      "key": "商品の初期設定から空の参照だけを復元します。変更は元に戻せます。",
+      "value": "Z výchozího nastavení produktu se obnoví pouze prázdné odkazy. Tuto změnu můžete vrátit zpět."
+    },
+    {
       "key": "商品名",
       "value": "Název produktu"
     },
@@ -2681,6 +2689,10 @@
       "value": "Stále čeká"
     },
     {
+      "key": "復元元が見つかりません。商品が正しくインストールされているか確認してください。",
+      "value": "Původní data se nenašla. Zkontrolujte, zda je produkt správně nainstalovaný."
+    },
+    {
       "key": "急",
       "value": "Rychlé"
     },
@@ -2899,6 +2911,10 @@
     {
       "key": "標準の揺れを無効化するAdditive Controllerが生成されていません。",
       "value": "Additive Controller pro vypnutí výchozího pohupování v klidu nebyl vygenerován."
+    },
+    {
+      "key": "標準ポーズのアニメーションを復元（{0}件）",
+      "value": "Obnovit animace standardních póz ({0})"
     },
     {
       "key": "横を向くまでの頭の傾き",

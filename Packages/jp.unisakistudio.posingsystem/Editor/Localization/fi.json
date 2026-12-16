@@ -1329,6 +1329,10 @@
       "value": "Animaatiota ei ole määritetty."
     },
     {
+      "key": "アニメーションが見つからないポーズが{0}件あります。",
+      "value": "Asennot, joista puuttuu animaatio ({0})"
+    },
+    {
       "key": "アニメーションの調整は現在停止中です",
       "value": "Animaatiosäätö on pysäytetty."
     },
@@ -2401,6 +2405,10 @@
       "value": "Tekijätiedot tallentavat käsien ja jalkojen kohteet kullekin mukana olevalle asennolle. Luo yksi tiedosto tuotetta kohti; nämä ovat erillään avatarikohtaisista asetuksista."
     },
     {
+      "key": "商品の初期設定から空の参照だけを復元します。変更は元に戻せます。",
+      "value": "Vain tyhjät viittaukset palautetaan tuotteen oletusasetuksista. Voit kumota muutoksen."
+    },
+    {
       "key": "商品名",
       "value": "Tuotteen nimi"
     },
@@ -2681,6 +2689,10 @@
       "value": "Yhä odottamassa"
     },
     {
+      "key": "復元元が見つかりません。商品が正しくインストールされているか確認してください。",
+      "value": "Alkuperäisiä tietoja ei löydy. Tarkista, että tuote on asennettu oikein."
+    },
+    {
       "key": "急",
       "value": "Nopea"
     },
@@ -2899,6 +2911,10 @@
     {
       "key": "標準の揺れを無効化するAdditive Controllerが生成されていません。",
       "value": "Oletushuojunnan poistamiseen tarvittavaa Additive Controlleria ei ole luotu."
+    },
+    {
+      "key": "標準ポーズのアニメーションを復元（{0}件）",
+      "value": "Palauta vakioasentojen animaatiot ({0})"
     },
     {
       "key": "横を向くまでの頭の傾き",

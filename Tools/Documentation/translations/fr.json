@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "source_sha256": "55185a9ab047790d4695ab873376b02e6e92b0420e39ce2c16bee3d172d1c4a8",
+  "source_sha256": "fff0276126fb3d3b968e4839d090849bf730127235ecc254865d3bbfe1cbb179",
   "translator": "AI contextual translation",
   "translations": {
     "8d1a87061e3c580f": "## Guide d’utilisation et historique des modifications",
@@ -304,6 +304,6 @@
     "b765835f8cfc0123": "- La vérification des réglages permet de désactiver Auto-Footsteps ou de lancer le précalcul. Elle signale avant la génération les références manquantes de l’avatar et des menus, les problèmes de retournement et les erreurs de compilation. L’outil externe est indiqué si l’origine de l’erreur est connue.",
     "fa8bd2314a1f35ba": "- Correction du verrouillage automatique de la tête pendant les retournements et du placement des poses renommées ou homonymes dans le menu. Amélioration des messages d’importation et du nettoyage après installation.",
     "cd666f62596a687e": "- Réduction des blocages de Unity lors de l’enregistrement ou de la modification des réglages dans les scènes contenant de nombreux anciens fichiers générés. Le précalcul évite désormais de répéter les opérations inutiles.\n- Correction de la perte d’images de poses après la duplication d’un avatar ou un échec de capture. Les poses désactivées n’écrasent plus les autres images. En cas d’échec de l’enregistrement, les données sont régénérées à la prochaine compilation.\n- Les conflits de remplacement de Modular Avatar et l’outil incompatible Kawaii Sitting sont détectés en amont. Un avertissement signale les types de paramètres incompatibles et propose un bouton de correction pour les réglages pris en charge. PS036 indique les codes d’erreur et les causes fournis par NDMF.",
-    "2f9c4184c2350d7a": "- Vous pouvez désormais sélectionner une pose déplacée ou copiée hors de son groupe d’origine sans ouvrir de sous-menu supplémentaire. Comme auparavant, ouvrez le menu du groupe à verrouiller avec « Ignorer la hauteur de tête »."
+    "6792da5faa590b70": "- Vous pouvez désormais sélectionner une pose déplacée ou copiée hors de son groupe d’origine sans ouvrir de sous-menu supplémentaire. Comme auparavant, ouvrez le menu du groupe à verrouiller avec « Ignorer la hauteur de tête ».\n- Nous avons mis fin aux intégrations avec d’autres produits et retiré « Intégrations avec d'autres produits » du menu de Unity.\n- Si l’animation d’une pose standard est introuvable, vous pouvez désormais rétablir la référence dans « Vérifier les réglages »."
   }
 }

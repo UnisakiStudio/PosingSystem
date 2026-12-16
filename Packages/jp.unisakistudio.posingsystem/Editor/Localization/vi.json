@@ -1329,6 +1329,10 @@
       "value": "Chưa gán hoạt ảnh."
     },
     {
+      "key": "アニメーションが見つからないポーズが{0}件あります。",
+      "value": "Tư thế bị thiếu hoạt ảnh ({0})"
+    },
+    {
       "key": "アニメーションの調整は現在停止中です",
       "value": "Đã dừng chỉnh hoạt ảnh."
     },
@@ -2401,6 +2405,10 @@
       "value": "Dữ liệu biên soạn ghi đích tay và chân của từng tư thế đi kèm. Tạo một tệp cho mỗi sản phẩm; tách biệt với thiết lập riêng từng avatar."
     },
     {
+      "key": "商品の初期設定から空の参照だけを復元します。変更は元に戻せます。",
+      "value": "Chỉ các tham chiếu trống được khôi phục từ thiết lập mặc định của sản phẩm. Bạn có thể hoàn tác thay đổi này."
+    },
+    {
       "key": "商品名",
       "value": "Tên sản phẩm"
     },
@@ -2681,6 +2689,10 @@
       "value": "Vẫn đợi"
     },
     {
+      "key": "復元元が見つかりません。商品が正しくインストールされているか確認してください。",
+      "value": "Không tìm thấy dữ liệu gốc. Hãy kiểm tra xem sản phẩm đã được cài đặt đúng cách chưa."
+    },
+    {
       "key": "急",
       "value": "Nhanh"
     },
@@ -2899,6 +2911,10 @@
     {
       "key": "標準の揺れを無効化するAdditive Controllerが生成されていません。",
       "value": "Chưa tạo Additive Controller để tắt đung đưa khi đứng yên mặc định."
+    },
+    {
+      "key": "標準ポーズのアニメーションを復元（{0}件）",
+      "value": "Khôi phục hoạt ảnh của tư thế tiêu chuẩn ({0})"
     },
     {
       "key": "横を向くまでの頭の傾き",

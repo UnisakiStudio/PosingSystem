@@ -3,6 +3,8 @@
 ## [3.3.4] - Unreleased
 
 - Giờ đây, bạn có thể chọn tư thế đã di chuyển hoặc sao chép ra ngoài nhóm ban đầu mà không cần mở thêm menu con. Như trước đây, hãy mở menu của nhóm bạn muốn cố định bằng tùy chọn “Bỏ qua độ cao đầu”.
+- Chúng tôi đã ngừng hỗ trợ tích hợp với các sản phẩm khác và đã xóa “Tích hợp sản phẩm” khỏi menu Unity.
+- Khi không tìm thấy hoạt ảnh của một tư thế tiêu chuẩn, giờ bạn có thể khôi phục tham chiếu trong mục “Kiểm tra thiết lập”.
 
 ## [3.3.3] - 2026-12-14
 

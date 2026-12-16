@@ -1329,6 +1329,10 @@
       "value": "Animasyon atanmamış."
     },
     {
+      "key": "アニメーションが見つからないポーズが{0}件あります。",
+      "value": "Animasyonu bulunamayan pozlar ({0})"
+    },
+    {
       "key": "アニメーションの調整は現在停止中です",
       "value": "Animasyon düzeltmesi durduruldu."
     },
@@ -2401,6 +2405,10 @@
       "value": "Dahil edilen her poz için el ve ayak hedeflerini kaydeden hazırlama verileri. Her ürün için bir dosya oluşturun; avatara özgü ayarlardan ayrıdır."
     },
     {
+      "key": "商品の初期設定から空の参照だけを復元します。変更は元に戻せます。",
+      "value": "Ürünün varsayılan ayarlarından yalnızca boş referanslar geri yüklenir. Bu değişikliği geri alabilirsiniz."
+    },
+    {
       "key": "商品名",
       "value": "Ürün adı"
     },
@@ -2681,6 +2689,10 @@
       "value": "Hâlâ Bekliyor"
     },
     {
+      "key": "復元元が見つかりません。商品が正しくインストールされているか確認してください。",
+      "value": "Kaynak veriler bulunamadı. Ürünün doğru şekilde yüklendiğinden emin olun."
+    },
+    {
       "key": "急",
       "value": "Hızlı"
     },
@@ -2899,6 +2911,10 @@
     {
       "key": "標準の揺れを無効化するAdditive Controllerが生成されていません。",
       "value": "Varsayılan bekleme sallanmasını kapatan Additive Controller oluşturulmamış."
+    },
+    {
+      "key": "標準ポーズのアニメーションを復元（{0}件）",
+      "value": "Standart poz animasyonlarını geri yükle ({0})"
     },
     {
       "key": "横を向くまでの頭の傾き",

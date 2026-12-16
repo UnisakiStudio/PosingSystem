@@ -3,6 +3,8 @@
 ## [3.3.4] - Unreleased
 
 - När du flyttar eller kopierar en pose utanför den ursprungliga gruppen kan du nu välja den utan att öppna en extra undermeny. Öppna som tidigare menyn för den grupp du vill låsa med ”Ignorera huvudhöjd”.
+- Vi har avvecklat integrationerna med andra produkter och tagit bort ”Produktintegrationer” från Unity-menyn.
+- Om en standardpose saknar animering kan du nu återställa referensen under ”Kontrollera inställningar”.
 
 ## [3.3.3] - 2026-12-14
 

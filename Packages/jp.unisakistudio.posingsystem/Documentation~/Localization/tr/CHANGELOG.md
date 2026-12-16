@@ -3,6 +3,8 @@
 ## [3.3.4] - Unreleased
 
 - Asıl grubunun dışına taşıdığınız veya kopyaladığınız bir pozu artık ek bir alt menü açmadan seçebilirsiniz. “Baş yüksekliğini yok say” seçeneğiyle sabitlemek istediğiniz grubun menüsünü eskisi gibi açın.
+- Diğer ürünlerle bütünleştirme desteğini sonlandırdık ve “Ürün bütünleştirmeleri” seçeneğini Unity menüsünden kaldırdık.
+- Standart bir pozun animasyonu bulunamadığında artık “Ayarları kontrol et” bölümünden animasyon referansını geri yükleyebilirsiniz.
 
 ## [3.3.3] - 2026-12-14
 

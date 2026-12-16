@@ -3,6 +3,8 @@
 ## [3.3.4] - Unreleased
 
 - Vous pouvez désormais sélectionner une pose déplacée ou copiée hors de son groupe d’origine sans ouvrir de sous-menu supplémentaire. Comme auparavant, ouvrez le menu du groupe à verrouiller avec « Ignorer la hauteur de tête ».
+- Nous avons mis fin aux intégrations avec d’autres produits et retiré « Intégrations avec d'autres produits » du menu de Unity.
+- Si l’animation d’une pose standard est introuvable, vous pouvez désormais rétablir la référence dans « Vérifier les réglages ».
 
 ## [3.3.3] - 2026-12-14
 

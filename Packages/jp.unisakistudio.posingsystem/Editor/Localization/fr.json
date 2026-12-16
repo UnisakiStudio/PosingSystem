@@ -1329,6 +1329,10 @@
       "value": "Aucune animation n'est attribuée."
     },
     {
+      "key": "アニメーションが見つからないポーズが{0}件あります。",
+      "value": "Poses dont l’animation est introuvable ({0})"
+    },
+    {
       "key": "アニメーションの調整は現在停止中です",
       "value": "L'ajustement de l'animation est arrêté."
     },
@@ -2401,6 +2405,10 @@
       "value": "Données de création enregistrant les cibles des mains et des pieds pour chaque pose incluse. Créez un fichier par produit ; il est distinct des réglages propres à chaque avatar."
     },
     {
+      "key": "商品の初期設定から空の参照だけを復元します。変更は元に戻せます。",
+      "value": "Seules les références vides seront restaurées à partir des réglages par défaut du produit. Vous pouvez annuler cette modification."
+    },
+    {
       "key": "商品名",
       "value": "Nom du produit"
     },
@@ -2681,6 +2689,10 @@
       "value": "Longue attente"
     },
     {
+      "key": "復元元が見つかりません。商品が正しくインストールされているか確認してください。",
+      "value": "Les données d’origine sont introuvables. Vérifiez que le produit est correctement installé."
+    },
+    {
       "key": "急",
       "value": "Rapide"
     },
@@ -2899,6 +2911,10 @@
     {
       "key": "標準の揺れを無効化するAdditive Controllerが生成されていません。",
       "value": "L’Additive Controller permettant de désactiver le balancement au repos par défaut n’a pas été généré."
+    },
+    {
+      "key": "標準ポーズのアニメーションを復元（{0}件）",
+      "value": "Restaurer les animations des poses standard ({0})"
     },
     {
       "key": "横を向くまでの頭の傾き",

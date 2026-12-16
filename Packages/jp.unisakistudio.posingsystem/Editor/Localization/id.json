@@ -1329,6 +1329,10 @@
       "value": "Tidak ada animasi yang ditetapkan."
     },
     {
+      "key": "アニメーションが見つからないポーズが{0}件あります。",
+      "value": "Pose yang animasinya tidak ditemukan ({0})"
+    },
+    {
       "key": "アニメーションの調整は現在停止中です",
       "value": "Penyesuaian animasi dihentikan."
     },
@@ -2401,6 +2405,10 @@
       "value": "Data penyusunan yang mencatat tujuan tangan dan kaki setiap pose bawaan. Buat satu berkas per produk; terpisah dari pengaturan per avatar."
     },
     {
+      "key": "商品の初期設定から空の参照だけを復元します。変更は元に戻せます。",
+      "value": "Hanya referensi kosong yang akan dipulihkan dari pengaturan bawaan produk. Anda dapat mengurungkan perubahan ini."
+    },
+    {
       "key": "商品名",
       "value": "Nama produk"
     },
@@ -2681,6 +2689,10 @@
       "value": "Masih Menunggu"
     },
     {
+      "key": "復元元が見つかりません。商品が正しくインストールされているか確認してください。",
+      "value": "Data asli tidak ditemukan. Pastikan produk sudah terinstal dengan benar."
+    },
+    {
       "key": "急",
       "value": "Cepat"
     },
@@ -2899,6 +2911,10 @@
     {
       "key": "標準の揺れを無効化するAdditive Controllerが生成されていません。",
       "value": "Additive Controller untuk menonaktifkan goyangan diam bawaan belum dibuat."
+    },
+    {
+      "key": "標準ポーズのアニメーションを復元（{0}件）",
+      "value": "Pulihkan animasi pose standar ({0})"
     },
     {
       "key": "横を向くまでの頭の傾き",

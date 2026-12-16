@@ -1329,6 +1329,10 @@
       "value": "Keine Animation zugewiesen."
     },
     {
+      "key": "アニメーションが見つからないポーズが{0}件あります。",
+      "value": "Posen mit fehlender Animation ({0})"
+    },
+    {
       "key": "アニメーションの調整は現在停止中です",
       "value": "Die Animationsanpassung ist angehalten."
     },
@@ -2401,6 +2405,10 @@
       "value": "Erstellungsdaten mit Hand- und Fußzielen für jede enthaltene Pose. Erstelle eine Datei pro Produkt, getrennt von den Einstellungen einzelner Avatare."
     },
     {
+      "key": "商品の初期設定から空の参照だけを復元します。変更は元に戻せます。",
+      "value": "Nur leere Referenzen werden anhand der Standardeinstellungen des Produkts wiederhergestellt. Sie können diese Änderung rückgängig machen."
+    },
+    {
       "key": "商品名",
       "value": "Produktname"
     },
@@ -2681,6 +2689,10 @@
       "value": "Noch warten"
     },
     {
+      "key": "復元元が見つかりません。商品が正しくインストールされているか確認してください。",
+      "value": "Die Originaldaten wurden nicht gefunden. Prüfen Sie, ob das Produkt richtig installiert ist."
+    },
+    {
       "key": "急",
       "value": "Schnell"
     },
@@ -2899,6 +2911,10 @@
     {
       "key": "標準の揺れを無効化するAdditive Controllerが生成されていません。",
       "value": "Der Additive Controller zum Deaktivieren des standardmäßigen Schwankens im Stand wurde nicht erzeugt."
+    },
+    {
+      "key": "標準ポーズのアニメーションを復元（{0}件）",
+      "value": "Animationen der Standardposen wiederherstellen ({0})"
     },
     {
       "key": "横を向くまでの頭の傾き",

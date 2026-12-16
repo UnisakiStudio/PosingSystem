@@ -1329,6 +1329,10 @@
       "value": "Nie przypisano animacji."
     },
     {
+      "key": "アニメーションが見つからないポーズが{0}件あります。",
+      "value": "Pozy bez animacji ({0})"
+    },
+    {
       "key": "アニメーションの調整は現在停止中です",
       "value": "Dostosowywanie animacji jest zatrzymane."
     },
@@ -2401,6 +2405,10 @@
       "value": "Dane autorskie określające cele dłoni i stóp dla każdej dołączonej pozy. Utwórz jeden plik na produkt; jest oddzielny od ustawień konkretnego awatara."
     },
     {
+      "key": "商品の初期設定から空の参照だけを復元します。変更は元に戻せます。",
+      "value": "Z domyślnych ustawień produktu zostaną przywrócone tylko puste odwołania. Możesz cofnąć tę zmianę."
+    },
+    {
       "key": "商品名",
       "value": "Nazwa produktu"
     },
@@ -2681,6 +2689,10 @@
       "value": "Wciąż czeka"
     },
     {
+      "key": "復元元が見つかりません。商品が正しくインストールされているか確認してください。",
+      "value": "Nie znaleziono danych źródłowych. Sprawdź, czy produkt został poprawnie zainstalowany."
+    },
+    {
       "key": "急",
       "value": "Szybkie"
     },
@@ -2899,6 +2911,10 @@
     {
       "key": "標準の揺れを無効化するAdditive Controllerが生成されていません。",
       "value": "Nie wygenerowano Additive Controller wyłączającego domyślne kołysanie w spoczynku."
+    },
+    {
+      "key": "標準ポーズのアニメーションを復元（{0}件）",
+      "value": "Przywróć animacje standardowych póz ({0})"
     },
     {
       "key": "横を向くまでの頭の傾き",

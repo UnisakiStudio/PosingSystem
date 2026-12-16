@@ -11,6 +11,9 @@ namespace jp.unisakistudio.posingsystemeditor
         private List<PosingSystemDiagnostics.Issue> issues;
         private double nextCheck;
         private bool showNotes;
+        private bool showMissing;
+        private int recoverable;
+        private int missing;
         private bool showPreferences;
         private int checkedRevision = -1;
         private int checkedTarget;
@@ -55,6 +58,8 @@ namespace jp.unisakistudio.posingsystemeditor
                 checkedRevision != PosingSystemHierarchyBadge.Revision || EditorApplication.timeSinceStartup >= nextCheck)
             {
                 issues = PosingSystemDiagnostics.Collect(ps);
+                missing = issues.Count(IsMissing);
+                recoverable = missing == 0 ? 0 : PosingSystemPoseRecovery.Count(ps);
                 checkedTarget = ps.GetInstanceID();
                 checkedDirtyCount = EditorUtility.GetDirtyCount(ps);
                 checkedRevision = PosingSystemHierarchyBadge.Revision;
@@ -143,7 +148,11 @@ namespace jp.unisakistudio.posingsystemeditor
                             GUIUtility.ExitGUI();
                         }
                     }
-                foreach (var issue in visibleIssues.Where(i => i.Severity != MessageType.Info)) DrawIssue(ps, issue);
+                if (missing > 0 && (visibleIssues.Any(IsMissing) || visibleIssues.Any(i => i.Code == "PS070")))
+                    DrawPoseRecovery(serialized, ps);
+                foreach (var issue in visibleIssues)
+                    if (issue.Severity != MessageType.Info && (missing <= 1 || showMissing || !IsMissing(issue)))
+                        DrawIssue(ps, issue);
                 if (footstepsAvatar != null)
                 {
                     PosingSystemTextGUI.LayoutHelpBox(PosingSystemLocalization.Text("Auto-Footstepsがオンです。ポーズ中に足が勝手に足踏みして、姿勢が崩れることがあります。"), MessageType.Warning);
@@ -190,6 +199,32 @@ namespace jp.unisakistudio.posingsystemeditor
                 DrawPreferences(serialized, ps);
             }
             GUI.changed = changed;
+        }
+
+        private static bool IsMissing(PosingSystemDiagnostics.Issue issue) =>
+            issue.Code == "PS025" || issue.Code == "PS073";
+
+        private void DrawPoseRecovery(SerializedObject serialized, PosingSystem ps)
+        {
+            if (missing > 1)
+                showMissing = DrawBoxFoldout(showMissing, PosingSystemLocalization.Format(
+                    "アニメーションが見つからないポーズが{0}件あります。", missing));
+            if (recoverable == 0)
+            {
+                if (missing > 1)
+                    PosingSystemTextGUI.LayoutHelpBox(PosingSystemLocalization.Text(
+                        "復元元が見つかりません。商品が正しくインストールされているか確認してください。"), MessageType.Warning);
+                return;
+            }
+            PosingSystemTextGUI.LayoutHelpBox(PosingSystemLocalization.Text(
+                "商品の初期設定から空の参照だけを復元します。変更は元に戻せます。"), MessageType.Warning);
+            if (!PosingSystemTextGUI.LayoutButton(PosingSystemLocalization.Format(
+                "標準ポーズのアニメーションを復元（{0}件）", recoverable), new GUIStyle(GUI.skin.button) { wordWrap = true })) return;
+            PosingSystemEditorChangeUtility.Commit(serialized);
+            PosingSystemPoseRecovery.Restore(ps);
+            serialized.Update();
+            issues = null;
+            GUIUtility.ExitGUI();
         }
 
         internal static string Summary(int errors, int warnings)

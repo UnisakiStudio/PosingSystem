@@ -3,6 +3,8 @@
 ## [3.3.4] - Unreleased
 
 - Kun siirrät tai kopioit asennon alkuperäisen ryhmän ulkopuolelle, voit nyt valita sen avaamatta ylimääräistä alivalikkoa. Avaa kuten ennenkin sen ryhmän valikko, jonka haluat lukita toiminnolla ”Ohita pään korkeus”.
+- Muiden tuotteiden integraatioiden tuki on päättynyt, ja ”Tuoteintegraatiot” on poistettu Unityn valikosta.
+- Jos vakioasennon animaatio puuttuu, voit nyt palauttaa viittauksen kohdassa ”Tarkista asetukset”.
 
 ## [3.3.3] - 2026-12-14
 

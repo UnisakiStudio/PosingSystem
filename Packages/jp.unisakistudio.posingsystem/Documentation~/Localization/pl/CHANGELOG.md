@@ -3,6 +3,8 @@
 ## [3.3.4] - Unreleased
 
 - Pozę przeniesioną lub skopiowaną poza pierwotną grupę można teraz wybrać bez otwierania dodatkowego podmenu. Tak jak wcześniej otwórz menu grupy, którą chcesz zablokować za pomocą opcji „Ignoruj wysokość głowy”.
+- Zakończyliśmy obsługę integracji z innymi produktami i usunęliśmy pozycję „Integracje produktów” z menu Unity.
+- Jeśli brakuje animacji standardowej pozy, możesz teraz przywrócić odwołanie do niej w sekcji „Sprawdź ustawienia”.
 
 ## [3.3.3] - 2026-12-14
 

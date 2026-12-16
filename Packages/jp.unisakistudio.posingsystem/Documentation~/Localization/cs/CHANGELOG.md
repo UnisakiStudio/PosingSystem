@@ -3,6 +3,8 @@
 ## [3.3.4] - Unreleased
 
 - Pózu přesunutou nebo zkopírovanou mimo původní skupinu teď můžete vybrat bez otevírání další podnabídky. Stejně jako dříve otevřete nabídku skupiny, kterou chcete uzamknout pomocí volby „Ignorovat výšku hlavy“.
+- Ukončili jsme podporu integrací s jinými produkty a odstranili položku „Integrace produktů“ z nabídky Unity.
+- Pokud chybí animace standardní pózy, můžete na ni nyní obnovit odkaz v části „Kontrola nastavení“.
 
 ## [3.3.3] - 2026-12-14
 

@@ -3,6 +3,8 @@
 ## [3.3.4] - Unreleased
 
 - Je kunt een pose die je buiten de oorspronkelijke groep hebt geplaatst of gekopieerd nu selecteren zonder een extra submenu te openen. Open zoals voorheen het menu van de groep die je met ‘Hoofdhoogte negeren’ wilt vastzetten.
+- We hebben de integraties met andere producten beëindigd en ‘Productintegraties’ uit het Unity-menu verwijderd.
+- Als de animatie van een standaardpose ontbreekt, kun je de verwijzing nu herstellen via ‘Instellingen controleren’.
 
 ## [3.3.3] - 2026-12-14
 

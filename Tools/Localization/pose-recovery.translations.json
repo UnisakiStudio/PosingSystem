@@ -1,0 +1,176 @@
+{
+  "en": {
+    "アニメーションが見つからないポーズが{0}件あります。": "Poses with missing animations ({0})",
+    "標準ポーズのアニメーションを復元（{0}件）": "Restore standard pose animations ({0})",
+    "商品の初期設定から空の参照だけを復元します。変更は元に戻せます。": "Only empty references will be restored from the product defaults. You can undo this change.",
+    "復元元が見つかりません。商品が正しくインストールされているか確認してください。": "The original data could not be found. Check that the product is installed correctly."
+  },
+  "fr": {
+    "アニメーションが見つからないポーズが{0}件あります。": "Poses dont l’animation est introuvable ({0})",
+    "標準ポーズのアニメーションを復元（{0}件）": "Restaurer les animations des poses standard ({0})",
+    "商品の初期設定から空の参照だけを復元します。変更は元に戻せます。": "Seules les références vides seront restaurées à partir des réglages par défaut du produit. Vous pouvez annuler cette modification.",
+    "復元元が見つかりません。商品が正しくインストールされているか確認してください。": "Les données d’origine sont introuvables. Vérifiez que le produit est correctement installé."
+  },
+  "it": {
+    "アニメーションが見つからないポーズが{0}件あります。": "Pose con animazione mancante ({0})",
+    "標準ポーズのアニメーションを復元（{0}件）": "Ripristina le animazioni delle pose standard ({0})",
+    "商品の初期設定から空の参照だけを復元します。変更は元に戻せます。": "Verranno ripristinati solo i riferimenti vuoti dalle impostazioni predefinite del prodotto. Puoi annullare la modifica.",
+    "復元元が見つかりません。商品が正しくインストールされているか確認してください。": "Impossibile trovare i dati originali. Verifica che il prodotto sia installato correttamente."
+  },
+  "zh-Hans": {
+    "アニメーションが見つからないポーズが{0}件あります。": "有 {0} 个姿势找不到动画。",
+    "標準ポーズのアニメーションを復元（{0}件）": "恢复标准姿势的动画（{0} 项）",
+    "商品の初期設定から空の参照だけを復元します。変更は元に戻せます。": "仅根据产品的默认设置恢复空引用。可以撤销此次更改。",
+    "復元元が見つかりません。商品が正しくインストールされているか確認してください。": "找不到用于恢复的原始数据。请确认产品已正确安装。"
+  },
+  "zh-Hant": {
+    "アニメーションが見つからないポーズが{0}件あります。": "有 {0} 個姿勢找不到動畫。",
+    "標準ポーズのアニメーションを復元（{0}件）": "還原標準姿勢的動畫（{0} 項）",
+    "商品の初期設定から空の参照だけを復元します。変更は元に戻せます。": "僅依產品的預設值還原空白參照。您可以復原這項變更。",
+    "復元元が見つかりません。商品が正しくインストールされているか確認してください。": "找不到用於還原的原始資料。請確認產品已正確安裝。"
+  },
+  "ko": {
+    "アニメーションが見つからないポーズが{0}件あります。": "애니메이션을 찾을 수 없는 포즈가 {0}개 있습니다.",
+    "標準ポーズのアニメーションを復元（{0}件）": "표준 포즈 애니메이션 복원({0}개)",
+    "商品の初期設定から空の参照だけを復元します。変更は元に戻せます。": "상품의 기본 설정에서 비어 있는 참조만 복원합니다. 변경 사항은 실행 취소할 수 있습니다.",
+    "復元元が見つかりません。商品が正しくインストールされているか確認してください。": "복원할 원본 데이터를 찾을 수 없습니다. 상품이 올바르게 설치되어 있는지 확인하세요."
+  },
+  "th": {
+    "アニメーションが見つからないポーズが{0}件あります。": "ไม่พบแอนิเมชันของท่าทั้งหมด {0} ท่า",
+    "標準ポーズのアニメーションを復元（{0}件）": "กู้คืนแอนิเมชันของท่ามาตรฐาน ({0} รายการ)",
+    "商品の初期設定から空の参照だけを復元します。変更は元に戻せます。": "ระบบจะกู้คืนเฉพาะการอ้างอิงที่ว่างอยู่จากค่าเริ่มต้นของผลิตภัณฑ์ คุณสามารถเลิกทำการเปลี่ยนแปลงนี้ได้",
+    "復元元が見つかりません。商品が正しくインストールされているか確認してください。": "ไม่พบข้อมูลต้นฉบับสำหรับกู้คืน โปรดตรวจสอบว่าติดตั้งผลิตภัณฑ์อย่างถูกต้อง"
+  },
+  "de": {
+    "アニメーションが見つからないポーズが{0}件あります。": "Posen mit fehlender Animation ({0})",
+    "標準ポーズのアニメーションを復元（{0}件）": "Animationen der Standardposen wiederherstellen ({0})",
+    "商品の初期設定から空の参照だけを復元します。変更は元に戻せます。": "Nur leere Referenzen werden anhand der Standardeinstellungen des Produkts wiederhergestellt. Sie können diese Änderung rückgängig machen.",
+    "復元元が見つかりません。商品が正しくインストールされているか確認してください。": "Die Originaldaten wurden nicht gefunden. Prüfen Sie, ob das Produkt richtig installiert ist."
+  },
+  "es": {
+    "アニメーションが見つからないポーズが{0}件あります。": "Poses sin animación ({0})",
+    "標準ポーズのアニメーションを復元（{0}件）": "Restaurar animaciones de poses estándar ({0})",
+    "商品の初期設定から空の参照だけを復元します。変更は元に戻せます。": "Solo se restaurarán las referencias vacías a partir de la configuración predeterminada del producto. Puedes deshacer el cambio.",
+    "復元元が見つかりません。商品が正しくインストールされているか確認してください。": "No se encontraron los datos originales. Comprueba que el producto esté instalado correctamente."
+  },
+  "pt": {
+    "アニメーションが見つからないポーズが{0}件あります。": "Poses sem animação ({0})",
+    "標準ポーズのアニメーションを復元（{0}件）": "Restaurar animações de poses padrão ({0})",
+    "商品の初期設定から空の参照だけを復元します。変更は元に戻せます。": "Apenas as referências vazias serão restauradas a partir das configurações predefinidas do produto. Pode anular a alteração.",
+    "復元元が見つかりません。商品が正しくインストールされているか確認してください。": "Não foram encontrados os dados originais. Verifique se o produto está corretamente instalado."
+  },
+  "pt-BR": {
+    "アニメーションが見つからないポーズが{0}件あります。": "Poses com animação ausente ({0})",
+    "標準ポーズのアニメーションを復元（{0}件）": "Restaurar animações de poses padrão ({0})",
+    "商品の初期設定から空の参照だけを復元します。変更は元に戻せます。": "Somente as referências vazias serão restauradas com base nas configurações padrão do produto. Você pode desfazer essa alteração.",
+    "復元元が見つかりません。商品が正しくインストールされているか確認してください。": "Os dados originais não foram encontrados. Verifique se o produto foi instalado corretamente."
+  },
+  "ru": {
+    "アニメーションが見つからないポーズが{0}件あります。": "Позы без анимации ({0})",
+    "標準ポーズのアニメーションを復元（{0}件）": "Восстановить анимации стандартных поз ({0})",
+    "商品の初期設定から空の参照だけを復元します。変更は元に戻せます。": "Из настроек продукта по умолчанию будут восстановлены только пустые ссылки. Изменение можно отменить.",
+    "復元元が見つかりません。商品が正しくインストールされているか確認してください。": "Исходные данные не найдены. Проверьте, правильно ли установлен продукт."
+  },
+  "uk": {
+    "アニメーションが見つからないポーズが{0}件あります。": "Пози без анімації ({0})",
+    "標準ポーズのアニメーションを復元（{0}件）": "Відновити анімації стандартних поз ({0})",
+    "商品の初期設定から空の参照だけを復元します。変更は元に戻せます。": "З типових налаштувань продукту буде відновлено лише порожні посилання. Цю зміну можна скасувати.",
+    "復元元が見つかりません。商品が正しくインストールされているか確認してください。": "Вихідні дані не знайдено. Перевірте, чи правильно встановлено продукт."
+  },
+  "pl": {
+    "アニメーションが見つからないポーズが{0}件あります。": "Pozy bez animacji ({0})",
+    "標準ポーズのアニメーションを復元（{0}件）": "Przywróć animacje standardowych póz ({0})",
+    "商品の初期設定から空の参照だけを復元します。変更は元に戻せます。": "Z domyślnych ustawień produktu zostaną przywrócone tylko puste odwołania. Możesz cofnąć tę zmianę.",
+    "復元元が見つかりません。商品が正しくインストールされているか確認してください。": "Nie znaleziono danych źródłowych. Sprawdź, czy produkt został poprawnie zainstalowany."
+  },
+  "nl": {
+    "アニメーションが見つからないポーズが{0}件あります。": "Poses zonder animatie ({0})",
+    "標準ポーズのアニメーションを復元（{0}件）": "Animaties van standaardposes herstellen ({0})",
+    "商品の初期設定から空の参照だけを復元します。変更は元に戻せます。": "Alleen lege verwijzingen worden hersteld op basis van de standaardinstellingen van het product. Je kunt deze wijziging ongedaan maken.",
+    "復元元が見つかりません。商品が正しくインストールされているか確認してください。": "De oorspronkelijke gegevens zijn niet gevonden. Controleer of het product correct is geïnstalleerd."
+  },
+  "sv": {
+    "アニメーションが見つからないポーズが{0}件あります。": "Poser som saknar animering ({0})",
+    "標準ポーズのアニメーションを復元（{0}件）": "Återställ animeringar för standardposer ({0})",
+    "商品の初期設定から空の参照だけを復元します。変更は元に戻せます。": "Endast tomma referenser återställs från produktens standardinställningar. Du kan ångra ändringen.",
+    "復元元が見つかりません。商品が正しくインストールされているか確認してください。": "Det gick inte att hitta ursprungliga data. Kontrollera att produkten är korrekt installerad."
+  },
+  "da": {
+    "アニメーションが見つからないポーズが{0}件あります。": "Positurer uden animation ({0})",
+    "標準ポーズのアニメーションを復元（{0}件）": "Gendan animationer for standardpositurer ({0})",
+    "商品の初期設定から空の参照だけを復元します。変更は元に戻せます。": "Kun tomme referencer gendannes ud fra produktets standardindstillinger. Du kan fortryde ændringen.",
+    "復元元が見つかりません。商品が正しくインストールされているか確認してください。": "De oprindelige data blev ikke fundet. Kontrollér, at produktet er installeret korrekt."
+  },
+  "fi": {
+    "アニメーションが見つからないポーズが{0}件あります。": "Asennot, joista puuttuu animaatio ({0})",
+    "標準ポーズのアニメーションを復元（{0}件）": "Palauta vakioasentojen animaatiot ({0})",
+    "商品の初期設定から空の参照だけを復元します。変更は元に戻せます。": "Vain tyhjät viittaukset palautetaan tuotteen oletusasetuksista. Voit kumota muutoksen.",
+    "復元元が見つかりません。商品が正しくインストールされているか確認してください。": "Alkuperäisiä tietoja ei löydy. Tarkista, että tuote on asennettu oikein."
+  },
+  "nb": {
+    "アニメーションが見つからないポーズが{0}件あります。": "Positurer uten animasjon ({0})",
+    "標準ポーズのアニメーションを復元（{0}件）": "Gjenopprett animasjoner for standardpositurer ({0})",
+    "商品の初期設定から空の参照だけを復元します。変更は元に戻せます。": "Bare tomme referanser gjenopprettes fra produktets standardinnstillinger. Du kan angre endringen.",
+    "復元元が見つかりません。商品が正しくインストールされているか確認してください。": "Fant ikke de opprinnelige dataene. Kontroller at produktet er riktig installert."
+  },
+  "cs": {
+    "アニメーションが見つからないポーズが{0}件あります。": "Pózy bez animace ({0})",
+    "標準ポーズのアニメーションを復元（{0}件）": "Obnovit animace standardních póz ({0})",
+    "商品の初期設定から空の参照だけを復元します。変更は元に戻せます。": "Z výchozího nastavení produktu se obnoví pouze prázdné odkazy. Tuto změnu můžete vrátit zpět.",
+    "復元元が見つかりません。商品が正しくインストールされているか確認してください。": "Původní data se nenašla. Zkontrolujte, zda je produkt správně nainstalovaný."
+  },
+  "tr": {
+    "アニメーションが見つからないポーズが{0}件あります。": "Animasyonu bulunamayan pozlar ({0})",
+    "標準ポーズのアニメーションを復元（{0}件）": "Standart poz animasyonlarını geri yükle ({0})",
+    "商品の初期設定から空の参照だけを復元します。変更は元に戻せます。": "Ürünün varsayılan ayarlarından yalnızca boş referanslar geri yüklenir. Bu değişikliği geri alabilirsiniz.",
+    "復元元が見つかりません。商品が正しくインストールされているか確認してください。": "Kaynak veriler bulunamadı. Ürünün doğru şekilde yüklendiğinden emin olun."
+  },
+  "id": {
+    "アニメーションが見つからないポーズが{0}件あります。": "Pose yang animasinya tidak ditemukan ({0})",
+    "標準ポーズのアニメーションを復元（{0}件）": "Pulihkan animasi pose standar ({0})",
+    "商品の初期設定から空の参照だけを復元します。変更は元に戻せます。": "Hanya referensi kosong yang akan dipulihkan dari pengaturan bawaan produk. Anda dapat mengurungkan perubahan ini.",
+    "復元元が見つかりません。商品が正しくインストールされているか確認してください。": "Data asli tidak ditemukan. Pastikan produk sudah terinstal dengan benar."
+  },
+  "vi": {
+    "アニメーションが見つからないポーズが{0}件あります。": "Tư thế bị thiếu hoạt ảnh ({0})",
+    "標準ポーズのアニメーションを復元（{0}件）": "Khôi phục hoạt ảnh của tư thế tiêu chuẩn ({0})",
+    "商品の初期設定から空の参照だけを復元します。変更は元に戻せます。": "Chỉ các tham chiếu trống được khôi phục từ thiết lập mặc định của sản phẩm. Bạn có thể hoàn tác thay đổi này.",
+    "復元元が見つかりません。商品が正しくインストールされているか確認してください。": "Không tìm thấy dữ liệu gốc. Hãy kiểm tra xem sản phẩm đã được cài đặt đúng cách chưa."
+  },
+  "hi": {
+    "アニメーションが見つからないポーズが{0}件あります。": "जिन पोज़ के ऐनिमेशन नहीं मिले ({0})",
+    "標準ポーズのアニメーションを復元（{0}件）": "मानक पोज़ के ऐनिमेशन बहाल करें ({0})",
+    "商品の初期設定から空の参照だけを復元します。変更は元に戻せます。": "उत्पाद की डिफ़ॉल्ट सेटिंग से सिर्फ़ खाली संदर्भ बहाल किए जाएँगे। आप इस बदलाव को पहले जैसा कर सकते हैं।",
+    "復元元が見つかりません。商品が正しくインストールされているか確認してください。": "बहाल करने के लिए मूल डेटा नहीं मिला। जाँचें कि उत्पाद सही तरीके से इंस्टॉल हुआ है।"
+  },
+  "bn": {
+    "アニメーションが見つからないポーズが{0}件あります。": "যে পোজগুলোর অ্যানিমেশন পাওয়া যায়নি ({0})",
+    "標準ポーズのアニメーションを復元（{0}件）": "স্ট্যান্ডার্ড পোজের অ্যানিমেশন পুনরুদ্ধার করুন ({0})",
+    "商品の初期設定から空の参照だけを復元します。変更は元に戻せます。": "পণ্যের ডিফল্ট সেটিংস থেকে শুধু খালি রেফারেন্সগুলো পুনরুদ্ধার করা হবে। আপনি এই পরিবর্তন আগের অবস্থায় ফিরিয়ে নিতে পারবেন।",
+    "復元元が見つかりません。商品が正しくインストールされているか確認してください。": "মূল ডেটা পাওয়া যায়নি। পণ্যটি সঠিকভাবে ইনস্টল করা হয়েছে কি না দেখুন।"
+  },
+  "ta": {
+    "アニメーションが見つからないポーズが{0}件あります。": "அசைவூட்டம் கிடைக்காத போஸ்கள் ({0})",
+    "標準ポーズのアニメーションを復元（{0}件）": "நிலையான போஸ்களின் அசைவூட்டங்களை மீட்டெடு ({0})",
+    "商品の初期設定から空の参照だけを復元します。変更は元に戻せます。": "தயாரிப்பின் இயல்புநிலை அமைப்புகளிலிருந்து காலியாக உள்ள குறிப்புகள் மட்டுமே மீட்டெடுக்கப்படும். இந்த மாற்றத்தைச் செயல்தவிர்க்கலாம்.",
+    "復元元が見つかりません。商品が正しくインストールされているか確認してください。": "அசல் தரவு கிடைக்கவில்லை. தயாரிப்பு சரியாக நிறுவப்பட்டுள்ளதா எனச் சரிபார்க்கவும்."
+  },
+  "te": {
+    "アニメーションが見つからないポーズが{0}件あります。": "యానిమేషన్ కనిపించని భంగిమలు ({0})",
+    "標準ポーズのアニメーションを復元（{0}件）": "ప్రామాణిక భంగిమల యానిమేషన్‌లను పునరుద్ధరించు ({0})",
+    "商品の初期設定から空の参照だけを復元します。変更は元に戻せます。": "ఉత్పత్తి డిఫాల్ట్ సెట్టింగ్‌ల నుండి ఖాళీగా ఉన్న రిఫరెన్స్‌లు మాత్రమే పునరుద్ధరించబడతాయి. మీరు ఈ మార్పును రద్దు చేయవచ్చు.",
+    "復元元が見つかりません。商品が正しくインストールされているか確認してください。": "అసలు డేటా కనబడలేదు. ఉత్పత్తిని సరిగ్గా ఇన్‌స్టాల్ చేశారో లేదో తనిఖీ చేయండి."
+  },
+  "ar": {
+    "アニメーションが見つからないポーズが{0}件あります。": "وضعيات بلا حركة ({0})",
+    "標準ポーズのアニメーションを復元（{0}件）": "استعادة حركات الوضعيات القياسية ({0})",
+    "商品の初期設定から空の参照だけを復元します。変更は元に戻せます。": "ستُستعاد المراجع الفارغة فقط من الإعدادات الافتراضية للمنتج. يمكنك التراجع عن هذا التغيير.",
+    "復元元が見つかりません。商品が正しくインストールされているか確認してください。": "تعذر العثور على البيانات الأصلية. تأكد من تثبيت المنتج بشكل صحيح."
+  },
+  "he": {
+    "アニメーションが見つからないポーズが{0}件あります。": "תנוחות שחסרה להן אנימציה ({0})",
+    "標準ポーズのアニメーションを復元（{0}件）": "שחזור אנימציות של תנוחות סטנדרטיות ({0})",
+    "商品の初期設定から空の参照だけを復元します。変更は元に戻せます。": "רק הפניות ריקות ישוחזרו מהגדרות ברירת המחדל של המוצר. אפשר לבטל את השינוי.",
+    "復元元が見つかりません。商品が正しくインストールされているか確認してください。": "לא נמצאו נתוני המקור. יש לבדוק שהמוצר הותקן כראוי."
+  }
+}

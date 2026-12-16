@@ -1329,6 +1329,10 @@
       "value": "Ingen animasjon er tilordnet."
     },
     {
+      "key": "アニメーションが見つからないポーズが{0}件あります。",
+      "value": "Positurer uten animasjon ({0})"
+    },
+    {
       "key": "アニメーションの調整は現在停止中です",
       "value": "Animasjonsjustering er stoppet."
     },
@@ -2401,6 +2405,10 @@
       "value": "Utviklerdata som registrerer mål for hender og føtter for hver inkluderte positur. Opprett én fil per produkt; denne er atskilt fra innstillinger for hver avatar."
     },
     {
+      "key": "商品の初期設定から空の参照だけを復元します。変更は元に戻せます。",
+      "value": "Bare tomme referanser gjenopprettes fra produktets standardinnstillinger. Du kan angre endringen."
+    },
+    {
       "key": "商品名",
       "value": "Produktnavn"
     },
@@ -2681,6 +2689,10 @@
       "value": "Venter fortsatt"
     },
     {
+      "key": "復元元が見つかりません。商品が正しくインストールされているか確認してください。",
+      "value": "Fant ikke de opprinnelige dataene. Kontroller at produktet er riktig installert."
+    },
+    {
       "key": "急",
       "value": "Rask"
     },
@@ -2899,6 +2911,10 @@
     {
       "key": "標準の揺れを無効化するAdditive Controllerが生成されていません。",
       "value": "Additive Controller for å deaktivere standard hvilebevegelse er ikke generert."
+    },
+    {
+      "key": "標準ポーズのアニメーションを復元（{0}件）",
+      "value": "Gjenopprett animasjoner for standardpositurer ({0})"
     },
     {
       "key": "横を向くまでの頭の傾き",

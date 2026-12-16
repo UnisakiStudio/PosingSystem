@@ -1329,6 +1329,10 @@
       "value": "Geen animatie toegewezen."
     },
     {
+      "key": "アニメーションが見つからないポーズが{0}件あります。",
+      "value": "Poses zonder animatie ({0})"
+    },
+    {
       "key": "アニメーションの調整は現在停止中です",
       "value": "Animatieaanpassing is gestopt."
     },
@@ -2401,6 +2405,10 @@
       "value": "Ontwerpgegevens die hand- en voetdoelen voor elke meegeleverde pose vastleggen. Maak één bestand per product, los van instellingen per avatar."
     },
     {
+      "key": "商品の初期設定から空の参照だけを復元します。変更は元に戻せます。",
+      "value": "Alleen lege verwijzingen worden hersteld op basis van de standaardinstellingen van het product. Je kunt deze wijziging ongedaan maken."
+    },
+    {
       "key": "商品名",
       "value": "Productnaam"
     },
@@ -2681,6 +2689,10 @@
       "value": "Nog steeds wachten"
     },
     {
+      "key": "復元元が見つかりません。商品が正しくインストールされているか確認してください。",
+      "value": "De oorspronkelijke gegevens zijn niet gevonden. Controleer of het product correct is geïnstalleerd."
+    },
+    {
       "key": "急",
       "value": "Snel"
     },
@@ -2899,6 +2911,10 @@
     {
       "key": "標準の揺れを無効化するAdditive Controllerが生成されていません。",
       "value": "De Additive Controller voor het uitschakelen van het standaardwiegen is niet gegenereerd."
+    },
+    {
+      "key": "標準ポーズのアニメーションを復元（{0}件）",
+      "value": "Animaties van standaardposes herstellen ({0})"
     },
     {
       "key": "横を向くまでの頭の傾き",

@@ -3,6 +3,8 @@
 ## [3.3.4] - Unreleased
 
 - Når du flytter eller kopierer en positur ut av den opprinnelige gruppen, kan du nå velge den uten å åpne en ekstra undermeny. Åpne som før menyen til gruppen du vil låse med «Ignorer hodehøyde».
+- Vi har avviklet integrasjonene med andre produkter og fjernet «Produktintegrasjoner» fra Unity-menyen.
+- Hvis en standardpositur mangler animasjon, kan du nå gjenopprette referansen under «Kontroller innstillinger».
 
 ## [3.3.3] - 2026-12-14
 

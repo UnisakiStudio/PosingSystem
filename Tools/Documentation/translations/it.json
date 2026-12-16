@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "source_sha256": "55185a9ab047790d4695ab873376b02e6e92b0420e39ce2c16bee3d172d1c4a8",
+  "source_sha256": "fff0276126fb3d3b968e4839d090849bf730127235ecc254865d3bbfe1cbb179",
   "translator": "AI contextual translation",
   "translations": {
     "8d1a87061e3c580f": "## Guida e cronologia delle modifiche",
@@ -304,6 +304,6 @@
     "b765835f8cfc0123": "- Dal controllo delle impostazioni puoi disattivare Auto-Footsteps o avviare il precalcolo. Prima della compilazione vengono segnalati riferimenti mancanti di avatar e menu, problemi di configurazione della rotazione da sdraiati ed errori di compilazione. Se la fonte è nota, viene indicato lo strumento esterno.",
     "fa8bd2314a1f35ba": "- Corretti il blocco automatico della testa durante la rotazione sul fianco e la disposizione nel menu delle pose rinominate o omonime. Migliorati gli avvisi di importazione e la pulizia dopo l’installazione.",
     "cd666f62596a687e": "- Ridotti i blocchi di Unity durante il salvataggio e la modifica delle impostazioni nelle scene con molti file generati in passato. Il precalcolo evita di ripetere le operazioni se i dati non sono cambiati.\n- Corretto il problema delle immagini delle pose che sparivano dopo la duplicazione di un avatar o una cattura non riuscita. Le pose disattivate non sovrascrivono più altre immagini. Se il salvataggio non riesce, i dati vengono rigenerati alla build successiva.\n- Il controllo preliminare rileva le sostituzioni in conflitto in Modular Avatar e lo strumento incompatibile Kawaii Sitting. Un avviso segnala i tipi di parametro incompatibili e offre un pulsante per correggere le impostazioni supportate. PS036 mostra i codici di errore e le cause forniti da NDMF.",
-    "2f9c4184c2350d7a": "- Ora puoi selezionare una posa spostata o copiata fuori dal gruppo originale senza aprire un altro sottomenu. Come prima, apri il menu del gruppo che vuoi bloccare con «Ignora altezza della testa»."
+    "6792da5faa590b70": "- Ora puoi selezionare una posa spostata o copiata fuori dal gruppo originale senza aprire un altro sottomenu. Come prima, apri il menu del gruppo che vuoi bloccare con «Ignora altezza della testa».\n- Abbiamo interrotto le integrazioni con altri prodotti e rimosso «Integrazioni con altri prodotti» dal menu di Unity.\n- Se manca l’animazione di una posa standard, ora puoi ripristinare il riferimento in «Controlla impostazioni»."
   }
 }

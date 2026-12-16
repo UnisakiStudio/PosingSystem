@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "source_sha256": "55185a9ab047790d4695ab873376b02e6e92b0420e39ce2c16bee3d172d1c4a8",
+  "source_sha256": "fff0276126fb3d3b968e4839d090849bf730127235ecc254865d3bbfe1cbb179",
   "translator": "AI contextual translation",
   "translations": {
     "8d1a87061e3c580f": "## Käyttöohjeet ja muutosloki",
@@ -304,6 +304,6 @@
     "b765835f8cfc0123": "- Asetusten tarkistuksesta voi poistaa Auto-Footsteps-toiminnon käytöstä tai aloittaa esikoontivaiheen. Ennen koontia näytetään puuttuvat avatar- ja valikkoviittaukset, kyljen kääntämisen asetusongelmat ja käännösvirheet. Ulkoinen työkalu nimetään, jos virheen lähde tunnistetaan.",
     "fa8bd2314a1f35ba": "- Korjattu pään automaattinen lukitus kyljelle käännyttäessä sekä uudelleennimettyjen ja samannimisten asentojen sijainti valikossa. Liikkeiden tuontivaroituksia ja asennuksen jälkeistä tiedostojen siivousta parannettiin.",
     "cd666f62596a687e": "- Lyhennettiin Unityn pitkiä taukoja, kun tallennetaan tai muutetaan asetuksia näkymissä, joissa on paljon vanhoja luotuja tiedostoja. Esikoonti ohittaa vaiheet, joiden lähtötiedot eivät ole muuttuneet.\n- Korjattiin asentokuvien katoaminen avatarin kopioinnin tai epäonnistuneen kuvauksen jälkeen. Käytöstä poistetut asennot eivät enää korvaa muita kuvia. Jos tallennus epäonnistuu, tiedot luodaan uudelleen seuraavan koonnin aikana.\n- Modular Avatarin ristiriitaiset korvaukset ja yhteensopimaton Kawaii Sitting havaitaan ennakolta. Parametrityyppien eroista näytetään varoitus ja tuetuille asetuksille korjauspainike. PS036 näyttää NDMF:n ilmoittamat virhekoodit ja syyt.",
-    "2f9c4184c2350d7a": "- Kun siirrät tai kopioit asennon alkuperäisen ryhmän ulkopuolelle, voit nyt valita sen avaamatta ylimääräistä alivalikkoa. Avaa kuten ennenkin sen ryhmän valikko, jonka haluat lukita toiminnolla ”Ohita pään korkeus”."
+    "6792da5faa590b70": "- Kun siirrät tai kopioit asennon alkuperäisen ryhmän ulkopuolelle, voit nyt valita sen avaamatta ylimääräistä alivalikkoa. Avaa kuten ennenkin sen ryhmän valikko, jonka haluat lukita toiminnolla ”Ohita pään korkeus”.\n- Muiden tuotteiden integraatioiden tuki on päättynyt, ja ”Tuoteintegraatiot” on poistettu Unityn valikosta.\n- Jos vakioasennon animaatio puuttuu, voit nyt palauttaa viittauksen kohdassa ”Tarkista asetukset”."
   }
 }

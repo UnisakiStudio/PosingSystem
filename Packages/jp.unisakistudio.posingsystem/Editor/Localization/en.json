@@ -1329,6 +1329,10 @@
       "value": "No animation is assigned."
     },
     {
+      "key": "アニメーションが見つからないポーズが{0}件あります。",
+      "value": "Poses with missing animations ({0})"
+    },
+    {
       "key": "アニメーションの調整は現在停止中です",
       "value": "Animation adjustment is stopped."
     },
@@ -2401,6 +2405,10 @@
       "value": "Authoring data that records hand and foot targets for each included pose. Create one file per product; it is separate from per-avatar settings."
     },
     {
+      "key": "商品の初期設定から空の参照だけを復元します。変更は元に戻せます。",
+      "value": "Only empty references will be restored from the product defaults. You can undo this change."
+    },
+    {
       "key": "商品名",
       "value": "Product name"
     },
@@ -2681,6 +2689,10 @@
       "value": "Still Waiting"
     },
     {
+      "key": "復元元が見つかりません。商品が正しくインストールされているか確認してください。",
+      "value": "The original data could not be found. Check that the product is installed correctly."
+    },
+    {
       "key": "急",
       "value": "Fast"
     },
@@ -2899,6 +2911,10 @@
     {
       "key": "標準の揺れを無効化するAdditive Controllerが生成されていません。",
       "value": "The Additive Controller for disabling default idle sway has not been generated."
+    },
+    {
+      "key": "標準ポーズのアニメーションを復元（{0}件）",
+      "value": "Restore standard pose animations ({0})"
     },
     {
       "key": "横を向くまでの頭の傾き",
