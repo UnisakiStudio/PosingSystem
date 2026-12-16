@@ -1,6 +1,6 @@
 # Cronologia delle modifiche
 
-## [3.3.4] - Unreleased
+## [3.3.4] - 2026-12-17
 
 - Ora puoi selezionare una posa spostata o copiata fuori dal gruppo originale senza aprire un altro sottomenu. Come prima, apri il menu del gruppo che vuoi bloccare con «Ignora altezza della testa».
 - Abbiamo interrotto le integrazioni con altri prodotti e rimosso «Integrazioni con altri prodotti» dal menu di Unity.

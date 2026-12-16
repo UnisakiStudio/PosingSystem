@@ -1,6 +1,6 @@
 # Değişiklik geçmişi
 
-## [3.3.4] - Unreleased
+## [3.3.4] - 2026-12-17
 
 - Asıl grubunun dışına taşıdığınız veya kopyaladığınız bir pozu artık ek bir alt menü açmadan seçebilirsiniz. “Baş yüksekliğini yok say” seçeneğiyle sabitlemek istediğiniz grubun menüsünü eskisi gibi açın.
 - Diğer ürünlerle bütünleştirme desteğini sonlandırdık ve “Ürün bütünleştirmeleri” seçeneğini Unity menüsünden kaldırdık.

@@ -1,6 +1,6 @@
 # Changelog
 
-## [3.3.4] - Unreleased
+## [3.3.4] - 2026-12-17
 
 - You can now select a pose you moved or copied outside its original group without opening an extra submenu. As before, open the menu of the group you want to lock with “Ignore Head Height”.
 - We discontinued integrations with other products and removed “Product integrations” from the Unity menu.

@@ -1,6 +1,6 @@
 # Änderungsverlauf
 
-## [3.3.4] - Unreleased
+## [3.3.4] - 2026-12-17
 
 - Wenn du eine Pose aus ihrer ursprünglichen Gruppe verschiebst oder herauskopierst, kannst du sie jetzt ohne zusätzliches Untermenü auswählen. Öffne wie bisher das Menü der Gruppe, die du mit „Kopfhöhe ignorieren“ festlegen möchtest.
 - Wir haben die Integration mit anderen Produkten eingestellt und „Produktintegrationen“ aus dem Unity-Menü entfernt.

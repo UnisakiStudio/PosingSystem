@@ -1,6 +1,6 @@
 # Histórico de alterações
 
-## [3.3.4] - Unreleased
+## [3.3.4] - 2026-12-17
 
 - Agora você pode selecionar uma pose movida ou copiada para fora do grupo original sem abrir outro submenu. Como antes, abra o menu do grupo que deseja fixar com “Ignorar altura da cabeça”.
 - Encerramos as integrações com outros produtos e removemos “Integrações com outros produtos” do menu do Unity.

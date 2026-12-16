@@ -1,6 +1,6 @@
 # Historie změn
 
-## [3.3.4] - Unreleased
+## [3.3.4] - 2026-12-17
 
 - Pózu přesunutou nebo zkopírovanou mimo původní skupinu teď můžete vybrat bez otevírání další podnabídky. Stejně jako dříve otevřete nabídku skupiny, kterou chcete uzamknout pomocí volby „Ignorovat výšku hlavy“.
 - Ukončili jsme podporu integrací s jinými produkty a odstranili položku „Integrace produktů“ z nabídky Unity.

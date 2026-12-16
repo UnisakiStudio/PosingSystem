@@ -37,10 +37,10 @@
       "product": "PosingSystem",
       "kind": "changelog",
       "source": "PosingSystem/Packages/jp.unisakistudio.posingsystem/CHANGELOG.md",
-      "source_sha256": "75abe8cd08bafb8d90e0ecd889eeaecc8c126d93e061d669f1c9128ae7687569",
+      "source_sha256": "172935c5b5af49c959e72350f4632f2a3bd53f5453a01c8034ae8d460c5f2698",
       "blocks": [
         "3e9e4ae5e303de21",
-        "4028b1d72064cfe8",
+        "e6e488c949d14c76",
         "5cac9e6d9a6aa894",
         "511b4b6074a3adb9",
         "cd666f62596a687e",
@@ -3155,14 +3155,6 @@
         "PosingSystem/changelog"
       ]
     },
-    "4028b1d72064cfe8": {
-      "language": "ja",
-      "text": "## [3.3.4] - Unreleased",
-      "invariant": true,
-      "contexts": [
-        "PosingSystem/changelog"
-      ]
-    },
     "5cac9e6d9a6aa894": {
       "language": "ja",
       "text": "- 元の姿勢グループの外に移動・コピーしたポーズを、サブメニューを開かずに直接選べるようにしました。「頭の高さ無視」で固定するグループは、これまでどおりグループのメニューを開いて指定します。\n- 他商品連携を廃止し、Unityのメニューから関連項目を削除しました。\n- 標準ポーズのアニメーションが見つからないときに、「設定の確認」から参照を復元できるようにしました。",
@@ -3170,7 +3162,15 @@
       "contexts": [
         "PosingSystem/changelog"
       ]
+    },
+    "e6e488c949d14c76": {
+      "language": "ja",
+      "text": "## [3.3.4] - 2026-12-17",
+      "invariant": true,
+      "contexts": [
+        "PosingSystem/changelog"
+      ]
     }
   },
-  "source_sha256": "3fa47d4693243765b734456215d59d650060941905bfe2bc01e69c614560e044"
+  "source_sha256": "6b7df0867d2cd5c170fe29eec4d9c1fc64bf94b5f42c2ebec7d1883a4fba541c"
 }

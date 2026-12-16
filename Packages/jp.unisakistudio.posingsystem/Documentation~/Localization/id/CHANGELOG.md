@@ -1,6 +1,6 @@
 # Riwayat perubahan
 
-## [3.3.4] - Unreleased
+## [3.3.4] - 2026-12-17
 
 - Sekarang Anda dapat memilih pose yang dipindahkan atau disalin ke luar grup asalnya tanpa membuka submenu tambahan. Seperti sebelumnya, buka menu grup yang ingin Anda kunci dengan opsi “Abaikan tinggi kepala”.
 - Kami menghentikan integrasi dengan produk lain dan menghapus “Integrasi produk” dari menu Unity.

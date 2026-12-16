@@ -1,6 +1,6 @@
 # Ændringshistorik
 
-## [3.3.4] - Unreleased
+## [3.3.4] - 2026-12-17
 
 - Når du flytter eller kopierer en positur ud af den oprindelige gruppe, kan du nu vælge den uden at åbne en ekstra undermenu. Åbn som før menuen for den gruppe, du vil låse med »Ignorér hovedhøjde«.
 - Vi har afviklet integrationerne med andre produkter og fjernet ”Produktintegrationer” fra Unity-menuen.

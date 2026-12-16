@@ -1,6 +1,6 @@
 # Historia zmian
 
-## [3.3.4] - Unreleased
+## [3.3.4] - 2026-12-17
 
 - Pozę przeniesioną lub skopiowaną poza pierwotną grupę można teraz wybrać bez otwierania dodatkowego podmenu. Tak jak wcześniej otwórz menu grupy, którą chcesz zablokować za pomocą opcji „Ignoruj wysokość głowy”.
 - Zakończyliśmy obsługę integracji z innymi produktami i usunęliśmy pozycję „Integracje produktów” z menu Unity.
