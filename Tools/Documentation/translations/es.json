@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "source_sha256": "08e125591c0de802f426874e302cc339580683efa3d65c3f9bcb0319aab734a3",
+  "source_sha256": "3fa47d4693243765b734456215d59d650060941905bfe2bc01e69c614560e044",
   "translator": "AI contextual translation",
   "translations": {
     "8d1a87061e3c580f": "## Manual e historial de cambios",
@@ -297,6 +297,6 @@
     "b765835f8cfc0123": "- Desde la comprobación de ajustes puedes desactivar Auto-Footsteps o iniciar el precálculo. Antes de compilar se señalan referencias ausentes del avatar y los menús, problemas al configurar el giro en la cama y errores de compilación. Si se conoce el origen, se identifica la herramienta externa.",
     "fa8bd2314a1f35ba": "- Se corrigieron el bloqueo automático de la cabeza al darse la vuelta y la ubicación en el menú de las poses renombradas o con nombres repetidos. Se mejoraron los avisos de importación y la limpieza tras la instalación.",
     "cd666f62596a687e": "- Se han reducido los bloqueos de Unity al guardar o cambiar ajustes en escenas con muchos archivos generados anteriormente. El precálculo omite las tareas que no hace falta repetir.\n- Se ha corregido la pérdida de imágenes de poses al duplicar un avatar o fallar una captura. Las poses desactivadas ya no sobrescriben otras imágenes. Si falla el guardado, los datos se regeneran en la siguiente compilación.\n- Se detectan de antemano los conflictos de sustitución de Modular Avatar y la herramienta incompatible Kawaii Sitting. Una advertencia indica si los tipos de parámetros no coinciden y ofrece un botón para corregir los ajustes compatibles. PS036 muestra los códigos de error y las causas que proporciona NDMF.",
-    "6792da5faa590b70": "- Ahora puedes seleccionar una pose que hayas movido o copiado fuera de su grupo original sin abrir otro submenú. Como antes, abre el menú del grupo que quieras fijar con «Ignorar altura de cabeza».\n- Hemos dejado de ofrecer integraciones con otros productos y retirado «Integraciones con otros productos» del menú de Unity.\n- Si falta la animación de una pose estándar, ahora puedes restaurar la referencia en «Comprobar configuración»."
+    "5cac9e6d9a6aa894": "- Ahora puedes seleccionar una pose que hayas movido o copiado fuera de su grupo original sin abrir otro submenú. Como antes, abre el menú del grupo que quieras fijar con «Ignorar altura de cabeza».\n- Hemos dejado de ofrecer integraciones con otros productos y retirado «Integraciones con otros productos» del menú de Unity.\n- Si falta la animación de una pose estándar, ahora puedes restaurar la referencia en «Comprobar configuración»."
   }
 }

@@ -37,11 +37,11 @@
       "product": "PosingSystem",
       "kind": "changelog",
       "source": "PosingSystem/Packages/jp.unisakistudio.posingsystem/CHANGELOG.md",
-      "source_sha256": "85503a747d293d5924e86b384562a10d59baaa24b69112e2dfd13f5bfe2d5b62",
+      "source_sha256": "75abe8cd08bafb8d90e0ecd889eeaecc8c126d93e061d669f1c9128ae7687569",
       "blocks": [
         "3e9e4ae5e303de21",
         "4028b1d72064cfe8",
-        "6792da5faa590b70",
+        "5cac9e6d9a6aa894",
         "511b4b6074a3adb9",
         "cd666f62596a687e",
         "de50a60ac940fe25",
@@ -3163,14 +3163,14 @@
         "PosingSystem/changelog"
       ]
     },
-    "6792da5faa590b70": {
+    "5cac9e6d9a6aa894": {
       "language": "ja",
-      "text": "- 元の姿勢グループの外に移動・コピーしたポーズを、サブメニューを開かずに直接選べるようにしました。「頭の高さ無視」で固定するグループは、これまでどおりグループのメニューを開いて指定します。\n- 他商品連携を廃止し、Unityのメニューから「他商品連携用Prefabs」を削除しました。\n- 標準ポーズのアニメーションが見つからないときに、「設定の確認」から参照を復元できるようにしました。",
+      "text": "- 元の姿勢グループの外に移動・コピーしたポーズを、サブメニューを開かずに直接選べるようにしました。「頭の高さ無視」で固定するグループは、これまでどおりグループのメニューを開いて指定します。\n- 他商品連携を廃止し、Unityのメニューから関連項目を削除しました。\n- 標準ポーズのアニメーションが見つからないときに、「設定の確認」から参照を復元できるようにしました。",
       "invariant": false,
       "contexts": [
         "PosingSystem/changelog"
       ]
     }
   },
-  "source_sha256": "08e125591c0de802f426874e302cc339580683efa3d65c3f9bcb0319aab734a3"
+  "source_sha256": "3fa47d4693243765b734456215d59d650060941905bfe2bc01e69c614560e044"
 }

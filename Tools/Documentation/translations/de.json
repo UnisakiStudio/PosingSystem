@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "source_sha256": "08e125591c0de802f426874e302cc339580683efa3d65c3f9bcb0319aab734a3",
+  "source_sha256": "3fa47d4693243765b734456215d59d650060941905bfe2bc01e69c614560e044",
   "translator": "AI contextual translation",
   "translations": {
     "8d1a87061e3c580f": "## Anleitung und Änderungsverlauf",
@@ -297,6 +297,6 @@
     "b765835f8cfc0123": "- In der Einstellungsprüfung lässt sich Auto-Footsteps ausschalten oder eine Vorberechnung starten. Fehlende Avatar- und Menüverweise, Probleme mit der Drehung im Liegen und Kompilierfehler werden vor dem Build angezeigt. Bei bekannter Fehlerquelle wird das externe Tool genannt.",
     "fa8bd2314a1f35ba": "- Die automatische Kopfverriegelung beim Umdrehen und die Menüplatzierung umbenannter oder gleichnamiger Posen wurden korrigiert. Hinweise beim Bewegungsimport und das Aufräumen nach der Installation wurden verbessert.",
     "cd666f62596a687e": "- Unity reagiert beim Speichern und Ändern von Einstellungen in Szenen mit vielen alten generierten Dateien schneller. Die Vorberechnung überspringt bei unveränderten Eingaben nun unnötige Arbeitsschritte.\n- Nach dem Duplizieren eines Avatars oder einer fehlgeschlagenen Aufnahme bleiben die Posenbilder erhalten. Deaktivierte Posen überschreiben keine anderen Bilder mehr. Schlägt das Speichern fehl, werden die Daten beim nächsten Build neu erzeugt.\n- Konflikte beim Ersetzen mit Modular Avatar und das inkompatible Kawaii Sitting werden frühzeitig erkannt. Bei abweichenden Parametertypen erscheint eine Warnung, bei unterstützten Einstellungen auch eine Schaltfläche zur Korrektur. PS036 zeigt die von NDMF gemeldeten Fehlercodes und Ursachen an.",
-    "6792da5faa590b70": "- Wenn du eine Pose aus ihrer ursprünglichen Gruppe verschiebst oder herauskopierst, kannst du sie jetzt ohne zusätzliches Untermenü auswählen. Öffne wie bisher das Menü der Gruppe, die du mit „Kopfhöhe ignorieren“ festlegen möchtest.\n- Wir haben die Integration mit anderen Produkten eingestellt und „Produktintegrationen“ aus dem Unity-Menü entfernt.\n- Fehlt die Animation einer Standardpose, können Sie die Referenz jetzt unter „Einstellungen prüfen“ wiederherstellen."
+    "5cac9e6d9a6aa894": "- Wenn du eine Pose aus ihrer ursprünglichen Gruppe verschiebst oder herauskopierst, kannst du sie jetzt ohne zusätzliches Untermenü auswählen. Öffne wie bisher das Menü der Gruppe, die du mit „Kopfhöhe ignorieren“ festlegen möchtest.\n- Wir haben die Integration mit anderen Produkten eingestellt und „Produktintegrationen“ aus dem Unity-Menü entfernt.\n- Fehlt die Animation einer Standardpose, können Sie die Referenz jetzt unter „Einstellungen prüfen“ wiederherstellen."
   }
 }
