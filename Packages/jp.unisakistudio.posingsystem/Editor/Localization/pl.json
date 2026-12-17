@@ -265,6 +265,10 @@
       "value": "Przypisz do Submenu Root cel menu wewnątrz tego awatara."
     },
     {
+      "key": "Unityがウィンドウを開けませんでした。作業を保存し、Unityを再起動してから、ポーズ画像をもう一度更新してください。再発する場合は、再起動直後にも起きるかを添えてお問い合わせください。",
+      "value": "Nie udało się otworzyć okna w Unity. Zapisz pracę, uruchom ponownie Unity i jeszcze raz odśwież miniatury póz. Jeśli błąd się powtórzy, skontaktuj się z pomocą techniczną i podaj, czy występuje on również zaraz po ponownym uruchomieniu Unity."
+    },
+    {
       "key": "Unityでスクリプトのコンパイルに失敗したため、ポーズの生成を開始できません。",
       "value": "Nie można rozpocząć tworzenia poz z powodu błędu kompilacji skryptów Unity."
     },

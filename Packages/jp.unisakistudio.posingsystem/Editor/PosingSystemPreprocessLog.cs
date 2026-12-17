@@ -28,7 +28,10 @@ namespace jp.unisakistudio.posingsystemeditor
         internal const string OtherAction = "ポーズツール以外で起きているエラーです。発生元のツールとVRChat SDKを最新版に更新してください。VRChat SDKの「Build & Test」でも同じエラーが出る場合は、発生元のツールの配布元で対応状況をご確認ください。";
         internal const string UnknownAction = "Window > General > Consoleで、この操作中に最初に出た赤いエラーを確認してください。VRChat SDKの「Build & Test」でも失敗する場合は、ポーズツール以外が原因です。";
 
+        internal const string WindowAction = "Unityがウィンドウを開けませんでした。作業を保存し、Unityを再起動してから、ポーズ画像をもう一度更新してください。再発する場合は、再起動直後にも起きるかを添えてお問い合わせください。";
+
         private const int Limit = 20;
+        private readonly PosingSystemWindowFailure windows = new PosingSystemWindowFailure();
         private readonly List<Entry> entries = new List<Entry>();
         private readonly double started = EditorApplication.timeSinceStartup;
         private PosingSystemDiagnostics.DiagnosticException diagnostic;
@@ -107,6 +110,7 @@ namespace jp.unisakistudio.posingsystemeditor
         private void Receive(string condition, string stack, LogType type)
         {
             if (type != LogType.Error && type != LogType.Exception && type != LogType.Assert) return;
+            windows.Observe(condition, stack);
             total++;
             // One of this tool's own checks stopped the step: its message already says what to do.
             var created = PosingSystemDiagnostics.LastCreated;
@@ -117,7 +121,9 @@ namespace jp.unisakistudio.posingsystemeditor
         // Call when the step answered "failed".
         internal Exception Failure(UnityEngine.Object context)
         {
+            var windowLine = windows.Technical();
             var lines = new List<string> { Technical(entries, total) };
+            if (windowLine != null) lines.Add(windowLine);
 #if NDMF && MODULAR_AVATAR
             var local = new List<Entry>();
             ReadReport(lines, local);
@@ -127,10 +133,11 @@ namespace jp.unisakistudio.posingsystemeditor
             if (diagnostic != null)
             {
                 PosingSystemSupportReport.Remember(context, diagnostic.Code, lines);
+                if (windows.WindowFailed) diagnostic.SuppressFailureDialog = true;
                 return diagnostic;
             }
             PosingSystemSupportReport.Remember(context, "PS036", lines);
-            return Describe(entries, context);
+            return Describe(entries, context, windows.WindowFailed);
         }
 
         private static string FirstLine(string text) => (text ?? "").Split('\n')[0].Trim();
@@ -194,7 +201,8 @@ namespace jp.unisakistudio.posingsystemeditor
         private static List<Entry> Ordered(IReadOnlyList<Entry> entries) =>
             entries.Where(e => e.Exception).Concat(entries.Where(e => !e.Exception)).ToList();
 
-        internal static PosingSystemDiagnostics.DiagnosticException Describe(IReadOnlyList<Entry> entries, UnityEngine.Object context)
+        internal static PosingSystemDiagnostics.DiagnosticException Describe(IReadOnlyList<Entry> entries, UnityEngine.Object context,
+            bool windowFailed = false)
         {
             var origin = PosingSystemSupportReport.Origin(Source(entries), out var own);
             // In batch mode the SDK also logs the dialog it could not show.
@@ -202,8 +210,10 @@ namespace jp.unisakistudio.posingsystemeditor
                 .Where(r => r.Length > 0 && !r.StartsWith("Cancelling DisplayDialog", StringComparison.Ordinal)).Distinct().Take(3).ToList();
             var details = (origin == null ? "" : "\n" + PosingSystemLocalization.Format("エラーの発生元: {0}", origin)) +
                 (rows.Count == 0 ? "" : "\n" + PosingSystemLocalization.Text(ListLabel) + "\n" + string.Join("\n", rows));
-            return PosingSystemDiagnostics.Failure("PS036", PosingSystemLocalization.Text(Summary) + details,
-                origin == null ? UnknownAction : own ? OwnAction : OtherAction, context);
+            var failure = PosingSystemDiagnostics.Failure("PS036", PosingSystemLocalization.Text(Summary) + details,
+                windowFailed ? WindowAction : origin == null ? UnknownAction : own ? OwnAction : OtherAction, context);
+            failure.SuppressFailureDialog = windowFailed;
+            return failure;
         }
 
         // For the web draft: counts, the public identifier of the source and the kind of exception.

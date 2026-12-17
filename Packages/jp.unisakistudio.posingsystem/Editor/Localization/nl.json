@@ -265,6 +265,10 @@
       "value": "Wijs aan Submenu Root een menudoel binnen deze avatar toe."
     },
     {
+      "key": "Unityがウィンドウを開けませんでした。作業を保存し、Unityを再起動してから、ポーズ画像をもう一度更新してください。再発する場合は、再起動直後にも起きるかを添えてお問い合わせください。",
+      "value": "Unity kon geen venster openen. Sla je werk op, start Unity opnieuw en werk de poseminiaturen nogmaals bij. Als het probleem terugkomt, neem dan contact op met de ondersteuning en vermeld of het ook direct na het opnieuw starten van Unity optreedt."
+    },
+    {
       "key": "Unityでスクリプトのコンパイルに失敗したため、ポーズの生成を開始できません。",
       "value": "De posegeneratie kon niet beginnen doordat Unity-scripts niet konden worden gecompileerd."
     },

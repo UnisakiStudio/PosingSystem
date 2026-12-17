@@ -265,6 +265,10 @@
       "value": "Submenu Root'a bu avatarın içindeki bir menü hedefi atayın."
     },
     {
+      "key": "Unityがウィンドウを開けませんでした。作業を保存し、Unityを再起動してから、ポーズ画像をもう一度更新してください。再発する場合は、再起動直後にも起きるかを添えてお問い合わせください。",
+      "value": "Unity bir pencere açamadı. Çalışmanızı kaydedin, Unity’yi yeniden başlatın ve poz küçük resimlerini tekrar güncelleyin. Sorun tekrarlanırsa bizimle iletişime geçin ve Unity’yi yeniden başlattıktan hemen sonra da aynı sorunun yaşanıp yaşanmadığını belirtin."
+    },
+    {
       "key": "Unityでスクリプトのコンパイルに失敗したため、ポーズの生成を開始できません。",
       "value": "Unity betik derlemesi başarısız olduğundan poz oluşturma başlatılamadı."
     },

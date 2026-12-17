@@ -265,6 +265,10 @@
       "value": "Tildel Submenu Root et menumål inde i denne avatar."
     },
     {
+      "key": "Unityがウィンドウを開けませんでした。作業を保存し、Unityを再起動してから、ポーズ画像をもう一度更新してください。再発する場合は、再起動直後にも起きるかを添えてお問い合わせください。",
+      "value": "Unity kunne ikke åbne et vindue. Gem dit arbejde, genstart Unity, og opdater positurminiaturerne igen. Hvis problemet opstår igen, bedes du kontakte supporten og oplyse, om det også opstår umiddelbart efter genstart af Unity."
+    },
+    {
       "key": "Unityでスクリプトのコンパイルに失敗したため、ポーズの生成を開始できません。",
       "value": "Positurgenereringen kunne ikke starte, fordi Unitys scriptkompilering mislykkedes."
     },

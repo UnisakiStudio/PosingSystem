@@ -1,5 +1,11 @@
 # Endringslogg
 
+## [3.3.5] - Unreleased
+
+- Hvis MA Parameters mangler i en annen positurkonfigurasjon på samme avatar, ser du nå før forhåndsbyggingen hvilken konfigurasjon det gjelder.
+- Hvis alle animasjonsfeltene for standardpositurene er tomme, får du nå før genereringen se hvordan du gjenoppretter referansene til animasjonene under «Kontroller innstillinger».
+- Vi har lagt til veiledning og diagnoseinformasjon for tilfeller der Unity ikke kan åpne et vindu mens positurminiatyrene oppdateres.
+
 ## [3.3.4] - 2026-12-17
 
 - Når du flytter eller kopierer en positur ut av den opprinnelige gruppen, kan du nå velge den uten å åpne en ekstra undermeny. Åpne som før menyen til gruppen du vil låse med «Ignorer hodehøyde».

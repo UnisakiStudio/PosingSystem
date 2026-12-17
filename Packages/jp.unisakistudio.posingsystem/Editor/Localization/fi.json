@@ -265,6 +265,10 @@
       "value": "Määritä Submenu Root -kenttään tämän avatarin sisällä oleva valikkokohde."
     },
     {
+      "key": "Unityがウィンドウを開けませんでした。作業を保存し、Unityを再起動してから、ポーズ画像をもう一度更新してください。再発する場合は、再起動直後にも起きるかを添えてお問い合わせください。",
+      "value": "Unity ei voinut avata ikkunaa. Tallenna työsi, käynnistä Unity uudelleen ja päivitä asentojen pikkukuvat uudelleen. Jos ongelma toistuu, ota yhteyttä tukeen ja kerro, ilmeneekö ongelma myös heti Unityn uudelleenkäynnistyksen jälkeen."
+    },
+    {
       "key": "Unityでスクリプトのコンパイルに失敗したため、ポーズの生成を開始できません。",
       "value": "Asentojen luontia ei voitu aloittaa, koska Unity-skriptien kääntäminen epäonnistui."
     },

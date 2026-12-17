@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "source_sha256": "6b7df0867d2cd5c170fe29eec4d9c1fc64bf94b5f42c2ebec7d1883a4fba541c",
+  "source_sha256": "e2365cf6e568b05faddc5d5dc97c7f2d7c62428d25688102c461d7c9221eb746",
   "translator": "AI contextual translation",
   "translations": {
     "8d1a87061e3c580f": "## Kullanım ve değişiklik geçmişi",
@@ -297,6 +297,7 @@
     "b765835f8cfc0123": "- Ayar denetiminden Auto-Footsteps özelliğini kapatabilir veya ön oluşturmayı başlatabilirsiniz. Derlemeden önce eksik avatar ve menü başvuruları, yatarken dönme ayarlarıyla ilgili sorunlar ve derleme hataları gösterilir. Hatanın kaynağı biliniyorsa harici aracın adı belirtilir.",
     "fa8bd2314a1f35ba": "- Yana dönerken başın otomatik sabitlenmesi ve yeniden adlandırılan veya aynı adı taşıyan pozların menüdeki konumu düzeltildi. Hareket içe aktarma uyarıları ve kurulum sonrası dosya temizliği iyileştirildi.",
     "cd666f62596a687e": "- Daha önce oluşturulmuş çok sayıda dosya içeren sahnelerde kaydetme ve ayar değiştirme sırasında Unity'nin uzun süre donması azaltıldı. Ön oluşturma tekrarlandığında girdileri değişmeyen adımlar atlanır.\n- Avatar kopyalandığında veya çekim başarısız olduğunda poz görsellerinin kaybolması düzeltildi. Devre dışı pozlar artık başka görsellerin üzerine yazmıyor. Kaydetme başarısız olursa veriler sonraki derlemede yeniden oluşturulur.\n- Modular Avatar'daki çakışan değiştirme işlemleri ve uyumsuz Kawaii Sitting önceden algılanır. Parametre türleri uyuşmadığında uyarı, desteklenen ayarlar için de düzeltme düğmesi gösterilir. PS036, NDMF tarafından sağlanan hata kodlarını ve nedenlerini gösterir.",
-    "5cac9e6d9a6aa894": "- Asıl grubunun dışına taşıdığınız veya kopyaladığınız bir pozu artık ek bir alt menü açmadan seçebilirsiniz. “Baş yüksekliğini yok say” seçeneğiyle sabitlemek istediğiniz grubun menüsünü eskisi gibi açın.\n- Diğer ürünlerle bütünleştirme desteğini sonlandırdık ve “Ürün bütünleştirmeleri” seçeneğini Unity menüsünden kaldırdık.\n- Standart bir pozun animasyonu bulunamadığında artık “Ayarları kontrol et” bölümünden animasyon referansını geri yükleyebilirsiniz."
+    "5cac9e6d9a6aa894": "- Asıl grubunun dışına taşıdığınız veya kopyaladığınız bir pozu artık ek bir alt menü açmadan seçebilirsiniz. “Baş yüksekliğini yok say” seçeneğiyle sabitlemek istediğiniz grubun menüsünü eskisi gibi açın.\n- Diğer ürünlerle bütünleştirme desteğini sonlandırdık ve “Ürün bütünleştirmeleri” seçeneğini Unity menüsünden kaldırdık.\n- Standart bir pozun animasyonu bulunamadığında artık “Ayarları kontrol et” bölümünden animasyon referansını geri yükleyebilirsiniz.",
+    "db653afbc8dbc170": "- Aynı avatardaki başka bir poz yapılandırmasında MA Parameters bileşeni eksikse artık ön oluşturma başlamadan önce bileşenin nerede eksik olduğu gösteriliyor.\n- Standart pozların tüm animasyon alanları boşsa artık oluşturma başlamadan önce animasyonları “Ayarları kontrol et” seçeneğiyle nasıl geri yükleyeceğiniz açıklanıyor.\n- Poz küçük resimleri güncellenirken Unity’nin pencere açamadığı durumlar için yönergeler ve tanılama bilgileri ekledik."
   }
 }

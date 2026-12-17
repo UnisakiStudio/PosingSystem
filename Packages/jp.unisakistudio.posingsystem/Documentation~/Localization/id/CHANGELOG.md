@@ -1,5 +1,11 @@
 # Riwayat perubahan
 
+## [3.3.5] - Unreleased
+
+- Jika komponen MA Parameters tidak ada di pengaturan pose lain pada avatar yang sama, lokasinya kini ditampilkan sebelum prabuild dimulai.
+- Jika semua kolom animasi pose standar kosong, petunjuk untuk memulihkan animasi melalui “Periksa pengaturan” kini ditampilkan sebelum proses pembuatan dimulai.
+- Kami menambahkan panduan dan informasi diagnostik untuk kasus saat Unity tidak dapat membuka jendela selama pembaruan gambar mini pose.
+
 ## [3.3.4] - 2026-12-17
 
 - Sekarang Anda dapat memilih pose yang dipindahkan atau disalin ke luar grup asalnya tanpa membuka submenu tambahan. Seperti sebelumnya, buka menu grup yang ingin Anda kunci dengan opsi “Abaikan tinggi kepala”.

@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "source_sha256": "6b7df0867d2cd5c170fe29eec4d9c1fc64bf94b5f42c2ebec7d1883a4fba541c",
+  "source_sha256": "e2365cf6e568b05faddc5d5dc97c7f2d7c62428d25688102c461d7c9221eb746",
   "translator": "AI contextual translation",
   "translations": {
     "8d1a87061e3c580f": "## Panduan dan riwayat perubahan",
@@ -297,6 +297,7 @@
     "b765835f8cfc0123": "- Pemeriksaan pengaturan kini dapat menonaktifkan Auto-Footsteps atau memulai prabuild. Referensi avatar dan menu yang hilang, masalah pengaturan berguling serta kesalahan kompilasi ditampilkan sebelum build. Alat eksternal disebutkan jika sumber kesalahan diketahui.",
     "fa8bd2314a1f35ba": "- Memperbaiki penguncian kepala otomatis saat berguling dan posisi menu untuk pose yang diganti namanya atau bernama sama. Peringatan impor gerakan dan pembersihan berkas setelah instalasi diperbaiki.",
     "cd666f62596a687e": "- Waktu Unity berhenti merespons saat menyimpan atau mengubah pengaturan dalam scene dengan banyak file hasil pembuatan lama telah berkurang. Prabuild berikutnya melewati langkah yang masukannya tidak berubah.\n- Gambar pose tidak lagi hilang setelah avatar diduplikasi atau pengambilan gambar gagal. Pose yang dinonaktifkan tidak lagi menimpa gambar lain. Jika penyimpanan gagal, data dibuat ulang pada build berikutnya.\n- Konflik penggantian di Modular Avatar dan alat Kawaii Sitting yang tidak kompatibel terdeteksi lebih awal. Peringatan muncul jika tipe parameter tidak cocok, disertai tombol perbaikan untuk pengaturan yang didukung. PS036 menampilkan kode dan penyebab kesalahan jika tersedia dari NDMF.",
-    "5cac9e6d9a6aa894": "- Sekarang Anda dapat memilih pose yang dipindahkan atau disalin ke luar grup asalnya tanpa membuka submenu tambahan. Seperti sebelumnya, buka menu grup yang ingin Anda kunci dengan opsi “Abaikan tinggi kepala”.\n- Kami menghentikan integrasi dengan produk lain dan menghapus “Integrasi produk” dari menu Unity.\n- Jika animasi pose standar tidak ditemukan, kini Anda dapat memulihkan referensinya di “Periksa pengaturan”."
+    "5cac9e6d9a6aa894": "- Sekarang Anda dapat memilih pose yang dipindahkan atau disalin ke luar grup asalnya tanpa membuka submenu tambahan. Seperti sebelumnya, buka menu grup yang ingin Anda kunci dengan opsi “Abaikan tinggi kepala”.\n- Kami menghentikan integrasi dengan produk lain dan menghapus “Integrasi produk” dari menu Unity.\n- Jika animasi pose standar tidak ditemukan, kini Anda dapat memulihkan referensinya di “Periksa pengaturan”.",
+    "db653afbc8dbc170": "- Jika komponen MA Parameters tidak ada di pengaturan pose lain pada avatar yang sama, lokasinya kini ditampilkan sebelum prabuild dimulai.\n- Jika semua kolom animasi pose standar kosong, petunjuk untuk memulihkan animasi melalui “Periksa pengaturan” kini ditampilkan sebelum proses pembuatan dimulai.\n- Kami menambahkan panduan dan informasi diagnostik untuk kasus saat Unity tidak dapat membuka jendela selama pembaruan gambar mini pose."
   }
 }

@@ -1,5 +1,11 @@
 # Cronologia delle modifiche
 
+## [3.3.5] - Unreleased
+
+- Se il componente MA Parameters manca in un’altra configurazione delle pose dello stesso avatar, ora ne viene indicata la posizione prima del precalcolo.
+- Se tutti i campi delle animazioni delle pose standard sono vuoti, ora prima della generazione vengono mostrate le istruzioni per ripristinare i riferimenti alle animazioni da «Controlla impostazioni».
+- Abbiamo aggiunto istruzioni e informazioni diagnostiche per i casi in cui Unity non riesce ad aprire una finestra durante l’aggiornamento delle miniature delle pose.
+
 ## [3.3.4] - 2026-12-17
 
 - Ora puoi selezionare una posa spostata o copiata fuori dal gruppo originale senza aprire un altro sottomenu. Come prima, apri il menu del gruppo che vuoi bloccare con «Ignora altezza della testa».

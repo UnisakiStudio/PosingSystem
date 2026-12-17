@@ -1,5 +1,11 @@
 # Änderungsverlauf
 
+## [3.3.5] - Unreleased
+
+- Fehlt die Komponente MA Parameters in einer anderen Posenkonfiguration desselben Avatars, siehst du jetzt vor der Vorberechnung, wo sie fehlt.
+- Sind alle Animationsfelder der Standardposen leer, erfährst du jetzt vor der Generierung, wie du die Animationsverweise unter „Einstellungen prüfen“ wiederherstellst.
+- Wir haben Hinweise und Diagnoseinformationen für den Fall ergänzt, dass Unity beim Aktualisieren der Posenvorschaubilder kein Fenster öffnen kann.
+
 ## [3.3.4] - 2026-12-17
 
 - Wenn du eine Pose aus ihrer ursprünglichen Gruppe verschiebst oder herauskopierst, kannst du sie jetzt ohne zusätzliches Untermenü auswählen. Öffne wie bisher das Menü der Gruppe, die du mit „Kopfhöhe ignorieren“ festlegen möchtest.

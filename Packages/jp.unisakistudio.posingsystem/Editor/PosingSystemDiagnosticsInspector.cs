@@ -106,7 +106,7 @@ namespace jp.unisakistudio.posingsystemeditor
             var allIssues = GetIssues(ps);
             var visibleWarnings = PosingSystemConverter.GetVisibleWarningsForInspector(ps, allIssues);
             var footstepsAvatar = PosingSystemConverter.GetAutoFootstepsWarningTarget(ps);
-            var visibleIssues = allIssues.Where(i => i.Severity != MessageType.Warning ||
+            var visibleIssues = PosingSystemDiagnostics.ForDisplay(allIssues).Where(i => i.Severity != MessageType.Warning ||
                 (visibleWarnings & PosingSystem.WarningType.Configuration) != 0).ToList();
             var changed = GUI.changed;
             using (new EditorGUILayout.VerticalScope(EditorStyles.helpBox))
@@ -151,7 +151,7 @@ namespace jp.unisakistudio.posingsystemeditor
                             GUIUtility.ExitGUI();
                         }
                     }
-                if (missing > 0 && (visibleIssues.Any(IsMissing) || visibleIssues.Any(i => i.Code == "PS070")))
+                if (missing > 0 && (visibleIssues.Any(IsMissing) || visibleIssues.Any(i => i.Code == "PS070" || i.Code == "PS092")))
                     DrawPoseRecovery(serialized, ps);
                 foreach (var issue in visibleIssues)
                     if (issue.Severity != MessageType.Info && (missing <= 1 || showMissing || !IsMissing(issue)))

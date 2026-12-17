@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "source_sha256": "6b7df0867d2cd5c170fe29eec4d9c1fc64bf94b5f42c2ebec7d1883a4fba541c",
+  "source_sha256": "e2365cf6e568b05faddc5d5dc97c7f2d7c62428d25688102c461d7c9221eb746",
   "translator": "AI contextual translation",
   "translations": {
     "8d1a87061e3c580f": "## Brukerveiledning og endringslogg",
@@ -297,6 +297,7 @@
     "b765835f8cfc0123": "- Fra innstillingskontrollen kan du slå av Auto-Footsteps eller starte forhåndsbygging. Manglende avatar- og menyreferanser, problemer med innstillinger for å snu seg og kompileringsfeil vises før bygging. Eksterne verktøy navngis når feilkilden er kjent.",
     "fa8bd2314a1f35ba": "- Rettet automatisk hodelåsing ved vending og menyplasseringen til positurer som har fått nytt navn eller har samme navn. Forbedret varsler ved import av bevegelser og oppryddingen etter installasjon.",
     "cd666f62596a687e": "- Unity stopper opp i kortere tid ved lagring og endring av innstillinger i scener med mange gamle genererte filer. Ved gjentatt forhåndsbygging hoppes trinn med uendrede inndata over.\n- Rettet en feil der bilder av positurer forsvant etter duplisering av en avatar eller et mislykket opptak. Deaktiverte positurer overskriver ikke lenger andre bilder. Hvis lagringen mislykkes, genereres dataene på nytt ved neste bygging.\n- Motstridende erstatninger i Modular Avatar og det inkompatible Kawaii Sitting oppdages på forhånd. Ulike parametertyper utløser et varsel med en knapp for å rette innstillinger som støttes. PS036 viser feilkoder og årsaker fra NDMF når de er tilgjengelige.",
-    "5cac9e6d9a6aa894": "- Når du flytter eller kopierer en positur ut av den opprinnelige gruppen, kan du nå velge den uten å åpne en ekstra undermeny. Åpne som før menyen til gruppen du vil låse med «Ignorer hodehøyde».\n- Vi har avviklet integrasjonene med andre produkter og fjernet «Produktintegrasjoner» fra Unity-menyen.\n- Hvis en standardpositur mangler animasjon, kan du nå gjenopprette referansen under «Kontroller innstillinger»."
+    "5cac9e6d9a6aa894": "- Når du flytter eller kopierer en positur ut av den opprinnelige gruppen, kan du nå velge den uten å åpne en ekstra undermeny. Åpne som før menyen til gruppen du vil låse med «Ignorer hodehøyde».\n- Vi har avviklet integrasjonene med andre produkter og fjernet «Produktintegrasjoner» fra Unity-menyen.\n- Hvis en standardpositur mangler animasjon, kan du nå gjenopprette referansen under «Kontroller innstillinger».",
+    "db653afbc8dbc170": "- Hvis MA Parameters mangler i en annen positurkonfigurasjon på samme avatar, ser du nå før forhåndsbyggingen hvilken konfigurasjon det gjelder.\n- Hvis alle animasjonsfeltene for standardpositurene er tomme, får du nå før genereringen se hvordan du gjenoppretter referansene til animasjonene under «Kontroller innstillinger».\n- Vi har lagt til veiledning og diagnoseinformasjon for tilfeller der Unity ikke kan åpne et vindu mens positurminiatyrene oppdateres."
   }
 }

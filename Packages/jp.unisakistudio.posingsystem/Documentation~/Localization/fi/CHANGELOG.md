@@ -1,5 +1,11 @@
 # Muutosloki
 
+## [3.3.5] - Unreleased
+
+- Jos saman avatarin muista asentoasetuksista puuttuu MA Parameters -komponentti, näet nyt ennen esikoontia, mistä se puuttuu.
+- Jos vakioasentojen kaikki animaatiokentät ovat tyhjiä, näet nyt ennen luontia ohjeet animaatioviittausten palauttamiseen kohdassa ”Tarkista asetukset”.
+- Lisättiin ohjeet ja vianmääritystiedot tilanteisiin, joissa Unity ei voi avata ikkunaa asentojen pikkukuvia päivitettäessä.
+
 ## [3.3.4] - 2026-12-17
 
 - Kun siirrät tai kopioit asennon alkuperäisen ryhmän ulkopuolelle, voit nyt valita sen avaamatta ylimääräistä alivalikkoa. Avaa kuten ennenkin sen ryhmän valikko, jonka haluat lukita toiminnolla ”Ohita pään korkeus”.

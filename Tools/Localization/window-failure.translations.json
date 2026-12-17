@@ -1,0 +1,89 @@
+{
+  "en": {
+    "Unityがウィンドウを開けませんでした。作業を保存し、Unityを再起動してから、ポーズ画像をもう一度更新してください。再発する場合は、再起動直後にも起きるかを添えてお問い合わせください。": "Unity couldn’t open a window. Save your work, restart Unity, then update the pose images again. If the problem returns, contact support and let us know whether it also happens immediately after restarting Unity."
+  },
+  "fr": {
+    "Unityがウィンドウを開けませんでした。作業を保存し、Unityを再起動してから、ポーズ画像をもう一度更新してください。再発する場合は、再起動直後にも起きるかを添えてお問い合わせください。": "Unity n’a pas pu ouvrir de fenêtre. Enregistrez votre travail, redémarrez Unity, puis actualisez à nouveau les vignettes des poses. Si le problème se reproduit, contactez-nous en précisant s’il survient aussi juste après le redémarrage de Unity."
+  },
+  "it": {
+    "Unityがウィンドウを開けませんでした。作業を保存し、Unityを再起動してから、ポーズ画像をもう一度更新してください。再発する場合は、再起動直後にも起きるかを添えてお問い合わせください。": "Unity non ha potuto aprire una finestra. Salva il lavoro, riavvia Unity e aggiorna di nuovo le miniature delle pose. Se il problema si ripresenta, contattaci specificando se si verifica anche subito dopo il riavvio di Unity."
+  },
+  "zh-Hans": {
+    "Unityがウィンドウを開けませんでした。作業を保存し、Unityを再起動してから、ポーズ画像をもう一度更新してください。再発する場合は、再起動直後にも起きるかを添えてお問い合わせください。": "Unity 无法打开窗口。请保存当前工作，重启 Unity，然后再次更新姿势缩略图。如果问题再次出现，请联系我们，并说明在重启 Unity 后立即重试时是否也会出现此问题。"
+  },
+  "zh-Hant": {
+    "Unityがウィンドウを開けませんでした。作業を保存し、Unityを再起動してから、ポーズ画像をもう一度更新してください。再発する場合は、再起動直後にも起きるかを添えてお問い合わせください。": "Unity 無法開啟視窗。請儲存目前的工作，重新啟動 Unity，然後再次更新姿勢縮圖。如果問題再次發生，請聯絡我們，並說明在重新啟動 Unity 後立即重試時是否也會發生此問題。"
+  },
+  "ko": {
+    "Unityがウィンドウを開けませんでした。作業を保存し、Unityを再起動してから、ポーズ画像をもう一度更新してください。再発する場合は、再起動直後にも起きるかを添えてお問い合わせください。": "Unity가 창을 열지 못했습니다. 작업을 저장하고 Unity를 다시 시작한 다음 포즈 미리보기 이미지를 다시 업데이트해 주세요. 문제가 반복되면 Unity를 다시 시작한 직후에도 같은 문제가 발생하는지 적어서 문의해 주세요."
+  },
+  "th": {
+    "Unityがウィンドウを開けませんでした。作業を保存し、Unityを再起動してから、ポーズ画像をもう一度更新してください。再発する場合は、再起動直後にも起きるかを添えてお問い合わせください。": "Unity เปิดหน้าต่างไม่ได้ โปรดบันทึกงาน รีสตาร์ท Unity แล้วอัปเดตภาพตัวอย่างท่าอีกครั้ง หากปัญหาเกิดขึ้นอีก โปรดติดต่อเราและแจ้งว่าปัญหานี้เกิดขึ้นทันทีหลังจากรีสตาร์ท Unity ด้วยหรือไม่"
+  },
+  "de": {
+    "Unityがウィンドウを開けませんでした。作業を保存し、Unityを再起動してから、ポーズ画像をもう一度更新してください。再発する場合は、再起動直後にも起きるかを添えてお問い合わせください。": "Unity konnte kein Fenster öffnen. Speichere deine Arbeit, starte Unity neu und aktualisiere die Posenvorschaubilder erneut. Falls das Problem wieder auftritt, kontaktiere uns und gib an, ob es auch direkt nach dem Neustart von Unity auftritt."
+  },
+  "es": {
+    "Unityがウィンドウを開けませんでした。作業を保存し、Unityを再起動してから、ポーズ画像をもう一度更新してください。再発する場合は、再起動直後にも起きるかを添えてお問い合わせください。": "Unity no ha podido abrir una ventana. Guarda tu trabajo, reinicia Unity y vuelve a actualizar las miniaturas de poses. Si el problema se repite, ponte en contacto con nosotros e indica si también ocurre justo después de reiniciar Unity."
+  },
+  "pt": {
+    "Unityがウィンドウを開けませんでした。作業を保存し、Unityを再起動してから、ポーズ画像をもう一度更新してください。再発する場合は、再起動直後にも起きるかを添えてお問い合わせください。": "O Unity não conseguiu abrir uma janela. Guarde o seu trabalho, reinicie o Unity e volte a atualizar as miniaturas das poses. Se o problema se repetir, contacte-nos e indique se também ocorre logo após reiniciar o Unity."
+  },
+  "pt-BR": {
+    "Unityがウィンドウを開けませんでした。作業を保存し、Unityを再起動してから、ポーズ画像をもう一度更新してください。再発する場合は、再起動直後にも起きるかを添えてお問い合わせください。": "O Unity não conseguiu abrir uma janela. Salve seu trabalho, reinicie o Unity e atualize as miniaturas das poses novamente. Se o problema voltar a ocorrer, entre em contato conosco e informe se ele também acontece logo após reiniciar o Unity."
+  },
+  "ru": {
+    "Unityがウィンドウを開けませんでした。作業を保存し、Unityを再起動してから、ポーズ画像をもう一度更新してください。再発する場合は、再起動直後にも起きるかを添えてお問い合わせください。": "Unity не удалось открыть окно. Сохраните работу, перезапустите Unity и снова обновите миниатюры поз. Если ошибка повторится, обратитесь в поддержку и укажите, возникает ли она сразу после перезапуска Unity."
+  },
+  "uk": {
+    "Unityがウィンドウを開けませんでした。作業を保存し、Unityを再起動してから、ポーズ画像をもう一度更新してください。再発する場合は、再起動直後にも起きるかを添えてお問い合わせください。": "Unity не вдалося відкрити вікно. Збережіть роботу, перезапустіть Unity і ще раз оновіть мініатюри поз. Якщо помилка повториться, зверніться до служби підтримки й зазначте, чи виникає вона одразу після перезапуску Unity."
+  },
+  "pl": {
+    "Unityがウィンドウを開けませんでした。作業を保存し、Unityを再起動してから、ポーズ画像をもう一度更新してください。再発する場合は、再起動直後にも起きるかを添えてお問い合わせください。": "Nie udało się otworzyć okna w Unity. Zapisz pracę, uruchom ponownie Unity i jeszcze raz odśwież miniatury póz. Jeśli błąd się powtórzy, skontaktuj się z pomocą techniczną i podaj, czy występuje on również zaraz po ponownym uruchomieniu Unity."
+  },
+  "nl": {
+    "Unityがウィンドウを開けませんでした。作業を保存し、Unityを再起動してから、ポーズ画像をもう一度更新してください。再発する場合は、再起動直後にも起きるかを添えてお問い合わせください。": "Unity kon geen venster openen. Sla je werk op, start Unity opnieuw en werk de poseminiaturen nogmaals bij. Als het probleem terugkomt, neem dan contact op met de ondersteuning en vermeld of het ook direct na het opnieuw starten van Unity optreedt."
+  },
+  "sv": {
+    "Unityがウィンドウを開けませんでした。作業を保存し、Unityを再起動してから、ポーズ画像をもう一度更新してください。再発する場合は、再起動直後にも起きるかを添えてお問い合わせください。": "Unity kunde inte öppna ett fönster. Spara ditt arbete, starta om Unity och uppdatera poseminiatyrerna igen. Om problemet återkommer kontaktar du supporten och anger om det även uppstår direkt efter att du har startat om Unity."
+  },
+  "da": {
+    "Unityがウィンドウを開けませんでした。作業を保存し、Unityを再起動してから、ポーズ画像をもう一度更新してください。再発する場合は、再起動直後にも起きるかを添えてお問い合わせください。": "Unity kunne ikke åbne et vindue. Gem dit arbejde, genstart Unity, og opdater positurminiaturerne igen. Hvis problemet opstår igen, bedes du kontakte supporten og oplyse, om det også opstår umiddelbart efter genstart af Unity."
+  },
+  "fi": {
+    "Unityがウィンドウを開けませんでした。作業を保存し、Unityを再起動してから、ポーズ画像をもう一度更新してください。再発する場合は、再起動直後にも起きるかを添えてお問い合わせください。": "Unity ei voinut avata ikkunaa. Tallenna työsi, käynnistä Unity uudelleen ja päivitä asentojen pikkukuvat uudelleen. Jos ongelma toistuu, ota yhteyttä tukeen ja kerro, ilmeneekö ongelma myös heti Unityn uudelleenkäynnistyksen jälkeen."
+  },
+  "nb": {
+    "Unityがウィンドウを開けませんでした。作業を保存し、Unityを再起動してから、ポーズ画像をもう一度更新してください。再発する場合は、再起動直後にも起きるかを添えてお問い合わせください。": "Unity kunne ikke åpne et vindu. Lagre arbeidet, start Unity på nytt og oppdater positurminiatyrene igjen. Hvis problemet oppstår igjen, kontakter du brukerstøtten og oppgir om det også oppstår rett etter at du har startet Unity på nytt."
+  },
+  "cs": {
+    "Unityがウィンドウを開けませんでした。作業を保存し、Unityを再起動してから、ポーズ画像をもう一度更新してください。再発する場合は、再起動直後にも起きるかを添えてお問い合わせください。": "V Unity se nepodařilo otevřít okno. Uložte práci, restartujte Unity a znovu aktualizujte obrázky póz. Pokud se problém opakuje, obraťte se na podporu a uveďte, zda k němu dochází i bezprostředně po restartování Unity."
+  },
+  "tr": {
+    "Unityがウィンドウを開けませんでした。作業を保存し、Unityを再起動してから、ポーズ画像をもう一度更新してください。再発する場合は、再起動直後にも起きるかを添えてお問い合わせください。": "Unity bir pencere açamadı. Çalışmanızı kaydedin, Unity’yi yeniden başlatın ve poz küçük resimlerini tekrar güncelleyin. Sorun tekrarlanırsa bizimle iletişime geçin ve Unity’yi yeniden başlattıktan hemen sonra da aynı sorunun yaşanıp yaşanmadığını belirtin."
+  },
+  "id": {
+    "Unityがウィンドウを開けませんでした。作業を保存し、Unityを再起動してから、ポーズ画像をもう一度更新してください。再発する場合は、再起動直後にも起きるかを添えてお問い合わせください。": "Unity tidak dapat membuka jendela. Simpan pekerjaan Anda, mulai ulang Unity, lalu perbarui kembali gambar mini pose. Jika masalah ini terulang, hubungi kami dan beri tahu apakah masalah juga terjadi segera setelah Unity dimulai ulang."
+  },
+  "vi": {
+    "Unityがウィンドウを開けませんでした。作業を保存し、Unityを再起動してから、ポーズ画像をもう一度更新してください。再発する場合は、再起動直後にも起きるかを添えてお問い合わせください。": "Unity không mở được cửa sổ. Hãy lưu công việc, khởi động lại Unity rồi cập nhật lại ảnh thu nhỏ tư thế. Nếu sự cố tái diễn, hãy liên hệ với chúng tôi và cho biết sự cố có xảy ra ngay sau khi khởi động lại Unity hay không."
+  },
+  "hi": {
+    "Unityがウィンドウを開けませんでした。作業を保存し、Unityを再起動してから、ポーズ画像をもう一度更新してください。再発する場合は、再起動直後にも起きるかを添えてお問い合わせください。": "Unity विंडो नहीं खोल पाया। अपना काम सेव करें, Unity को रीस्टार्ट करें और पोज़ के छोटे चित्र फिर से अपडेट करें। अगर समस्या दोबारा होती है, तो हमसे संपर्क करें और बताएँ कि क्या Unity को रीस्टार्ट करने के तुरंत बाद भी यह समस्या होती है।"
+  },
+  "bn": {
+    "Unityがウィンドウを開けませんでした。作業を保存し、Unityを再起動してから、ポーズ画像をもう一度更新してください。再発する場合は、再起動直後にも起きるかを添えてお問い合わせください。": "Unity একটি উইন্ডো খুলতে পারেনি। আপনার কাজ সংরক্ষণ করুন, Unity বন্ধ করে আবার চালু করুন এবং পোজের ছোট ছবি আবার হালনাগাদ করুন। সমস্যা আবার হলে আমাদের সঙ্গে যোগাযোগ করুন এবং Unity পুনরায় চালু করার পরপরই সমস্যাটি হয় কি না তা জানান।"
+  },
+  "ta": {
+    "Unityがウィンドウを開けませんでした。作業を保存し、Unityを再起動してから、ポーズ画像をもう一度更新してください。再発する場合は、再起動直後にも起きるかを添えてお問い合わせください。": "Unity சாளரத்தைத் திறக்க முடியவில்லை. உங்கள் பணியைச் சேமித்து, Unity ஐ மறுதொடக்கம் செய்து, போஸ் சிறுபடங்களை மீண்டும் புதுப்பிக்கவும். சிக்கல் மீண்டும் ஏற்பட்டால் எங்களைத் தொடர்புகொண்டு, Unity ஐ மறுதொடக்கம் செய்த உடனேயும் சிக்கல் ஏற்படுகிறதா என்பதைத் தெரிவிக்கவும்."
+  },
+  "te": {
+    "Unityがウィンドウを開けませんでした。作業を保存し、Unityを再起動してから、ポーズ画像をもう一度更新してください。再発する場合は、再起動直後にも起きるかを添えてお問い合わせください。": "Unity విండోను తెరవలేకపోయింది. మీ పనిని సేవ్ చేసి, Unityని పునఃప్రారంభించి, భంగిమ చిన్న చిత్రాలను మళ్లీ నవీకరించండి. సమస్య మళ్లీ ఎదురైతే మమ్మల్ని సంప్రదించి, Unityని పునఃప్రారంభించిన వెంటనే కూడా సమస్య ఎదురవుతుందో లేదో తెలియజేయండి."
+  },
+  "ar": {
+    "Unityがウィンドウを開けませんでした。作業を保存し、Unityを再起動してから、ポーズ画像をもう一度更新してください。再発する場合は、再起動直後にも起きるかを添えてお問い合わせください。": "تعذّر على Unity فتح نافذة. احفظ عملك، ثم أعد تشغيل Unity وحدّث صور الوضعيات المصغرة مرة أخرى. إذا تكررت المشكلة، فتواصل معنا واذكر ما إذا كانت تحدث أيضًا فور إعادة تشغيل Unity."
+  },
+  "he": {
+    "Unityがウィンドウを開けませんでした。作業を保存し、Unityを再起動してから、ポーズ画像をもう一度更新してください。再発する場合は、再起動直後にも起きるかを添えてお問い合わせください。": "לא ניתן היה לפתוח חלון ב-Unity. שמרו את העבודה, הפעילו מחדש את Unity ועדכנו שוב את תמונות התנוחות. אם הבעיה חוזרת, פנו אלינו וציינו אם היא מופיעה גם מיד לאחר ההפעלה מחדש של Unity."
+  }
+}

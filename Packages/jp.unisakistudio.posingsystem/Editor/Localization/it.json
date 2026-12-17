@@ -265,6 +265,10 @@
       "value": "Assegna a Submenu Root una destinazione del menu all'interno di questo avatar."
     },
     {
+      "key": "Unityがウィンドウを開けませんでした。作業を保存し、Unityを再起動してから、ポーズ画像をもう一度更新してください。再発する場合は、再起動直後にも起きるかを添えてお問い合わせください。",
+      "value": "Unity non ha potuto aprire una finestra. Salva il lavoro, riavvia Unity e aggiorna di nuovo le miniature delle pose. Se il problema si ripresenta, contattaci specificando se si verifica anche subito dopo il riavvio di Unity."
+    },
+    {
       "key": "Unityでスクリプトのコンパイルに失敗したため、ポーズの生成を開始できません。",
       "value": "La generazione delle pose non può iniziare perché la compilazione degli script Unity è fallita."
     },

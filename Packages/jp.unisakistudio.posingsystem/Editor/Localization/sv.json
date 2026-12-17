@@ -265,6 +265,10 @@
       "value": "Tilldela Submenu Root ett menymål inne i den här avataren."
     },
     {
+      "key": "Unityがウィンドウを開けませんでした。作業を保存し、Unityを再起動してから、ポーズ画像をもう一度更新してください。再発する場合は、再起動直後にも起きるかを添えてお問い合わせください。",
+      "value": "Unity kunde inte öppna ett fönster. Spara ditt arbete, starta om Unity och uppdatera poseminiatyrerna igen. Om problemet återkommer kontaktar du supporten och anger om det även uppstår direkt efter att du har startat om Unity."
+    },
+    {
       "key": "Unityでスクリプトのコンパイルに失敗したため、ポーズの生成を開始できません。",
       "value": "Posegenereringen kunde inte starta eftersom Unitys skriptkompilering misslyckades."
     },

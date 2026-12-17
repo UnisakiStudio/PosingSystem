@@ -1,5 +1,11 @@
 # Historie změn
 
+## [3.3.5] - Unreleased
+
+- Pokud v jiné konfiguraci póz stejného avatara chybí komponenta MA Parameters, před předgenerováním se nyní zobrazí, o kterou konfiguraci jde.
+- Pokud jsou všechna pole pro animace standardních póz prázdná, před generováním se nyní zobrazí návod, jak odkazy na animace obnovit v části „Kontrola nastavení“.
+- Přidali jsme pokyny a diagnostické údaje pro případ, že Unity při aktualizaci obrázků póz nemůže otevřít okno.
+
 ## [3.3.4] - 2026-12-17
 
 - Pózu přesunutou nebo zkopírovanou mimo původní skupinu teď můžete vybrat bez otevírání další podnabídky. Stejně jako dříve otevřete nabídku skupiny, kterou chcete uzamknout pomocí volby „Ignorovat výšku hlavy“.

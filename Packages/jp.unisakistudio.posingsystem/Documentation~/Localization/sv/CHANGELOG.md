@@ -1,5 +1,11 @@
 # Ändringshistorik
 
+## [3.3.5] - Unreleased
+
+- Om MA Parameters saknas i en annan poskonfiguration på samma avatar ser du nu före förberäkningen vilken konfiguration det gäller.
+- Om alla animeringsfält för standardposerna är tomma får du nu före genereringen veta hur du återställer referenserna till animeringarna under ”Kontrollera inställningar”.
+- Vi har lagt till anvisningar och diagnostikinformation för de fall då Unity inte kan öppna ett fönster när poseminiatyrerna uppdateras.
+
 ## [3.3.4] - 2026-12-17
 
 - När du flyttar eller kopierar en pose utanför den ursprungliga gruppen kan du nu välja den utan att öppna en extra undermeny. Öppna som tidigare menyn för den grupp du vill låsa med ”Ignorera huvudhöjd”.

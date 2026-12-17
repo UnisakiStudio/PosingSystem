@@ -1,5 +1,11 @@
 # Değişiklik geçmişi
 
+## [3.3.5] - Unreleased
+
+- Aynı avatardaki başka bir poz yapılandırmasında MA Parameters bileşeni eksikse artık ön oluşturma başlamadan önce bileşenin nerede eksik olduğu gösteriliyor.
+- Standart pozların tüm animasyon alanları boşsa artık oluşturma başlamadan önce animasyonları “Ayarları kontrol et” seçeneğiyle nasıl geri yükleyeceğiniz açıklanıyor.
+- Poz küçük resimleri güncellenirken Unity’nin pencere açamadığı durumlar için yönergeler ve tanılama bilgileri ekledik.
+
 ## [3.3.4] - 2026-12-17
 
 - Asıl grubunun dışına taşıdığınız veya kopyaladığınız bir pozu artık ek bir alt menü açmadan seçebilirsiniz. “Baş yüksekliğini yok say” seçeneğiyle sabitlemek istediğiniz grubun menüsünü eskisi gibi açın.

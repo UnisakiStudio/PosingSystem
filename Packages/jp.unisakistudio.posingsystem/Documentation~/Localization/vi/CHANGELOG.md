@@ -1,5 +1,11 @@
 # Lịch sử thay đổi
 
+## [3.3.5] - Unreleased
+
+- Nếu một thiết lập tư thế khác trên cùng avatar thiếu thành phần MA Parameters, vị trí thiếu thành phần này sẽ được hiển thị trước khi bắt đầu tạo trước.
+- Nếu tất cả các trường hoạt ảnh của tư thế tiêu chuẩn đều trống, hướng dẫn khôi phục hoạt ảnh bằng “Kiểm tra thiết lập” sẽ được hiển thị trước khi bắt đầu tạo.
+- Chúng tôi đã bổ sung hướng dẫn và thông tin chẩn đoán cho trường hợp Unity không mở được cửa sổ trong khi cập nhật ảnh thu nhỏ tư thế.
+
 ## [3.3.4] - 2026-12-17
 
 - Giờ đây, bạn có thể chọn tư thế đã di chuyển hoặc sao chép ra ngoài nhóm ban đầu mà không cần mở thêm menu con. Như trước đây, hãy mở menu của nhóm bạn muốn cố định bằng tùy chọn “Bỏ qua độ cao đầu”.

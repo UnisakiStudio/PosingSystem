@@ -1,5 +1,11 @@
 # Changelog
 
+## [3.3.5] - Unreleased
+
+- If another pose setup on the same avatar is missing MA Parameters, its location is now shown before prebuilding.
+- If all standard pose animations are missing, you’ll see how to restore them under “Check settings” before generation starts.
+- Added guidance and diagnostic details for cases where Unity cannot open a window while updating pose images.
+
 ## [3.3.4] - 2026-12-17
 
 - You can now select a pose you moved or copied outside its original group without opening an extra submenu. As before, open the menu of the group you want to lock with “Ignore Head Height”.

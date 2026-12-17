@@ -43,7 +43,7 @@ namespace jp.unisakistudio.posingsystemeditor
             if (!system || system.legacyRolloverPosesMigrated || system.defines == null ||
                 !system.gameObject.scene.IsValid() || EditorUtility.IsPersistent(system) ||
                 EditorSceneManager.IsPreviewScene(system.gameObject.scene)) return;
-            var path = AssetDatabase.GUIDToAssetPath(ProductGuid);
+            var path = PosingSystemPoseRecovery.ProductPath(ProductGuid);
             if (string.IsNullOrEmpty(path)) return;
             var product = AssetDatabase.LoadAssetAtPath<GameObject>(path)?.GetComponentInChildren<PosingSystem>(true);
             if (!product || system.GetType() != product.GetType()) return;
@@ -63,6 +63,9 @@ namespace jp.unisakistudio.posingsystemeditor
                 var originals = product.defines.Where(SameGroup).SelectMany(d => d.animations).ToList();
                 // Other groups had no rollover feature to migrate.
                 if (!originals.Any(p => p != null && p.isRollover)) continue;
+                // A GUID conflict with a legacy package can leave the product itself without
+                // center clips. Missing evidence is not a reason to erase inherited side poses.
+                if (originals.Any(p => p != null && !p.animationClip)) continue;
                 var byClip = originals.Where(p => p?.animationClip != null).ToLookup(p => p.animationClip);
                 var uses = system.defines.Where(SameGroup).SelectMany(d => d.animations)
                     .Where(p => p?.animationClip != null).ToLookup(p => p.animationClip);
@@ -70,7 +73,7 @@ namespace jp.unisakistudio.posingsystemeditor
                 for (int i = 0; i < group.animations.Count; i++)
                 {
                     var pose = group.animations[i];
-                    if (pose == null) continue;
+                    if (pose == null || !pose.animationClip) continue;
                     var matches = byClip[pose.animationClip];
                     // A custom row can reuse a stock clip. Never spread settings across ambiguous rows.
                     bool ambiguous = matches.Count() > 1 || uses[pose.animationClip].Count() > 1;

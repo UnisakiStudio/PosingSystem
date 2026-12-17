@@ -35,6 +35,21 @@ namespace jp.unisakistudio.posingsystemeditor.tests
             system.defines.SelectMany(layer => layer.animations).ToArray();
 
         [Test]
+        public void LegacyMigrationKeepsInheritedSidesWhenCentralClipsAreUnavailable()
+        {
+            var system = Product(Kawaii);
+            var poses = All(system);
+            system.legacyRolloverPosesMigrated = false;
+            var sides = poses.Where(p => p.isRollover).Select(p => p.rolloverSideAnimation).ToArray();
+            Assert.That(sides, Has.Length.EqualTo(3));
+            foreach (var pose in poses) pose.animationClip = null;
+            PrefabUtility.RecordPrefabInstancePropertyModifications(system);
+            LegacyRolloverPoseMigration.Apply(system);
+            Assert.That(All(system).Where(p => p.isRollover).Select(p => p.rolloverSideAnimation), Is.EqualTo(sides));
+            Assert.That(system.legacyRolloverPosesMigrated, Is.False);
+        }
+
+        [Test]
         public void MissingCentersMatchTheReportedDiagnosticsAndUndoRestoresThePreviousState()
         {
             var system = Product(Kawaii);

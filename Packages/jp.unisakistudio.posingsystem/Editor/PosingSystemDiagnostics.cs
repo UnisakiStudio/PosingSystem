@@ -83,6 +83,7 @@ namespace jp.unisakistudio.posingsystemeditor
         {
             public readonly string Code;
             internal bool OfferStudioSupport { get; set; } = true;
+            internal bool SuppressFailureDialog { get; set; }
             public readonly UnityEngine.Object Context;
             public DiagnosticException(string code, string summary, string action, UnityEngine.Object context, Exception inner = null)
                 : base(DescribeFailure(code, summary, action, context), inner) { Context = context; Code = code; }
@@ -123,6 +124,15 @@ namespace jp.unisakistudio.posingsystemeditor
                 groups.Add(category + " · " + string.Join(", ", names));
             }
             return string.Join("\n", groups);
+        }
+
+        internal static Issue CheckParameters(PosingSystem target, out ModularAvatarParameters parameters)
+        {
+            parameters = target.GetComponent<ModularAvatarParameters>();
+            if (parameters != null && parameters.parameters != null) return null;
+            var path = AnimationUtility.CalculateTransformPath(target.transform, null);
+            return new Issue("PS015", PosingSystemLocalization.FormatFor(target,
+                "「{0}」オブジェクトにMAParametersコンポーネントがありません", path), RestoreTool, MessageType.Error, target);
         }
 
         public static List<Issue> Collect(PosingSystem ps)
@@ -208,8 +218,16 @@ namespace jp.unisakistudio.posingsystemeditor
                          !controller.layers.Any(l => l.name == "USSPS_LocomotionType" && l.stateMachine != null))
                     Add("PS014", "共通Controllerに姿勢制御用のレイヤーがありません。", "共通ポージングAnimatorへ別のControllerを指定していないか確認してください。" + RestoreTool, context: merge);
             }
-            if (ps.GetComponent<ModularAvatarParameters>() == null)
-                Add("PS015", "ツールのルートにMA Parametersがありません。", RestoreTool);
+            // ResetParametersWithSyncedParameter writes the selected tool and every active tool.
+            // Keep checking the selected tool even when it is inactive in the editing scene.
+            var ownParameters = CheckParameters(ps, out _);
+            if (ownParameters != null) issues.Add(ownParameters);
+            foreach (var other in avatar.GetActiveAvatarChildren<PosingSystem>())
+            {
+                if (other == ps) continue;
+                var issue = CheckParameters(other, out _);
+                if (issue != null) issues.Add(issue);
+            }
 
             var hasMenuPoses = ps.defines != null && ps.defines.Any(d => d?.animations != null && d.animations.Any(a => a != null && a.enabled));
             if (hasMenuPoses && ps.SubmenuRoot == null && ps.GetActiveAvatarChildren<ModularAvatarMenuGroup>().Length == 0)
@@ -217,7 +235,9 @@ namespace jp.unisakistudio.posingsystemeditor
             if (ps.SubmenuRoot != null && ps.SubmenuRoot != avatar.transform && !ps.SubmenuRoot.IsChildOf(avatar.transform))
                 Add("PS017", "姿勢メニューの生成先が別のアバター、またはアバターの外にあります。", "Submenu Rootには、このアバター内のメニュー生成先を指定してください。", context: ps.SubmenuRoot);
 
-            if (ps.features?.rollover == true && ps.features.rolloverAnimation == null && hasMenuPoses &&
+            var missingSet = PosingSystemPoseRecovery.MissingSet(ps);
+            if (missingSet != null) issues.Add(missingSet);
+            else if (ps.features?.rollover == true && ps.features.rolloverAnimation == null && hasMenuPoses &&
                 !ps.defines.Any(layer => layer?.animations != null && layer.animations.Any(pose =>
                     pose != null && pose.enabled && pose.isRollover && pose.animationClip != null)))
             {
@@ -290,11 +310,16 @@ namespace jp.unisakistudio.posingsystemeditor
             return issues;
         }
 
+        // Keep the individual diagnostics for support, but do not suggest fixing
+        // only the three rollover rows when every centre clip is missing.
+        internal static IEnumerable<Issue> ForDisplay(List<Issue> issues) =>
+            issues.Any(i => i.Code == "PS092") ? issues.Where(i => i.Code != "PS070") : issues;
+
         public static void ThrowIfInvalid(PosingSystem ps)
         {
             ThrowIfCompilationFailed(ps);
             var issues = Collect(ps);
-            var errors = issues.Where(i => i.Severity == MessageType.Error).ToList();
+            var errors = ForDisplay(issues).Where(i => i.Severity == MessageType.Error).ToList();
             if (errors.Count == 0) return;
             PosingSystemSupportReport.RememberInvalid(ps, issues);
             throw Failure("PS000", "設定に問題があるため、ポーズの生成を開始できません。\n" + string.Join("\n\n", errors.Select(i => i.Message)),

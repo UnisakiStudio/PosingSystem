@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "source_sha256": "6b7df0867d2cd5c170fe29eec4d9c1fc64bf94b5f42c2ebec7d1883a4fba541c",
+  "source_sha256": "e2365cf6e568b05faddc5d5dc97c7f2d7c62428d25688102c461d7c9221eb746",
   "translator": "AI contextual translation",
   "translations": {
     "8d1a87061e3c580f": "## Guide d’utilisation et historique des modifications",
@@ -297,6 +297,7 @@
     "b765835f8cfc0123": "- La vérification des réglages permet de désactiver Auto-Footsteps ou de lancer le précalcul. Elle signale avant la génération les références manquantes de l’avatar et des menus, les problèmes de retournement et les erreurs de compilation. L’outil externe est indiqué si l’origine de l’erreur est connue.",
     "fa8bd2314a1f35ba": "- Correction du verrouillage automatique de la tête pendant les retournements et du placement des poses renommées ou homonymes dans le menu. Amélioration des messages d’importation et du nettoyage après installation.",
     "cd666f62596a687e": "- Réduction des blocages de Unity lors de l’enregistrement ou de la modification des réglages dans les scènes contenant de nombreux anciens fichiers générés. Le précalcul évite désormais de répéter les opérations inutiles.\n- Correction de la perte d’images de poses après la duplication d’un avatar ou un échec de capture. Les poses désactivées n’écrasent plus les autres images. En cas d’échec de l’enregistrement, les données sont régénérées à la prochaine compilation.\n- Les conflits de remplacement de Modular Avatar et l’outil incompatible Kawaii Sitting sont détectés en amont. Un avertissement signale les types de paramètres incompatibles et propose un bouton de correction pour les réglages pris en charge. PS036 indique les codes d’erreur et les causes fournis par NDMF.",
-    "5cac9e6d9a6aa894": "- Vous pouvez désormais sélectionner une pose déplacée ou copiée hors de son groupe d’origine sans ouvrir de sous-menu supplémentaire. Comme auparavant, ouvrez le menu du groupe à verrouiller avec « Ignorer la hauteur de tête ».\n- Nous avons mis fin aux intégrations avec d’autres produits et retiré « Intégrations avec d'autres produits » du menu de Unity.\n- Si l’animation d’une pose standard est introuvable, vous pouvez désormais rétablir la référence dans « Vérifier les réglages »."
+    "5cac9e6d9a6aa894": "- Vous pouvez désormais sélectionner une pose déplacée ou copiée hors de son groupe d’origine sans ouvrir de sous-menu supplémentaire. Comme auparavant, ouvrez le menu du groupe à verrouiller avec « Ignorer la hauteur de tête ».\n- Nous avons mis fin aux intégrations avec d’autres produits et retiré « Intégrations avec d'autres produits » du menu de Unity.\n- Si l’animation d’une pose standard est introuvable, vous pouvez désormais rétablir la référence dans « Vérifier les réglages ».",
+    "db653afbc8dbc170": "- Si le composant MA Parameters manque dans une autre configuration de poses du même avatar, son emplacement est désormais indiqué avant le précalcul.\n- Si tous les champs d’animation des poses standard sont vides, des instructions s’affichent désormais avant la génération pour vous aider à restaurer les références aux animations depuis « Vérifier les réglages ».\n- Nous avons ajouté des instructions et des informations de diagnostic pour les cas où Unity ne parvient pas à ouvrir une fenêtre pendant l’actualisation des vignettes des poses."
   }
 }

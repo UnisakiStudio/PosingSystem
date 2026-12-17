@@ -265,6 +265,10 @@
       "value": "Assign a menu target inside this avatar to Submenu Root."
     },
     {
+      "key": "Unityがウィンドウを開けませんでした。作業を保存し、Unityを再起動してから、ポーズ画像をもう一度更新してください。再発する場合は、再起動直後にも起きるかを添えてお問い合わせください。",
+      "value": "Unity couldn’t open a window. Save your work, restart Unity, then update the pose images again. If the problem returns, contact support and let us know whether it also happens immediately after restarting Unity."
+    },
+    {
       "key": "Unityでスクリプトのコンパイルに失敗したため、ポーズの生成を開始できません。",
       "value": "Pose generation could not start because Unity script compilation failed."
     },

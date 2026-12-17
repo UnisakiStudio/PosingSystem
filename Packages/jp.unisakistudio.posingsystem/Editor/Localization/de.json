@@ -265,6 +265,10 @@
       "value": "Weise Submenu Root ein Menüziel innerhalb dieses Avatars zu."
     },
     {
+      "key": "Unityがウィンドウを開けませんでした。作業を保存し、Unityを再起動してから、ポーズ画像をもう一度更新してください。再発する場合は、再起動直後にも起きるかを添えてお問い合わせください。",
+      "value": "Unity konnte kein Fenster öffnen. Speichere deine Arbeit, starte Unity neu und aktualisiere die Posenvorschaubilder erneut. Falls das Problem wieder auftritt, kontaktiere uns und gib an, ob es auch direkt nach dem Neustart von Unity auftritt."
+    },
+    {
       "key": "Unityでスクリプトのコンパイルに失敗したため、ポーズの生成を開始できません。",
       "value": "Die Posenerstellung konnte nicht beginnen, weil die Unity-Skriptkompilierung fehlgeschlagen ist."
     },

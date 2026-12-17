@@ -265,6 +265,10 @@
       "value": "Gán đích menu bên trong avatar này cho Submenu Root."
     },
     {
+      "key": "Unityがウィンドウを開けませんでした。作業を保存し、Unityを再起動してから、ポーズ画像をもう一度更新してください。再発する場合は、再起動直後にも起きるかを添えてお問い合わせください。",
+      "value": "Unity không mở được cửa sổ. Hãy lưu công việc, khởi động lại Unity rồi cập nhật lại ảnh thu nhỏ tư thế. Nếu sự cố tái diễn, hãy liên hệ với chúng tôi và cho biết sự cố có xảy ra ngay sau khi khởi động lại Unity hay không."
+    },
+    {
       "key": "Unityでスクリプトのコンパイルに失敗したため、ポーズの生成を開始できません。",
       "value": "Không thể bắt đầu tạo tư thế vì biên dịch tập lệnh Unity thất bại."
     },

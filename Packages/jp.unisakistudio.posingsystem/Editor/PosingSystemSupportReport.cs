@@ -375,6 +375,11 @@ namespace jp.unisakistudio.posingsystemeditor
             if (issues.Count > 0)
                 lines.Add("[issues] " + string.Join(" ", issues.GroupBy(i => i.Code + "(" + (i.Severity == MessageType.Error ? "E" : i.Severity == MessageType.Warning ? "W" : "I") + ")")
                     .Select(g => g.Key + (g.Count() > 1 ? "x" + g.Count() : "")).Take(12)));
+            if (issues.Count(i => i.Code == "PS025") > 1)
+            {
+                try { lines.Add(PosingSystemPoseRecovery.MissingDetails(ps)); }
+                catch (Exception) { lines.Add("[pose-references] unavailable"); }
+            }
             if (issues.Any(i => i.Code == "PS010"))
             {
                 var avatar = ps.GetAvatar();

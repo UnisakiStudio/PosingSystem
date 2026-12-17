@@ -265,6 +265,10 @@
       "value": "Do Submenu Root přiřaďte cíl nabídky uvnitř tohoto avatara."
     },
     {
+      "key": "Unityがウィンドウを開けませんでした。作業を保存し、Unityを再起動してから、ポーズ画像をもう一度更新してください。再発する場合は、再起動直後にも起きるかを添えてお問い合わせください。",
+      "value": "V Unity se nepodařilo otevřít okno. Uložte práci, restartujte Unity a znovu aktualizujte obrázky póz. Pokud se problém opakuje, obraťte se na podporu a uveďte, zda k němu dochází i bezprostředně po restartování Unity."
+    },
+    {
       "key": "Unityでスクリプトのコンパイルに失敗したため、ポーズの生成を開始できません。",
       "value": "Generování póz nelze spustit kvůli selhání kompilace skriptů Unity."
     },

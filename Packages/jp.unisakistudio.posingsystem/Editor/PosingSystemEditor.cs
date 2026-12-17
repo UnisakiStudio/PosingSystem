@@ -416,9 +416,19 @@ namespace jp.unisakistudio.posingsystemeditor
             {
                 foreach (var existFolder in existFolders)
                 {
-                    PosingSystemTextGUI.LayoutHelpBox(PosingSystemLocalization.Format("旧unitypackage版の「{0}」フォルダがプロジェクトに残っています。新版と競合する可能性があります。削除する前に移行手順とバックアップを確認してください。", existFolder), MessageType.Error);
-                    if (PosingSystemTextGUI.LayoutButton(PosingSystemLocalization.Format("{0}のフォルダを取り除く", existFolder)) &&
-                        PosingSystemLocalization.Dialog(PosingSystemLocalization.Text("旧版フォルダの削除を確認"), PosingSystemLocalization.Format("削除対象: {0}\nこの中のPrefabやアニメーションも削除されます。自作・調整済みデータがある場合はキャンセルし、移行手順に従ってください。バックアップなしでは元に戻せません。", existFolder), "バックアップ済み・削除する", "キャンセル"))
+                    var warning = PosingSystemLocalization.Format("旧unitypackage版の「{0}」フォルダがプロジェクトに残っています。新版と競合する可能性があります。削除する前に移行手順とバックアップを確認してください。", existFolder);
+                    PosingSystemTextGUI.LayoutHelpBox(warning, MessageType.Error);
+                    if (!PosingSystemTextGUI.LayoutButton(PosingSystemLocalization.Format("{0}のフォルダを取り除く", existFolder))) continue;
+                    // Check live references only on a click, before offering the destructive action.
+                    var owner = PosingSystemPoseRecovery.FindFolderUser(existFolder, out var usedPath);
+                    if (owner)
+                    {
+                        PosingSystemLocalization.Dialog(PosingSystemLocalization.Text("キャンセル"),
+                            owner.name + " → " + usedPath + "\n\n" + warning, "閉じる");
+                        EditorGUIUtility.PingObject(owner);
+                        continue;
+                    }
+                    if (PosingSystemLocalization.Dialog(PosingSystemLocalization.Text("旧版フォルダの削除を確認"), PosingSystemLocalization.Format("削除対象: {0}\nこの中のPrefabやアニメーションも削除されます。自作・調整済みデータがある場合はキャンセルし、移行手順に従ってください。バックアップなしでは元に戻せません。", existFolder), "バックアップ済み・削除する", "キャンセル"))
                     {
                         RemoveExistFolder(existFolder);
                         existFolders = null;
@@ -518,6 +528,9 @@ namespace jp.unisakistudio.posingsystemeditor
                 var offerSupport = !(ex is PosingSystemDiagnostics.DiagnosticException diagnostic) || diagnostic.OfferStudioSupport;
                 PosingSystemDiagnosticsInspector.SetFailureRenderer(posingSystem, renderFailure, offerSupport);
                 Debug.LogError("[PosingSystem] " + message, posingSystem);
+                // The SDK already failed to create a window. Keep the notice and support
+                // button in the Inspector without requesting yet another native dialog.
+                if (ex is PosingSystemDiagnostics.DiagnosticException { SuppressFailureDialog: true }) return false;
                 Debug.LogException(ex, posingSystem);
                 var title = PosingSystemLocalization.Format("{0}を完了できませんでした", PosingSystemLocalization.Text(stage));
                 if (!offerSupport) PosingSystemLocalization.Dialog(title, message, "閉じる");

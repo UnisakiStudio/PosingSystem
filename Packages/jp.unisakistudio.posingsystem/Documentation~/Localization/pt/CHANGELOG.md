@@ -1,5 +1,11 @@
 # Histórico de alterações
 
+## [3.3.5] - Unreleased
+
+- Se faltar o componente MA Parameters noutra configuração de poses do mesmo avatar, pode agora ver onde falta antes de iniciar o pré-cálculo.
+- Se todos os campos de animação das poses padrão estiverem vazios, antes da geração são agora apresentadas instruções para restaurar as referências às animações a partir de «Verificar configurações».
+- Adicionámos instruções e informações de diagnóstico para os casos em que o Unity não consegue abrir uma janela durante a atualização das miniaturas das poses.
+
 ## [3.3.4] - 2026-12-17
 
 - Já pode selecionar uma pose movida ou copiada para fora do grupo original sem abrir outro submenu. Como antes, abra o menu do grupo que pretende fixar com «Ignorar altura da cabeça».

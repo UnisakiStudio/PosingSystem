@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "source_sha256": "6b7df0867d2cd5c170fe29eec4d9c1fc64bf94b5f42c2ebec7d1883a4fba541c",
+  "source_sha256": "e2365cf6e568b05faddc5d5dc97c7f2d7c62428d25688102c461d7c9221eb746",
   "translator": "AI contextual translation",
   "translations": {
     "8d1a87061e3c580f": "## Handbok och ändringshistorik",
@@ -297,6 +297,7 @@
     "b765835f8cfc0123": "- I inställningskontrollen kan du stänga av Auto-Footsteps eller starta en förberäkning. Saknade avatar- och menyreferenser, problem med inställningarna för att vända sig och kompileringsfel visas före bygget. Externa verktyg namnges när felkällan är känd.",
     "fa8bd2314a1f35ba": "- Åtgärdade automatisk huvudlåsning vid vändning och menyplaceringen för poser som bytt namn eller har samma namn. Förbättrade varningar vid rörelseimport och rensningen efter installation.",
     "cd666f62596a687e": "- Unity låser sig kortare tid när du sparar eller ändrar inställningar i scener med många gamla genererade filer. Vid upprepad förberäkning hoppas steg med oförändrade indata över.\n- Åtgärdade ett fel där posbilder försvann när en avatar duplicerades eller en bildtagning misslyckades. Inaktiverade poser skriver inte längre över andra bilder. Om det inte går att spara skapas data på nytt vid nästa bygge.\n- Motstridiga ersättningar i Modular Avatar och det inkompatibla verktyget Kawaii Sitting upptäcks i förväg. Olika parametertyper ger en varning med en knapp för att rätta inställningar som stöds. PS036 visar felkoder och orsaker när NDMF anger dem.",
-    "5cac9e6d9a6aa894": "- När du flyttar eller kopierar en pose utanför den ursprungliga gruppen kan du nu välja den utan att öppna en extra undermeny. Öppna som tidigare menyn för den grupp du vill låsa med ”Ignorera huvudhöjd”.\n- Vi har avvecklat integrationerna med andra produkter och tagit bort ”Produktintegrationer” från Unity-menyn.\n- Om en standardpose saknar animering kan du nu återställa referensen under ”Kontrollera inställningar”."
+    "5cac9e6d9a6aa894": "- När du flyttar eller kopierar en pose utanför den ursprungliga gruppen kan du nu välja den utan att öppna en extra undermeny. Öppna som tidigare menyn för den grupp du vill låsa med ”Ignorera huvudhöjd”.\n- Vi har avvecklat integrationerna med andra produkter och tagit bort ”Produktintegrationer” från Unity-menyn.\n- Om en standardpose saknar animering kan du nu återställa referensen under ”Kontrollera inställningar”.",
+    "db653afbc8dbc170": "- Om MA Parameters saknas i en annan poskonfiguration på samma avatar ser du nu före förberäkningen vilken konfiguration det gäller.\n- Om alla animeringsfält för standardposerna är tomma får du nu före genereringen veta hur du återställer referenserna till animeringarna under ”Kontrollera inställningar”.\n- Vi har lagt till anvisningar och diagnostikinformation för de fall då Unity inte kan öppna ett fönster när poseminiatyrerna uppdateras."
   }
 }

@@ -1695,14 +1695,18 @@ namespace jp.unisakistudio.posingsystemeditor
             var avatar = posingSystem.GetAvatar();
             int maxSyncedParamValue = GetMaxSyncedParameterValue(avatar);
 
-            // MAパラメータオブジェクト探す            
-            var maParameter = posingSystem.GetComponent<ModularAvatarParameters>();
-            if (maParameter == null)
+            // This public entry point can also be called without the Inspector preflight.
+            // Resolve every write target before changing any of the parameter lists.
+            ModularAvatarParameters RequireParameters(PosingSystem target)
             {
-                Debug.LogError("[PosingSystem]「" + posingSystem.name + "」オブジェクトにMAParametersコンポーネントがありません");
-                throw new System.Exception(PosingSystemLocalization.FormatFor(posingSystem,
-                    "「{0}」オブジェクトにMAParametersコンポーネントがありません", posingSystem.name));
+                var issue = PosingSystemDiagnostics.CheckParameters(target, out var component);
+                if (issue != null)
+                    throw PosingSystemDiagnostics.Failure(issue.Code, issue.Summary, issue.Action, issue.Context);
+                return component;
             }
+            var maParameter = RequireParameters(posingSystem);
+            var systems = avatar.GetActiveAvatarChildren<PosingSystem>();
+            var targets = systems.Select(system => system == posingSystem ? maParameter : RequireParameters(system)).ToArray();
 
             // 必要なパラメータを列挙
             var parameters = SplitSyncParameters(0, maxSyncedParamValue);
@@ -1733,7 +1737,7 @@ namespace jp.unisakistudio.posingsystemeditor
 
             // initialが設定されている姿勢があったら、その姿勢のパラメータの数値を記録
             var initialParamValues = new Dictionary<string, int>();
-            foreach (var otherPosingSystem in avatar.GetActiveAvatarChildren<PosingSystem>())
+            foreach (var otherPosingSystem in systems)
             {
                 foreach (var define in otherPosingSystem.defines)
                 {
@@ -1750,9 +1754,8 @@ namespace jp.unisakistudio.posingsystemeditor
                     }
                 }
             }
-            foreach (var otherPosingSystem in avatar.GetActiveAvatarChildren<PosingSystem>())
+            foreach (var otherMaParameter in targets)
             {
-                var otherMaParameter = otherPosingSystem.GetComponent<ModularAvatarParameters>();
                 otherMaParameter.parameters = otherMaParameter.parameters.Select(param => {
                     if (initialParamValues.ContainsKey(param.nameOrPrefix))
                     {

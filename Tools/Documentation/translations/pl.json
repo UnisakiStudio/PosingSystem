@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "source_sha256": "6b7df0867d2cd5c170fe29eec4d9c1fc64bf94b5f42c2ebec7d1883a4fba541c",
+  "source_sha256": "e2365cf6e568b05faddc5d5dc97c7f2d7c62428d25688102c461d7c9221eb746",
   "translator": "AI contextual translation",
   "translations": {
     "8d1a87061e3c580f": "## Instrukcja i historia zmian",
@@ -297,6 +297,7 @@
     "b765835f8cfc0123": "- W kontroli ustawień można wyłączyć Auto-Footsteps lub rozpocząć wstępne budowanie. Przed budowaniem wyświetlane są brakujące odwołania awatara i menu, błędy ustawień obracania się na bok oraz błędy kompilacji. Jeśli źródło jest znane, podawana jest nazwa zewnętrznego narzędzia.",
     "fa8bd2314a1f35ba": "- Poprawiono automatyczną blokadę głowy podczas obracania się oraz rozmieszczenie w menu póz po zmianie nazwy lub o identycznych nazwach. Ulepszono komunikaty importu ruchów i porządkowanie plików po instalacji.",
     "cd666f62596a687e": "- Skrócono przestoje Unity podczas zapisywania i zmiany ustawień w scenach z wieloma wcześniej wygenerowanymi plikami. Ponowne budowanie wstępne pomija kroki, dla których dane wejściowe się nie zmieniły.\n- Naprawiono znikanie obrazów póz po skopiowaniu awatara lub nieudanym wykonaniu zdjęcia. Wyłączone pozy nie nadpisują już innych obrazów. W razie błędu zapisu dane zostaną wygenerowane ponownie przy następnym budowaniu.\n- Wcześniej wykrywane są konflikty zastępowania w Modular Avatar i niezgodne narzędzie Kawaii Sitting. Przy niezgodności typów parametrów pojawia się ostrzeżenie oraz przycisk naprawy obsługiwanych ustawień. PS036 wyświetla kody błędów i przyczyny przekazane przez NDMF.",
-    "5cac9e6d9a6aa894": "- Pozę przeniesioną lub skopiowaną poza pierwotną grupę można teraz wybrać bez otwierania dodatkowego podmenu. Tak jak wcześniej otwórz menu grupy, którą chcesz zablokować za pomocą opcji „Ignoruj wysokość głowy”.\n- Zakończyliśmy obsługę integracji z innymi produktami i usunęliśmy pozycję „Integracje produktów” z menu Unity.\n- Jeśli brakuje animacji standardowej pozy, możesz teraz przywrócić odwołanie do niej w sekcji „Sprawdź ustawienia”."
+    "5cac9e6d9a6aa894": "- Pozę przeniesioną lub skopiowaną poza pierwotną grupę można teraz wybrać bez otwierania dodatkowego podmenu. Tak jak wcześniej otwórz menu grupy, którą chcesz zablokować za pomocą opcji „Ignoruj wysokość głowy”.\n- Zakończyliśmy obsługę integracji z innymi produktami i usunęliśmy pozycję „Integracje produktów” z menu Unity.\n- Jeśli brakuje animacji standardowej pozy, możesz teraz przywrócić odwołanie do niej w sekcji „Sprawdź ustawienia”.",
+    "db653afbc8dbc170": "- Jeśli w innej konfiguracji póz tego samego awatara brakuje komponentu MA Parameters, przed budowaniem wstępnym widać teraz, której konfiguracji dotyczy problem.\n- Jeśli wszystkie pola animacji standardowych póz są puste, przed generowaniem pojawia się teraz wskazówka, jak przywrócić odwołania do animacji w sekcji „Sprawdź ustawienia”.\n- Dodano instrukcje i dane diagnostyczne na wypadek, gdyby Unity nie mogło otworzyć okna podczas odświeżania miniatur póz."
   }
 }

@@ -1,5 +1,11 @@
 # Wijzigingsgeschiedenis
 
+## [3.3.5] - Unreleased
+
+- Als MA Parameters ontbreekt in een andere poseconfiguratie van dezelfde avatar, zie je nu vóór de voorberekening om welke configuratie het gaat.
+- Als alle animatievelden voor de standaardposes leeg zijn, zie je nu vóór het genereren hoe je de verwijzingen naar de animaties kunt herstellen via ‘Instellingen controleren’.
+- We hebben instructies en diagnostische gegevens toegevoegd voor het geval Unity geen venster kan openen tijdens het bijwerken van de poseminiaturen.
+
 ## [3.3.4] - 2026-12-17
 
 - Je kunt een pose die je buiten de oorspronkelijke groep hebt geplaatst of gekopieerd nu selecteren zonder een extra submenu te openen. Open zoals voorheen het menu van de groep die je met ‘Hoofdhoogte negeren’ wilt vastzetten.
