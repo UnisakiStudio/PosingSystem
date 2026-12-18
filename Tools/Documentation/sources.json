@@ -37,10 +37,10 @@
       "product": "PosingSystem",
       "kind": "changelog",
       "source": "PosingSystem/Packages/jp.unisakistudio.posingsystem/CHANGELOG.md",
-      "source_sha256": "80657279c48958b63ae2fee2d07621b60ede7b8e4180917b6e6aefd972522d28",
+      "source_sha256": "eb8d5bef15dc86cdf552c21ea3feca351df76329eb527448d25756b31b6c483a",
       "blocks": [
         "3e9e4ae5e303de21",
-        "49458768b3714377",
+        "9060a46b663f4243",
         "db653afbc8dbc170",
         "e6e488c949d14c76",
         "5cac9e6d9a6aa894",
@@ -3173,14 +3173,6 @@
         "PosingSystem/changelog"
       ]
     },
-    "49458768b3714377": {
-      "language": "ja",
-      "text": "## [3.3.5] - Unreleased",
-      "invariant": true,
-      "contexts": [
-        "PosingSystem/changelog"
-      ]
-    },
     "db653afbc8dbc170": {
       "language": "ja",
       "text": "- 同じアバターの別のポーズ設定に MA Parameters がないとき、プレビルド前に該当箇所を表示するようにしました。\n- 標準ポーズのアニメーションがすべて空欄のとき、生成前に「設定の確認」から復元する方法を案内するようにしました。\n- ポーズ画像の更新中にUnityがウィンドウを開けない場合の案内と診断情報を追加しました。",
@@ -3188,7 +3180,15 @@
       "contexts": [
         "PosingSystem/changelog"
       ]
+    },
+    "9060a46b663f4243": {
+      "language": "ja",
+      "text": "## [3.3.5] - 2026-12-18",
+      "invariant": true,
+      "contexts": [
+        "PosingSystem/changelog"
+      ]
     }
   },
-  "source_sha256": "e2365cf6e568b05faddc5d5dc97c7f2d7c62428d25688102c461d7c9221eb746"
+  "source_sha256": "65190b8cf1a612dde67d0a7940a3ca67bc80caadb7a9944fc46e0a070e9e6394"
 }

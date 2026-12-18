@@ -1,6 +1,6 @@
 # Ändringshistorik
 
-## [3.3.5] - Unreleased
+## [3.3.5] - 2026-12-18
 
 - Om MA Parameters saknas i en annan poskonfiguration på samma avatar ser du nu före förberäkningen vilken konfiguration det gäller.
 - Om alla animeringsfält för standardposerna är tomma får du nu före genereringen veta hur du återställer referenserna till animeringarna under ”Kontrollera inställningar”.

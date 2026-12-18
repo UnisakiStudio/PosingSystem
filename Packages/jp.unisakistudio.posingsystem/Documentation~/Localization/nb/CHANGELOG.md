@@ -1,6 +1,6 @@
 # Endringslogg
 
-## [3.3.5] - Unreleased
+## [3.3.5] - 2026-12-18
 
 - Hvis MA Parameters mangler i en annen positurkonfigurasjon på samme avatar, ser du nå før forhåndsbyggingen hvilken konfigurasjon det gjelder.
 - Hvis alle animasjonsfeltene for standardpositurene er tomme, får du nå før genereringen se hvordan du gjenoppretter referansene til animasjonene under «Kontroller innstillinger».

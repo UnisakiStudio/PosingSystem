@@ -1,6 +1,6 @@
 # Değişiklik geçmişi
 
-## [3.3.5] - Unreleased
+## [3.3.5] - 2026-12-18
 
 - Aynı avatardaki başka bir poz yapılandırmasında MA Parameters bileşeni eksikse artık ön oluşturma başlamadan önce bileşenin nerede eksik olduğu gösteriliyor.
 - Standart pozların tüm animasyon alanları boşsa artık oluşturma başlamadan önce animasyonları “Ayarları kontrol et” seçeneğiyle nasıl geri yükleyeceğiniz açıklanıyor.

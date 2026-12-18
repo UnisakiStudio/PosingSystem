@@ -1,6 +1,6 @@
 # Changelog
 
-## [3.3.5] - Unreleased
+## [3.3.5] - 2026-12-18
 
 - If another pose setup on the same avatar is missing MA Parameters, its location is now shown before prebuilding.
 - If all standard pose animations are missing, you’ll see how to restore them under “Check settings” before generation starts.

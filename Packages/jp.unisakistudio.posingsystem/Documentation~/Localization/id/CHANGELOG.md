@@ -1,6 +1,6 @@
 # Riwayat perubahan
 
-## [3.3.5] - Unreleased
+## [3.3.5] - 2026-12-18
 
 - Jika komponen MA Parameters tidak ada di pengaturan pose lain pada avatar yang sama, lokasinya kini ditampilkan sebelum prabuild dimulai.
 - Jika semua kolom animasi pose standar kosong, petunjuk untuk memulihkan animasi melalui “Periksa pengaturan” kini ditampilkan sebelum proses pembuatan dimulai.

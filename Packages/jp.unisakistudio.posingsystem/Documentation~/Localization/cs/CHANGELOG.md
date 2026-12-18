@@ -1,6 +1,6 @@
 # Historie změn
 
-## [3.3.5] - Unreleased
+## [3.3.5] - 2026-12-18
 
 - Pokud v jiné konfiguraci póz stejného avatara chybí komponenta MA Parameters, před předgenerováním se nyní zobrazí, o kterou konfiguraci jde.
 - Pokud jsou všechna pole pro animace standardních póz prázdná, před generováním se nyní zobrazí návod, jak odkazy na animace obnovit v části „Kontrola nastavení“.

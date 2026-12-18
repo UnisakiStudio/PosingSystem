@@ -1,6 +1,6 @@
 # Änderungsverlauf
 
-## [3.3.5] - Unreleased
+## [3.3.5] - 2026-12-18
 
 - Fehlt die Komponente MA Parameters in einer anderen Posenkonfiguration desselben Avatars, siehst du jetzt vor der Vorberechnung, wo sie fehlt.
 - Sind alle Animationsfelder der Standardposen leer, erfährst du jetzt vor der Generierung, wie du die Animationsverweise unter „Einstellungen prüfen“ wiederherstellst.

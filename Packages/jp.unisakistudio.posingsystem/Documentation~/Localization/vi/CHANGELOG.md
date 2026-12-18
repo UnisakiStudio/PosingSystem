@@ -1,6 +1,6 @@
 # Lịch sử thay đổi
 
-## [3.3.5] - Unreleased
+## [3.3.5] - 2026-12-18
 
 - Nếu một thiết lập tư thế khác trên cùng avatar thiếu thành phần MA Parameters, vị trí thiếu thành phần này sẽ được hiển thị trước khi bắt đầu tạo trước.
 - Nếu tất cả các trường hoạt ảnh của tư thế tiêu chuẩn đều trống, hướng dẫn khôi phục hoạt ảnh bằng “Kiểm tra thiết lập” sẽ được hiển thị trước khi bắt đầu tạo.

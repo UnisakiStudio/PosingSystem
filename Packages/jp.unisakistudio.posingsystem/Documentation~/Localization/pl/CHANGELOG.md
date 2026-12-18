@@ -1,6 +1,6 @@
 # Historia zmian
 
-## [3.3.5] - Unreleased
+## [3.3.5] - 2026-12-18
 
 - Jeśli w innej konfiguracji póz tego samego awatara brakuje komponentu MA Parameters, przed budowaniem wstępnym widać teraz, której konfiguracji dotyczy problem.
 - Jeśli wszystkie pola animacji standardowych póz są puste, przed generowaniem pojawia się teraz wskazówka, jak przywrócić odwołania do animacji w sekcji „Sprawdź ustawienia”.

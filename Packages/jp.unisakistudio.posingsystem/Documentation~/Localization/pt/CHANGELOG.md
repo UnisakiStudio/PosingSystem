@@ -1,6 +1,6 @@
 # Histórico de alterações
 
-## [3.3.5] - Unreleased
+## [3.3.5] - 2026-12-18
 
 - Se faltar o componente MA Parameters noutra configuração de poses do mesmo avatar, pode agora ver onde falta antes de iniciar o pré-cálculo.
 - Se todos os campos de animação das poses padrão estiverem vazios, antes da geração são agora apresentadas instruções para restaurar as referências às animações a partir de «Verificar configurações».

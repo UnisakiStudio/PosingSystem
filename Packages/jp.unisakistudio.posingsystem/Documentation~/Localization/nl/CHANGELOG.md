@@ -1,6 +1,6 @@
 # Wijzigingsgeschiedenis
 
-## [3.3.5] - Unreleased
+## [3.3.5] - 2026-12-18
 
 - Als MA Parameters ontbreekt in een andere poseconfiguratie van dezelfde avatar, zie je nu vóór de voorberekening om welke configuratie het gaat.
 - Als alle animatievelden voor de standaardposes leeg zijn, zie je nu vóór het genereren hoe je de verwijzingen naar de animaties kunt herstellen via ‘Instellingen controleren’.

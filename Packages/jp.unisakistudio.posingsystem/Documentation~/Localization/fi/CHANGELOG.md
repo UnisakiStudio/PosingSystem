@@ -1,6 +1,6 @@
 # Muutosloki
 
-## [3.3.5] - Unreleased
+## [3.3.5] - 2026-12-18
 
 - Jos saman avatarin muista asentoasetuksista puuttuu MA Parameters -komponentti, näet nyt ennen esikoontia, mistä se puuttuu.
 - Jos vakioasentojen kaikki animaatiokentät ovat tyhjiä, näet nyt ennen luontia ohjeet animaatioviittausten palauttamiseen kohdassa ”Tarkista asetukset”.
