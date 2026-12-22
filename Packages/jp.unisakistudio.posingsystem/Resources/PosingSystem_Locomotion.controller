@@ -595,6 +595,9 @@ AnimatorStateTransition:
   - m_ConditionMode: 6
     m_ConditionEvent: USSPS_LastMenu
     m_EventTreshold: 33
+  - m_ConditionMode: 7
+    m_ConditionEvent: SitSleepDown
+    m_EventTreshold: 0
   m_DstStateMachine: {fileID: 0}
   m_DstState: {fileID: -3811653152629470206}
   m_Solo: 0
@@ -1123,8 +1126,8 @@ AnimatorState:
   m_Speed: 1
   m_CycleOffset: 0
   m_Transitions:
-  - {fileID: -4032073773152921836}
   - {fileID: -3969498822161387054}
+  - {fileID: -4032073773152921836}
   m_StateMachineBehaviours:
   - {fileID: -496132143941428408}
   m_Position: {x: 50, y: 50, z: 0}
@@ -3979,8 +3982,8 @@ AnimatorState:
   m_Speed: 1
   m_CycleOffset: 0
   m_Transitions:
-  - {fileID: 3667213902195132249}
   - {fileID: 1122576841650856659}
+  - {fileID: 3667213902195132249}
   - {fileID: -5218943721489528098}
   - {fileID: -4764950795729499102}
   - {fileID: -4739064376117261167}
@@ -4314,8 +4317,8 @@ AnimatorState:
   m_Speed: 1
   m_CycleOffset: 0
   m_Transitions:
-  - {fileID: 6755566116793462516}
   - {fileID: 4908361856066237886}
+  - {fileID: 6755566116793462516}
   - {fileID: 1844831855078504998}
   m_StateMachineBehaviours:
   - {fileID: 7596079111083747982}
@@ -15026,6 +15029,9 @@ AnimatorStateTransition:
   - m_ConditionMode: 4
     m_ConditionEvent: VelocityX
     m_EventTreshold: 0.01
+  - m_ConditionMode: 3
+    m_ConditionEvent: VelocityX
+    m_EventTreshold: -0.01
   m_DstStateMachine: {fileID: 0}
   m_DstState: {fileID: -1812671021901136412}
   m_Solo: 0
@@ -16072,8 +16078,8 @@ AnimatorState:
   m_Speed: 1
   m_CycleOffset: 0
   m_Transitions:
-  - {fileID: -595198038418888927}
   - {fileID: -3148944356999250741}
+  - {fileID: -595198038418888927}
   m_StateMachineBehaviours:
   - {fileID: 1490469521323756835}
   m_Position: {x: 50, y: 50, z: 0}
@@ -16787,8 +16793,8 @@ AnimatorState:
   m_Speed: 1
   m_CycleOffset: 0
   m_Transitions:
-  - {fileID: -1136115322684838591}
   - {fileID: 806805306300751934}
+  - {fileID: -1136115322684838591}
   - {fileID: -6285975002101225164}
   m_StateMachineBehaviours:
   - {fileID: 1384751506030358378}
@@ -18670,6 +18676,9 @@ AnimatorStateTransition:
   - m_ConditionMode: 6
     m_ConditionEvent: USSPS_LastMenu
     m_EventTreshold: 33
+  - m_ConditionMode: 6
+    m_ConditionEvent: SitSleepDown
+    m_EventTreshold: 0
   m_DstStateMachine: {fileID: 0}
   m_DstState: {fileID: 298896050601818704}
   m_Solo: 0

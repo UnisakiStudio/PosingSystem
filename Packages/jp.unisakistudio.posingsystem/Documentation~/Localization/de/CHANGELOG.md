@@ -1,5 +1,17 @@
 # Änderungsverlauf
 
+## [3.3.6] - Unreleased
+
+- Die automatische Kopffixierung wird jetzt aufgehoben, wenn du dich aus der Rückenlage aufrichtest, die automatische Fixierung ausschaltest oder die Bedingungen zum Lösen der Fixierung beim Umdrehen erfüllt sind. Die manuelle Fixierung bleibt erhalten.
+- Die gespeicherte Einstellung für „Gesten aus“ wird beim Start nicht mehr überschrieben.
+- Dein Avatar bleibt nicht mehr liegen, wenn du aus einer tiefen Sitzposition oder aus dem Liegen aufstehst und gleichzeitig die ursprüngliche Posenauswahl änderst.
+- Wenn du eine Sitz- oder Liegepose abwählst, steht dein Avatar zwischendurch nicht mehr kurz auf.
+- Im Desktop-Modus siehst du deinen Avatar nahe der Höhenschwelle jetzt in derselben Haltung wie andere.
+- Wenn du eine Pose in Bauchlage auswählst und „Kopfhöhe ignorieren“ einschaltest, nimmt dein Avatar nicht mehr zuerst die Standardliegepose ein.
+- Wenn du in Rückenlage springst und dich gleichzeitig in eine bestimmte Richtung seitwärts bewegst, dreht sich dein Avatar nicht mehr ungewollt auf den Bauch.
+- Ist die Haltung mit „Kopfhöhe ignorieren“ fixiert, kannst du eine Pose jetzt auch nach dem Schließen des Ordners über den Kurzbefehl abwählen und erneut auswählen.
+- Bei Bodenkontakt wechselt dein Avatar direkt zwischen Rücken- und Bauchlage, ohne die Standardliegepose einzunehmen, sofern die jeweils andere Pose beim Abwählen der aktuellen Pose bereits ausgewählt ist.
+
 ## [3.3.5] - 2026-12-18
 
 - Fehlt die Komponente MA Parameters in einer anderen Posenkonfiguration desselben Avatars, siehst du jetzt vor der Vorberechnung, wo sie fehlt.

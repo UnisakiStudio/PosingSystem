@@ -1,5 +1,17 @@
 # Değişiklik geçmişi
 
+## [3.3.6] - Unreleased
+
+- Sırtüstü yatarken doğrulduğunuzda, otomatik kilidi kapattığınızda veya dönüşü sonlandırma koşulları sağlandığında başın otomatik kilidi artık açılır. Elle koyduğunuz kilit korunur.
+- Kaydedilen “Jestleri kapat” ayarının başlangıçta üzerine yazılması sorunu giderildi.
+- Derin oturuştan veya yatıştan ayağa kalkarken aynı anda önceki poz seçimini değiştirirseniz avatar artık yüzüstü kalmaz.
+- Oturma veya yatma pozu seçimini kaldırdığınızda avatar artık geçiş sırasında bir anlığına ayağa kalkmaz.
+- Masaüstü modunda, pozun değiştiği yükseklik eşiğine yakınken artık siz ve diğer kullanıcılar aynı pozu görürsünüz.
+- Yüzüstü bir poz seçip “Baş yüksekliğini yok say” seçeneğini açtığınızda avatar artık önce varsayılan yüzüstü poza geçmez.
+- Sırtüstü yatarken belirli bir yönde yana hareket edip zıpladığınızda avatar artık istemeden yüzüstü dönmez.
+- Duruşu “Baş yüksekliğini yok say” ile kilitlediğinizde klasörü kapattıktan sonra da kısayollarla poz seçimini kaldırıp yeniden seçebilirsiniz.
+- Yerdeyken sırtüstü ve yüzüstü pozlar arasında geçiş yaparken mevcut pozun seçimini kaldırdığınız anda diğer poz zaten seçiliyse avatar varsayılan yüzüstü poza uğramadan doğrudan diğer poza geçer.
+
 ## [3.3.5] - 2026-12-18
 
 - Aynı avatardaki başka bir poz yapılandırmasında MA Parameters bileşeni eksikse artık ön oluşturma başlamadan önce bileşenin nerede eksik olduğu gösteriliyor.

@@ -163,6 +163,7 @@ namespace jp.unisakistudio.posingsystemeditor
         /// </summary>
         public override string QualifiedName => "jp.unisakistudio.posingsystemeditor.posingsystemconverter";
 
+        internal const int ControllerLogicVersion = 4;
         public static string VersionName => PosingSystemPackageInfo.SystemVersion;
 
         /// <summary>
@@ -1418,7 +1419,7 @@ namespace jp.unisakistudio.posingsystemeditor
                 autoPoseLogicVersion = 4,
                 importedMotionLogicVersion = 3,
                 generatedAssetLogicVersion = 1,
-                controllerLogicVersion = 3, // 3: the lying poses are left when the user stands up during a jump. 2: desktop one-evaluation is standard.
+                controllerLogicVersion = ControllerLogicVersion,
                 floatingPhotographyLogicVersion = 1, // Do not reuse a prebuild which samples the displaced photography head.
                 autoImportAvatarAnimations = posingSystem.autoImportAvatarAnimations,
                 importedMotionInputs = ImportedMotionInputSignature(posingSystem),
@@ -1921,6 +1922,97 @@ namespace jp.unisakistudio.posingsystemeditor
             EditorUtility.SetDirty(animatorController);
         }
 
+        private static readonly (string menu, int type)[] SeatedAndLyingMenus =
+            { ("SitShallow", 12), ("SitDeep", 22), ("SitSleepUp", 32), ("SitSleepDown", 33) };
+
+        // Clearing a seated or lying menu changes its value before the switch layer can
+        // publish the new LocomotionType. Exiting on that first frame selects the default
+        // Standing state for the entire blend. Keep the separate type exit responsible
+        // for OFF, and let changes between two nonzero menu values take effect at once.
+        // A prebuild reuses its states. Match only the original pair of generated exits
+        // so an update also repairs existing controllers without rewriting custom exits.
+        private static void DeferClearedPoseExit(AnimatorState state, string menu, int selection, int type)
+        {
+            if (!SeatedAndLyingMenus.Contains((menu, type))) return;
+
+            bool IsExit(AnimatorStateTransition transition, string parameter, int value)
+            {
+                if (!transition.isExit) return false;
+                var conditions = transition.conditions;
+                return conditions.Length == 1 && conditions[0].parameter == parameter &&
+                    conditions[0].mode == AnimatorConditionMode.NotEqual && conditions[0].threshold == value;
+            }
+
+            var exits = state.transitions;
+            if (!exits.Any(t => IsExit(t, "LocomotionType", type))) return;
+            var changed = exits.FirstOrDefault(t => IsExit(t, menu, selection));
+            if (changed != null) changed.AddCondition(AnimatorConditionMode.NotEqual, 0, menu);
+        }
+
+        // With height ignored, closing the submenu leaves the fixed selector idle.
+        // A standalone toggle can still clear the active pose. In just that case,
+        // enter its normal OFF state and let the same toggle select a pose again.
+        private static void EnableFixedShortcutClear(AnimatorController controller, IAssetSaver saver)
+        {
+            var machine = controller.layers.FirstOrDefault(l => l.name == "USSPS_TypeFix")?.stateMachine;
+            if (!machine) return;
+            var idle = machine.defaultState;
+            if (!idle || idle.name != "Disable") return;
+            foreach (var (menu, type) in SeatedAndLyingMenus)
+            {
+                var active = machine.states.FirstOrDefault(s => s.state.name == menu + "Fix").state;
+                var off = active?.transitions.FirstOrDefault(t => t.conditions.Length == 1 &&
+                    t.conditions[0].parameter == menu && t.conditions[0].mode == AnimatorConditionMode.Equals &&
+                    t.conditions[0].threshold == 0)?.destinationState;
+                if (!off) continue;
+                var leave = off.transitions.FirstOrDefault(t => t.destinationState == idle && t.conditions.Length == 1 &&
+                    t.conditions[0].parameter == "USSPS_LastMenu" && t.conditions[0].mode == AnimatorConditionMode.NotEqual &&
+                    t.conditions[0].threshold == type);
+                if (!leave) continue; // Already migrated or a custom selector.
+                leave.AddCondition(AnimatorConditionMode.NotEqual, 0, "USSPS_LastMenu");
+                var clear = idle.AddTransition(off);
+                clear.hasExitTime = false;
+                clear.duration = 0;
+                clear.AddCondition(AnimatorConditionMode.Equals, 5, "LocomotionTypeGroup");
+                clear.AddCondition(AnimatorConditionMode.Equals, 0, "USSPS_LastMenu");
+                clear.AddCondition(AnimatorConditionMode.Equals, type, "LocomotionType");
+                clear.AddCondition(AnimatorConditionMode.Equals, 0, menu);
+                SaveGeneratedAsset(clear, controller, saver);
+            }
+        }
+
+        // If the other lying pose is already selected, DefaultProne would publish
+        // pose 2 for an entire blend. Use the same destination without that detour.
+        // Keep the group exit first, and preserve the airborne and both-OFF paths.
+        private static void ConnectSelectedSleepingPoses(AnimatorController controller, IAssetSaver saver)
+        {
+            var machine = controller.layers.FirstOrDefault(l => l.name == "USSPS_SitSleepSwitch")?.stateMachine;
+            if (!machine) return;
+            foreach (string menu in new[] { "SitSleepUp", "SitSleepDown" })
+            {
+                string other = menu == "SitSleepUp" ? "SitSleepDown" : "SitSleepUp";
+                var source = machine.states.FirstOrDefault(s => s.state.name == menu).state;
+                var target = machine.states.FirstOrDefault(s => s.state.name == other).state;
+                if (!source || !target) continue;
+                var edges = source.transitions;
+                if (edges.Length < 2 || edges[0].destinationState?.name != "Disable" ||
+                    edges[1].destinationState?.name != "DefaultProne" ||
+                    edges.Any(t => t.destinationState == target)) continue;
+                var off = edges[1].conditions;
+                if (off.Length != 1 || off[0].parameter != menu || off[0].mode != AnimatorConditionMode.Equals ||
+                    off[0].threshold != 0) continue;
+                var direct = source.AddTransition(target);
+                direct.hasExitTime = false;
+                direct.duration = 0;
+                direct.AddCondition(AnimatorConditionMode.Equals, 3, "LocomotionTypeGroup");
+                direct.AddCondition(AnimatorConditionMode.If, 0, "Grounded");
+                direct.AddCondition(AnimatorConditionMode.Equals, 0, menu);
+                direct.AddCondition(AnimatorConditionMode.NotEqual, 0, other);
+                source.transitions = edges.Take(1).Append(direct).Concat(edges.Skip(1)).ToArray();
+                SaveGeneratedAsset(direct, controller, saver);
+            }
+        }
+
         public static void ConvertAnimatorController(PosingSystem posingSystem, IAssetSaver assetSaver = null)
         {
             using var languageScope = PosingSystemLocalization.ForInspector(posingSystem);
@@ -1970,6 +2062,8 @@ namespace jp.unisakistudio.posingsystemeditor
             if (typeLayer == null || typeLayer.stateMachine == null)
                 throw PosingSystemDiagnostics.Failure("PS014", "共通ControllerにUSSPS_LocomotionTypeレイヤーがありません。", PosingSystemDiagnostics.RestoreTool, maMergeAnimator);
             NormalizeDefaultPoseEncoding(animatorController, assetSaver);
+            EnableFixedShortcutClear(animatorController, assetSaver);
+            ConnectSelectedSleepingPoses(animatorController, assetSaver);
 
             // 変換は必ず、その時点の処理対象アバターから作った一時クローンで行う。
             // previewAvatarObjectはVRC/NDMFの前処理結果を表示するためのEditorキャッシュであり、
@@ -2383,6 +2477,8 @@ namespace jp.unisakistudio.posingsystemeditor
                             states[states.ToList().FindIndex(s => s.state == typeState)].position = new Vector3(500, (animationDefine.syncdParameterValue - 1) * 60);
                             typeLayer.stateMachine.states = states;
                         }
+
+                        DeferClearedPoseExit(typeState, define.paramName, animationDefine.typeParameterValue, define.locomotionTypeValue);
 
                         // 再生する姿勢を同期するためのParameterDriverを作成
                         // Rebuilds reuse selector states. Reuse our encoder too, instead of adding

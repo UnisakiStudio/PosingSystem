@@ -1,5 +1,17 @@
 # Historial de cambios
 
+## [3.3.6] - Unreleased
+
+- La cabeza ya no queda fijada automáticamente cuando te incorporas después de estar boca arriba, desactivas la fijación automática o se cumplen las condiciones para terminar el giro. La fijación manual se mantiene.
+- El ajuste guardado de «Sin gestos» ya no se sobrescribe al iniciar la aplicación.
+- El avatar ya no se queda boca abajo si cambias la selección de la pose original justo al ponerte de pie desde una posición sentada baja o tumbada.
+- Al deseleccionar una pose de sentado o tumbado, el avatar ya no se pone de pie un instante durante la transición.
+- En el modo de escritorio, ahora tú y los demás veis la misma postura cuando estás cerca del umbral de altura en el que cambia la postura.
+- Si eliges una pose boca abajo y activas «Ignorar altura de cabeza», el avatar pasa directamente a la pose elegida sin pasar antes por la pose estándar boca abajo.
+- Si estás boca arriba y saltas mientras te desplazas lateralmente en una dirección determinada, el avatar ya no se gira boca abajo sin querer.
+- Cuando fijas la postura con «Ignorar altura de cabeza», ahora puedes usar los accesos directos para deseleccionar una pose y volver a seleccionarla incluso después de cerrar la carpeta.
+- Al alternar entre boca arriba y boca abajo en contacto con el suelo, si ya has seleccionado la pose opuesta cuando deseleccionas la actual, el avatar cambia directamente a la otra pose sin pasar por la pose estándar boca abajo.
+
 ## [3.3.5] - 2026-12-18
 
 - Si falta el componente MA Parameters en otra configuración de poses del mismo avatar, ahora se indica dónde falta antes de iniciar el precálculo.

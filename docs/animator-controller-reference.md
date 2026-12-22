@@ -2,7 +2,7 @@
 
 この付録は移行元の参照グラフの機械的な記録。正しい仕様という認定ではない。要件・課題・変更方針は [マスター仕様](animator-controller-master.md) を参照。
 
-基準SHA-256: `462fa9b486999c6e53727dffa657bc24c80dff31fd4242c06efec92dc8bcd6c7`。更新元: `Tools/AnimatorController/export_specification.py`。
+基準SHA-256: `1a9864c26d7dd34d9ac351413d273d1084b2929d5bc586ddf256033e0d4db7e8`。更新元: `Tools/AnimatorController/export_specification.py`。
 
 ## パラメーター
 
@@ -229,16 +229,16 @@ Driver (localOnly=1): `LocomotionType=12` (0)
 Motion: `external GUID 52aff6f8eb70ac94ca2d631a92b39a80`; Write Defaults=0; Foot IK=0。
 Driver (localOnly=1): `LocomotionType=22` (0)
 
-1. → **DefaultProne**: `SitDeep == 0`; duration=0, fixed=1, exitTime=0:0, interruption=0
-2. → **Disable**: `LocomotionTypeGroup != 2`; duration=0, fixed=1, exitTime=0:0, interruption=0
+1. → **Disable**: `LocomotionTypeGroup != 2`; duration=0, fixed=1, exitTime=0:0, interruption=0
+2. → **DefaultProne**: `SitDeep == 0`; duration=0, fixed=1, exitTime=0:0, interruption=0
 
 ### DefaultProne
 
 Motion: `external GUID 52aff6f8eb70ac94ca2d631a92b39a80`; Write Defaults=0; Foot IK=0。
 Driver (localOnly=1): `LocomotionType=21` (0)
 
-1. → **SitDeep**: `SitDeep != 0`; duration=0, fixed=1, exitTime=0:0, interruption=0
-2. → **Disable**: `LocomotionTypeGroup != 2`; duration=0, fixed=1, exitTime=0:0, interruption=0
+1. → **Disable**: `LocomotionTypeGroup != 2`; duration=0, fixed=1, exitTime=0:0, interruption=0
+2. → **SitDeep**: `SitDeep != 0`; duration=0, fixed=1, exitTime=0:0, interruption=0
 
 ### Disable
 
@@ -256,17 +256,17 @@ Motion: `external GUID 52aff6f8eb70ac94ca2d631a92b39a80`; Write Defaults=0; Foot
 Motion: `external GUID 52aff6f8eb70ac94ca2d631a92b39a80`; Write Defaults=0; Foot IK=0。
 Driver (localOnly=1): `LocomotionType=33` (0)
 
-1. → **DefaultProne**: `SitSleepDown == 0`; duration=0, fixed=1, exitTime=0:0, interruption=0
-2. → **Disable**: `LocomotionTypeGroup != 3`; duration=0, fixed=1, exitTime=0:0, interruption=0
-3. → **SitSleepUp_Judge**: `Grounded is false AND SitSleepDown != 0 AND VelocityY > 1.99 AND VelocityZ < 0.01 AND VelocityZ > -0.01 AND VelocityX < 0.01 AND VelocityX > -0.01`; duration=0, fixed=1, exitTime=0:0, interruption=0
+1. → **Disable**: `LocomotionTypeGroup != 3`; duration=0, fixed=1, exitTime=0:0, interruption=0
+2. → **DefaultProne**: `SitSleepDown == 0`; duration=0, fixed=1, exitTime=0:0, interruption=0
+3. → **SitSleepUp_Judge**: `Grounded is false AND SitSleepUp != 0 AND VelocityY > 1.99 AND VelocityZ < 0.01 AND VelocityZ > -0.01 AND VelocityX < 0.01 AND VelocityX > -0.01`; duration=0, fixed=1, exitTime=0:0, interruption=0
 
 ### DefaultProne
 
 Motion: `external GUID 52aff6f8eb70ac94ca2d631a92b39a80`; Write Defaults=0; Foot IK=0。
 Driver (localOnly=1): `LocomotionType=21` (0)
 
-1. → **SitSleepDown**: `SitSleepDown != 0 AND SitSleepUp == 0`; duration=0, fixed=1, exitTime=0:0, interruption=0
-2. → **Disable**: `LocomotionTypeGroup != 3`; duration=0, fixed=1, exitTime=0:0, interruption=0
+1. → **Disable**: `LocomotionTypeGroup != 3`; duration=0, fixed=1, exitTime=0:0, interruption=0
+2. → **SitSleepDown**: `SitSleepDown != 0 AND SitSleepUp == 0`; duration=0, fixed=1, exitTime=0:0, interruption=0
 3. → **SitSleepUp**: `SitSleepUp != 0 AND SitSleepDown == 0`; duration=0, fixed=1, exitTime=0:0, interruption=0
 4. → **SitSleepUp**: `SitSleepUp != 0 AND KawaiiPosing_IsDown is false`; duration=0, fixed=1, exitTime=0:0, interruption=0
 5. → **SitSleepDown**: `SitSleepDown != 0 AND KawaiiPosing_IsDown is true`; duration=0, fixed=1, exitTime=0:0, interruption=0
@@ -286,9 +286,9 @@ Motion: `external GUID 52aff6f8eb70ac94ca2d631a92b39a80`; Write Defaults=0; Foot
 Motion: `external GUID 52aff6f8eb70ac94ca2d631a92b39a80`; Write Defaults=0; Foot IK=0。
 Driver (localOnly=1): `LocomotionType=32` (0)
 
-1. → **DefaultProne**: `SitSleepUp == 0`; duration=0, fixed=1, exitTime=0:0, interruption=0
-2. → **Disable**: `LocomotionTypeGroup != 3`; duration=0, fixed=1, exitTime=0:0, interruption=0
-3. → **SitSleepDown_Judge**: `Grounded is false AND SitSleepDown != 0 AND VelocityY > 1.99 AND VelocityZ < 0.01 AND VelocityZ > -0.01 AND VelocityX < 0.01`; duration=0, fixed=1, exitTime=0:0, interruption=0
+1. → **Disable**: `LocomotionTypeGroup != 3`; duration=0, fixed=1, exitTime=0:0, interruption=0
+2. → **DefaultProne**: `SitSleepUp == 0`; duration=0, fixed=1, exitTime=0:0, interruption=0
+3. → **SitSleepDown_Judge**: `Grounded is false AND SitSleepDown != 0 AND VelocityY > 1.99 AND VelocityZ < 0.01 AND VelocityZ > -0.01 AND VelocityX < 0.01 AND VelocityX > -0.01`; duration=0, fixed=1, exitTime=0:0, interruption=0
 
 ### SitSleepDown_Judge
 
@@ -351,8 +351,8 @@ Motion: `external GUID 52aff6f8eb70ac94ca2d631a92b39a80`; Write Defaults=0; Foot
 6. → **SitDeepFix**: `LocomotionTypeGroup == 5 AND USSPS_LastMenu == 22 AND SitDeep != 0`; duration=0, fixed=1, exitTime=0:0, interruption=2
 7. → **UpProneFix**: `LocomotionTypeGroup == 5 AND USSPS_LastMenu == 32 AND SitSleepUp == 0`; duration=0, fixed=1, exitTime=0:0, interruption=2
 8. → **SitSleepUpFix**: `LocomotionTypeGroup == 5 AND USSPS_LastMenu == 32 AND SitSleepUp != 0`; duration=0, fixed=1, exitTime=0:0, interruption=2
-9. → **DownProneFix**: `LocomotionTypeGroup == 5 AND USSPS_LastMenu == 33`; duration=0, fixed=1, exitTime=0:0, interruption=2
-10. → **SitSleepDownFix**: `LocomotionTypeGroup == 5 AND USSPS_LastMenu == 33`; duration=0, fixed=1, exitTime=0:0, interruption=2
+9. → **DownProneFix**: `LocomotionTypeGroup == 5 AND USSPS_LastMenu == 33 AND SitSleepDown == 0`; duration=0, fixed=1, exitTime=0:0, interruption=2
+10. → **SitSleepDownFix**: `LocomotionTypeGroup == 5 AND USSPS_LastMenu == 33 AND SitSleepDown != 0`; duration=0, fixed=1, exitTime=0:0, interruption=2
 
 ### SitShallowFix
 

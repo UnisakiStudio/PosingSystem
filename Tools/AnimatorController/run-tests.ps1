@@ -1,6 +1,6 @@
 param(
     [Parameter(Mandatory=$true)][ValidatePattern('^[a-zA-Z0-9_-]+$')][string]$Run,
-    [string]$Filter = 'PosingSystemControllerCompilerTests'
+    [string]$Filter = 'PosingSystemControllerCompilerTests;ControllerImportTests;HeadTrackingReleaseTests;FingerGestureInitializationTests;PoseTransitions_'
 )
 $ErrorActionPreference = 'Stop'
 $taskRoot = [IO.Path]::GetFullPath((Join-Path $PSScriptRoot '../..'))

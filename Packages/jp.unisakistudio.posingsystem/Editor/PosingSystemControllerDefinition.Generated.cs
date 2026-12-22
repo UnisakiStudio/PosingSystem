@@ -12,7 +12,7 @@ namespace jp.unisakistudio.posingsystemeditor
 {
     internal static partial class PosingSystemControllerCompiler
     {
-        internal const string ReferenceSha256 = "172b37d792080ff705400cfe316a048a7bcc813137f46b48040adb36a7858cdb";
+        internal const string ReferenceSha256 = "1a9864c26d7dd34d9ac351413d273d1084b2929d5bc586ddf256033e0d4db7e8";
         internal const long RootId = 9100000L;
         private static readonly DefinitionNode[] Definition = new DefinitionNode[]
         {
@@ -1046,7 +1046,7 @@ namespace jp.unisakistudio.posingsystemeditor
                 o.isExit = false;
                 o.solo = false;
                 o.mute = false;
-                o.conditions = new AnimatorCondition[] { new AnimatorCondition { parameter = @"LocomotionTypeGroup", mode = (AnimatorConditionMode)6, threshold = 5.0f }, new AnimatorCondition { parameter = @"USSPS_LastMenu", mode = (AnimatorConditionMode)6, threshold = 33.0f } };
+                o.conditions = new AnimatorCondition[] { new AnimatorCondition { parameter = @"LocomotionTypeGroup", mode = (AnimatorConditionMode)6, threshold = 5.0f }, new AnimatorCondition { parameter = @"USSPS_LastMenu", mode = (AnimatorConditionMode)6, threshold = 33.0f }, new AnimatorCondition { parameter = @"SitSleepDown", mode = (AnimatorConditionMode)7, threshold = 0.0f } };
                 o.duration = 0.0f;
                 o.offset = 0.0f;
                 o.exitTime = 0.0f;
@@ -1313,7 +1313,7 @@ namespace jp.unisakistudio.posingsystemeditor
                 o.cycleOffsetParameter = @"";
                 o.timeParameter = @"";
                 o.motion = (Motion)external(@"52aff6f8eb70ac94ca2d631a92b39a80", 7400000L);
-                o.transitions = new AnimatorStateTransition[] { (AnimatorStateTransition)objects[-4032073773152921836L], (AnimatorStateTransition)objects[-3969498822161387054L] };
+                o.transitions = new AnimatorStateTransition[] { (AnimatorStateTransition)objects[-3969498822161387054L], (AnimatorStateTransition)objects[-4032073773152921836L] };
                 o.behaviours = new StateMachineBehaviour[] { (StateMachineBehaviour)objects[-496132143941428408L] };
                 using (var serialized = new SerializedObject(o)) { var legacy = serialized.FindProperty("m_Position"); if (legacy != null) { legacy.vector3Value = new Vector3(50.0f, 50.0f, 0.0f); serialized.ApplyModifiedPropertiesWithoutUndo(); } }
             }
@@ -2408,7 +2408,7 @@ namespace jp.unisakistudio.posingsystemeditor
                 o.cycleOffsetParameter = @"";
                 o.timeParameter = @"";
                 o.motion = (Motion)external(@"52aff6f8eb70ac94ca2d631a92b39a80", 7400000L);
-                o.transitions = new AnimatorStateTransition[] { (AnimatorStateTransition)objects[3667213902195132249L], (AnimatorStateTransition)objects[1122576841650856659L], (AnimatorStateTransition)objects[-5218943721489528098L], (AnimatorStateTransition)objects[-4764950795729499102L], (AnimatorStateTransition)objects[-4739064376117261167L] };
+                o.transitions = new AnimatorStateTransition[] { (AnimatorStateTransition)objects[1122576841650856659L], (AnimatorStateTransition)objects[3667213902195132249L], (AnimatorStateTransition)objects[-5218943721489528098L], (AnimatorStateTransition)objects[-4764950795729499102L], (AnimatorStateTransition)objects[-4739064376117261167L] };
                 o.behaviours = new StateMachineBehaviour[] { (StateMachineBehaviour)objects[6182935751605298541L] };
                 using (var serialized = new SerializedObject(o)) { var legacy = serialized.FindProperty("m_Position"); if (legacy != null) { legacy.vector3Value = new Vector3(50.0f, 50.0f, 0.0f); serialized.ApplyModifiedPropertiesWithoutUndo(); } }
             }
@@ -2574,7 +2574,7 @@ namespace jp.unisakistudio.posingsystemeditor
                 o.cycleOffsetParameter = @"";
                 o.timeParameter = @"FootHeight";
                 o.motion = (Motion)external(@"52aff6f8eb70ac94ca2d631a92b39a80", 7400000L);
-                o.transitions = new AnimatorStateTransition[] { (AnimatorStateTransition)objects[6755566116793462516L], (AnimatorStateTransition)objects[4908361856066237886L], (AnimatorStateTransition)objects[1844831855078504998L] };
+                o.transitions = new AnimatorStateTransition[] { (AnimatorStateTransition)objects[4908361856066237886L], (AnimatorStateTransition)objects[6755566116793462516L], (AnimatorStateTransition)objects[1844831855078504998L] };
                 o.behaviours = new StateMachineBehaviour[] { (StateMachineBehaviour)objects[7596079111083747982L] };
                 using (var serialized = new SerializedObject(o)) { var legacy = serialized.FindProperty("m_Position"); if (legacy != null) { legacy.vector3Value = new Vector3(50.0f, 50.0f, 0.0f); serialized.ApplyModifiedPropertiesWithoutUndo(); } }
             }
@@ -4601,7 +4601,7 @@ namespace jp.unisakistudio.posingsystemeditor
                 o.isExit = false;
                 o.solo = false;
                 o.mute = false;
-                o.conditions = new AnimatorCondition[] { new AnimatorCondition { parameter = @"Grounded", mode = (AnimatorConditionMode)2, threshold = 0.0f }, new AnimatorCondition { parameter = @"SitSleepDown", mode = (AnimatorConditionMode)7, threshold = 0.0f }, new AnimatorCondition { parameter = @"VelocityY", mode = (AnimatorConditionMode)3, threshold = 1.99f }, new AnimatorCondition { parameter = @"VelocityZ", mode = (AnimatorConditionMode)4, threshold = 0.01f }, new AnimatorCondition { parameter = @"VelocityZ", mode = (AnimatorConditionMode)3, threshold = -0.01f }, new AnimatorCondition { parameter = @"VelocityX", mode = (AnimatorConditionMode)4, threshold = 0.01f } };
+                o.conditions = new AnimatorCondition[] { new AnimatorCondition { parameter = @"Grounded", mode = (AnimatorConditionMode)2, threshold = 0.0f }, new AnimatorCondition { parameter = @"SitSleepDown", mode = (AnimatorConditionMode)7, threshold = 0.0f }, new AnimatorCondition { parameter = @"VelocityY", mode = (AnimatorConditionMode)3, threshold = 1.99f }, new AnimatorCondition { parameter = @"VelocityZ", mode = (AnimatorConditionMode)4, threshold = 0.01f }, new AnimatorCondition { parameter = @"VelocityZ", mode = (AnimatorConditionMode)3, threshold = -0.01f }, new AnimatorCondition { parameter = @"VelocityX", mode = (AnimatorConditionMode)4, threshold = 0.01f }, new AnimatorCondition { parameter = @"VelocityX", mode = (AnimatorConditionMode)3, threshold = -0.01f } };
                 o.duration = 0.0f;
                 o.offset = 0.0f;
                 o.exitTime = 0.0f;
@@ -5064,7 +5064,7 @@ namespace jp.unisakistudio.posingsystemeditor
                 o.cycleOffsetParameter = @"";
                 o.timeParameter = @"FootHeight";
                 o.motion = (Motion)external(@"52aff6f8eb70ac94ca2d631a92b39a80", 7400000L);
-                o.transitions = new AnimatorStateTransition[] { (AnimatorStateTransition)objects[-595198038418888927L], (AnimatorStateTransition)objects[-3148944356999250741L] };
+                o.transitions = new AnimatorStateTransition[] { (AnimatorStateTransition)objects[-3148944356999250741L], (AnimatorStateTransition)objects[-595198038418888927L] };
                 o.behaviours = new StateMachineBehaviour[] { (StateMachineBehaviour)objects[1490469521323756835L] };
                 using (var serialized = new SerializedObject(o)) { var legacy = serialized.FindProperty("m_Position"); if (legacy != null) { legacy.vector3Value = new Vector3(50.0f, 50.0f, 0.0f); serialized.ApplyModifiedPropertiesWithoutUndo(); } }
             }
@@ -5345,7 +5345,7 @@ namespace jp.unisakistudio.posingsystemeditor
                 o.cycleOffsetParameter = @"";
                 o.timeParameter = @"FootHeight";
                 o.motion = (Motion)external(@"52aff6f8eb70ac94ca2d631a92b39a80", 7400000L);
-                o.transitions = new AnimatorStateTransition[] { (AnimatorStateTransition)objects[-1136115322684838591L], (AnimatorStateTransition)objects[806805306300751934L], (AnimatorStateTransition)objects[-6285975002101225164L] };
+                o.transitions = new AnimatorStateTransition[] { (AnimatorStateTransition)objects[806805306300751934L], (AnimatorStateTransition)objects[-1136115322684838591L], (AnimatorStateTransition)objects[-6285975002101225164L] };
                 o.behaviours = new StateMachineBehaviour[] { (StateMachineBehaviour)objects[1384751506030358378L] };
                 using (var serialized = new SerializedObject(o)) { var legacy = serialized.FindProperty("m_Position"); if (legacy != null) { legacy.vector3Value = new Vector3(50.0f, 50.0f, 0.0f); serialized.ApplyModifiedPropertiesWithoutUndo(); } }
             }
@@ -6144,7 +6144,7 @@ namespace jp.unisakistudio.posingsystemeditor
                 o.isExit = false;
                 o.solo = false;
                 o.mute = false;
-                o.conditions = new AnimatorCondition[] { new AnimatorCondition { parameter = @"LocomotionTypeGroup", mode = (AnimatorConditionMode)6, threshold = 5.0f }, new AnimatorCondition { parameter = @"USSPS_LastMenu", mode = (AnimatorConditionMode)6, threshold = 33.0f } };
+                o.conditions = new AnimatorCondition[] { new AnimatorCondition { parameter = @"LocomotionTypeGroup", mode = (AnimatorConditionMode)6, threshold = 5.0f }, new AnimatorCondition { parameter = @"USSPS_LastMenu", mode = (AnimatorConditionMode)6, threshold = 33.0f }, new AnimatorCondition { parameter = @"SitSleepDown", mode = (AnimatorConditionMode)6, threshold = 0.0f } };
                 o.duration = 0.0f;
                 o.offset = 0.0f;
                 o.exitTime = 0.0f;

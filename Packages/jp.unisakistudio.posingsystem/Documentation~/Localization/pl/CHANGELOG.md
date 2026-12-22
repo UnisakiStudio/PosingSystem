@@ -1,5 +1,17 @@
 # Historia zmian
 
+## [3.3.6] - Unreleased
+
+- Automatyczna blokada głowy jest teraz zwalniana po podniesieniu się z pozycji na plecach, wyłączeniu automatycznej blokady lub spełnieniu warunków zwolnienia blokady przy obracaniu się na drugi bok. Ręczna blokada pozostaje aktywna.
+- Zapisana wartość ustawienia „Bez gestów” nie jest już nadpisywana przy uruchamianiu.
+- Awatar nie pozostaje już w pozycji leżącej, gdy wstajesz z głębokiego siadu lub z pozycji leżącej i jednocześnie zmieniasz wybór wyjściowej pozy.
+- Po anulowaniu wyboru pozy siedzącej lub leżącej awatar nie przyjmuje już na chwilę pozycji stojącej.
+- W trybie desktopowym w pobliżu progu wysokości widzisz teraz awatar w tej samej pozie co inni użytkownicy.
+- Po wybraniu pozy na brzuchu i włączeniu opcji „Ignoruj wysokość głowy” awatar nie przyjmuje już domyślnej pozy leżącej przed przejściem do wybranej pozy.
+- Podczas skoku z pozycji na plecach z jednoczesnym ruchem w bok w określonym kierunku awatar nie obraca się już przypadkowo na brzuch.
+- Gdy pozycja jest zablokowana za pomocą opcji „Ignoruj wysokość głowy”, możesz teraz użyć skrótu, aby anulować wybór pozy i wybrać ją ponownie nawet po zamknięciu folderu.
+- Jeśli awatar dotyka podłoża, a w chwili anulowania bieżącej pozy jest już wybrana przeciwna poza, awatar przechodzi bezpośrednio z pleców na brzuch lub odwrotnie, pomijając domyślną pozę leżącą.
+
 ## [3.3.5] - 2026-12-18
 
 - Jeśli w innej konfiguracji póz tego samego awatara brakuje komponentu MA Parameters, przed budowaniem wstępnym widać teraz, której konfiguracji dotyczy problem.

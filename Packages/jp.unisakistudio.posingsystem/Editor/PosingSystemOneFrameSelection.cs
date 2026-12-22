@@ -28,9 +28,11 @@ namespace jp.unisakistudio.posingsystemeditor
         static readonly float[] Heights = { .35f, Adjacent(.6f, -1), .6f, 1f };
         static readonly string[] Menus = { "SitStand", "SitShallow", "SitDeep" };
         static readonly string[] Thresholds = { "USSPS_ShallowThreshold", "USSPS_DeepThreshold", "USSPS_SleepThreshold" };
-        // The reference classifier blends +/-1 clips; float cancellation near equality preserves
-        // its preceding state. Leave that small neighborhood to the unchanged reference graph.
+        // The threshold clips interpolate +1.01 at (0,1) and -1 at (1,0).
+        // This puts the zero crossing at Upright - Threshold = .01 / 2.01.
+        // Within the uncertainty band keep the original sign and boundary history.
         const float BoundaryMargin = .00001f;
+        static float SwitchThreshold(float upright) => upright - .01f / 2.01f;
         static IEnumerable<AnimatorState> States(AnimatorStateMachine machine)
         {
             foreach(var child in machine.states)yield return child.state;
@@ -98,7 +100,7 @@ namespace jp.unisakistudio.posingsystemeditor
             C("Grounded",AnimatorConditionMode.If),C("USSPS_TypeFix",AnimatorConditionMode.IfNot),C("LocomotionLock",AnimatorConditionMode.IfNot),
             Eq("VirtualLoveType",0),C("LocomotionTypeGroup",AnimatorConditionMode.Greater,-1),C("LocomotionTypeGroup",AnimatorConditionMode.Less,3)};
         static AnimatorCondition[] Classify(float u,int group)=>Thresholds.Select((p,i)=>C(p,
-            i<group?AnimatorConditionMode.Greater:AnimatorConditionMode.Less,i<group?u+BoundaryMargin:u-BoundaryMargin)).ToArray();
+            i<group?AnimatorConditionMode.Greater:AnimatorConditionMode.Less,SwitchThreshold(u)+(i<group?BoundaryMargin:-BoundaryMargin))).ToArray();
         static IEnumerable<AnimatorCondition[]> Not(AnimatorCondition c)
         {
             if(c.mode==AnimatorConditionMode.Greater || c.mode==AnimatorConditionMode.Less)
@@ -234,9 +236,12 @@ namespace jp.unisakistudio.posingsystemeditor
                 var prefix=active.Concat(Exact("Upright",u));
                 // Complement of the three strict ordinary sign patterns: equality, sleep, or
                 // inverted shallow/deep ordering. Never approximate the legacy boundary memory.
-                foreach(var threshold in Thresholds)Any(legacy,null,prefix.Concat(new[]{C(threshold,AnimatorConditionMode.Greater,Adjacent(u-BoundaryMargin,-1)),C(threshold,AnimatorConditionMode.Less,Adjacent(u+BoundaryMargin,1))}));
-                Any(legacy,null,prefix.Append(C(Thresholds[2],AnimatorConditionMode.Greater,u)));
-                Any(legacy,null,prefix.Concat(new[]{C(Thresholds[0],AnimatorConditionMode.Less,u),C(Thresholds[1],AnimatorConditionMode.Greater,u)}));
+                var boundary = SwitchThreshold(u);
+                foreach(var threshold in Thresholds)Any(legacy,null,prefix.Concat(new[]{
+                    C(threshold,AnimatorConditionMode.Greater,Adjacent(boundary-BoundaryMargin,-1)),
+                    C(threshold,AnimatorConditionMode.Less,Adjacent(boundary+BoundaryMargin,1))}));
+                Any(legacy,null,prefix.Append(C(Thresholds[2],AnimatorConditionMode.Greater,boundary)));
+                Any(legacy,null,prefix.Concat(new[]{C(Thresholds[0],AnimatorConditionMode.Less,boundary),C(Thresholds[1],AnimatorConditionMode.Greater,boundary)}));
             }
             wrapper.anyStateTransitions=any.ToArray();layers[index].stateMachine=wrapper;controller.layers=layers;
             // Synced additive feature layers can retain/accumulate the calculated floats in

@@ -1,5 +1,17 @@
 # Riwayat perubahan
 
+## [3.3.6] - Unreleased
+
+- Kunci kepala otomatis kini dilepas saat Anda bangun dari posisi telentang, menonaktifkan penguncian otomatis, atau memenuhi syarat untuk mengakhiri gerakan berguling. Kunci manual tetap aktif.
+- Pengaturan “Gestur mati” yang disimpan tidak lagi tertimpa saat aplikasi dimulai.
+- Avatar tidak lagi tetap tengkurap jika Anda mengubah pilihan pose semula bersamaan dengan berdiri dari posisi duduk rendah atau berbaring.
+- Avatar tidak lagi berdiri sesaat selama transisi saat Anda membatalkan pilihan pose duduk atau berbaring.
+- Dalam mode desktop, Anda dan orang lain kini melihat postur yang sama di dekat ambang ketinggian pergantian postur.
+- Jika Anda memilih pose tengkurap lalu mengaktifkan “Abaikan tinggi kepala”, avatar kini langsung beralih ke pose pilihan tanpa melalui pose tengkurap bawaan.
+- Melompat sambil bergerak menyamping ke arah tertentu saat telentang tidak lagi membuat avatar beralih ke posisi tengkurap tanpa disengaja.
+- Saat postur dikunci dengan “Abaikan tinggi kepala”, Anda kini dapat membatalkan dan memilih kembali pose lewat pintasan meskipun folder sudah ditutup.
+- Saat berganti antara telentang dan tengkurap di permukaan tanah, jika pose sebaliknya sudah dipilih saat pilihan pose saat ini dibatalkan, avatar langsung beralih tanpa melalui pose tengkurap bawaan.
+
 ## [3.3.5] - 2026-12-18
 
 - Jika komponen MA Parameters tidak ada di pengaturan pose lain pada avatar yang sama, lokasinya kini ditampilkan sebelum prabuild dimulai.

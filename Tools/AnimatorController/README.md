@@ -19,6 +19,25 @@ python -m unittest discover -s Tools/AnimatorController -p 'test_*.py' -v
 
 生成内容を変更せず確認する場合は最初のコマンドに `--check` を付ける。自動生成定義への直接編集ではなく、固定Group判定は `PosingSystemControllerOptimization.cs`、ポーズ生成後のデスクトップ再生短縮は `PosingSystemDesktopSelection.cs` へ記述する。
 
+## 配布前の検査
+
+UnityでAnimatorを編集するときは、できる限りUnityのAPIを使う。テキストを直接変更した場合も、保存されたファイルとUnityが読み込んだ結果の両方を調べる。
+
+~~~powershell
+python -m unittest discover -s Tools/AnimatorController -p test_check_unity_yaml.py
+python Tools/AnimatorController/check_unity_yaml.py
+~~~
+
+引数を省略すると共通パッケージを検査する。他の商品も調べる場合は、展開したパッケージのディレクトリを引数に並べる。YAMLの構文、キーとオブジェクトIDの重複、Controller内の参照、頭の固定解除の3条件、指の初期化クリップの同梱を検査する。release.yml では静的検査で失敗すると配布処理が止まる。
+
+Unityの試験は配布予定のパッケージを入れた検証用プロジェクトで実行する。下記の検査は run-tests.ps1 の既定の対象にも含まれる。対象を指定して試験を分割する場合は基本試験のフィルターにも加え、結果XMLで26件すべてが実行され合格したか確認する。
+
+- ControllerImportTests でレイヤー、状態、遷移の参照と順序、モーションの欠落を確認する。
+- HeadTrackingReleaseTests でVRとデスクトップの起立、設定オフ、寝返り用解除を個別に試し、統合後に手動固定が保たれるかも調べる。
+- FingerGestureInitializationTests で「ジェスチャー無効」の初期化と保存値の書き戻しの順序を確認する。
+
+- PoseTransitions_ で、起立と旧ポーズ解除の重なり、座り・寝姿勢の解除、固定中のショートカット、うつ伏せ固定の入口、仰向けとうつ伏せの直接切り替え、左右移動中のジャンプ、高さの境目での同期番号と本人の再生を確認する。最後の姿勢に加え、切り替えの途中で別の姿勢が再生されないかも検査する。
+
 ## Unity試験
 
 この開発プロジェクト用の `run-tests.ps1` は、既にUnityが起動していれば試験の起動を中止し、出力の上書きも拒否する。実行前にTemp/Library内の危険なリンクを検査する。起動中のバッチUnityに対してC#・Assets・Packagesを編集しない。

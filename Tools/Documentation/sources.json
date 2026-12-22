@@ -37,9 +37,11 @@
       "product": "PosingSystem",
       "kind": "changelog",
       "source": "PosingSystem/Packages/jp.unisakistudio.posingsystem/CHANGELOG.md",
-      "source_sha256": "eb8d5bef15dc86cdf552c21ea3feca351df76329eb527448d25756b31b6c483a",
+      "source_sha256": "c0ba87f007b1ac5a2fc2ffd782a563a5d98a208a5b7bfc1567495cce0fb0396a",
       "blocks": [
         "3e9e4ae5e303de21",
+        "b88d8642e4876ab1",
+        "7c554628ca2c4fd0",
         "9060a46b663f4243",
         "db653afbc8dbc170",
         "e6e488c949d14c76",
@@ -3188,7 +3190,23 @@
       "contexts": [
         "PosingSystem/changelog"
       ]
+    },
+    "b88d8642e4876ab1": {
+      "language": "ja",
+      "text": "## [3.3.6] - Unreleased",
+      "invariant": true,
+      "contexts": [
+        "PosingSystem/changelog"
+      ]
+    },
+    "7c554628ca2c4fd0": {
+      "language": "ja",
+      "text": "- 仰向けから起き上がったとき、自動固定をオフにしたとき、寝返りで固定の解除条件を満たしたときに、頭が固定されたままになる問題を修正しました。手動で固定した場合は固定が維持されます。\n- 保存した「ジェスチャー無効」の設定が起動時に上書きされる問題を修正しました。\n- 深く座った姿勢や寝姿勢から立ち上がると同時に元のポーズの選択を変えると、伏せたままになる問題を修正しました。\n- 座りや寝姿勢のポーズを解除すると、一瞬立ち姿になる問題を修正しました。\n- デスクトップで姿勢が切り替わる高さの境目付近にいるとき、自分と他の人に異なる姿勢が表示される問題を修正しました。\n- うつ伏せを選んで「頭の高さ無視」をオンにすると、選んだポーズの前に標準の伏せを経由する問題を修正しました。\n- 仰向けで特定の方向に横移動しながらジャンプすると、意図せずうつ伏せに切り替わる問題を修正しました。\n- 「頭の高さ無視」で姿勢を固定中に、フォルダーを閉じた後もショートカットからポーズを解除・再選択できるようにしました。\n- 接地中に仰向けとうつ伏せを切り替える際、今のポーズを解除した時点で反対側を選択済みなら、標準の伏せを経由せず直接切り替わります。",
+      "invariant": false,
+      "contexts": [
+        "PosingSystem/changelog"
+      ]
     }
   },
-  "source_sha256": "65190b8cf1a612dde67d0a7940a3ca67bc80caadb7a9944fc46e0a070e9e6394"
+  "source_sha256": "f74af51ee15e46cc476fa226691cd18335ffbb6e226d7bcff4b51b6f950d982d"
 }

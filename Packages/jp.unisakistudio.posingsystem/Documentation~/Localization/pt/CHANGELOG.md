@@ -1,5 +1,17 @@
 # Histórico de alterações
 
+## [3.3.6] - Unreleased
+
+- A cabeça já não fica presa pela fixação automática quando se ergue depois de estar deitado de costas, quando desliga a fixação automática ou quando se verificam as condições para terminar a rotação. A fixação manual mantém-se.
+- A configuração guardada de «Sem gestos» já não é substituída no arranque.
+- O avatar já não fica de bruços se alterar a seleção da pose original no momento em que se põe de pé a partir de uma posição sentada baixa ou deitada.
+- Ao desmarcar uma pose sentada ou deitada, o avatar já não fica de pé por um instante durante a transição.
+- No modo de ambiente de trabalho, junto ao limite de altura que determina a mudança de postura, a postura apresentada é agora a mesma para si e para os outros utilizadores.
+- Se selecionar uma pose de bruços e ativar «Ignorar altura da cabeça», o avatar passa diretamente para a pose escolhida sem passar pela pose padrão de bruços.
+- Ao saltar enquanto se desloca lateralmente numa determinada direção, deitado de costas, o avatar já não se vira involuntariamente de bruços.
+- Com a postura fixa através de «Ignorar altura da cabeça», já pode usar os atalhos para desmarcar e voltar a selecionar uma pose mesmo depois de fechar a pasta.
+- Ao alternar entre as posições de costas e de bruços em contacto com o chão, se a pose oposta já estiver selecionada quando desmarcar a atual, o avatar passa diretamente para a outra pose sem passar pela pose padrão de bruços.
+
 ## [3.3.5] - 2026-12-18
 
 - Se faltar o componente MA Parameters noutra configuração de poses do mesmo avatar, pode agora ver onde falta antes de iniciar o pré-cálculo.

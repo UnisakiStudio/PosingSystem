@@ -14,7 +14,7 @@ class DefinitionMigrationTests(unittest.TestCase):
     def test_reference_inventory_is_frozen(self):
         self.assertEqual(len(self.objects), 749)
         self.assertEqual(len(exporter.reachable(self.objects, self.identity)), 375)
-        self.assertEqual(self.digest, '172b37d792080ff705400cfe316a048a7bcc813137f46b48040adb36a7858cdb')
+        self.assertEqual(self.digest, '1a9864c26d7dd34d9ac351413d273d1084b2929d5bc586ddf256033e0d4db7e8')
 
     def test_migration_is_deterministic_and_matches_checked_source(self):
         first = exporter.emit(self.objects, self.identity, self.digest)

@@ -1,5 +1,17 @@
 # Historie změn
 
+## [3.3.6] - Unreleased
+
+- Automatické uzamčení hlavy se nyní uvolní, když se zvednete z lehu na zádech, vypnete automatické uzamčení nebo se splní podmínky pro odemčení při přetáčení. Ruční uzamčení zůstává aktivní.
+- Uložená hodnota nastavení „Gesta vyp.“ se už při spuštění nepřepisuje.
+- Avatar už nezůstává ležet, když vstáváte z hlubokého sedu nebo z lehu a současně měníte výběr původní pózy.
+- Když zrušíte výběr pózy vsedě nebo vleže, avatar se už na okamžik nepostaví.
+- V režimu plochy teď v blízkosti výškové hranice vidíte avatara ve stejné poloze jako ostatní uživatelé.
+- Když vyberete pózu vleže na břiše a zapnete „Ignorovat výšku hlavy“, avatar už před zvolenou pózou nepřejde do výchozí pózy vleže.
+- Když ležíte na zádech a vyskočíte při pohybu do strany určitým směrem, avatar se už nechtěně nepřetočí na břicho.
+- Když je poloha uzamčena pomocí „Ignorovat výšku hlavy“, můžete nyní pomocí zkratky zrušit výběr pózy a znovu ji vybrat i po zavření složky.
+- Pokud se avatar dotýká země a při zrušení výběru aktuální pózy už je vybrána opačná póza, přejde přímo z lehu na zádech do lehu na břiše nebo naopak bez přechodu přes výchozí pózu vleže.
+
 ## [3.3.5] - 2026-12-18
 
 - Pokud v jiné konfiguraci póz stejného avatara chybí komponenta MA Parameters, před předgenerováním se nyní zobrazí, o kterou konfiguraci jde.

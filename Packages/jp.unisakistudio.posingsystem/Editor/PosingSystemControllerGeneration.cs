@@ -40,6 +40,7 @@ namespace jp.unisakistudio.posingsystemeditor
             return hash == "7870c38cb2e8a36dc9df5cc96efa56952ed670eb8dcf1ac2e4a7383541233548" || // legacy Assets distribution
                 hash == "5b778843333ba6d883d6ef6e2d56b7241a82fdcec8f4e8971ec5f8e077e53fae" || // 3.0.0
                 hash == "462fa9b486999c6e53727dffa657bc24c80dff31fd4242c06efec92dc8bcd6c7" || // 3.0.18
+                hash == "172b37d792080ff705400cfe316a048a7bcc813137f46b48040adb36a7858cdb" || // 3.1.1 - 3.3.5
                 hash == PosingSystemControllerCompiler.ReferenceSha256;
         }
         private static readonly Dictionary<GameObject, Scope> Scopes = new();

@@ -1,5 +1,17 @@
 # Endringslogg
 
+## [3.3.6] - Unreleased
+
+- Den automatiske hodelåsen slipper nå når du reiser deg fra ryggleie, slår av automatisk låsing eller når vilkårene for å låse opp ved rulling er oppfylt. Manuell låsing beholdes.
+- Den lagrede innstillingen for «Gester av» blir ikke lenger overskrevet ved oppstart.
+- Avataren blir ikke lenger liggende hvis du reiser deg fra en dyp sittestilling eller fra liggende stilling og samtidig endrer den opprinnelige posituren.
+- Avataren reiser seg ikke lenger et øyeblikk når du opphever valget av en sittende eller liggende positur.
+- I skrivebordsmodus ser du og andre nå den samme kroppsstillingen når du er nær høydegrensen.
+- Hvis du velger en positur i mageleie og slår på «Ignorer hodehøyde», inntar ikke avataren lenger den liggende standardposituren først.
+- Hvis du ligger på ryggen og hopper mens du beveger deg sidelengs i en bestemt retning, snur ikke avataren seg lenger utilsiktet over på magen.
+- Når kroppsstillingen er låst med «Ignorer hodehøyde», kan du nå bruke snarveien til å oppheve valget av en positur og velge den på nytt selv etter at du har lukket mappen.
+- Hvis du er i kontakt med bakken og den motsatte posituren allerede er valgt når du opphever valget av den gjeldende posituren, bytter du direkte mellom ryggleie og mageleie uten å gå via den liggende standardposituren.
+
 ## [3.3.5] - 2026-12-18
 
 - Hvis MA Parameters mangler i en annen positurkonfigurasjon på samme avatar, ser du nå før forhåndsbyggingen hvilken konfigurasjon det gjelder.

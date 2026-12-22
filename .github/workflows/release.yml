@@ -41,6 +41,12 @@ jobs:
       - name: Checkout
         uses: actions/checkout@3df4ab11eba7bda6032a0b82a6bb43b11571feac
 
+      - name: Check serialized Unity assets before packaging
+        run: |
+          python3 -m pip install --only-binary=:all: PyYAML==6.0.2
+          python3 -m unittest discover -s Tools/AnimatorController -p test_check_unity_yaml.py
+          python3 Tools/AnimatorController/check_unity_yaml.py "${{ env.packagePath }}"
+
       - name: Verify package excludes development tests
         run: |
           if find "${{ env.packagePath }}" -iname 'Tests' -o -iname 'Tests.meta' -o -iname '*tests.asmdef' | grep .; then

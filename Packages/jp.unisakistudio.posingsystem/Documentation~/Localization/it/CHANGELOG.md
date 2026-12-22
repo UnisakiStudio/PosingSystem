@@ -1,5 +1,17 @@
 # Cronologia delle modifiche
 
+## [3.3.6] - Unreleased
+
+- Il blocco automatico della testa ora si disattiva quando ti sollevi dalla posizione supina, disattivi il blocco automatico o si verificano le condizioni di sblocco previste per il cambio di lato. Il blocco manuale rimane attivo.
+- Il valore salvato per «Blocca gesti» non viene più sovrascritto all’avvio.
+- L’avatar non rimane più sdraiato se ti alzi da una posizione seduta bassa o sdraiata e contemporaneamente cambi la posa selezionata in precedenza.
+- Quando deselezioni una posa seduta o sdraiata, l’avatar non si alza più in piedi per un istante.
+- In modalità desktop, in prossimità della soglia di altezza, ora tu e gli altri utenti vedete l’avatar nella stessa posizione.
+- Se selezioni una posa a pancia in giù e attivi «Ignora altezza della testa», l’avatar non passa più dalla posa sdraiata predefinita prima di assumere quella scelta.
+- Se salti da una posizione supina mentre ti sposti lateralmente in una certa direzione, l’avatar non si gira più involontariamente a pancia in giù.
+- Quando la posizione è bloccata con «Ignora altezza della testa», ora puoi usare la scorciatoia per deselezionare una posa e selezionarla di nuovo anche dopo aver chiuso la cartella.
+- Se l’avatar è a contatto con il suolo e la posa opposta è già selezionata quando deselezioni quella attuale, l’avatar passa direttamente dalla posizione supina a quella prona o viceversa, senza passare dalla posa sdraiata predefinita.
+
 ## [3.3.5] - 2026-12-18
 
 - Se il componente MA Parameters manca in un’altra configurazione delle pose dello stesso avatar, ora ne viene indicata la posizione prima del precalcolo.

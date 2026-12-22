@@ -1,5 +1,17 @@
 # Ändringshistorik
 
+## [3.3.6] - Unreleased
+
+- Det automatiska huvudlåset släpper nu när du reser dig från ryggläge, stänger av automatisk låsning eller när villkoren för upplåsning vid rullning är uppfyllda. Manuell låsning behålls.
+- Den sparade inställningen för ”Gester av” skrivs inte längre över vid start.
+- Avataren blir inte längre liggande om du reser dig från en djup sittställning eller från liggande läge och samtidigt ändrar den ursprungliga posen.
+- Avataren ställer sig inte längre upp ett ögonblick när du avmarkerar en sittande eller liggande pose.
+- I skrivbordsläget ser du och andra nu samma kroppsställning när du är nära höjdgränsen.
+- Om du väljer en pose i magläge och aktiverar ”Ignorera huvudhöjd” intar avataren inte längre den liggande standardposen först.
+- Om du ligger på rygg och hoppar samtidigt som du rör dig i sidled i en viss riktning vänder sig avataren inte längre oavsiktligt till magläge.
+- När kroppsställningen är låst med ”Ignorera huvudhöjd” kan du nu använda genvägen för att avmarkera en pose och välja den igen även efter att du har stängt mappen.
+- Om du har kontakt med marken och den motsatta posen redan är vald när du avmarkerar den aktuella posen växlar du direkt mellan ryggläge och magläge utan att gå via den liggande standardposen.
+
 ## [3.3.5] - 2026-12-18
 
 - Om MA Parameters saknas i en annan poskonfiguration på samma avatar ser du nu före förberäkningen vilken konfiguration det gäller.

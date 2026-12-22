@@ -1,5 +1,17 @@
 # Muutosloki
 
+## [3.3.6] - Unreleased
+
+- Pään automaattinen lukitus vapautuu nyt, kun nouset selinmakuulta, poistat automaattisen lukituksen käytöstä tai kun lukituksen vapautusehdot täyttyvät kääntymisen yhteydessä. Manuaalinen lukitus säilyy.
+- Asetuksen ”Eleet pois” tallennettu arvo ei enää korvaudu käynnistyksen yhteydessä.
+- Avatar ei enää jää makuulle, kun nouset seisomaan syvästä istuma-asennosta tai makuulta ja muutat samalla alkuperäistä asentovalintaa.
+- Avatar ei enää nouse hetkeksi seisomaan, kun poistat istuma- tai makuuasennon valinnan.
+- Työpöytätilassa sinä ja muut näette nyt saman asennon myös lähellä korkeusrajaa.
+- Kun valitset asennon vatsallaan ja otat asetuksen ”Ohita pään korkeus” käyttöön, avatar ei enää siirry ensin oletusmakuuasentoon.
+- Kun makaat selälläsi ja hyppäät liikkuessasi samalla sivuttain tiettyyn suuntaan, avatar ei enää käänny vahingossa vatsalleen.
+- Kun asento on lukittu asetuksella ”Ohita pään korkeus”, voit nyt poistaa asennon valinnan ja valita sen uudelleen pikavalinnalla myös kansion sulkemisen jälkeen.
+- Jos olet kosketuksissa maahan ja vastakkainen asento on jo valittu, kun poistat nykyisen asennon valinnan, siirryt suoraan selinmakuulta vatsallesi tai päinvastoin käymättä oletusmakuuasennossa.
+
 ## [3.3.5] - 2026-12-18
 
 - Jos saman avatarin muista asentoasetuksista puuttuu MA Parameters -komponentti, näet nyt ennen esikoontia, mistä se puuttuu.

@@ -1,5 +1,17 @@
 # Lịch sử thay đổi
 
+## [3.3.6] - Unreleased
+
+- Đầu không còn bị khóa tự động khi bạn ngồi dậy từ tư thế nằm ngửa, tắt khóa tự động hoặc đáp ứng điều kiện kết thúc lật người. Khóa thủ công vẫn được giữ nguyên.
+- Cài đặt “Tắt cử chỉ” đã lưu không còn bị ghi đè khi khởi động.
+- Avatar không còn bị kẹt ở tư thế nằm sấp khi bạn thay đổi lựa chọn tư thế ban đầu đúng lúc đứng lên từ tư thế ngồi thấp hoặc nằm.
+- Khi bạn bỏ chọn tư thế ngồi hoặc nằm, avatar không còn thoáng đứng lên trong lúc chuyển tư thế.
+- Ở chế độ máy tính, khi độ cao gần ngưỡng chuyển tư thế, bạn và những người khác giờ đây thấy cùng một tư thế.
+- Khi bạn chọn tư thế nằm sấp rồi bật “Bỏ qua độ cao đầu”, avatar chuyển thẳng sang tư thế đã chọn mà không qua tư thế nằm sấp mặc định.
+- Khi đang nằm ngửa, nhảy trong lúc di chuyển ngang theo một hướng nhất định không còn khiến avatar vô tình chuyển sang nằm sấp.
+- Khi khóa tư thế bằng “Bỏ qua độ cao đầu”, bạn có thể dùng phím tắt để bỏ chọn và chọn lại tư thế ngay cả sau khi đóng thư mục.
+- Khi chuyển giữa nằm ngửa và nằm sấp lúc đang chạm đất, nếu bạn đã chọn tư thế đối diện vào thời điểm bỏ chọn tư thế hiện tại, avatar sẽ chuyển thẳng sang tư thế đó mà không qua tư thế nằm sấp mặc định.
+
 ## [3.3.5] - 2026-12-18
 
 - Nếu một thiết lập tư thế khác trên cùng avatar thiếu thành phần MA Parameters, vị trí thiếu thành phần này sẽ được hiển thị trước khi bắt đầu tạo trước.

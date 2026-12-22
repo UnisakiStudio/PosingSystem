@@ -1,5 +1,17 @@
 # Wijzigingsgeschiedenis
 
+## [3.3.6] - Unreleased
+
+- De automatische hoofdvergrendeling wordt nu opgeheven als je vanuit rugligging overeind komt, de automatische vergrendeling uitzet of aan de voorwaarden voor ontgrendeling bij het omrollen is voldaan. De handmatige vergrendeling blijft actief.
+- De opgeslagen waarde van ‘Gebaren uit’ wordt bij het opstarten niet meer overschreven.
+- Je avatar blijft niet meer liggen als je vanuit een diepe zithouding of een liggende houding opstaat en tegelijk de oorspronkelijke posekeuze wijzigt.
+- Je avatar gaat niet meer even staan als je de selectie van een zittende of liggende pose opheft.
+- In de desktopmodus zien jij en anderen nu dezelfde houding als je dicht bij de hoogtegrens zit.
+- Als je een pose in buikligging kiest en ‘Hoofdhoogte negeren’ inschakelt, neemt je avatar niet meer eerst de standaardligpose aan.
+- Als je op je rug ligt en springt terwijl je in een bepaalde richting zijwaarts beweegt, draai je niet meer onbedoeld op je buik.
+- Als je houding met ‘Hoofdhoogte negeren’ is vergrendeld, kun je nu ook na het sluiten van de map via de snelkoppeling een pose deselecteren en opnieuw selecteren.
+- Zolang je de grond raakt, wissel je direct tussen rugligging en buikligging zonder de standaardligpose aan te nemen als de andere pose al is geselecteerd wanneer je de huidige pose deselecteert.
+
 ## [3.3.5] - 2026-12-18
 
 - Als MA Parameters ontbreekt in een andere poseconfiguratie van dezelfde avatar, zie je nu vóór de voorberekening om welke configuratie het gaat.

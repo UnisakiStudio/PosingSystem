@@ -1,5 +1,17 @@
 # Ændringshistorik
 
+## [3.3.6] - Unreleased
+
+- Den automatiske låsning af hovedet ophæves nu, når du rejser dig fra rygliggende stilling, slår automatisk låsning fra, eller når betingelserne for oplåsning ved rulning er opfyldt. Manuel låsning bevares.
+- Den gemte indstilling for ”Gestus fra” overskrives ikke længere ved opstart.
+- Avataren bliver ikke længere liggende, hvis du rejser dig fra en dyb siddestilling eller en liggende stilling og samtidig ændrer valget af den oprindelige positur.
+- Avataren rejser sig ikke længere kortvarigt, når du fravælger en siddende eller liggende positur.
+- I skrivebordstilstand ser du og andre nu samme kropsstilling, når du er tæt på højdegrænsen.
+- Hvis du vælger en positur på maven og slår ”Ignorér hovedhøjde” til, indtager avataren ikke længere den liggende standardpositur først.
+- Hvis du ligger på ryggen og hopper, mens du bevæger dig sidelæns i en bestemt retning, vender avataren sig ikke længere utilsigtet om på maven.
+- Når kropsstillingen er låst med ”Ignorér hovedhøjde”, kan du nu bruge genvejen til at fravælge en positur og vælge den igen, selv efter at du har lukket mappen.
+- Hvis du har kontakt med jorden, og den modsatte positur allerede er valgt, når du fravælger den aktuelle positur, skifter du direkte mellem at ligge på ryggen og på maven uden at gå via den liggende standardpositur.
+
 ## [3.3.5] - 2026-12-18
 
 - Hvis MA Parameters mangler i en anden positurkonfiguration på samme avatar, kan du nu inden forberegningen se, hvilken konfiguration det drejer sig om.

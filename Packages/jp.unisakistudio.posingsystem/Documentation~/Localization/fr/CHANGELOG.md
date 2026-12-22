@@ -1,5 +1,17 @@
 # Historique des modifications
 
+## [3.3.6] - Unreleased
+
+- Le verrouillage automatique de la tête se désactive désormais lorsque vous vous redressez après avoir été allongé sur le dos, lorsque vous désactivez le verrouillage automatique ou lorsque les conditions de déverrouillage liées au retournement sont remplies. Le verrouillage manuel reste actif.
+- La valeur enregistrée pour « Sans gestes » n’est plus écrasée au démarrage.
+- Votre avatar ne reste plus allongé lorsque vous vous levez depuis une position assise basse ou allongée et modifiez en même temps la sélection de la pose initiale.
+- Lorsque vous désélectionnez une pose assise ou allongée, votre avatar ne passe plus brièvement en position debout.
+- En mode bureau, vous et les autres utilisateurs voyez désormais votre avatar dans la même position à proximité du seuil de hauteur.
+- Si vous sélectionnez une pose sur le ventre et activez « Ignorer la hauteur de tête », votre avatar ne passe plus par la pose allongée par défaut avant de prendre la pose choisie.
+- Si vous sautez depuis une position sur le dos tout en vous déplaçant latéralement dans une certaine direction, votre avatar ne se retourne plus involontairement sur le ventre.
+- Lorsque la position est verrouillée avec « Ignorer la hauteur de tête », vous pouvez désormais utiliser le raccourci pour désélectionner une pose et la sélectionner à nouveau, même après avoir fermé le dossier.
+- Tant que votre avatar touche le sol, il passe directement du dos au ventre ou inversement, sans passer par la pose allongée par défaut, si la pose opposée est déjà sélectionnée au moment où vous désélectionnez la pose actuelle.
+
 ## [3.3.5] - 2026-12-18
 
 - Si le composant MA Parameters manque dans une autre configuration de poses du même avatar, son emplacement est désormais indiqué avant le précalcul.

@@ -1,5 +1,17 @@
 # Changelog
 
+## [3.3.6] - Unreleased
+
+- Fixed an issue that could leave the head locked after getting up from lying on your back, turning off automatic head locking, or meeting the release conditions while rolling over. Manual head locks stay in place.
+- Fixed an issue that overwrote your saved “Disable Gestures” setting at startup.
+- Fixed an issue that could leave your avatar face down if you changed the original pose selection just as you stood up from a low seated or lying position.
+- Fixed an issue that made your avatar briefly stand up when you deselected a seated or lying pose.
+- Fixed an issue in desktop mode where you and other users could see different poses near the height threshold for switching poses.
+- If you select a face-down pose and turn on “Ignore Head Height”, your avatar now goes straight to your selection without first showing the default prone pose.
+- Fixed an issue that could flip your avatar face down when you jumped while lying on your back and moving sideways in one particular direction.
+- When you lock your posture with “Ignore Head Height”, you can now use shortcuts to deselect and reselect poses even after closing the folder.
+- When switching between lying on your back and lying face down on the ground, your avatar now skips the default prone pose if the opposite pose is already selected when you deselect the current one.
+
 ## [3.3.5] - 2026-12-18
 
 - If another pose setup on the same avatar is missing MA Parameters, its location is now shown before prebuilding.

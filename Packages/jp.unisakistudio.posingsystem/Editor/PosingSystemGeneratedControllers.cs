@@ -15,6 +15,79 @@ namespace jp.unisakistudio.posingsystemeditor
 {
     internal static class PosingSystemGeneratedControllers
     {
+        // Cloning an owned prebuild preserves both user poses and old built-in transitions.
+        // Only match the old built-in edges. Running this on a current graph is a no-op.
+        internal static void UpgradePoseTransitions(AnimatorController controller)
+        {
+            static bool Matches(AnimatorCondition c, string parameter, AnimatorConditionMode mode, float value)
+                => c.parameter == parameter && c.mode == mode && c.threshold == value;
+            static bool OldMenuEdge(AnimatorStateTransition edge, string from, bool deep)
+            {
+                var terms = edge.conditions;
+                if (from != "DefaultProne")
+                    return edge.destinationState?.name == "DefaultProne" && terms.Length == 1 &&
+                        Matches(terms[0], from, AnimatorConditionMode.Equals, 0);
+                string target = deep ? "SitDeep" : "SitSleepDown";
+                return edge.destinationState?.name == target && terms.Length == (deep ? 1 : 2) &&
+                    terms.Any(c => Matches(c, target, AnimatorConditionMode.NotEqual, 0)) &&
+                    (deep || terms.Any(c => Matches(c, "SitSleepUp", AnimatorConditionMode.Equals, 0)));
+            }
+
+            foreach (var layer in controller.layers)
+            {
+                bool deep = layer.name == "USSPS_SitDeepSwitch";
+                bool sleep = layer.name == "USSPS_SitSleepSwitch";
+                bool fixedPose = layer.name == "USSPS_TypeFix";
+                if (!deep && !sleep && !fixedPose) continue;
+                foreach (var child in layer.stateMachine.states)
+                {
+                    var state = child.state;
+                    if (!state) continue;
+                    var edges = state.transitions;
+                    if (fixedPose && state.name == "Disable")
+                    {
+                        foreach (var edge in edges)
+                        {
+                            var name = edge.destinationState?.name;
+                            if (name != "DownProneFix" && name != "SitSleepDownFix") continue;
+                            var terms = edge.conditions;
+                            if (terms.Length == 2 &&
+                                terms.Any(c => Matches(c, "LocomotionTypeGroup", AnimatorConditionMode.Equals, 5)) &&
+                                terms.Any(c => Matches(c, "USSPS_LastMenu", AnimatorConditionMode.Equals, 33)))
+                                edge.AddCondition(name == "DownProneFix" ? AnimatorConditionMode.Equals :
+                                    AnimatorConditionMode.NotEqual, 0, "SitSleepDown");
+                        }
+                    }
+                    if (sleep && state.name == "SitSleepUp")
+                    {
+                        foreach (var edge in edges.Where(t => t.destinationState?.name == "SitSleepDown_Judge"))
+                        {
+                            var terms = edge.conditions;
+                            if (terms.Length == 6 &&
+                                terms.Any(c => c.parameter == "Grounded" && c.mode == AnimatorConditionMode.IfNot) &&
+                                terms.Any(c => Matches(c, "SitSleepDown", AnimatorConditionMode.NotEqual, 0) ||
+                                    Matches(c, "SitSleepUp", AnimatorConditionMode.NotEqual, 0)) &&
+                                terms.Any(c => Matches(c, "VelocityY", AnimatorConditionMode.Greater, 1.99f)) &&
+                                terms.Any(c => Matches(c, "VelocityZ", AnimatorConditionMode.Less, .01f)) &&
+                                terms.Any(c => Matches(c, "VelocityZ", AnimatorConditionMode.Greater, -.01f)) &&
+                                terms.Any(c => Matches(c, "VelocityX", AnimatorConditionMode.Less, .01f)))
+                                edge.AddCondition(AnimatorConditionMode.Greater, -.01f, "VelocityX");
+                        }
+                    }
+                    if (!(deep && (state.name == "DefaultProne" || state.name == "SitDeep")) &&
+                        !(sleep && (state.name == "DefaultProne" || state.name == "SitSleepUp" || state.name == "SitSleepDown"))) continue;
+                    // Never let a menu change in the previous group overwrite the new pose.
+                    if (edges.Length < 2 || edges[1].destinationState?.name != "Disable" ||
+                        !OldMenuEdge(edges[0], state.name, deep)) continue;
+                    var exit = edges[1].conditions;
+                    if (exit.Length != 1 || !Matches(exit[0], "LocomotionTypeGroup",
+                        AnimatorConditionMode.NotEqual, deep ? 2 : 3)) continue;
+                    (edges[0], edges[1]) = (edges[1], edges[0]);
+                    state.transitions = edges;
+                }
+            }
+        }
+
         internal static string SessionId
         {
             get
@@ -193,6 +266,10 @@ namespace jp.unisakistudio.posingsystemeditor
                     PosingSystemControllerGeneration.ShouldUseOneFrame(avatar, mainMerges);
                 optimizeDesktopSelection = PosingSystemDesktopSelection.Restore(main) ||
                     PosingSystemControllerGeneration.ShouldOptimize(avatar, mainMerges);
+                // Older prebuilds retain their own template graph. Upgrade the cloned copy only.
+                if (compiled == null && (!preserveCustomController ||
+                    PosingSystemControllerGeneration.ShouldOptimize(avatar, mainMerges)))
+                    UpgradePoseTransitions(main);
                 foreach (var merge in mainMerges) merge.animator = main;
                 if (breathSource != null)
                     foreach (var merge in breathing) merge.animator = (AnimatorController)copies[breathSource];
