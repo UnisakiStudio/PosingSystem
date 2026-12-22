@@ -1,6 +1,6 @@
 # Changelog
 
-## [3.3.6] - Unreleased
+## [3.3.6] - 2026-12-23
 
 - Fixed an issue that could leave the head locked after getting up from lying on your back, turning off automatic head locking, or meeting the release conditions while rolling over. Manual head locks stay in place.
 - Fixed an issue that overwrote your saved “Disable Gestures” setting at startup.

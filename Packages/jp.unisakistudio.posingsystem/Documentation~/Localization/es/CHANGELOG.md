@@ -1,6 +1,6 @@
 # Historial de cambios
 
-## [3.3.6] - Unreleased
+## [3.3.6] - 2026-12-23
 
 - La cabeza ya no queda fijada automáticamente cuando te incorporas después de estar boca arriba, desactivas la fijación automática o se cumplen las condiciones para terminar el giro. La fijación manual se mantiene.
 - El ajuste guardado de «Sin gestos» ya no se sobrescribe al iniciar la aplicación.

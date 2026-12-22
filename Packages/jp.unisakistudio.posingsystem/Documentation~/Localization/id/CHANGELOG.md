@@ -1,6 +1,6 @@
 # Riwayat perubahan
 
-## [3.3.6] - Unreleased
+## [3.3.6] - 2026-12-23
 
 - Kunci kepala otomatis kini dilepas saat Anda bangun dari posisi telentang, menonaktifkan penguncian otomatis, atau memenuhi syarat untuk mengakhiri gerakan berguling. Kunci manual tetap aktif.
 - Pengaturan “Gestur mati” yang disimpan tidak lagi tertimpa saat aplikasi dimulai.

@@ -1,6 +1,6 @@
 # Historie změn
 
-## [3.3.6] - Unreleased
+## [3.3.6] - 2026-12-23
 
 - Automatické uzamčení hlavy se nyní uvolní, když se zvednete z lehu na zádech, vypnete automatické uzamčení nebo se splní podmínky pro odemčení při přetáčení. Ruční uzamčení zůstává aktivní.
 - Uložená hodnota nastavení „Gesta vyp.“ se už při spuštění nepřepisuje.

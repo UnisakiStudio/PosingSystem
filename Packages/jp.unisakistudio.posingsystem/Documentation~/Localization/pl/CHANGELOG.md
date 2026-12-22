@@ -1,6 +1,6 @@
 # Historia zmian
 
-## [3.3.6] - Unreleased
+## [3.3.6] - 2026-12-23
 
 - Automatyczna blokada głowy jest teraz zwalniana po podniesieniu się z pozycji na plecach, wyłączeniu automatycznej blokady lub spełnieniu warunków zwolnienia blokady przy obracaniu się na drugi bok. Ręczna blokada pozostaje aktywna.
 - Zapisana wartość ustawienia „Bez gestów” nie jest już nadpisywana przy uruchamianiu.

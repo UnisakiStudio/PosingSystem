@@ -1,6 +1,6 @@
 # Ændringshistorik
 
-## [3.3.6] - Unreleased
+## [3.3.6] - 2026-12-23
 
 - Den automatiske låsning af hovedet ophæves nu, når du rejser dig fra rygliggende stilling, slår automatisk låsning fra, eller når betingelserne for oplåsning ved rulning er opfyldt. Manuel låsning bevares.
 - Den gemte indstilling for ”Gestus fra” overskrives ikke længere ved opstart.

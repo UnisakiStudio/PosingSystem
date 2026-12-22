@@ -1,6 +1,6 @@
 # Değişiklik geçmişi
 
-## [3.3.6] - Unreleased
+## [3.3.6] - 2026-12-23
 
 - Sırtüstü yatarken doğrulduğunuzda, otomatik kilidi kapattığınızda veya dönüşü sonlandırma koşulları sağlandığında başın otomatik kilidi artık açılır. Elle koyduğunuz kilit korunur.
 - Kaydedilen “Jestleri kapat” ayarının başlangıçta üzerine yazılması sorunu giderildi.

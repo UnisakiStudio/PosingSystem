@@ -1,6 +1,6 @@
 # Histórico de alterações
 
-## [3.3.6] - Unreleased
+## [3.3.6] - 2026-12-23
 
 - A cabeça não fica mais presa pela fixação automática quando você se ergue depois de deitar de costas, desativa a fixação automática ou atende às condições para encerrar o giro. A fixação manual é mantida.
 - A configuração salva de “Sem gestos” não é mais substituída na inicialização.

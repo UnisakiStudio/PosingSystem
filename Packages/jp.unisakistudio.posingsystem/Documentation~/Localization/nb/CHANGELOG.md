@@ -1,6 +1,6 @@
 # Endringslogg
 
-## [3.3.6] - Unreleased
+## [3.3.6] - 2026-12-23
 
 - Den automatiske hodelåsen slipper nå når du reiser deg fra ryggleie, slår av automatisk låsing eller når vilkårene for å låse opp ved rulling er oppfylt. Manuell låsing beholdes.
 - Den lagrede innstillingen for «Gester av» blir ikke lenger overskrevet ved oppstart.

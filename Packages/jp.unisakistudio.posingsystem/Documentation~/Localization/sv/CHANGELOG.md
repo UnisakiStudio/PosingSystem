@@ -1,6 +1,6 @@
 # Ändringshistorik
 
-## [3.3.6] - Unreleased
+## [3.3.6] - 2026-12-23
 
 - Det automatiska huvudlåset släpper nu när du reser dig från ryggläge, stänger av automatisk låsning eller när villkoren för upplåsning vid rullning är uppfyllda. Manuell låsning behålls.
 - Den sparade inställningen för ”Gester av” skrivs inte längre över vid start.

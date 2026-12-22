@@ -1,6 +1,6 @@
 # Muutosloki
 
-## [3.3.6] - Unreleased
+## [3.3.6] - 2026-12-23
 
 - Pään automaattinen lukitus vapautuu nyt, kun nouset selinmakuulta, poistat automaattisen lukituksen käytöstä tai kun lukituksen vapautusehdot täyttyvät kääntymisen yhteydessä. Manuaalinen lukitus säilyy.
 - Asetuksen ”Eleet pois” tallennettu arvo ei enää korvaudu käynnistyksen yhteydessä.

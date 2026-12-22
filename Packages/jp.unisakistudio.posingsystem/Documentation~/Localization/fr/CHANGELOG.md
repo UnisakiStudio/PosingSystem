@@ -1,6 +1,6 @@
 # Historique des modifications
 
-## [3.3.6] - Unreleased
+## [3.3.6] - 2026-12-23
 
 - Le verrouillage automatique de la tête se désactive désormais lorsque vous vous redressez après avoir été allongé sur le dos, lorsque vous désactivez le verrouillage automatique ou lorsque les conditions de déverrouillage liées au retournement sont remplies. Le verrouillage manuel reste actif.
 - La valeur enregistrée pour « Sans gestes » n’est plus écrasée au démarrage.

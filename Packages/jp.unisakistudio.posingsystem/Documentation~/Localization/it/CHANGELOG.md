@@ -1,6 +1,6 @@
 # Cronologia delle modifiche
 
-## [3.3.6] - Unreleased
+## [3.3.6] - 2026-12-23
 
 - Il blocco automatico della testa ora si disattiva quando ti sollevi dalla posizione supina, disattivi il blocco automatico o si verificano le condizioni di sblocco previste per il cambio di lato. Il blocco manuale rimane attivo.
 - Il valore salvato per «Blocca gesti» non viene più sovrascritto all’avvio.

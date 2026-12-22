@@ -1,6 +1,6 @@
 # Lịch sử thay đổi
 
-## [3.3.6] - Unreleased
+## [3.3.6] - 2026-12-23
 
 - Đầu không còn bị khóa tự động khi bạn ngồi dậy từ tư thế nằm ngửa, tắt khóa tự động hoặc đáp ứng điều kiện kết thúc lật người. Khóa thủ công vẫn được giữ nguyên.
 - Cài đặt “Tắt cử chỉ” đã lưu không còn bị ghi đè khi khởi động.

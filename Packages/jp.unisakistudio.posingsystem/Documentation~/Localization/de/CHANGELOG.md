@@ -1,6 +1,6 @@
 # Änderungsverlauf
 
-## [3.3.6] - Unreleased
+## [3.3.6] - 2026-12-23
 
 - Die automatische Kopffixierung wird jetzt aufgehoben, wenn du dich aus der Rückenlage aufrichtest, die automatische Fixierung ausschaltest oder die Bedingungen zum Lösen der Fixierung beim Umdrehen erfüllt sind. Die manuelle Fixierung bleibt erhalten.
 - Die gespeicherte Einstellung für „Gesten aus“ wird beim Start nicht mehr überschrieben.

@@ -1,6 +1,6 @@
 # Wijzigingsgeschiedenis
 
-## [3.3.6] - Unreleased
+## [3.3.6] - 2026-12-23
 
 - De automatische hoofdvergrendeling wordt nu opgeheven als je vanuit rugligging overeind komt, de automatische vergrendeling uitzet of aan de voorwaarden voor ontgrendeling bij het omrollen is voldaan. De handmatige vergrendeling blijft actief.
 - De opgeslagen waarde van ‘Gebaren uit’ wordt bij het opstarten niet meer overschreven.
