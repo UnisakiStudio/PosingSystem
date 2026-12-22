@@ -4647,7 +4647,8 @@ namespace jp.unisakistudio.posingsystemeditor
                         }
                         else
                         {
-                            Debug.LogError(string.Format("[PosingSystem]可愛いポーズツールのPosingOverride機能でBlendTreeのはずのAnimatorStateがBlendTreeではありませんでした。「立ちのみ」の変更を行う場合は「立ち・歩き・走り」にはBlendTreeを設定してください"));
+                            Debug.LogError("[PosingSystem] " + PosingSystemLocalization.Text(
+                            "「立ち・歩き・走り」「しゃがみ（Crouching）」「伏せ（Prone）」には移動を含むBlendTreeを指定してください。単独の立ち姿勢は「立ちのみ」に指定できます。"));
                         }
                     }
                     else

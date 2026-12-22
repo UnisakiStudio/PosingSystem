@@ -11,6 +11,8 @@
 - Sırtüstü yatarken belirli bir yönde yana hareket edip zıpladığınızda avatar artık istemeden yüzüstü dönmez.
 - Duruşu “Baş yüksekliğini yok say” ile kilitlediğinizde klasörü kapattıktan sonra da kısayollarla poz seçimini kaldırıp yeniden seçebilirsiniz.
 - Yerdeyken sırtüstü ve yüzüstü pozlar arasında geçiş yaparken mevcut pozun seçimini kaldırdığınız anda diğer poz zaten seçiliyse avatar varsayılan yüzüstü poza uğramadan doğrudan diğer poza geçer.
+- Avatar prefab’ı içindeki bir araçla oluşturulan ön ayarların başka bir prefab’da görünmemesine veya yanlış araçta görünmesine neden olan sorun düzeltildi.
+- Seçilen araç silindiğinde veya kullanılamaz duruma geldiğinde Inspector’da oluşabilen bir hata düzeltildi.
 
 ## [3.3.5] - 2026-12-18
 

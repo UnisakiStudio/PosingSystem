@@ -38,7 +38,8 @@ namespace jp.unisakistudio.posingsystemeditor
                 {
                     var current = PosingSystemPresetDefinesCache.GetCatalog(posingSystem);
                     var avatar = posingSystem.GetAvatar();
-                    var matchKey = PosingSystemPresetDefinesCache.GetAvatarMatchKey(avatar != null ? avatar.gameObject : null);
+                    var matchKey = PosingSystemPresetDefinesCache.GetBrowserMatchKey(
+                        avatar != null ? avatar.gameObject : null, posingSystem.gameObject);
                     if (owner != posingSystem || catalog != current || revision != (current != null ? current.revision : -1) || avatarMatchKey != matchKey)
                         SetCatalog(posingSystem, current);
                     if (!string.IsNullOrEmpty(PosingSystemPresetDefinesCache.LastError))
@@ -114,15 +115,15 @@ namespace jp.unisakistudio.posingsystemeditor
             loadFailed = false;
             catalog = current;
             revision = current != null ? current.revision : -1;
-            var prefab = PrefabUtility.GetCorrespondingObjectFromSource(posingSystem.gameObject);
             entries = current != null
-                ? PosingSystemPresetDefinesCache.GetMatchingEntries(current, prefab, posingSystem.gameObject.name)
+                ? PosingSystemPresetDefinesCache.GetMatchingEntries(current, posingSystem.gameObject, posingSystem.gameObject.name)
                 : new List<PosingSystemPresetCatalog.Entry>();
             var descriptor = posingSystem.GetAvatar();
             var avatar = descriptor != null ? descriptor.gameObject : null;
-            avatarMatchKey = PosingSystemPresetDefinesCache.GetAvatarMatchKey(avatar);
-            list.SetEntries(entries, PosingSystemPresetDefinesCache.GetAvatarMatchingEntries(entries, avatar));
-            selected = PosingSystemPresetDefinesCache.GetAvatarMatchingEntries(entries, avatar)
+            avatarMatchKey = PosingSystemPresetDefinesCache.GetBrowserMatchKey(avatar, posingSystem.gameObject);
+            var matches = PosingSystemPresetDefinesCache.GetAvatarMatchingEntries(entries, avatar);
+            list.SetEntries(entries, matches);
+            selected = matches
                 .FirstOrDefault(entry => current != null && (!current.hideBundledPresets || !entry.official));
             error = null;
         }

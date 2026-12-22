@@ -11,6 +11,8 @@
 - Podczas skoku z pozycji na plecach z jednoczesnym ruchem w bok w określonym kierunku awatar nie obraca się już przypadkowo na brzuch.
 - Gdy pozycja jest zablokowana za pomocą opcji „Ignoruj wysokość głowy”, możesz teraz użyć skrótu, aby anulować wybór pozy i wybrać ją ponownie nawet po zamknięciu folderu.
 - Jeśli awatar dotyka podłoża, a w chwili anulowania bieżącej pozy jest już wybrana przeciwna poza, awatar przechodzi bezpośrednio z pleców na brzuch lub odwrotnie, pomijając domyślną pozę leżącą.
+- Naprawiono błąd, przez który presety utworzone za pomocą narzędzia zagnieżdżonego w prefabie awatara mogły nie pojawiać się w innym prefabie lub być widoczne przy niewłaściwym narzędziu.
+- Naprawiono błąd w oknie Inspector, który mógł wystąpić po usunięciu wybranego narzędzia lub utracie dostępu do niego.
 
 ## [3.3.5] - 2026-12-18
 

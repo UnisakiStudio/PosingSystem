@@ -11,6 +11,8 @@
 - Kun makaat selälläsi ja hyppäät liikkuessasi samalla sivuttain tiettyyn suuntaan, avatar ei enää käänny vahingossa vatsalleen.
 - Kun asento on lukittu asetuksella ”Ohita pään korkeus”, voit nyt poistaa asennon valinnan ja valita sen uudelleen pikavalinnalla myös kansion sulkemisen jälkeen.
 - Jos olet kosketuksissa maahan ja vastakkainen asento on jo valittu, kun poistat nykyisen asennon valinnan, siirryt suoraan selinmakuulta vatsallesi tai päinvastoin käymättä oletusmakuuasennossa.
+- Korjattiin ongelma, jossa avatarin prefabin sisällä olevalla työkalulla luodut esiasetukset saattoivat puuttua toisesta prefabista tai näkyä väärän työkalun kohdalla.
+- Korjattiin Inspectorissa ilmennyt virhe, joka saattoi tapahtua, kun valittu työkalu poistettiin tai se ei ollut enää käytettävissä.
 
 ## [3.3.5] - 2026-12-18
 

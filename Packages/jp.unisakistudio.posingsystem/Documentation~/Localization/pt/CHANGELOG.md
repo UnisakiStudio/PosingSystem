@@ -11,6 +11,8 @@
 - Ao saltar enquanto se desloca lateralmente numa determinada direção, deitado de costas, o avatar já não se vira involuntariamente de bruços.
 - Com a postura fixa através de «Ignorar altura da cabeça», já pode usar os atalhos para desmarcar e voltar a selecionar uma pose mesmo depois de fechar a pasta.
 - Ao alternar entre as posições de costas e de bruços em contacto com o chão, se a pose oposta já estiver selecionada quando desmarcar a atual, o avatar passa diretamente para a outra pose sem passar pela pose padrão de bruços.
+- Corrigido um problema que podia fazer com que as predefinições criadas com uma ferramenta integrada no prefab de um avatar não aparecessem noutro prefab ou fossem apresentadas na ferramenta errada.
+- Corrigido um erro no Inspector que podia ocorrer quando a ferramenta selecionada era eliminada ou ficava indisponível.
 
 ## [3.3.5] - 2026-12-18
 

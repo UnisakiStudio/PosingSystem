@@ -151,8 +151,15 @@ namespace jp.unisakistudio.posingsystemeditor
                     if (!prefab.isSet) continue;
                     var prefabPath = AssetDatabase.GetAssetPath(prefab.instanceID);
                     if (string.IsNullOrEmpty(prefabPath)) continue;
+                    // Older definitions can point to a child in an avatar prefab. Its file
+                    // identifies the avatar, not the product. Keep ordinary root references lazy.
+                    if (!AssetDatabase.IsMainAsset(prefab.instanceID))
+                    {
+                        var tool = GetToolPrefab(prefab.asset);
+                        if (tool == null) continue;
+                        prefabPath = AssetDatabase.GetAssetPath(tool);
+                    }
                     entry.toolGuids.Add(AssetDatabase.AssetPathToGUID(prefabPath));
-                    // Unity prefab asset names follow their filename; do not dereference .asset/.name here.
                     entry.toolNames.Add(Path.GetFileNameWithoutExtension(prefabPath));
                 }
                 entries.Add(entry);
@@ -168,11 +175,25 @@ namespace jp.unisakistudio.posingsystemeditor
                 && parts[2] == "Resources" && parts[3] == "Presets";
         }
 
+        // A scene instance can pass through several nested avatars before reaching
+        // its own prefab. Stop at the first product root so Variants stay distinct.
+        internal static GameObject GetToolPrefab(GameObject tool)
+        {
+            for (var node = tool; node != null; node = PrefabUtility.GetCorrespondingObjectFromSource(node))
+            {
+                if (!node.TryGetComponent<PosingSystem>(out _)) return null;
+                if (EditorUtility.IsPersistent(node) && node.transform.parent == null &&
+                    AssetDatabase.IsMainAsset(node)) return node;
+            }
+            return null;
+        }
+
         internal static List<PosingSystemPresetCatalog.Entry> GetMatchingEntries(
             PosingSystemPresetCatalog source, GameObject prefab, string fallbackName)
         {
-            var guid = prefab != null ? AssetDatabase.AssetPathToGUID(AssetDatabase.GetAssetPath(prefab)) : null;
-            var name = prefab != null ? prefab.name : fallbackName;
+            var tool = GetToolPrefab(prefab);
+            var guid = tool != null ? AssetDatabase.AssetPathToGUID(AssetDatabase.GetAssetPath(tool)) : null;
+            var name = tool != null ? tool.name : fallbackName;
             return source.entries.Where(entry => entry.MatchesTool(guid, name))
                 .OrderBy(entry => entry.official)
                 .ThenBy(entry => string.IsNullOrWhiteSpace(entry.avatarName))
@@ -180,11 +201,23 @@ namespace jp.unisakistudio.posingsystemeditor
                 .ThenBy(entry => entry.Key, StringComparer.Ordinal).ToList();
         }
 
+        internal static PosingSystemPresetCatalog.Entry GetInstallRecommendation(
+            PosingSystemPresetCatalog source, GameObject prefab, GameObject avatar)
+        {
+            // Installing a product requires an explicit reference, never a name-only match.
+            var guid = AssetDatabase.AssetPathToGUID(AssetDatabase.GetAssetPath(prefab));
+            var entries = GetMatchingEntries(source, prefab, prefab.name).Where(entry => entry.toolGuids.Contains(guid));
+            return GetAvatarMatchingEntries(entries, avatar).FirstOrDefault();
+        }
+
         internal static string GetAvatarMatchKey(GameObject avatar)
         {
             // Watch only this avatar's prefab chain; this never scans the project's presets.
             return string.Join("\n", GetAvatarSources(avatar).Select(source => source.GetInstanceID() + ":" + source.name));
         }
+
+        internal static string GetBrowserMatchKey(GameObject avatar, GameObject tool)
+            => GetAvatarMatchKey(avatar) + "\n#" + GetAvatarMatchKey(tool);
 
         internal static List<PosingSystemPresetCatalog.Entry> GetAvatarMatchingEntries(
             IEnumerable<PosingSystemPresetCatalog.Entry> entries, GameObject avatar)

@@ -11,6 +11,8 @@
 - Se salti da una posizione supina mentre ti sposti lateralmente in una certa direzione, l’avatar non si gira più involontariamente a pancia in giù.
 - Quando la posizione è bloccata con «Ignora altezza della testa», ora puoi usare la scorciatoia per deselezionare una posa e selezionarla di nuovo anche dopo aver chiuso la cartella.
 - Se l’avatar è a contatto con il suolo e la posa opposta è già selezionata quando deselezioni quella attuale, l’avatar passa direttamente dalla posizione supina a quella prona o viceversa, senza passare dalla posa sdraiata predefinita.
+- Risolto un problema per cui i preset creati con uno strumento annidato nel prefab di un avatar potevano non apparire in un altro prefab o apparire per lo strumento sbagliato.
+- Risolto un errore dell’Inspector che poteva verificarsi quando lo strumento selezionato veniva eliminato o non era più disponibile.
 
 ## [3.3.5] - 2026-12-18
 

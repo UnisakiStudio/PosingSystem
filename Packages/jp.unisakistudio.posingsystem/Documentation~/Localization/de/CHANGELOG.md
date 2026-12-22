@@ -11,6 +11,8 @@
 - Wenn du in Rückenlage springst und dich gleichzeitig in eine bestimmte Richtung seitwärts bewegst, dreht sich dein Avatar nicht mehr ungewollt auf den Bauch.
 - Ist die Haltung mit „Kopfhöhe ignorieren“ fixiert, kannst du eine Pose jetzt auch nach dem Schließen des Ordners über den Kurzbefehl abwählen und erneut auswählen.
 - Bei Bodenkontakt wechselt dein Avatar direkt zwischen Rücken- und Bauchlage, ohne die Standardliegepose einzunehmen, sofern die jeweils andere Pose beim Abwählen der aktuellen Pose bereits ausgewählt ist.
+- Voreinstellungen, die mit einem in ein Avatar-Prefab eingebetteten Werkzeug erstellt wurden, fehlten mitunter in anderen Prefabs oder erschienen beim falschen Werkzeug. Dies wurde behoben.
+- Ein Fehler im Inspector wurde behoben, der auftreten konnte, wenn das ausgewählte Werkzeug gelöscht wurde oder nicht mehr verfügbar war.
 
 ## [3.3.5] - 2026-12-18
 

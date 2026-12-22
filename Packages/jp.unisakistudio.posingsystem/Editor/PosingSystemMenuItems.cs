@@ -118,12 +118,8 @@ namespace jp.unisakistudio.posingsystemeditor
                     Debug.Log("[PosingSystem] " + message, installedPosingSystem);
                     return;
                 }
-                var toolGuid = AssetDatabase.AssetPathToGUID(AssetDatabase.GetAssetPath(prefabs));
-                var presetDefines = PosingSystemPresetDefinesCache.GetMatchingEntries(presetCatalog, prefabs, prefabs.name)
-                    .Where(entry => entry.toolGuids.Contains(toolGuid)).ToList();
-                // Inspectorの「アバターに適合」と同じ判定を使用する。
-                var presetDefine = PosingSystemPresetDefinesCache.GetAvatarMatchingEntries(presetDefines, avatar.gameObject)
-                    .FirstOrDefault();
+                var presetDefine = PosingSystemPresetDefinesCache.GetInstallRecommendation(
+                    presetCatalog, prefabs, avatar.gameObject);
 
                 Undo.RecordObject(installedPosingSystem, "Set tool language");
                 // PresetDefineを適用する

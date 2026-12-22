@@ -11,6 +11,8 @@
 - Om du ligger på rygg och hoppar samtidigt som du rör dig i sidled i en viss riktning vänder sig avataren inte längre oavsiktligt till magläge.
 - När kroppsställningen är låst med ”Ignorera huvudhöjd” kan du nu använda genvägen för att avmarkera en pose och välja den igen även efter att du har stängt mappen.
 - Om du har kontakt med marken och den motsatta posen redan är vald när du avmarkerar den aktuella posen växlar du direkt mellan ryggläge och magläge utan att gå via den liggande standardposen.
+- Åtgärdade ett problem där förinställningar som skapats med ett verktyg i en avatarprefab kunde saknas i en annan prefab eller visas för fel verktyg.
+- Åtgärdade ett fel i Inspector som kunde uppstå när det valda verktyget togs bort eller inte längre var tillgängligt.
 
 ## [3.3.5] - 2026-12-18
 

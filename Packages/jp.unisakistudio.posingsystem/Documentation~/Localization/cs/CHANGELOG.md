@@ -11,6 +11,8 @@
 - Když ležíte na zádech a vyskočíte při pohybu do strany určitým směrem, avatar se už nechtěně nepřetočí na břicho.
 - Když je poloha uzamčena pomocí „Ignorovat výšku hlavy“, můžete nyní pomocí zkratky zrušit výběr pózy a znovu ji vybrat i po zavření složky.
 - Pokud se avatar dotýká země a při zrušení výběru aktuální pózy už je vybrána opačná póza, přejde přímo z lehu na zádech do lehu na břiše nebo naopak bez přechodu přes výchozí pózu vleže.
+- Opravena chyba, kvůli které se předvolby vytvořené nástrojem vnořeným do prefabu avatara nemusely zobrazit v jiném prefabu nebo se zobrazily u nesprávného nástroje.
+- Opravena chyba v okně Inspector, ke které mohlo dojít po odstranění vybraného nástroje nebo při jeho nedostupnosti.
 
 ## [3.3.5] - 2026-12-18
 

@@ -11,6 +11,8 @@
 - Si estás boca arriba y saltas mientras te desplazas lateralmente en una dirección determinada, el avatar ya no se gira boca abajo sin querer.
 - Cuando fijas la postura con «Ignorar altura de cabeza», ahora puedes usar los accesos directos para deseleccionar una pose y volver a seleccionarla incluso después de cerrar la carpeta.
 - Al alternar entre boca arriba y boca abajo en contacto con el suelo, si ya has seleccionado la pose opuesta cuando deseleccionas la actual, el avatar cambia directamente a la otra pose sin pasar por la pose estándar boca abajo.
+- Se corrigió un problema por el que los preajustes creados con una herramienta anidada en el prefab de un avatar podían no aparecer en otro prefab o mostrarse en la herramienta equivocada.
+- Se corrigió un error del Inspector que podía producirse al eliminar la herramienta seleccionada o cuando dejaba de estar disponible.
 
 ## [3.3.5] - 2026-12-18
 

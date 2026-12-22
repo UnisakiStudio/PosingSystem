@@ -139,12 +139,11 @@ namespace jp.unisakistudio.posingsystemeditor
         }
         private void OnEnable()
         {
+            // During reload the Inspector may outlive its target, including a destroyed Unity object.
+            if (target is not PosingSystem posingSystem || !posingSystem) return;
+
             Undo.undoRedoPerformed += OnFeatureUndoRedo;
             existFolders = null;
-            //            AnimationMode.StartAnimationMode();
-            //            AnimationMode.BeginSampling();
-
-            PosingSystem posingSystem = target as PosingSystem;
             if (posingSystem.menuMoves?.Count > 0 || posingSystem.firstLevelMenuPaths?.Count > 0)
                 PosingSystemMenuLayout.PreparePoseIds(posingSystem);
             posingSystem.previousErrorCheckTime = DateTime.MinValue;
@@ -253,22 +252,24 @@ namespace jp.unisakistudio.posingsystemeditor
         {
             // Generated menu objects/parameters are recorded in the same Undo group as settings.
             // Rebuilding here would mutate the just-restored hierarchy and can destroy Redo state.
+            if (target is not PosingSystem ps || !ps) return;
             PosingSystemEditorChangeUtility.EndTextEditing();
             serializedObject.Update();
-            if (target is PosingSystem ps) ps.previousErrorCheckTime = DateTime.MinValue;
+            ps.previousErrorCheckTime = DateTime.MinValue;
             Repaint();
         }
 
         public override void OnInspectorGUI()
         {
+            if (target is not PosingSystem ps || !ps) return;
             drewInspectorWarning = false;
-            using (PosingSystemLocalization.ForInspector(target as PosingSystem))
+            using (PosingSystemLocalization.ForInspector(ps))
             {
                 using var complexTextScope = PosingSystemTextGUI.BeginGUI(GetInstanceID(), 0, Repaint);
                 DrawPosingInspector();
             }
             if (Event.current.type == EventType.Repaint)
-                PosingSystemHierarchyBadge.SetInspectorWarning(GetInstanceID(), drewInspectorWarning ? target as PosingSystem : null);
+                PosingSystemHierarchyBadge.SetInspectorWarning(GetInstanceID(), drewInspectorWarning ? ps : null);
         }
 
         private void DrawPosingInspector()

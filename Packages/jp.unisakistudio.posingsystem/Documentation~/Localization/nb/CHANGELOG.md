@@ -11,6 +11,8 @@
 - Hvis du ligger på ryggen og hopper mens du beveger deg sidelengs i en bestemt retning, snur ikke avataren seg lenger utilsiktet over på magen.
 - Når kroppsstillingen er låst med «Ignorer hodehøyde», kan du nå bruke snarveien til å oppheve valget av en positur og velge den på nytt selv etter at du har lukket mappen.
 - Hvis du er i kontakt med bakken og den motsatte posituren allerede er valgt når du opphever valget av den gjeldende posituren, bytter du direkte mellom ryggleie og mageleie uten å gå via den liggende standardposituren.
+- Rettet et problem som gjorde at forhåndsinnstillinger opprettet med et verktøy i en avatarprefab kunne mangle i en annen prefab eller vises for feil verktøy.
+- Rettet en feil i Inspector som kunne oppstå når det valgte verktøyet ble slettet eller ikke lenger var tilgjengelig.
 
 ## [3.3.5] - 2026-12-18
 

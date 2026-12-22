@@ -11,6 +11,8 @@
 - Hvis du ligger på ryggen og hopper, mens du bevæger dig sidelæns i en bestemt retning, vender avataren sig ikke længere utilsigtet om på maven.
 - Når kropsstillingen er låst med ”Ignorér hovedhøjde”, kan du nu bruge genvejen til at fravælge en positur og vælge den igen, selv efter at du har lukket mappen.
 - Hvis du har kontakt med jorden, og den modsatte positur allerede er valgt, når du fravælger den aktuelle positur, skifter du direkte mellem at ligge på ryggen og på maven uden at gå via den liggende standardpositur.
+- Rettede en fejl, der kunne få forudindstillinger oprettet med et værktøj i en avatars prefab til at mangle i en anden prefab eller blive vist for det forkerte værktøj.
+- Rettede en fejl i Inspector, som kunne opstå, når det valgte værktøj blev slettet eller ikke længere var tilgængeligt.
 
 ## [3.3.5] - 2026-12-18
 

@@ -33,8 +33,10 @@ namespace jp.unisakistudio.posingsystemeditor
 
             public bool MatchesTool(string guid, string name)
             {
-                return (!string.IsNullOrEmpty(guid) && toolGuids.Contains(guid))
-                    || (!string.IsNullOrEmpty(name) && toolNames.Contains(name));
+                // A filename alone must not override two distinct known product GUIDs.
+                if (!string.IsNullOrEmpty(guid) && toolGuids != null && toolGuids.Count > 0)
+                    return toolGuids.Contains(guid);
+                return !string.IsNullOrEmpty(name) && toolNames != null && toolNames.Contains(name);
             }
         }
     }

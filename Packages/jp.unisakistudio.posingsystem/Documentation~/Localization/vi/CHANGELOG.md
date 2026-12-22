@@ -11,6 +11,8 @@
 - Khi đang nằm ngửa, nhảy trong lúc di chuyển ngang theo một hướng nhất định không còn khiến avatar vô tình chuyển sang nằm sấp.
 - Khi khóa tư thế bằng “Bỏ qua độ cao đầu”, bạn có thể dùng phím tắt để bỏ chọn và chọn lại tư thế ngay cả sau khi đóng thư mục.
 - Khi chuyển giữa nằm ngửa và nằm sấp lúc đang chạm đất, nếu bạn đã chọn tư thế đối diện vào thời điểm bỏ chọn tư thế hiện tại, avatar sẽ chuyển thẳng sang tư thế đó mà không qua tư thế nằm sấp mặc định.
+- Đã sửa lỗi khiến thiết lập sẵn được tạo bằng công cụ nằm trong prefab của avatar có thể không xuất hiện ở prefab khác hoặc hiển thị cho nhầm công cụ.
+- Đã sửa lỗi trong Inspector có thể xảy ra khi công cụ đã chọn bị xóa hoặc không còn khả dụng.
 
 ## [3.3.5] - 2026-12-18
 

@@ -11,6 +11,8 @@
 - Si vous sautez depuis une position sur le dos tout en vous déplaçant latéralement dans une certaine direction, votre avatar ne se retourne plus involontairement sur le ventre.
 - Lorsque la position est verrouillée avec « Ignorer la hauteur de tête », vous pouvez désormais utiliser le raccourci pour désélectionner une pose et la sélectionner à nouveau, même après avoir fermé le dossier.
 - Tant que votre avatar touche le sol, il passe directement du dos au ventre ou inversement, sans passer par la pose allongée par défaut, si la pose opposée est déjà sélectionnée au moment où vous désélectionnez la pose actuelle.
+- Correction d’un problème qui pouvait masquer sur un autre prefab les préréglages créés avec un outil imbriqué dans un prefab d’avatar ou les afficher pour le mauvais outil.
+- Correction d’une erreur de l’Inspector qui pouvait survenir lorsque l’outil sélectionné était supprimé ou devenait indisponible.
 
 ## [3.3.5] - 2026-12-18
 

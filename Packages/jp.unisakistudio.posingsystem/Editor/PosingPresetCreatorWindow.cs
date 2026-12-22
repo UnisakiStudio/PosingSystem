@@ -43,7 +43,7 @@ namespace jp.unisakistudio.posingsystemeditor
             }
 
             // 適用するPosingSystem Prefabの自動設定
-            var psPrefab = PrefabUtility.GetCorrespondingObjectFromSource(sourcePosingSystem.gameObject);
+            var psPrefab = PosingSystemPresetDefinesCache.GetToolPrefab(sourcePosingSystem.gameObject);
             if (psPrefab != null && !applicablePrefabs.Contains(psPrefab))
             {
                 applicablePrefabs.Add(psPrefab);

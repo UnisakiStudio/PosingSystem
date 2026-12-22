@@ -11,6 +11,8 @@
 - Fixed an issue that could flip your avatar face down when you jumped while lying on your back and moving sideways in one particular direction.
 - When you lock your posture with “Ignore Head Height”, you can now use shortcuts to deselect and reselect poses even after closing the folder.
 - When switching between lying on your back and lying face down on the ground, your avatar now skips the default prone pose if the opposite pose is already selected when you deselect the current one.
+- Fixed an issue where presets created with a tool nested in an avatar prefab could be missing on another prefab or appear for the wrong tool.
+- Fixed an Inspector error that could occur when the selected tool was deleted or became unavailable.
 
 ## [3.3.5] - 2026-12-18
 

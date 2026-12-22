@@ -11,6 +11,8 @@
 - Melompat sambil bergerak menyamping ke arah tertentu saat telentang tidak lagi membuat avatar beralih ke posisi tengkurap tanpa disengaja.
 - Saat postur dikunci dengan “Abaikan tinggi kepala”, Anda kini dapat membatalkan dan memilih kembali pose lewat pintasan meskipun folder sudah ditutup.
 - Saat berganti antara telentang dan tengkurap di permukaan tanah, jika pose sebaliknya sudah dipilih saat pilihan pose saat ini dibatalkan, avatar langsung beralih tanpa melalui pose tengkurap bawaan.
+- Memperbaiki masalah yang menyebabkan prasetel yang dibuat dengan alat di dalam prefab avatar tidak muncul di prefab lain atau muncul pada alat yang salah.
+- Memperbaiki kesalahan di Inspector yang dapat terjadi saat alat yang dipilih dihapus atau tidak lagi tersedia.
 
 ## [3.3.5] - 2026-12-18
 

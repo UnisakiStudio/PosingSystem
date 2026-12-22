@@ -11,6 +11,8 @@
 - Als je op je rug ligt en springt terwijl je in een bepaalde richting zijwaarts beweegt, draai je niet meer onbedoeld op je buik.
 - Als je houding met ‘Hoofdhoogte negeren’ is vergrendeld, kun je nu ook na het sluiten van de map via de snelkoppeling een pose deselecteren en opnieuw selecteren.
 - Zolang je de grond raakt, wissel je direct tussen rugligging en buikligging zonder de standaardligpose aan te nemen als de andere pose al is geselecteerd wanneer je de huidige pose deselecteert.
+- Een probleem opgelost waardoor voorinstellingen van een hulpmiddel binnen een avatarprefab soms ontbraken in een andere prefab of bij het verkeerde hulpmiddel verschenen.
+- Een fout in de Inspector opgelost die kon optreden als het geselecteerde hulpmiddel werd verwijderd of niet meer beschikbaar was.
 
 ## [3.3.5] - 2026-12-18
 
