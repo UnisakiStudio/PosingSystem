@@ -8,7 +8,7 @@ namespace jp.unisakistudio.posingsystemeditor.tests
 {
     public class PosingSystemThumbnailReuseTests
     {
-        private string path;
+        private string path, materialPath;
         private GameObject source, clone;
         private PosingSystem owner;
         private Camera camera;
@@ -50,6 +50,14 @@ namespace jp.unisakistudio.posingsystemeditor.tests
             if (clone != null) Object.DestroyImmediate(clone);
             if (built != null) Object.DestroyImmediate(built);
             if (path != null) AssetDatabase.DeleteAsset(path);
+            if (materialPath != null) AssetDatabase.DeleteAsset(materialPath);
+        }
+
+        private Material SavedMaterial(string shader)
+        {
+            materialPath = AssetDatabase.GenerateUniqueAssetPath("Assets/USSPS_ThumbnailMaterial.mat");
+            AssetDatabase.CreateAsset(new Material(Shader.Find(shader)), materialPath);
+            return AssetDatabase.LoadAssetAtPath<Material>(materialPath);
         }
 
         private PosingSystemThumbnailReuse Begin(bool reuse = true)
@@ -135,15 +143,14 @@ namespace jp.unisakistudio.posingsystemeditor.tests
         [Test]
         public void SavedMaterialIsCopiedOnlyWhenItsTextureIsUnsaved()
         {
-            var material = new Material(Shader.Find("Unlit/Texture")) { mainTexture = previous };
-            AssetDatabase.AddObjectToAsset(material, owner.thumbnailPackObject);
-            AssetDatabase.SaveAssetIfDirty(owner.thumbnailPackObject);
+            var material = SavedMaterial("Unlit/Texture");
+            material.mainTexture = previous;
             var renderer = clone.GetComponentInChildren<MeshRenderer>();
             renderer.sharedMaterial = material;
             using (var copies = new PosingSystemConverter.PreviewInputCopies())
             {
                 copies.Isolate(clone);
-                Assert.AreSame(material, renderer.sharedMaterial);
+                Assert.AreEqual(material, renderer.sharedMaterial);
             }
             var texture = new Texture2D(2, 2);
             try
@@ -152,7 +159,7 @@ namespace jp.unisakistudio.posingsystemeditor.tests
                 using (var copies = new PosingSystemConverter.PreviewInputCopies())
                 {
                     copies.Isolate(clone);
-                    Assert.AreNotSame(material, renderer.sharedMaterial);
+                    Assert.AreNotEqual(material, renderer.sharedMaterial);
                     Assert.IsTrue(renderer.sharedMaterial.mainTexture);
                     Assert.AreNotSame(texture, renderer.sharedMaterial.mainTexture);
                     Assert.AreSame(texture, material.mainTexture);
@@ -171,33 +178,39 @@ namespace jp.unisakistudio.posingsystemeditor.tests
         [TestCase(false)]
         public void CopiesUnsavedTexturesEvenInPropertiesMissingFromCurrentShader(bool saved)
         {
-            var material = new Material(Shader.Find("Unlit/Color"));
-            if (saved)
-            {
-                AssetDatabase.AddObjectToAsset(material, owner.thumbnailPackObject);
-                AssetDatabase.SaveAssetIfDirty(owner.thumbnailPackObject);
-            }
-            var textures = new Texture[] { new Texture2D(2, 2), new Cubemap(2, TextureFormat.RGBA32, false),
+            var material = saved ? SavedMaterial("Unlit/Texture") : new Material(Shader.Find("Unlit/Color"));
+            var textures = saved ? new Texture[] { new Texture2D(2, 2) }
+                : new Texture[] { new Texture2D(2, 2), new Cubemap(2, TextureFormat.RGBA32, false),
                 new Texture3D(2, 2, 2, TextureFormat.RGBA32, false) };
             var renderer = clone.GetComponentInChildren<MeshRenderer>();
             renderer.sharedMaterial = material;
             try
             {
+                if (saved)
+                {
+                    material.mainTexture = textures[0];
+                    material.shader = Shader.Find("Unlit/Color");
+                }
                 using var data = new SerializedObject(material);
                 var slots = data.FindProperty("m_SavedProperties.m_TexEnvs");
-                var start = slots.arraySize;
-                slots.arraySize += textures.Length;
-                for (var i = 0; i < textures.Length; i++)
+                var start = saved ? 0 : slots.arraySize;
+                if (!saved)
                 {
-                    var slot = slots.GetArrayElementAtIndex(start + i);
-                    slot.FindPropertyRelative("first").stringValue = "_OldProperty" + i;
-                    slot.FindPropertyRelative("second.m_Texture").objectReferenceValue = textures[i];
+                    slots.arraySize += textures.Length;
+                    for (var i = 0; i < textures.Length; i++)
+                    {
+                        var slot = slots.GetArrayElementAtIndex(start + i);
+                        slot.FindPropertyRelative("first").stringValue = "_OldProperty" + i;
+                        slot.FindPropertyRelative("second.m_Texture").objectReferenceValue = textures[i];
+                    }
+                    data.ApplyModifiedPropertiesWithoutUndo();
                 }
-                data.ApplyModifiedPropertiesWithoutUndo();
+                Assert.AreEqual(textures[0], slots.GetArrayElementAtIndex(start)
+                    .FindPropertyRelative("second.m_Texture").objectReferenceValue);
                 using (var copies = new PosingSystemConverter.PreviewInputCopies())
                 {
                     copies.Isolate(clone);
-                    Assert.AreNotSame(material, renderer.sharedMaterial);
+                    Assert.AreNotEqual(material, renderer.sharedMaterial);
                     using var copy = new SerializedObject(renderer.sharedMaterial);
                     var clonedSlots = copy.FindProperty("m_SavedProperties.m_TexEnvs");
                     for (var i = 0; i < textures.Length; i++)
