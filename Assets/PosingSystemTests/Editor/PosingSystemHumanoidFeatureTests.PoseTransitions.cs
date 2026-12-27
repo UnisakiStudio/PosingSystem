@@ -9,6 +9,60 @@ namespace jp.unisakistudio.posingsystemeditor.tests
 {
     public partial class PosingSystemHumanoidFeatureTests
     {
+        [TestCase(false, false)]
+        [TestCase(true, false)]
+        [TestCase(false, true)]
+        [TestCase(true, true)]
+        public void PoseTransitions_IndependentThresholdsDoNotTrapALowerPose(bool vr, bool optimized)
+        {
+            var c = CompileSettings(CompilerSettings(), optimized);
+            var group = PosingSystemControllerSelectionTests.Group(c);
+            int EdgeCount() => group.states.Sum(state => state.state.transitions.Length);
+            int before = EdgeCount();
+            PosingSystemGeneratedControllers.AddMissingHeightExits(c);
+            Assert.AreEqual(before, EdgeCount(), "An update must not append duplicate transitions");
+            if (optimized) PosingSystemOneFrameSelection.Apply(c, assets.Add);
+            var shallow = CompilerBinding(c, "SitShallow");
+            var deep = CompilerBinding(c, "SitDeep");
+            var sleep = CompilerBinding(c, "SitSleepUp");
+            animator.Rebind();
+            using var r = new ControllerCompilerRuntimeProbe(animator, c, true, vr);
+            r.Set("SitStand", 0);
+            r.Set("SitShallow", shallow.select);
+            r.Set("SitDeep", deep.select);
+            r.Set("SitSleepUp", sleep.select);
+            void Check(float height, int expectedGroup, int sync)
+            {
+                r.Set("Upright", height);
+                r.Tick(120, 60);
+                Assert.AreEqual(expectedGroup, r.Playable.GetInteger("LocomotionTypeGroup"), "height=" + height);
+                Assert.AreEqual(sync, r.Playable.GetInteger("USSPS_Pose"), "height=" + height);
+            }
+            r.Set("USSPS_ShallowThreshold", .8f);
+            r.Set("USSPS_DeepThreshold", .05f);
+            r.Set("USSPS_SleepThreshold", .34f);
+            Check(1, 0, 0);
+            Check(.6f, 1, shallow.sync);
+            Check(.45f, 1, shallow.sync);
+            Check(.3f, 3, sleep.sync);
+            Check(.1f, 3, sleep.sync);
+            Check(.45f, 1, shallow.sync);
+            Check(1, 0, 0);
+            // Neither sitting posture is active at .3. A direct descent must
+            // reach sleep even if the standing exit for shallow is unavailable.
+            r.Set("USSPS_ShallowThreshold", .08f);
+            Check(.3f, 3, sleep.sync);
+            Check(1, 0, 0);
+            r.Set("USSPS_DeepThreshold", .59f);
+            Check(.45f, 2, deep.sync);
+            Check(1, 0, 0);
+            r.Set("USSPS_ShallowThreshold", .8f);
+            Check(.6f, 1, shallow.sync);
+            Check(.45f, 2, deep.sync);
+            Check(.3f, 3, sleep.sync);
+            Check(1, 0, 0);
+        }
+
         // Verify the sync producer and the local playback separately. A correct height group alone
         // is insufficient: on desktop the direct selector can mask an outdated transmitted pose.
         [TestCase(false)]

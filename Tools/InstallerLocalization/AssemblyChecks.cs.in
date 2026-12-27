@@ -22,8 +22,8 @@ class Program
         var checks = 0;
         foreach (var file in args.Skip(1))
         {
-            // Outside Unity there is no InitializeOnLoad dispatcher. Only this pure helper
-            // is invoked; no activator or package-installer entry point is called.
+            // Outside Unity there is no InitializeOnLoad dispatcher. Test only pure helpers
+            // and parsers, without invoking any activator or package-installer entry point.
             var assembly = AssemblyLoadContext.Default.LoadFromAssemblyPath(Path.GetFullPath(file));
             var type = assembly.GetType("UnisakiStudio.Setup.Language", true);
             const BindingFlags flags = BindingFlags.NonPublic | BindingFlags.Static;
@@ -98,6 +98,23 @@ class Program
             var errorType = assembly.GetType("Anatawa12.VpmPackageAutoInstaller.InstallerError", false);
             if (errorType != null)
             {
+                var rangeType = assembly.GetType("Anatawa12.VrcGet.VersionRange", true);
+                var versionType = assembly.GetType("SemanticVersioning.Version", true);
+                object Range(string input) => rangeType.GetMethod("Parse").Invoke(null, new object[] { input });
+                bool Matches(object range, string number) => (bool)rangeType.GetMethod("matches", new[] { versionType })
+                    .Invoke(range, new[] { versionType.GetMethod("Parse").Invoke(null, new object[] { number, false }) });
+                bool AllowsPrerelease(object range) => (bool)rangeType.GetMethod("contains_pre").Invoke(range, null);
+                var compact = Range("3.2-3.10");
+                Check(compact.ToString() == "3.2-3.10" && !AllowsPrerelease(compact), "compact range round trip");
+                Check(!Matches(compact, "3.1.99") && Matches(compact, "3.2.0") &&
+                    Matches(compact, "3.10.99") && !Matches(compact, "3.11.0"), "compact range bounds");
+                Check(!Matches(compact, "3.8.0-beta.1") && AllowsPrerelease(Range("3.2.0-3.10")),
+                    "range separator and prerelease marker");
+                foreach (var invalid in new[] { ">=3.2-3.10", "3.10-3.2", "3.2-3.10 || garbage" })
+                {
+                    try { Range(invalid); throw new Exception("Accepted invalid range " + invalid); }
+                    catch (TargetInvocationException ex) when (ex.InnerException is ArgumentException) { checks++; }
+                }
                 const string missing = "package not found: jp.unisakistudio.kawaiiposing version 3.2.x";
                 var format = errorType.GetMethod("Message", flags);
                 string Error(Exception error, string language) => (string)format.Invoke(null, new object[] { error, language });

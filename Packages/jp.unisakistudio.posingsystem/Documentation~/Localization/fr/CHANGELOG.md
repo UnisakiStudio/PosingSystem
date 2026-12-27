@@ -2,6 +2,11 @@
 
 ## [3.3.7] - Unreleased
 
+- En mode bureau, passer rapidement de la position accroupie à la position allongée ne fait plus brièvement repasser l’avatar debout.
+- Certains réglages des seuils de hauteur empêchaient l’avatar de s’allonger depuis la position accroupie. Ce problème est corrigé.
+- La détection d’un échec de création de fenêtre dans Unity a été corrigée pour éviter de tenter d’ouvrir une autre boîte de dialogue.
+- Avec Avatar Optimizer, les vignettes de pose inchangées ne sont plus systématiquement recréées.
+- La mise à jour répétée des vignettes de pose pouvait faire perdre à l’avatar des maillages, des matériaux ou des textures non enregistrés. Ce problème est corrigé.
 - Si vous utilisez VRCFury 1.1559.0 à 1.1561.0 avec Avatar Optimizer, un message vous avertit désormais que le traitement risque de prendre plus de temps et vous indique comment mettre à jour VRCFury. Il s’affiche avant le précalcul ou l’actualisation des vignettes des poses.
 
 ## [3.3.6] - 2026-12-23

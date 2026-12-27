@@ -16,6 +16,7 @@ namespace jp.unisakistudio.posingsystemeditor
     internal static class PosingSystemOneFrameSelection
     {
         internal const string Guard = "USSPS_OneFramePlayback";
+        const string EncodedStanding = "USSPS_OneFrameEncodedStanding";
         const string Prefix = "USSPS.Compiler.OneFrame.v1:";
         const string MarkerName = Prefix + "guard";
         static readonly string[] Classifiers = { "USSPS_IsShallow", "USSPS_IsDeep", "USSPS_IsSleep" };
@@ -57,7 +58,8 @@ namespace jp.unisakistudio.posingsystemeditor
             var clones = children.Where(child => child.stateMachine != legacy)
                 .SelectMany(child => child.stateMachine.states).Select(child => child.state).ToHashSet();
             clones.UnionWith(wrapper.states.Select(child => child.state));
-            foreach(var state in States(legacy))
+            var encoder=layers.Single(l=>l.name=="USSPS_LocomotionType").stateMachine;
+            foreach(var state in States(legacy).Concat(States(encoder)))
                 state.behaviours=state.behaviours.Where(b=>b==null || b.name!=MarkerName).ToArray();
             layers[index].stateMachine=legacy;controller.layers=layers;
             // SetOverrideMotion(state,null) retains the key in Unity 2022.3. Remove only the
@@ -76,7 +78,7 @@ namespace jp.unisakistudio.posingsystemeditor
             // The earlier layer snapshot still contains the removed serialized override keys.
             // Read it back before removing output layers, or assigning layers would revive them.
             layers=controller.layers;
-            var parameters=controller.parameters.Where(p=>p.name!=Guard).ToArray();
+            var parameters=controller.parameters.Where(p=>p.name!=Guard && p.name!=EncodedStanding).ToArray();
             for(var i=0;i<Classifiers.Length;i++)parameters.Single(p=>p.name==Classifiers[i]).defaultFloat=backup.classifierDefaults[i];
             // Older v1 graphs have no final passes. Removing newer passes must also preserve
             // indices of any unrelated synced layers added after the generated graph.
@@ -126,7 +128,7 @@ namespace jp.unisakistudio.posingsystemeditor
             var index=Array.FindIndex(layers,l=>l.name=="USSPS_Locomotion");
             var legacy=layers[index].stateMachine;
             var encoder=layers.Single(l=>l.name=="USSPS_LocomotionType").stateMachine;
-            if(controller.parameters.Any(p=>p.name==Guard))throw new InvalidOperationException("Candidate already applied");
+            if(controller.parameters.Any(p=>p.name==Guard || p.name==EncodedStanding))throw new InvalidOperationException("Candidate already applied");
             var parameters=controller.parameters;
             var backup=new Backup {classifierDefaults=Classifiers.Select(n=>parameters.Single(p=>p.name==n).defaultFloat).ToArray()};
             // These internal calculated values must be neutral under synced additive layers.
@@ -134,6 +136,7 @@ namespace jp.unisakistudio.posingsystemeditor
             foreach(var p in parameters.Where(p=>Classifiers.Contains(p.name)))p.defaultFloat=0;
             controller.parameters=parameters;
             controller.AddParameter(Guard,AnimatorControllerParameterType.Int);
+            controller.AddParameter(new AnimatorControllerParameter {name=EncodedStanding,type=AnimatorControllerParameterType.Bool,defaultBool=true});
             T Own<T>(T o) where T:Object {own(o);return o;}
             var entries=legacy.entryTransitions.Where(t=>t.destinationState!=null && t.conditions.Any(c=>c.parameter=="VRMode" && c.mode==AnimatorConditionMode.Equals && c.threshold==0)).ToArray();
             int Key(IEnumerable<AnimatorCondition> terms)=>terms.Where(c=>c.parameter.StartsWith("USSPS_Pose",StringComparison.Ordinal))
@@ -150,10 +153,22 @@ namespace jp.unisakistudio.posingsystemeditor
                     .Distinct().ToList();
             }
             var ordinary=groupStates.SelectMany(s=>s).Select(s=>s.source).ToHashSet();
-            VRCAvatarParameterDriver Marker(int value)
+            VRCAvatarParameterDriver Marker(int value,string parameter=Guard)
             {
                 var d=Own(ScriptableObject.CreateInstance<VRCAvatarParameterDriver>());d.name=MarkerName;
-                d.parameters.Add(new VRC_AvatarParameterDriver.Parameter {name=Guard,type=VRC_AvatarParameterDriver.ChangeType.Set,value=value});return d;
+                d.parameters.Add(new VRC_AvatarParameterDriver.Parameter {name=parameter,type=VRC_AvatarParameterDriver.ChangeType.Set,value=value});return d;
+            }
+            // The group and type change before the synchronized pose. Mark the actual encoder
+            // writes, including selected standing poses and IDs spanning multiple sync bytes.
+            var standing=groupStates[0].Select(pair=>pair.source).ToHashSet();
+            var standMarker=Marker(1,EncodedStanding);
+            var otherMarker=Marker(0,EncodedStanding);
+            standMarker.localOnly=otherMarker.localOnly=true;
+            foreach(var state in States(encoder))
+            {
+                if(!state.behaviours.OfType<VRCAvatarParameterDriver>().Any(d=>d.parameters.Any(p=>p.name=="USSPS_Pose")))continue;
+                var marker=standing.Contains(playback[DriverKey(state)])?standMarker:otherMarker;
+                state.behaviours=state.behaviours.Append(marker).ToArray();
             }
             var legacyOrdinaryMarker=Marker(0);var legacySpecialMarker=Marker(-1);
             foreach(var state in States(legacy))state.behaviours=state.behaviours.Append(ordinary.Contains(state)?legacyOrdinaryMarker:legacySpecialMarker).ToArray();
@@ -223,13 +238,24 @@ namespace jp.unisakistudio.posingsystemeditor
                     .Concat(new[]{Ne(Guard,group+1),C(Guard,AnimatorConditionMode.Greater,-1)}));
             }
             var active=new[]{C(Guard,AnimatorConditionMode.Greater,0)};
+            // After a rapid descent direct playback can already be seated while the encoder
+            // still says standing. Keep playing that seat until the ordinary dispatcher has
+            // a lower pose to play. A real rise, a lock or a mode change must still escape.
+            void Handoff(IEnumerable<AnimatorCondition> conditions)
+            {
+                Any(legacy,null,conditions.Append(C(EncodedStanding,AnimatorConditionMode.IfNot)));
+                Any(legacy,null,conditions.Append(C(Classifiers[0],AnimatorConditionMode.Less,0)));
+            }
             // Jump/fall/landing keep their original edges and duration. A global fallback on
             // Grounded would intercept takeoff; nested special-state guards protect landing.
             foreach(var c in Common.Where(c=>c.parameter!="Grounded" && c.parameter!="VRMode" && c.parameter!="TrackingType"))
-                foreach(var term in Not(c))Any(legacy,null,active.Concat(term));
+                foreach(var term in Not(c))
+                    if(c.parameter=="LocomotionTypeGroup" && term[0].mode==AnimatorConditionMode.Equals && term[0].threshold==3)
+                        Handoff(active.Concat(term));
+                    else Any(legacy,null,active.Concat(term));
             // Heights outside the explicitly recognized values use legacy.
-            Any(legacy,null,active.Append(C("Upright",AnimatorConditionMode.Less,Heights[0])));
-            for(var i=0;i<Heights.Length-1;i++)Any(legacy,null,active.Concat(new[]{C("Upright",AnimatorConditionMode.Greater,Heights[i]),C("Upright",AnimatorConditionMode.Less,Heights[i+1])}));
+            Handoff(active.Append(C("Upright",AnimatorConditionMode.Less,Heights[0])));
+            for(var i=0;i<Heights.Length-1;i++)Handoff(active.Concat(new[]{C("Upright",AnimatorConditionMode.Greater,Heights[i]),C("Upright",AnimatorConditionMode.Less,Heights[i+1])}));
             Any(legacy,null,active.Append(C("Upright",AnimatorConditionMode.Greater,Heights.Last())));
             foreach(var u in Heights)
             {
@@ -240,7 +266,7 @@ namespace jp.unisakistudio.posingsystemeditor
                 foreach(var threshold in Thresholds)Any(legacy,null,prefix.Concat(new[]{
                     C(threshold,AnimatorConditionMode.Greater,Adjacent(boundary-BoundaryMargin,-1)),
                     C(threshold,AnimatorConditionMode.Less,Adjacent(boundary+BoundaryMargin,1))}));
-                Any(legacy,null,prefix.Append(C(Thresholds[2],AnimatorConditionMode.Greater,boundary)));
+                Handoff(prefix.Append(C(Thresholds[2],AnimatorConditionMode.Greater,boundary)));
                 Any(legacy,null,prefix.Concat(new[]{C(Thresholds[0],AnimatorConditionMode.Less,boundary),C(Thresholds[1],AnimatorConditionMode.Greater,boundary)}));
             }
             wrapper.anyStateTransitions=any.ToArray();layers[index].stateMachine=wrapper;controller.layers=layers;

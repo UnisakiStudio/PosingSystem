@@ -15,6 +15,43 @@ namespace jp.unisakistudio.posingsystemeditor
 {
     internal static class PosingSystemGeneratedControllers
     {
+        // The three thresholds are independently editable (and may already be saved
+        // in VRChat). A deeper group can be active even when the next one is not.
+        // Re-enter the existing dispatcher so lock, VirtualLove, fix and sleep keep
+        // their usual priority. Existing exits retain precedence on ordinary inputs.
+        internal static void AddMissingHeightExits(AnimatorController controller)
+        {
+            var machine = controller.layers.FirstOrDefault(l => l.name == "USSPS_GroupSwitch")?.stateMachine;
+            if (!machine) return;
+            var states = machine.states.Select(s => s.state).Where(s => s).ToArray();
+            var entry = states.FirstOrDefault(s => s.name == "Entry");
+            if (!entry) return;
+
+            void EnsureExit(string from, string classifier)
+            {
+                var state = states.FirstOrDefault(s => s.name == from);
+                if (!state) return;
+                bool HasExit(AnimatorStateTransition edge)
+                {
+                    if (edge.destinationState != entry) return false;
+                    var conditions = edge.conditions;
+                    return conditions.Length == 1 && conditions[0].parameter == classifier &&
+                        conditions[0].mode == AnimatorConditionMode.Greater && conditions[0].threshold == 0f;
+                }
+                if (state.transitions.Any(HasExit)) return;
+                var exit = state.AddTransition(entry);
+                exit.hasExitTime = false;
+                exit.exitTime = 0;
+                exit.duration = 0;
+                exit.hasFixedDuration = true;
+                exit.AddCondition(AnimatorConditionMode.Greater, 0, classifier);
+            }
+
+            EnsureExit("Standing", "USSPS_IsDeep");
+            EnsureExit("Standing", "USSPS_IsSleep");
+            EnsureExit("SitShallow", "USSPS_IsSleep");
+        }
+
         // Cloning an owned prebuild preserves both user poses and old built-in transitions.
         // Only match the old built-in edges. Running this on a current graph is a no-op.
         internal static void UpgradePoseTransitions(AnimatorController controller)
@@ -294,6 +331,8 @@ namespace jp.unisakistudio.posingsystemeditor
                 else if (optimizeDesktopSelection) PosingSystemDesktopSelection.Apply(main, SaveAsset);
                 // After the desktop passes, which restore the conditions they saved before rebuilding their own.
                 PosingSystemSleepSwitchExit.Apply(main);
+                if (!preserveCustomController || optimizeDesktopSelection || oneFrameSelection)
+                    AddMissingHeightExits(main);
                 var merges = avatar.GetComponentsInChildren<ModularAvatarMergeAnimator>(true)
                     .Where(m => BelongsTo(m, avatar) && m.animator is AnimatorController c && (temporary.Contains(c) || roots.Contains(c))).ToArray();
                 var controllers = merges.Select(m => (AnimatorController)m.animator).Distinct().ToArray();

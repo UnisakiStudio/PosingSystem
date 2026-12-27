@@ -1,0 +1,48 @@
+using System;
+using System.Globalization;
+using System.Text.RegularExpressions;
+using Range = SemanticVersioning.Range;
+
+namespace Anatawa12.VrcGet
+{
+    internal static class InstallerRanges
+    {
+        // A full left operand like 3.2.0-3.10 is a valid prerelease. Never split it.
+        private const string Number = @"(0|[1-9][0-9]{0,9})";
+        private static readonly Regex Compact = new Regex(
+            @"\A" + Number + @"\." + Number + "-" + Number + @"\." + Number + @"\z");
+
+        public static Range Parse(string text, out bool compact)
+        {
+            compact = false;
+            try { return Range.Parse(text); }
+            catch (ArgumentException)
+            {
+                // Only recover a complete, unambiguous major.minor-major.minor range.
+                // Operators, unions, labels and malformed ranges retain their original error.
+                var value = text.Trim();
+                var m = Compact.Match(value);
+                bool Read(int i, out int n) => int.TryParse(m.Groups[i].Value,
+                    NumberStyles.None, CultureInfo.InvariantCulture, out n);
+                if (!m.Success || !Read(1, out var a) || !Read(2, out var b) ||
+                    !Read(3, out var c) || !Read(4, out var d) ||
+                    a > c || (a == c && b > d) || d == int.MaxValue) throw;
+                // Delegate lower and upper bound semantics to the existing hyphen parser.
+                // Keep the original text for equality and manifest serialization.
+                compact = true;
+                return Range.Parse(value.Replace("-", " - "));
+            }
+        }
+
+        public static T Read<T>(Func<T> parse, Func<string> location)
+        {
+            try { return parse(); }
+            catch (Exception error) when (error is ArgumentException || error is FormatException ||
+                                          error is OverflowException)
+            {
+                // InstallerError shows the technical field and the original inner exception.
+                throw new FormatException(location(), error);
+            }
+        }
+    }
+}

@@ -69,8 +69,12 @@ namespace jp.unisakistudio.posingsystemeditor
             var text = condition.TrimStart();
             const string prefix = "UnityException:";
             if (text.StartsWith(prefix, StringComparison.Ordinal)) text = text.Substring(prefix.Length).TrimStart();
-            var view = text.StartsWith("Win32 could not create GUI view because CreateWindowEx failed", StringComparison.OrdinalIgnoreCase);
-            var window = text.StartsWith("Win32 could not create container window because CreateWindowEx failed", StringComparison.OrdinalIgnoreCase);
+            // Some Unity Win32 exceptions spell "because" as "becasue". Keep the
+            // operation and the start of the exception anchored for both spellings.
+            var view = text.StartsWith("Win32 could not create GUI view because CreateWindowEx failed", StringComparison.OrdinalIgnoreCase)
+                || text.StartsWith("Win32 could not create GUI view becasue CreateWindowEx failed", StringComparison.OrdinalIgnoreCase);
+            var window = text.StartsWith("Win32 could not create container window because CreateWindowEx failed", StringComparison.OrdinalIgnoreCase)
+                || text.StartsWith("Win32 could not create container window becasue CreateWindowEx failed", StringComparison.OrdinalIgnoreCase);
             var notification = text.StartsWith("Error displaying dialog:", StringComparison.OrdinalIgnoreCase);
             if (!view && !window && !notification) return;
 

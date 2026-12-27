@@ -163,7 +163,7 @@ namespace jp.unisakistudio.posingsystemeditor
         /// </summary>
         public override string QualifiedName => "jp.unisakistudio.posingsystemeditor.posingsystemconverter";
 
-        internal const int ControllerLogicVersion = 4;
+        internal const int ControllerLogicVersion = 5;
         public static string VersionName => PosingSystemPackageInfo.SystemVersion;
 
         /// <summary>
@@ -3283,6 +3283,131 @@ namespace jp.unisakistudio.posingsystemeditor
             return clone;
         }
 
+        // Instantiating a GameObject shares its meshes and materials. NDMF saves unsaved
+        // inputs into its temporary container and deletes them on the next capture.
+        // Give the preview its own copies, preserving sharing within the avatar.
+        internal sealed class PreviewInputCopies : System.IDisposable
+        {
+            private readonly Dictionary<Object, Object> copies = new();
+
+            // NDMF walks all serialized texture slots, including properties left behind
+            // by a previous shader. A saved material can also reference unsaved textures.
+            private static IEnumerable<SerializedProperty> TemporaryTextures(SerializedObject material)
+            {
+                var slots = material.FindProperty("m_SavedProperties.m_TexEnvs");
+                if (slots == null || !slots.isArray) yield break;
+                for (var i = 0; i < slots.arraySize; i++)
+                {
+                    var texture = slots.GetArrayElementAtIndex(i).FindPropertyRelative("second")
+                        ?.FindPropertyRelative("m_Texture");
+                    if (texture?.objectReferenceValue is Texture value && value != null && !EditorUtility.IsPersistent(value))
+                        yield return texture;
+                }
+            }
+
+            private T Copy<T>(T source) where T : Object
+            {
+                if (source == null) return source;
+                if (copies.TryGetValue(source, out var existing)) return (T)existing;
+                if (EditorUtility.IsPersistent(source))
+                {
+                    if (!(source is Material saved)) return source;
+                    using var data = new SerializedObject(saved);
+                    if (!TemporaryTextures(data).Any())
+                    {
+                        copies.Add(source, source);
+                        return source;
+                    }
+                }
+                var copy = Object.Instantiate(source);
+                copies.Add(source, copy);
+                copy.name = source.name;
+                if (copy is Material material)
+                {
+                    using var data = new SerializedObject(material);
+                    foreach (var texture in TemporaryTextures(data))
+                        texture.objectReferenceValue = Copy((Texture)texture.objectReferenceValue);
+                    if (data.hasModifiedProperties) data.ApplyModifiedPropertiesWithoutUndo();
+                }
+                else if (source is RenderTexture current && copy is RenderTexture target && current.IsCreated())
+                {
+                    if (target.Create()) Graphics.CopyTexture(current, target);
+                }
+                return copy;
+            }
+
+            internal void Isolate(GameObject clone)
+            {
+                foreach (var filter in clone.GetComponentsInChildren<MeshFilter>(true))
+                {
+                    var mesh = Copy(filter.sharedMesh);
+                    if (mesh != filter.sharedMesh) filter.sharedMesh = mesh;
+                }
+                foreach (var collider in clone.GetComponentsInChildren<MeshCollider>(true))
+                {
+                    var mesh = Copy(collider.sharedMesh);
+                    if (mesh != collider.sharedMesh) collider.sharedMesh = mesh;
+                }
+                foreach (var light in clone.GetComponentsInChildren<Light>(true))
+                {
+                    var texture = Copy(light.cookie);
+                    if (texture != light.cookie) light.cookie = texture;
+                }
+                foreach (var particles in clone.GetComponentsInChildren<ParticleSystem>(true))
+                {
+                    var shape = particles.shape;
+                    var mesh = Copy(shape.mesh);
+                    if (mesh != shape.mesh) shape.mesh = mesh;
+                }
+                foreach (var renderer in clone.GetComponentsInChildren<Renderer>(true))
+                {
+                    if (renderer is SkinnedMeshRenderer skin)
+                    {
+                        var mesh = Copy(skin.sharedMesh);
+                        if (mesh != skin.sharedMesh) skin.sharedMesh = mesh;
+                    }
+                    else if (renderer is MeshRenderer ordinary)
+                    {
+                        var streams = Copy(ordinary.additionalVertexStreams);
+                        if (streams != ordinary.additionalVertexStreams) ordinary.additionalVertexStreams = streams;
+                    }
+                    else if (renderer is ParticleSystemRenderer emitter && emitter.meshCount > 0)
+                    {
+                        var meshes = new Mesh[emitter.meshCount];
+                        var count = emitter.GetMeshes(meshes);
+                        var replaced = false;
+                        for (var i = 0; i < count; i++)
+                        {
+                            var mesh = Copy(meshes[i]);
+                            if (mesh == meshes[i]) continue;
+                            meshes[i] = mesh;
+                            replaced = true;
+                        }
+                        if (replaced) emitter.SetMeshes(meshes, count);
+                    }
+                    var materials = renderer.sharedMaterials;
+                    var changed = false;
+                    for (var i = 0; i < materials.Length; i++)
+                    {
+                        var material = Copy(materials[i]);
+                        if (material == materials[i]) continue;
+                        materials[i] = material;
+                        changed = true;
+                    }
+                    if (changed) renderer.sharedMaterials = materials;
+                }
+            }
+
+            public void Dispose()
+            {
+                // NDMF owns the copies that reached its container. Release the rest
+                // (including copies left behind if an earlier build callback failed).
+                foreach (var pair in copies)
+                    if (pair.Value != pair.Key && pair.Value != null && !EditorUtility.IsPersistent(pair.Value))
+                        Object.DestroyImmediate(pair.Value);
+            }
+        }
+
         private static GameObject CreateBuildPipelineAvatarClone(GameObject sourceAvatar, PosingSystem posingSystem)
         {
             // NDMF 1.14.7以降はErrorReport生成時のSceneを保持し、報告画面を開く際にそのSceneを検索する。
@@ -3746,6 +3871,7 @@ namespace jp.unisakistudio.posingsystemeditor
                 // アバター外に配置されているなど、取得できない場合は何もしない
                 return;
             }
+            using var previewInputs = drypreview ? null : new PreviewInputCopies();
             GameObject clone;
             var motions = new Dictionary<PosingSystem.AnimationDefine, AnimationClip>();
             if (_isExecutingNdMfPass)
@@ -3771,6 +3897,7 @@ namespace jp.unisakistudio.posingsystemeditor
                 {
                     try
                     {
+                        previewInputs.Isolate(clone);
                         var previousBuild = thumbnailBuild;
                         try
                         {

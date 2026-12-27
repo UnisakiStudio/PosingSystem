@@ -2,6 +2,11 @@
 
 ## [3.3.7] - Unreleased
 
+- Při rychlém přechodu z přikrčení do lehu v režimu plochy se avatar už na okamžik nepostaví.
+- Opravena chyba, kvůli které při určitém nastavení výškových prahů zůstal avatar přikrčený, místo aby si lehl.
+- Opravena detekce chyby při vytváření okna v Unity, která mohla vést k dalšímu pokusu otevřít dialogové okno.
+- Při použití Avatar Optimizer se nezměněné náhledy póz už při každé aktualizaci znovu nefotí.
+- Opravena chyba, kvůli které mohl avatar při opětovné aktualizaci náhledů póz přijít o neuložené sítě, materiály nebo textury.
 - Pokud používáte VRCFury ve verzi 1.1559.0 až 1.1561.0 společně s Avatar Optimizer, před předgenerováním nebo aktualizací obrázků póz se nyní zobrazí upozornění, že zpracování může trvat déle. Obsahuje také návod k aktualizaci VRCFury.
 
 ## [3.3.6] - 2026-12-23

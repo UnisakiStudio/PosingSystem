@@ -2,6 +2,11 @@
 
 ## [3.3.7] - Unreleased
 
+- Fixed a brief return to standing when moving quickly from crouching to lying down in desktop mode.
+- Fixed an issue where certain height threshold settings could leave the avatar crouching instead of lying down.
+- Fixed a missed Unity window creation error that could cause another dialog to open.
+- Fixed unnecessary recaptures of unchanged pose thumbnails when using Avatar Optimizer.
+- Fixed an issue where updating pose thumbnails again could remove unsaved meshes, materials or textures from the avatar.
 - If you use VRCFury 1.1559.0–1.1561.0 with Avatar Optimizer, a message now warns that processing may take longer and explains how to update VRCFury. It appears before a prebuild or a pose thumbnail update.
 
 ## [3.3.6] - 2026-12-23

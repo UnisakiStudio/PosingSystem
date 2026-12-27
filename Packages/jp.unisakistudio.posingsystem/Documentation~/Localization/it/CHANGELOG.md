@@ -2,6 +2,11 @@
 
 ## [3.3.7] - Unreleased
 
+- In modalità desktop, passando rapidamente dalla posizione accovacciata a quella sdraiata, l’avatar non torna più per un attimo in piedi.
+- Corretta la mancata transizione dalla posizione accovacciata a quella sdraiata con alcune impostazioni delle soglie di altezza.
+- Corretto il rilevamento di un errore di creazione della finestra di Unity che poteva causare il tentativo di aprire un’altra finestra di dialogo.
+- Con Avatar Optimizer le miniature delle pose rimaste invariate non vengono più ricreate ogni volta.
+- Corretto un problema per cui un nuovo aggiornamento delle miniature delle pose poteva rimuovere dall’avatar mesh, materiali o texture non salvati.
 - Se usi VRCFury dalla versione 1.1559.0 alla 1.1561.0 insieme ad Avatar Optimizer, prima del precalcolo o dell’aggiornamento delle miniature delle pose compare un avviso che segnala possibili rallentamenti e spiega come aggiornare VRCFury.
 
 ## [3.3.6] - 2026-12-23

@@ -2,6 +2,11 @@
 
 ## [3.3.7] - Unreleased
 
+- Im Desktopmodus richtet sich der Avatar beim schnellen Wechsel vom Hocken ins Liegen nicht mehr kurz auf.
+- Bei bestimmten Höhenschwellen blieb der Avatar in der Hocke, statt sich hinzulegen. Dies wurde behoben.
+- Ein Fehler bei der Fenstererstellung in Unity wird jetzt erkannt, sodass kein weiterer Dialog geöffnet werden soll.
+- Bei Verwendung von Avatar Optimizer werden unveränderte Posenminiaturen nicht mehr jedes Mal neu aufgenommen.
+- Ein Fehler wurde behoben, durch den beim erneuten Aktualisieren der Posenbilder ungespeicherte Meshes, Materialien oder Texturen des Avatars verloren gehen konnten.
 - Wenn du VRCFury 1.1559.0 bis 1.1561.0 zusammen mit Avatar Optimizer verwendest, erscheint vor der Vorberechnung oder der Aktualisierung der Posenvorschaubilder ein Hinweis. Er warnt vor einer möglicherweise längeren Verarbeitungszeit und erklärt, wie du VRCFury aktualisierst.
 
 ## [3.3.6] - 2026-12-23

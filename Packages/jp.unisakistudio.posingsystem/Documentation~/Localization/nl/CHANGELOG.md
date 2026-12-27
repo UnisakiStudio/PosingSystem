@@ -2,6 +2,11 @@
 
 ## [3.3.7] - Unreleased
 
+- In de desktopmodus gaat de avatar niet meer even staan bij een snelle overgang van hurken naar liggen.
+- Een probleem waardoor de avatar bij bepaalde hoogtedrempels bleef hurken in plaats van te gaan liggen, is opgelost.
+- Een fout bij het maken van een venster in Unity wordt nu herkend, zodat er geen nieuw dialoogvenster wordt geopend.
+- Met Avatar Optimizer worden ongewijzigde poseminiaturen niet meer telkens opnieuw vastgelegd.
+- Er is een probleem opgelost waardoor bij het opnieuw bijwerken van poseminiaturen niet-opgeslagen meshes, materialen of texturen van de avatar verloren konden gaan.
 - Als je VRCFury versie 1.1559.0 tot en met 1.1561.0 samen met Avatar Optimizer gebruikt, verschijnt er nu een melding vóór de voorberekening of het bijwerken van de poseminiaturen. De melding waarschuwt dat de verwerking langer kan duren en legt uit hoe je VRCFury bijwerkt.
 
 ## [3.3.6] - 2026-12-23

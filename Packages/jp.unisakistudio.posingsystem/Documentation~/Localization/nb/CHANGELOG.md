@@ -2,6 +2,11 @@
 
 ## [3.3.7] - Unreleased
 
+- I skrivebordsmodus reiser ikke avataren seg lenger et øyeblikk når den går raskt fra huk til liggende stilling.
+- Rettet en feil som gjorde at avataren ble sittende på huk i stedet for å legge seg ved enkelte høydegrenser.
+- En feil ved oppretting av vinduer i Unity blir nå registrert, slik at det ikke gjøres et nytt forsøk på å åpne en dialogboks.
+- Med Avatar Optimizer tas ikke lenger uendrede miniatyrbilder av positurer på nytt hver gang.
+- Rettet en feil som kunne føre til at avataren mistet ulagrede mesh-objekter, materialer eller teksturer ved ny oppdatering av miniatyrbildene for positurer.
 - Hvis du bruker VRCFury fra versjon 1.1559.0 til og med 1.1561.0 sammen med Avatar Optimizer, vises det nå en melding før forhåndsbygging eller oppdatering av positurminiatyrer. Meldingen varsler om at behandlingen kan ta lengre tid og forklarer hvordan du oppdaterer VRCFury.
 
 ## [3.3.6] - 2026-12-23

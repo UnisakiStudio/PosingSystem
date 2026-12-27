@@ -57,6 +57,43 @@ def project(path, assembly, sources, managed, platform=None):
     ET.ElementTree(root).write(path, encoding='utf-8', xml_declaration=True)
 
 
+def installer_sources(installer, sources):
+    """Overlay only the pinned VPM reader. Keep upstream and license sources unchanged."""
+    edits = {
+        'CsUtils.cs': [
+            ('private readonly Range _range;', 'private readonly Range _range;\n        private readonly bool _compact;'),
+            ('_range = Range.Parse(range);', '_range = InstallerRanges.Parse(range, out _compact);'),
+            ("contains_pre() => ToString().Contains('-');",
+             "contains_pre() => !_compact && ToString().Contains('-');"),
+        ],
+        'Mod.cs': [
+            ('new VpmDependency((JsonObj)x.Item2)',
+             'InstallerRanges.Read(() => new VpmDependency((JsonObj)x.Item2), () => $"vpm-manifest.json / dependencies[{x.Item1}].version")'),
+            ('new VpmLockedDependency((JsonObj)x.Item2)',
+             'InstallerRanges.Read(() => new VpmLockedDependency((JsonObj)x.Item2), () => $"vpm-manifest.json / locked[{x.Item1}]")'),
+        ],
+        'Structs.cs': [
+            ('VersionRange.Parse((string)value)',
+             'InstallerRanges.Read(() => VersionRange.Parse((string)value), () => $"dependencies[{key}]")'),
+            ('VersionRange.Parse((string)x.Item2)',
+             'InstallerRanges.Read(() => VersionRange.Parse((string)x.Item2), () => $"package.json / {name}@{version} / vpmDependencies[{x.Item1}]")'),
+        ],
+    }
+    for filename, replacements in edits.items():
+        text = (installer / 'VrcGetCs' / filename).read_text(encoding='utf-8-sig')
+        for original, replacement in replacements:
+            if text.count(original) != 1:
+                raise ValueError(f'Unexpected VPM reader source in {filename}: {original}')
+            text = text.replace(original, replacement)
+        (sources / filename).write_text(text, encoding='utf-8')
+    reader = [sources / p.name if p.name in edits else p
+              for p in sorted((installer / 'VrcGetCs').glob('*.cs'))]
+    return [sources / 'SetupLanguage.cs', sources / 'VPMPackageAutoInstaller.cs',
+            installer / 'BurstPatch.cs', installer / 'SyncedTask.cs', installer / 'SimpleJson~/SimpleJson.cs',
+            *reader, Path(__file__).parent / 'InstallerRanges.cs.in',
+            installer / 'semver.net~/src/SemanticVersioning/*.cs']
+
+
 def build(upstream, inputs, output, unity, dotnet):
     if not (unity / 'Data/Managed/UnityEditor.dll').is_file():
         raise ValueError('--unity must be the Unity Editor directory containing Unity.exe and Data')
@@ -77,13 +114,9 @@ def build(upstream, inputs, output, unity, dotnet):
     # Projects share a directory, so keep their intermediate assets separate.
     (builds / 'Directory.Build.props').write_text('<Project><PropertyGroup><BaseIntermediateOutputPath>obj/$(MSBuildProjectName)/</BaseIntermediateOutputPath></PropertyGroup></Project>', encoding='utf-8')
     managed = unity / 'Data/Managed'
-    common = [sources / 'SetupLanguage.cs']
     projects = []
     path = builds / 'Installer.csproj'
-    project(path, 'com.anatawa12.vpm-package-auto-installer', common + [
-        sources / 'VPMPackageAutoInstaller.cs', installer / 'BurstPatch.cs',
-        installer / 'SyncedTask.cs', installer / 'SimpleJson~/SimpleJson.cs',
-        installer / 'VrcGetCs/*.cs', installer / 'semver.net~/src/SemanticVersioning/*.cs'], managed)
+    project(path, 'com.anatawa12.vpm-package-auto-installer', installer_sources(installer, sources), managed)
     projects.append(path)
     for platform in ['WIN', 'OSX', 'LINUX']:
         path = builds / ('License' + platform + '.csproj')

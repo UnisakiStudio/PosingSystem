@@ -2,6 +2,11 @@
 
 ## [3.3.7] - Unreleased
 
+- Đã sửa lỗi nhân vật đứng dậy trong thoáng chốc khi chuyển nhanh từ ngồi xổm sang nằm ở chế độ máy tính để bàn.
+- Đã sửa lỗi khiến nhân vật vẫn ngồi xổm thay vì nằm xuống khi đặt một số ngưỡng chiều cao nhất định.
+- Đã sửa lỗi không phát hiện được một số trường hợp Unity không tạo được cửa sổ, khiến hệ thống cố mở thêm hộp thoại.
+- Khi dùng Avatar Optimizer, các ảnh thu nhỏ của tư thế không thay đổi sẽ không còn bị chụp lại mỗi lần.
+- Đã sửa lỗi có thể làm mất lưới, vật liệu hoặc kết cấu chưa lưu của avatar khi cập nhật lại hình thu nhỏ của tư thế.
 - Khi bạn dùng VRCFury từ phiên bản 1.1559.0 đến 1.1561.0 cùng với Avatar Optimizer, trước khi tạo trước hoặc cập nhật ảnh thu nhỏ tư thế, bạn sẽ thấy cảnh báo rằng quá trình xử lý có thể mất nhiều thời gian hơn, kèm theo hướng dẫn cập nhật VRCFury.
 
 ## [3.3.6] - 2026-12-23

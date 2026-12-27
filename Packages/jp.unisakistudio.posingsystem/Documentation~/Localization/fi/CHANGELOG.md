@@ -2,6 +2,11 @@
 
 ## [3.3.7] - Unreleased
 
+- Työpöytätilassa avatar ei enää nouse hetkeksi seisomaan siirtyessään nopeasti kyykystä makuulle.
+- Korjattu virhe, jonka vuoksi avatar jäi tietyillä korkeusrajoilla kyykkyyn eikä siirtynyt makuulle.
+- Unityn ikkunan luonnissa tapahtuva virhe tunnistetaan nyt, joten uutta valintaikkunaa ei yritetä avata.
+- Kun Avatar Optimizer on käytössä, muuttumattomia asentojen pikkukuvia ei enää oteta joka kerta uudelleen.
+- Korjattu ongelma, jonka vuoksi avatarin tallentamattomat verkot, materiaalit tai tekstuurit saattoivat kadota, kun asentojen pikkukuvat päivitettiin uudelleen.
 - Jos käytät VRCFury-versiota 1.1559.0–1.1561.0 yhdessä Avatar Optimizerin kanssa, saat nyt ennen esikoontia tai asentojen pikkukuvien päivitystä ilmoituksen siitä, että käsittely voi kestää tavallista kauemmin. Ilmoituksessa kerrotaan myös, miten päivität VRCFuryn.
 
 ## [3.3.6] - 2026-12-23

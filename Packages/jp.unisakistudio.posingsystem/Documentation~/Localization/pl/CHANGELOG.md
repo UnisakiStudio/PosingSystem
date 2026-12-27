@@ -2,6 +2,11 @@
 
 ## [3.3.7] - Unreleased
 
+- W trybie pulpitu awatar nie wstaje już na chwilę przy szybkim przejściu z kucania do leżenia.
+- Naprawiono błąd, który przy niektórych ustawieniach progów wysokości uniemożliwiał przejście z kucania do leżenia.
+- Poprawiono wykrywanie błędu tworzenia okna Unity, który mógł powodować kolejną próbę otwarcia okna dialogowego.
+- Przy korzystaniu z Avatar Optimizer niezmienione miniatury póz nie są już tworzone od nowa przy każdej aktualizacji.
+- Naprawiono błąd, przez który ponowna aktualizacja miniatur póz mogła powodować utratę niezapisanych siatek, materiałów lub tekstur awatara.
 - Jeśli korzystasz z VRCFury w wersji od 1.1559.0 do 1.1561.0 razem z Avatar Optimizer, przed budowaniem wstępnym lub odświeżeniem miniatur poz pojawia się teraz ostrzeżenie, że przetwarzanie może potrwać dłużej. Zawiera ono też instrukcję aktualizacji VRCFury.
 
 ## [3.3.6] - 2026-12-23

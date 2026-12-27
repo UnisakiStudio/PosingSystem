@@ -2,6 +2,11 @@
 
 ## [3.3.7] - Unreleased
 
+- Avatar tidak lagi berdiri sesaat ketika beralih cepat dari jongkok ke berbaring dalam mode desktop.
+- Masalah yang membuat avatar tetap jongkok dan tidak bisa berbaring pada pengaturan ambang tinggi tertentu telah diperbaiki.
+- Kesalahan tertentu saat Unity membuat jendela kini terdeteksi sehingga sistem tidak mencoba membuka dialog lagi.
+- Saat memakai Avatar Optimizer, gambar mini pose yang tidak berubah tidak lagi diambil ulang setiap kali.
+- Memperbaiki masalah yang dapat menyebabkan mesh, material, atau tekstur avatar yang belum disimpan hilang saat gambar mini pose diperbarui lagi.
 - Jika Anda menggunakan VRCFury versi 1.1559.0 hingga 1.1561.0 bersama Avatar Optimizer, kini ada peringatan sebelum prabuild atau pembaruan gambar mini pose. Peringatan ini menjelaskan bahwa proses mungkin memakan waktu lebih lama dan menunjukkan cara memperbarui VRCFury.
 
 ## [3.3.6] - 2026-12-23

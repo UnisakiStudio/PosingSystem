@@ -13,6 +13,8 @@ namespace jp.unisakistudio.posingsystemeditor.tests
 
         [TestCase(View, "nadena.dev.ndmf.ui.ErrorReportWindow.ShowReport", "guiView=1 container=0", "ndmfConsole=1 furyProgress=0")]
         [TestCase(Container, "VF.VRCFProgressWindow:Create", "guiView=0 container=1", "ndmfConsole=0 furyProgress=1")]
+        [TestCase("UnityException: Win32 could not create GUI view becasue CreateWindowEx failed with message: この操作を正しく終了しました。", "VF.VRCFProgressWindow:Create", "guiView=1 container=0", "ndmfConsole=0 furyProgress=1")]
+        [TestCase("Win32 could not create container window becasue CreateWindowEx failed", "nadena.dev.ndmf.ui.ErrorReportWindow.ShowReport", "guiView=0 container=1", "ndmfConsole=1 furyProgress=0")]
         public void CreationFailureDoesNotImplyQuotaExhaustion(string text, string frame, string kind, string route)
         {
             var failure = new PosingSystemWindowFailure();
@@ -36,12 +38,31 @@ namespace jp.unisakistudio.posingsystemeditor.tests
         }
 
         [Test]
+        public void CreationFailureWithUnitySpellingSuppressesAnotherDialogWithoutQuotaEvidence()
+        {
+            const string text = "Win32 could not create GUI view becasue CreateWindowEx failed with message: この操作を正しく終了しました。";
+            var target = new GameObject("Test avatar");
+            try
+            {
+                using var log = new PosingSystemPreprocessLog();
+                LogAssert.Expect(LogType.Exception, "UnityException: " + text);
+                Debug.LogException(new UnityException(text));
+                var failure = (PosingSystemDiagnostics.DiagnosticException)log.Failure(target);
+                Assert.That(failure.SuppressFailureDialog, Is.True);
+                var line = PosingSystemSupportReport.AtFailure(new[] { "PS036" }, target).Single(l => l.Contains("[windows]"));
+                Assert.That(line, Does.Contain("createWindowEx=1").And.Contain("userLimit=0 dialog=0"));
+            }
+            finally { Object.DestroyImmediate(target); }
+        }
+
+        [Test]
         public void DialogErrorsAndUnrelatedMessagesDoNotOverrideBuildAdvice()
         {
             var failure = new PosingSystemWindowFailure();
             failure.Observe("Error displaying dialog: invalid parameter", null);
             failure.Observe("Cancelling DisplayDialog: " + View, View);
             failure.Observe("Some unrelated error\n" + Limit, null);
+            failure.Observe("Win32 could not create GUI view becasue something else failed", null);
             Assert.That(failure.WindowFailed, Is.False);
             Assert.That(failure.Technical(), Does.Contain("createWindowEx=0").And.Contain("userLimit=0 dialog=1"));
         }

@@ -2,6 +2,11 @@
 
 ## [3.3.7] - Unreleased
 
+- Masaüstü modunda çömelme konumundan hızla yatışa geçerken avatarın kısa süreliğine ayağa kalkması düzeltildi.
+- Bazı yükseklik eşiği ayarlarında avatarın yatmak yerine çömelmiş durumda kalmasına yol açan sorun düzeltildi.
+- Unity pencere oluşturma hatalarının bazılarının algılanmaması nedeniyle yeniden iletişim kutusu açılmaya çalışılması düzeltildi.
+- Avatar Optimizer kullanılırken değişmeyen poz küçük resimlerinin her seferinde yeniden çekilmesi düzeltildi.
+- Poz küçük resimleri yeniden güncellendiğinde avatarın kaydedilmemiş ağlarını, malzemelerini veya dokularını kaybedebilmesine neden olan sorun giderildi.
 - VRCFury’nin 1.1559.0 ile 1.1561.0 arasındaki sürümlerini (bu sürümler dâhil) Avatar Optimizer ile birlikte kullanıyorsanız ön oluşturma veya poz küçük resimlerini güncelleme öncesinde artık bir uyarı gösterilir. Uyarıda işlemin daha uzun sürebileceği belirtilir ve VRCFury’nin nasıl güncelleneceği açıklanır.
 
 ## [3.3.6] - 2026-12-23

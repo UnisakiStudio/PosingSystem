@@ -2,6 +2,11 @@
 
 ## [3.3.7] - Unreleased
 
+- Se corrigió el problema por el que el avatar se ponía de pie un instante al pasar rápidamente de estar agachado a estar tumbado en modo escritorio.
+- Se corrigió un problema que impedía tumbarse desde la posición agachada con ciertos ajustes de los umbrales de altura.
+- Se corrigió la detección de un error de creación de ventanas en Unity que podía provocar otro intento de abrir un cuadro de diálogo.
+- Se corrigió la captura repetida de miniaturas de poses sin cambios al usar Avatar Optimizer.
+- Se corrigió un problema que podía hacer que el avatar perdiera mallas, materiales o texturas sin guardar al volver a actualizar las miniaturas de las poses.
 - Si usas VRCFury de la versión 1.1559.0 a la 1.1561.0 junto con Avatar Optimizer, ahora aparece un aviso antes del precálculo o de la actualización de las miniaturas de poses. El aviso indica que el proceso puede tardar más y explica cómo actualizar VRCFury.
 
 ## [3.3.6] - 2026-12-23

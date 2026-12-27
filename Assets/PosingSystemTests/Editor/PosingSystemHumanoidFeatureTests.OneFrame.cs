@@ -167,6 +167,53 @@ namespace jp.unisakistudio.posingsystemeditor.tests
         public void Compiler_ONE26_ObservedClientCrouchMusclesChangeInOneEvaluation()
             => Compiler_ONE04_SelectedHumanoidMusclesChangeInOneEvaluation(60, true, true);
 
+        [TestCase(30,false)] [TestCase(60,false)] [TestCase(90,false)] [TestCase(144,false)]
+        [TestCase(30,true)] [TestCase(60,true)] [TestCase(90,true)] [TestCase(144,true)]
+        public void Compiler_ONE30_QuickDescentNeverReplaysThePreviousStandingPose(int fps,bool selectedStand)
+        {
+            var c=CompileSettings(CompilerSettings(),true);
+            var legacy=c.layers.Single(l=>l.name=="USSPS_Locomotion").stateMachine;
+            int State(int pose) => Animator.StringToHash(legacy.entryTransitions.First(t=>
+                t.conditions.Any(v=>v.parameter=="USSPS_Pose" && v.mode==AnimatorConditionMode.Equals && v.threshold==pose) &&
+                t.conditions.Any(v=>v.parameter=="VRMode" && v.mode==AnimatorConditionMode.Equals && v.threshold==0)).destinationState.name);
+            var stand=CompilerBinding(c,"SitStand");
+            var standing=new[]{State(0),State(stand.sync)};
+            var sleepSync=CompilerBinding(c,"SitSleepUp").sync;
+            var sleep=State(sleepSync);
+            PosingSystemOneFrameSelection.Apply(c,assets.Add);
+            using var rig=new ControllerCompilerRuntimeProbe(animator,c,true,false);
+            int layer=rig.Layer("USSPS_Locomotion");
+            int Current()=>rig.Playable.GetCurrentAnimatorStateInfo(layer).shortNameHash;
+            foreach(var menu in new[]{"SitShallow","SitDeep","SitSleepUp"})rig.Set(menu,CompilerBinding(c,menu).select);
+            rig.Set("SitStand",selectedStand?stand.select:0);
+            rig.Set("KawaiiPosing_IsDown",0);
+            rig.Tick(fps*2,fps);
+            foreach(var crouch in new[]{.6f,PosingSystemOneFrameSelection.Adjacent(.6f,-1),.35f})
+            foreach(var target in new[]{.1f,.35f})
+            foreach(var dwell in new[]{1,2,3,4})
+            {
+                if(crouch==target)continue;
+                rig.Set("USSPS_SleepThreshold",target==.35f?.4f:.34f);
+                rig.Set("Upright",1);
+                rig.Tick(fps,fps);
+                Assert.That(Current(),Is.EqualTo(standing[selectedStand?1:0]));
+                rig.Set("Upright",crouch);
+                rig.Tick(dwell,fps);
+                Assert.IsFalse(standing.Contains(Current()));
+                rig.Set("Upright",target);
+                // Exits from a selected pose in the encoder can take half a second.
+                // Check every frame, including the handoff and the settled public pose.
+                for(int i=1;i<=fps;i++)
+                {
+                    rig.Tick(1,fps);
+                    if(standing.Contains(Current()))
+                        Assert.Fail($"{crouch:R} x {dwell} -> {target:R}, frame {i}, {rig.Snapshot()}");
+                }
+                Assert.That(Current(),Is.EqualTo(sleep),$"{crouch:R} x {dwell} -> {target:R}, {rig.Snapshot()}");
+                Assert.That(rig.Playable.GetInteger("USSPS_Pose"),Is.EqualTo(sleepSync));
+            }
+        }
+
         [Test]
         public void Compiler_ONE27_FinalClassifierPassCannotResetPoseOrAddDriverWrites()
         {

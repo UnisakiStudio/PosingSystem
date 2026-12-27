@@ -84,6 +84,7 @@ namespace jp.unisakistudio.posingsystemeditor
 
                 renderers = avatar.GetComponentsInChildren<Renderer>();
                 var transforms = new List<Transform>();
+                common.Append(renderers.Length);
                 foreach (var renderer in renderers)
                 {
                     if (renderer.HasPropertyBlock()) return;
@@ -92,13 +93,22 @@ namespace jp.unisakistudio.posingsystemeditor
                     if (renderer is SkinnedMeshRenderer skin)
                     {
                         mesh = skin.sharedMesh;
-                        transforms.AddRange(skin.bones);
+                        var skinBones = skin.bones;
+                        common.Append(skinBones.Length);
+                        transforms.AddRange(skinBones);
                         transforms.Add(skin.rootBone);
                         common.Append((int)skin.quality);
+                        var bounds = skin.localBounds;
+                        common.Append(ref bounds);
+                        common.Append(skin.updateWhenOffscreen ? 1 : 0);
                     }
                     else if (renderer is MeshRenderer ordinary && ordinary.additionalVertexStreams == null)
+                    {
+                        common.Append(-1);
                         mesh = renderer.GetComponent<MeshFilter>()?.sharedMesh;
+                    }
                     else return;
+                    common.Append(mesh != null ? 1 : 0);
                     if (mesh != null && !AssetInput(mesh)) return;
                     common.Append(renderer.sortingLayerID);
                     common.Append(renderer.sortingOrder);
@@ -116,16 +126,95 @@ namespace jp.unisakistudio.posingsystemeditor
         }
 
         private readonly Dictionary<string, Hash128> dependencies = new();
+        private readonly Dictionary<int, Hash128> generated = new();
         private bool AssetInput(Object asset)
         {
             if (asset == null || !EditorUtility.IsPersistent(asset) || EditorUtility.IsDirty(asset)) return false;
             var path = AssetDatabase.GetAssetPath(asset);
             if (string.IsNullOrEmpty(path)) return false;
+            // NDMF replaces its temporary build containers on every SDK callback. Their IDs and
+            // dependency hashes change even when AAO emits exactly the same geometry and materials.
+            // Only these disposable inputs use content comparison. Authored assets keep their IDs.
+            if (path.StartsWith("Packages/nadena.dev.ndmf/__Generated/_PosingSystem_ProcessedPreview_", System.StringComparison.Ordinal))
+            {
+                var id = asset.GetInstanceID();
+                if (!generated.TryGetValue(id, out var fingerprint))
+                {
+                    if (asset is Mesh mesh && mesh.isReadable) fingerprint = MeshFingerprint(mesh);
+                    else if (asset is Material material && material.shader != null)
+                    {
+                        fingerprint = Hash128.Compute(EditorJsonUtility.ToJson(material));
+                        var shader = material.shader;
+                        if (!EditorUtility.IsPersistent(shader) || EditorUtility.IsDirty(shader)) return false;
+                        fingerprint.Append(shader.GetInstanceID());
+                        var dependency = AssetDatabase.GetAssetDependencyHash(AssetDatabase.GetAssetPath(shader));
+                        fingerprint.Append(ref dependency);
+                    }
+                    else return false;
+                    generated.Add(id, fingerprint);
+                }
+                common.Append(ref fingerprint);
+                return true;
+            }
             if (!dependencies.TryGetValue(path, out var hash))
                 dependencies[path] = hash = AssetDatabase.GetAssetDependencyHash(path);
             common.Append(asset.GetInstanceID());
             common.Append(ref hash);
             return true;
+        }
+
+        // Read the final build mesh once per capture, never once per pose. The vertex streams
+        // alone omit morph targets, bind poses and skinning with more than four influences.
+        internal static Hash128 MeshFingerprint(Mesh mesh)
+        {
+            var hash = new Hash128();
+            var bounds = mesh.bounds;
+            hash.Append(ref bounds);
+            hash.Append(mesh.vertexCount);
+            hash.Append(mesh.GetVertexAttributes());
+            using (var snapshot = Mesh.AcquireReadOnlyMeshData(mesh))
+            {
+                var data = snapshot[0];
+                hash.Append(data.vertexBufferCount);
+                for (var stream = 0; stream < data.vertexBufferCount; stream++)
+                    hash.Append(data.GetVertexData<byte>(stream));
+                hash.Append((int)data.indexFormat);
+                if (data.indexFormat == UnityEngine.Rendering.IndexFormat.UInt16)
+                    hash.Append(data.GetIndexData<ushort>());
+                else hash.Append(data.GetIndexData<uint>());
+                hash.Append(data.subMeshCount);
+                for (var i = 0; i < data.subMeshCount; i++)
+                {
+                    var sub = data.GetSubMesh(i);
+                    hash.Append(ref sub);
+                }
+            }
+            hash.Append(mesh.bindposes);
+            if (mesh.HasVertexAttribute(UnityEngine.Rendering.VertexAttribute.BlendWeight))
+            {
+                hash.Append(mesh.GetBonesPerVertex());
+                hash.Append(mesh.GetAllBoneWeights());
+            }
+            hash.Append(mesh.blendShapeCount);
+            if (mesh.blendShapeCount == 0) return hash;
+            var positions = new Vector3[mesh.vertexCount];
+            var normals = new Vector3[mesh.vertexCount];
+            var tangents = new Vector3[mesh.vertexCount];
+            for (var i = 0; i < mesh.blendShapeCount; i++)
+            {
+                hash.Append(mesh.GetBlendShapeName(i));
+                var frames = mesh.GetBlendShapeFrameCount(i);
+                hash.Append(frames);
+                for (var j = 0; j < frames; j++)
+                {
+                    hash.Append(mesh.GetBlendShapeFrameWeight(i, j));
+                    mesh.GetBlendShapeFrameVertices(i, j, positions, normals, tangents);
+                    hash.Append(positions);
+                    hash.Append(normals);
+                    hash.Append(tangents);
+                }
+            }
+            return hash;
         }
 
         private bool MaterialInput(Material material)
