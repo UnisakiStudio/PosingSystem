@@ -584,17 +584,40 @@ namespace jp.unisakistudio.posingsystemeditor.tests
                 copiedSystem.defines.Add(new PosingSystem.LayerDefine("", "Changed", "SitShallow", 12, "Changed", new()
                     { new PosingSystem.AnimationDefine { enabled=true, displayName="Changed", animationClip=clip } }));
                 var counts = new List<int>();
+                const string encodedStanding = "USSPS_OneFrameEncodedStanding";
+                var syncNames = Enumerable.Range(0, 8).Select(bit => "USSPS_Pose" + bit).Prepend("USSPS_Pose").ToArray();
+                string[] previousWrites = null;
                 for (var i=0;i<2;i++)
                 {
                     copiedSystem.data="";
                     PosingSystemConverter.ConvertToModularAvatarComponents(copiedSystem);
                     controller=(AnimatorController)merge.animator;
-                    foreach(var state in controller.layers.Single(l=>l.name=="USSPS_LocomotionType").stateMachine.states)
+                    var encoder = controller.layers.Single(l => l.name == "USSPS_LocomotionType").stateMachine;
+                    var standing = encoder.entryTransitions.Where(t => t.conditions.Any(c =>
+                        c.parameter == "LocomotionType" && c.mode == AnimatorConditionMode.Equals &&
+                        (c.threshold == 0 || c.threshold == 1))).Select(t => t.destinationState).ToHashSet();
+                    Assert.That(standing.Any(s => s && s.name == "Standing"), Is.True);
+                    var writes = new List<string>();
+                    foreach (var state in encoder.states.Select(s => s.state))
                     {
-                        var drivers=state.state.behaviours.OfType<VRCAvatarParameterDriver>().ToArray();
-                        Assert.That(drivers.Length,Is.EqualTo(1),state.state.name);
-                        Assert.That(drivers[0].localOnly,Is.True,state.state.name);
+                        // The pose writer must stay unique and separate from the local standing flag.
+                        // A second pose writer or a second flag would accumulate on every rebuild.
+                        var drivers = state.behaviours.OfType<VRCAvatarParameterDriver>().ToArray();
+                        Assert.That(drivers.Length, Is.EqualTo(2), state.name);
+                        Assert.That(drivers.All(d => d.localOnly), Is.True, state.name);
+                        CollectionAssert.AreEquivalent(syncNames, drivers[0].parameters.Select(p => p.name), state.name);
+                        var flag = drivers[1].parameters.Single();
+                        Assert.That(flag.name, Is.EqualTo(encodedStanding), state.name);
+                        Assert.That(flag.value, Is.EqualTo(standing.Contains(state) ? 1f : 0f), state.name);
+                        foreach (var parameter in drivers.SelectMany(d => d.parameters))
+                        {
+                            Assert.That(parameter.type, Is.EqualTo(VRC.SDKBase.VRC_AvatarParameterDriver.ChangeType.Set), state.name);
+                            writes.Add($"{state.name}/{parameter.name}={parameter.value}");
+                        }
                     }
+                    if (previousWrites != null) CollectionAssert.AreEquivalent(previousWrites, writes);
+                    previousWrites = writes.ToArray();
+                    Assert.That(controller.parameters.Count(p => p.name == encodedStanding), Is.EqualTo(1));
                     counts.Add(PosingSystemControllerGraph.Collect(new[] { controller }, o => AssetDatabase.GetAssetPath(o)==path).Count);
                     Assert.That(controller.parameters.Count(p=>p.name==PosingSystemOneFrameSelection.Guard),Is.EqualTo(1));
                     var direct = controller.layers.Single(l=>l.name=="USSPS_Locomotion").stateMachine.stateMachines
