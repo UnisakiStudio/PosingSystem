@@ -37,9 +37,11 @@
       "product": "PosingSystem",
       "kind": "changelog",
       "source": "PosingSystem/Packages/jp.unisakistudio.posingsystem/CHANGELOG.md",
-      "source_sha256": "3b50fa865ec02ad4bc6ebc21895aa2712209f58bb6ccb29a2ad93c1de2fa1a6f",
+      "source_sha256": "5d068af37891c11e3a31958e41fcffa0ef899bc13d187bf1048314d774bd61c1",
       "blocks": [
         "3e9e4ae5e303de21",
+        "d9b77590be3e4cc6",
+        "71a09314728496a4",
         "2debf8e4a601d31d",
         "15080875b5846d29",
         "9060a46b663f4243",
@@ -3206,7 +3208,23 @@
       "contexts": [
         "PosingSystem/changelog"
       ]
+    },
+    "d9b77590be3e4cc6": {
+      "language": "ja",
+      "text": "## [3.3.7] - Unreleased",
+      "invariant": true,
+      "contexts": [
+        "PosingSystem/changelog"
+      ]
+    },
+    "71a09314728496a4": {
+      "language": "ja",
+      "text": "- VRCFury 1.1559.0～1.1561.0 と Avatar Optimizer を併用している場合、プレビルドやポーズ画像の更新前に、処理が長引くおそれと VRCFury の更新方法を表示するようにしました。",
+      "invariant": false,
+      "contexts": [
+        "PosingSystem/changelog"
+      ]
     }
   },
-  "source_sha256": "56dc38933fb25e9bb9b8d1f0685a9b11a20f7c9a9637f6046fbb2bf3a4852dc0"
+  "source_sha256": "ffded5a8052d1bd08adb9958b1c99fbe835a01af5992594ac140c7b474c93976"
 }

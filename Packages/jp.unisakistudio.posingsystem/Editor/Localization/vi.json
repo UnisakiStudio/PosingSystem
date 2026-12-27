@@ -281,6 +281,10 @@
       "value": "Số thành phần VRC Head Chop đã đạt giới hạn của VRChat."
     },
     {
+      "key": "VRCFury {0} と Avatar Optimizer を併用すると、大量の一時ファイルが作られ、Unity を長時間操作できなくなることがあります。\n先に ALCOM または VCC で VRCFury を 1.1562.0 以降に更新してください。",
+      "value": "Khi bạn dùng VRCFury {0} cùng với Avatar Optimizer, rất nhiều tệp tạm có thể được tạo ra, khiến Unity không phản hồi trong thời gian dài.\nTrước tiên, hãy dùng ALCOM hoặc VCC để cập nhật VRCFury lên phiên bản 1.1562.0 trở lên."
+    },
+    {
       "key": "VRChatのメニューで呼吸をつけたり止めたりできます。ON/OFFは他の人にも反映されます。",
       "value": "Bật/tắt thở trong VRChat. Người khác cũng thấy thay đổi."
     },
@@ -1081,6 +1085,10 @@
       "value": "Sản phẩm dùng thiết lập IK này."
     },
     {
+      "key": "このまま続行",
+      "value": "Vẫn tiếp tục"
+    },
+    {
       "key": "このアバターでポーズを使用する場合は、「対象を選択」で該当オブジェクトのタグと有効状態を確認してください。",
       "value": "Để dùng tư thế trên avatar này, chọn đối tượng liên quan rồi kiểm tra thẻ và trạng thái hoạt động."
     },
@@ -1859,6 +1867,10 @@
     {
       "key": "ポーズ生成の再入を検出しました。",
       "value": "Quá trình tạo tư thế bị gọi lại khi đang chạy."
+    },
+    {
+      "key": "ポーズ画像の更新に時間がかかるおそれがあります",
+      "value": "Việc cập nhật ảnh thu nhỏ tư thế có thể mất nhiều thời gian"
     },
     {
       "key": "ポーズ画像を更新",

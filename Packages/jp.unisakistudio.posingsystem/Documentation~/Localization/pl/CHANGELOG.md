@@ -1,5 +1,9 @@
 # Historia zmian
 
+## [3.3.7] - Unreleased
+
+- Jeśli korzystasz z VRCFury w wersji od 1.1559.0 do 1.1561.0 razem z Avatar Optimizer, przed budowaniem wstępnym lub odświeżeniem miniatur poz pojawia się teraz ostrzeżenie, że przetwarzanie może potrwać dłużej. Zawiera ono też instrukcję aktualizacji VRCFury.
+
 ## [3.3.6] - 2026-12-23
 
 - Automatyczna blokada głowy jest teraz zwalniana po podniesieniu się z pozycji na plecach, wyłączeniu automatycznej blokady lub spełnieniu warunków zwolnienia blokady przy obracaniu się na drugi bok. Ręczna blokada pozostaje aktywna.

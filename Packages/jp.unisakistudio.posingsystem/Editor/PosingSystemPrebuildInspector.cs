@@ -11,6 +11,7 @@ namespace jp.unisakistudio.posingsystemeditor
     internal sealed class PosingSystemPrebuildInspector
     {
         internal enum BuildState { AvatarRequired, NotBuilt, Outdated, Ready }
+        private readonly PosingSystemToolWarning toolWarning = new();
         private bool showImages;
         private bool showDetails;
         private PosingSystem checkedOwner;
@@ -132,6 +133,7 @@ namespace jp.unisakistudio.posingsystemeditor
             var changed = GUI.changed;
             using (new EditorGUILayout.VerticalScope(EditorStyles.helpBox))
             {
+                toolWarning.Draw(ps);
                 using (new EditorGUILayout.HorizontalScope())
                 {
                     if (separateActions)

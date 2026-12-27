@@ -1,5 +1,9 @@
 # Muutosloki
 
+## [3.3.7] - Unreleased
+
+- Jos käytät VRCFury-versiota 1.1559.0–1.1561.0 yhdessä Avatar Optimizerin kanssa, saat nyt ennen esikoontia tai asentojen pikkukuvien päivitystä ilmoituksen siitä, että käsittely voi kestää tavallista kauemmin. Ilmoituksessa kerrotaan myös, miten päivität VRCFuryn.
+
 ## [3.3.6] - 2026-12-23
 
 - Pään automaattinen lukitus vapautuu nyt, kun nouset selinmakuulta, poistat automaattisen lukituksen käytöstä tai kun lukituksen vapautusehdot täyttyvät kääntymisen yhteydessä. Manuaalinen lukitus säilyy.

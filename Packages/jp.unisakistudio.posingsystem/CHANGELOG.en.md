@@ -1,5 +1,9 @@
 # Changelog
 
+## [3.3.7] - Unreleased
+
+- If you use VRCFury 1.1559.0–1.1561.0 with Avatar Optimizer, a message now warns that processing may take longer and explains how to update VRCFury. It appears before a prebuild or a pose thumbnail update.
+
 ## [3.3.6] - 2026-12-23
 
 - Fixed an issue that could leave the head locked after getting up from lying on your back, turning off automatic head locking, or meeting the release conditions while rolling over. Manual head locks stay in place.

@@ -1,0 +1,147 @@
+{
+  "ar": {
+    "ポーズ画像の更新に時間がかかるおそれがあります": "قد يستغرق تحديث صور الوضعيات المصغرة وقتًا طويلًا",
+    "VRCFury {0} と Avatar Optimizer を併用すると、大量の一時ファイルが作られ、Unity を長時間操作できなくなることがあります。\n先に ALCOM または VCC で VRCFury を 1.1562.0 以降に更新してください。": "عند استخدام VRCFury {0} مع Avatar Optimizer، قد يُنشأ عدد كبير من الملفات المؤقتة وقد يتوقف Unity عن الاستجابة لفترة طويلة.\nحدّث VRCFury أولًا إلى الإصدار 1.1562.0 أو إصدار أحدث باستخدام ALCOM أو VCC.",
+    "このまま続行": "المتابعة على أي حال"
+  },
+  "bn": {
+    "ポーズ画像の更新に時間がかかるおそれがあります": "পোজের ছোট ছবি হালনাগাদ করতে অনেক সময় লাগতে পারে",
+    "VRCFury {0} と Avatar Optimizer を併用すると、大量の一時ファイルが作られ、Unity を長時間操作できなくなることがあります。\n先に ALCOM または VCC で VRCFury を 1.1562.0 以降に更新してください。": "VRCFury {0} ও Avatar Optimizer একসঙ্গে ব্যবহার করলে প্রচুর অস্থায়ী ফাইল তৈরি হতে পারে এবং Unity দীর্ঘ সময় সাড়া না দিতে পারে।\nপ্রথমে ALCOM বা VCC দিয়ে VRCFury 1.1562.0 বা পরবর্তী সংস্করণে হালনাগাদ করুন।",
+    "このまま続行": "তবুও চালিয়ে যান"
+  },
+  "cs": {
+    "ポーズ画像の更新に時間がかかるおそれがあります": "Aktualizace obrázků póz může trvat dlouho",
+    "VRCFury {0} と Avatar Optimizer を併用すると、大量の一時ファイルが作られ、Unity を長時間操作できなくなることがあります。\n先に ALCOM または VCC で VRCFury を 1.1562.0 以降に更新してください。": "Při použití VRCFury {0} společně s Avatar Optimizer může vzniknout velké množství dočasných souborů a Unity může na dlouhou dobu přestat reagovat.\nNejprve v ALCOM nebo VCC aktualizujte VRCFury na verzi 1.1562.0 nebo novější.",
+    "このまま続行": "Přesto pokračovat"
+  },
+  "da": {
+    "ポーズ画像の更新に時間がかかるおそれがあります": "Det kan tage lang tid at opdatere positurminiaturerne",
+    "VRCFury {0} と Avatar Optimizer を併用すると、大量の一時ファイルが作られ、Unity を長時間操作できなくなることがあります。\n先に ALCOM または VCC で VRCFury を 1.1562.0 以降に更新してください。": "Når du bruger VRCFury {0} sammen med Avatar Optimizer, kan der blive oprettet så mange midlertidige filer, at Unity holder op med at reagere i lang tid.\nOpdater først VRCFury til version 1.1562.0 eller nyere i ALCOM eller VCC.",
+    "このまま続行": "Fortsæt alligevel"
+  },
+  "de": {
+    "ポーズ画像の更新に時間がかかるおそれがあります": "Die Aktualisierung der Posenvorschaubilder kann lange dauern",
+    "VRCFury {0} と Avatar Optimizer を併用すると、大量の一時ファイルが作られ、Unity を長時間操作できなくなることがあります。\n先に ALCOM または VCC で VRCFury を 1.1562.0 以降に更新してください。": "Wenn du VRCFury {0} zusammen mit Avatar Optimizer verwendest, können sehr viele temporäre Dateien entstehen und Unity kann längere Zeit nicht mehr reagieren.\nAktualisiere VRCFury zuerst in ALCOM oder VCC auf Version 1.1562.0 oder neuer.",
+    "このまま続行": "Trotzdem fortfahren"
+  },
+  "en": {
+    "ポーズ画像の更新に時間がかかるおそれがあります": "Updating pose images may take a long time",
+    "VRCFury {0} と Avatar Optimizer を併用すると、大量の一時ファイルが作られ、Unity を長時間操作できなくなることがあります。\n先に ALCOM または VCC で VRCFury を 1.1562.0 以降に更新してください。": "Using VRCFury {0} with Avatar Optimizer may create a large number of temporary files and leave Unity unresponsive for a long time.\nFirst, use ALCOM or VCC to update VRCFury to version 1.1562.0 or later.",
+    "このまま続行": "Continue anyway"
+  },
+  "es": {
+    "ポーズ画像の更新に時間がかかるおそれがあります": "Actualizar las miniaturas de poses puede llevar mucho tiempo",
+    "VRCFury {0} と Avatar Optimizer を併用すると、大量の一時ファイルが作られ、Unity を長時間操作できなくなることがあります。\n先に ALCOM または VCC で VRCFury を 1.1562.0 以降に更新してください。": "Si usas VRCFury {0} junto con Avatar Optimizer, pueden generarse muchos archivos temporales y Unity puede dejar de responder durante mucho tiempo.\nPrimero, actualiza VRCFury a la versión 1.1562.0 o posterior en ALCOM o VCC.",
+    "このまま続行": "Continuar de todos modos"
+  },
+  "fi": {
+    "ポーズ画像の更新に時間がかかるおそれがあります": "Asentojen pikkukuvien päivittäminen voi kestää kauan",
+    "VRCFury {0} と Avatar Optimizer を併用すると、大量の一時ファイルが作られ、Unity を長時間操作できなくなることがあります。\n先に ALCOM または VCC で VRCFury を 1.1562.0 以降に更新してください。": "Kun käytät VRCFury {0} -versiota yhdessä Avatar Optimizerin kanssa, väliaikaistiedostoja voi syntyä niin paljon, että Unity lakkaa vastaamasta pitkäksi aikaa.\nPäivitä ensin VRCFury versioon 1.1562.0 tai uudempaan ALCOMin tai VCC:n kautta.",
+    "このまま続行": "Jatka silti"
+  },
+  "fr": {
+    "ポーズ画像の更新に時間がかかるおそれがあります": "La mise à jour des vignettes de poses peut prendre du temps",
+    "VRCFury {0} と Avatar Optimizer を併用すると、大量の一時ファイルが作られ、Unity を長時間操作できなくなることがあります。\n先に ALCOM または VCC で VRCFury を 1.1562.0 以降に更新してください。": "L’utilisation de VRCFury {0} avec Avatar Optimizer peut générer de nombreux fichiers temporaires et empêcher Unity de répondre pendant un long moment.\nDans ALCOM ou VCC, mettez d’abord VRCFury à jour vers la version 1.1562.0 ou une version ultérieure.",
+    "このまま続行": "Continuer quand même"
+  },
+  "he": {
+    "ポーズ画像の更新に時間がかかるおそれがあります": "עדכון תמונות התנוחות עלול להימשך זמן רב",
+    "VRCFury {0} と Avatar Optimizer を併用すると、大量の一時ファイルが作られ、Unity を長時間操作できなくなることがあります。\n先に ALCOM または VCC で VRCFury を 1.1562.0 以降に更新してください。": "שימוש ב־VRCFury {0} יחד עם Avatar Optimizer עלול ליצור קבצים זמניים רבים ולגרום ל־Unity להפסיק להגיב לזמן רב.\nעדכנו תחילה את VRCFury לגרסה 1.1562.0 או לגרסה חדשה יותר באמצעות ALCOM או VCC.",
+    "このまま続行": "להמשיך בכל זאת"
+  },
+  "hi": {
+    "ポーズ画像の更新に時間がかかるおそれがあります": "पोज़ के छोटे चित्र अपडेट करने में काफ़ी समय लग सकता है",
+    "VRCFury {0} と Avatar Optimizer を併用すると、大量の一時ファイルが作られ、Unity を長時間操作できなくなることがあります。\n先に ALCOM または VCC で VRCFury を 1.1562.0 以降に更新してください。": "VRCFury {0} और Avatar Optimizer का एक साथ इस्तेमाल करने पर बड़ी संख्या में अस्थायी फ़ाइलें बन सकती हैं और Unity लंबे समय तक प्रतिक्रिया देना बंद कर सकता है।\nपहले ALCOM या VCC से VRCFury को संस्करण 1.1562.0 या इसके बाद के किसी संस्करण में अपडेट करें।",
+    "このまま続行": "फिर भी जारी रखें"
+  },
+  "id": {
+    "ポーズ画像の更新に時間がかかるおそれがあります": "Pembaruan gambar mini pose bisa memakan waktu lama",
+    "VRCFury {0} と Avatar Optimizer を併用すると、大量の一時ファイルが作られ、Unity を長時間操作できなくなることがあります。\n先に ALCOM または VCC で VRCFury を 1.1562.0 以降に更新してください。": "Jika Anda menggunakan VRCFury {0} bersama Avatar Optimizer, banyak file sementara dapat dibuat dan Unity bisa berhenti merespons dalam waktu lama.\nPerbarui VRCFury terlebih dahulu ke versi 1.1562.0 atau yang lebih baru melalui ALCOM atau VCC.",
+    "このまま続行": "Tetap lanjutkan"
+  },
+  "it": {
+    "ポーズ画像の更新に時間がかかるおそれがあります": "L’aggiornamento delle miniature delle pose può richiedere molto tempo",
+    "VRCFury {0} と Avatar Optimizer を併用すると、大量の一時ファイルが作られ、Unity を長時間操作できなくなることがあります。\n先に ALCOM または VCC で VRCFury を 1.1562.0 以降に更新してください。": "Se usi VRCFury {0} insieme ad Avatar Optimizer, potrebbero essere creati molti file temporanei e Unity potrebbe smettere di rispondere a lungo.\nPrima di procedere, aggiorna VRCFury alla versione 1.1562.0 o successiva tramite ALCOM o VCC.",
+    "このまま続行": "Continua comunque"
+  },
+  "ko": {
+    "ポーズ画像の更新に時間がかかるおそれがあります": "포즈 미리보기 이미지 업데이트에 시간이 오래 걸릴 수 있습니다",
+    "VRCFury {0} と Avatar Optimizer を併用すると、大量の一時ファイルが作られ、Unity を長時間操作できなくなることがあります。\n先に ALCOM または VCC で VRCFury を 1.1562.0 以降に更新してください。": "VRCFury {0} 버전과 Avatar Optimizer를 함께 사용하면 임시 파일이 대량으로 생성되어 Unity가 오랫동안 응답하지 않을 수 있습니다.\n먼저 ALCOM 또는 VCC에서 VRCFury를 1.1562.0 이상으로 업데이트해 주세요.",
+    "このまま続行": "그대로 계속"
+  },
+  "nb": {
+    "ポーズ画像の更新に時間がかかるおそれがあります": "Det kan ta lang tid å oppdatere positurminiatyrene",
+    "VRCFury {0} と Avatar Optimizer を併用すると、大量の一時ファイルが作られ、Unity を長時間操作できなくなることがあります。\n先に ALCOM または VCC で VRCFury を 1.1562.0 以降に更新してください。": "Når du bruker VRCFury {0} sammen med Avatar Optimizer, kan det opprettes så mange midlertidige filer at Unity slutter å svare i lang tid.\nOppdater først VRCFury til versjon 1.1562.0 eller nyere i ALCOM eller VCC.",
+    "このまま続行": "Fortsett likevel"
+  },
+  "nl": {
+    "ポーズ画像の更新に時間がかかるおそれがあります": "Het bijwerken van de poseminiaturen kan lang duren",
+    "VRCFury {0} と Avatar Optimizer を併用すると、大量の一時ファイルが作られ、Unity を長時間操作できなくなることがあります。\n先に ALCOM または VCC で VRCFury を 1.1562.0 以降に更新してください。": "Als je VRCFury {0} samen met Avatar Optimizer gebruikt, kunnen er veel tijdelijke bestanden worden aangemaakt en kan Unity lange tijd niet meer reageren.\nWerk VRCFury eerst via ALCOM of VCC bij naar versie 1.1562.0 of hoger.",
+    "このまま続行": "Toch doorgaan"
+  },
+  "pl": {
+    "ポーズ画像の更新に時間がかかるおそれがあります": "Aktualizacja miniatur póz może potrwać długo",
+    "VRCFury {0} と Avatar Optimizer を併用すると、大量の一時ファイルが作られ、Unity を長時間操作できなくなることがあります。\n先に ALCOM または VCC で VRCFury を 1.1562.0 以降に更新してください。": "Gdy używasz VRCFury {0} razem z Avatar Optimizer, może powstać wiele plików tymczasowych, a Unity może na dłuższy czas przestać odpowiadać.\nNajpierw zaktualizuj VRCFury do wersji 1.1562.0 lub nowszej w ALCOM lub VCC.",
+    "このまま続行": "Mimo to kontynuuj"
+  },
+  "pt": {
+    "ポーズ画像の更新に時間がかかるおそれがあります": "A atualização das miniaturas das poses pode demorar muito tempo",
+    "VRCFury {0} と Avatar Optimizer を併用すると、大量の一時ファイルが作られ、Unity を長時間操作できなくなることがあります。\n先に ALCOM または VCC で VRCFury を 1.1562.0 以降に更新してください。": "Ao utilizar o VRCFury {0} em conjunto com o Avatar Optimizer, podem ser criados muitos ficheiros temporários e o Unity pode deixar de responder durante muito tempo.\nAtualize primeiro o VRCFury para a versão 1.1562.0 ou posterior no ALCOM ou no VCC.",
+    "このまま続行": "Continuar mesmo assim"
+  },
+  "pt-BR": {
+    "ポーズ画像の更新に時間がかかるおそれがあります": "A atualização das miniaturas das poses pode demorar muito",
+    "VRCFury {0} と Avatar Optimizer を併用すると、大量の一時ファイルが作られ、Unity を長時間操作できなくなることがあります。\n先に ALCOM または VCC で VRCFury を 1.1562.0 以降に更新してください。": "Ao usar o VRCFury {0} com o Avatar Optimizer, o sistema pode criar muitos arquivos temporários e o Unity pode parar de responder por muito tempo.\nPrimeiro, atualize o VRCFury para a versão 1.1562.0 ou posterior pelo ALCOM ou VCC.",
+    "このまま続行": "Continuar mesmo assim"
+  },
+  "ru": {
+    "ポーズ画像の更新に時間がかかるおそれがあります": "Обновление миниатюр поз может занять много времени",
+    "VRCFury {0} と Avatar Optimizer を併用すると、大量の一時ファイルが作られ、Unity を長時間操作できなくなることがあります。\n先に ALCOM または VCC で VRCFury を 1.1562.0 以降に更新してください。": "При совместном использовании VRCFury {0} и Avatar Optimizer может создаваться много временных файлов, из-за чего Unity может надолго перестать отвечать.\nСначала обновите VRCFury до версии 1.1562.0 или более новой через ALCOM или VCC.",
+    "このまま続行": "Всё равно продолжить"
+  },
+  "sv": {
+    "ポーズ画像の更新に時間がかかるおそれがあります": "Det kan ta lång tid att uppdatera poseminiatyrerna",
+    "VRCFury {0} と Avatar Optimizer を併用すると、大量の一時ファイルが作られ、Unity を長時間操作できなくなることがあります。\n先に ALCOM または VCC で VRCFury を 1.1562.0 以降に更新してください。": "När du använder VRCFury {0} tillsammans med Avatar Optimizer kan det skapas så många tillfälliga filer att Unity slutar svara under en längre tid.\nUppdatera först VRCFury till version 1.1562.0 eller senare i ALCOM eller VCC.",
+    "このまま続行": "Fortsätt ändå"
+  },
+  "ta": {
+    "ポーズ画像の更新に時間がかかるおそれがあります": "போஸ் சிறுபடங்களைப் புதுப்பிக்க நீண்ட நேரம் ஆகலாம்",
+    "VRCFury {0} と Avatar Optimizer を併用すると、大量の一時ファイルが作られ、Unity を長時間操作できなくなることがあります。\n先に ALCOM または VCC で VRCFury を 1.1562.0 以降に更新してください。": "VRCFury {0} மற்றும் Avatar Optimizer ஆகியவற்றை ஒன்றாகப் பயன்படுத்தும்போது ஏராளமான தற்காலிகக் கோப்புகள் உருவாகி, Unity நீண்ட நேரம் பதிலளிக்காமல் போகலாம்.\nமுதலில் ALCOM அல்லது VCC மூலம் VRCFury ஐ 1.1562.0 அல்லது அதற்குப் பிந்தைய பதிப்புக்குப் புதுப்பிக்கவும்.",
+    "このまま続行": "இருப்பினும் தொடரவும்"
+  },
+  "te": {
+    "ポーズ画像の更新に時間がかかるおそれがあります": "భంగిమ చిన్న చిత్రాలను నవీకరించడానికి ఎక్కువ సమయం పట్టవచ్చు",
+    "VRCFury {0} と Avatar Optimizer を併用すると、大量の一時ファイルが作られ、Unity を長時間操作できなくなることがあります。\n先に ALCOM または VCC で VRCFury を 1.1562.0 以降に更新してください。": "VRCFury {0} మరియు Avatar Optimizer రెండింటినీ కలిపి ఉపయోగిస్తే పెద్ద సంఖ్యలో తాత్కాలిక ఫైళ్లు ఏర్పడి, Unity చాలా సేపు స్పందించకపోవచ్చు.\nముందుగా ALCOM లేదా VCC ద్వారా VRCFuryని 1.1562.0 లేదా ఆ తర్వాతి వెర్షన్‌కు నవీకరించండి.",
+    "このまま続行": "అయినా కొనసాగించండి"
+  },
+  "th": {
+    "ポーズ画像の更新に時間がかかるおそれがあります": "การอัปเดตภาพตัวอย่างท่าอาจใช้เวลานาน",
+    "VRCFury {0} と Avatar Optimizer を併用すると、大量の一時ファイルが作られ、Unity を長時間操作できなくなることがあります。\n先に ALCOM または VCC で VRCFury を 1.1562.0 以降に更新してください。": "เมื่อใช้ VRCFury {0} ร่วมกับ Avatar Optimizer อาจมีการสร้างไฟล์ชั่วคราวจำนวนมาก ทำให้ Unity ไม่ตอบสนองเป็นเวลานาน\nโปรดอัปเดต VRCFury เป็นเวอร์ชัน 1.1562.0 ขึ้นไปผ่าน ALCOM หรือ VCC ก่อน",
+    "このまま続行": "ดำเนินการต่อไป"
+  },
+  "tr": {
+    "ポーズ画像の更新に時間がかかるおそれがあります": "Poz küçük resimlerini güncellemek uzun sürebilir",
+    "VRCFury {0} と Avatar Optimizer を併用すると、大量の一時ファイルが作られ、Unity を長時間操作できなくなることがあります。\n先に ALCOM または VCC で VRCFury を 1.1562.0 以降に更新してください。": "VRCFury {0} ile Avatar Optimizer birlikte kullanıldığında çok sayıda geçici dosya oluşturulabilir ve Unity uzun süre yanıt vermeyebilir.\nÖnce ALCOM veya VCC üzerinden VRCFury’yi 1.1562.0 veya daha yeni bir sürüme güncelleyin.",
+    "このまま続行": "Yine de devam et"
+  },
+  "uk": {
+    "ポーズ画像の更新に時間がかかるおそれがあります": "Оновлення мініатюр поз може тривати довго",
+    "VRCFury {0} と Avatar Optimizer を併用すると、大量の一時ファイルが作られ、Unity を長時間操作できなくなることがあります。\n先に ALCOM または VCC で VRCFury を 1.1562.0 以降に更新してください。": "Якщо використовувати VRCFury {0} разом з Avatar Optimizer, може утворитися багато тимчасових файлів, через що Unity може надовго перестати відповідати.\nСпочатку оновіть VRCFury до версії 1.1562.0 або новішої через ALCOM чи VCC.",
+    "このまま続行": "Усе одно продовжити"
+  },
+  "vi": {
+    "ポーズ画像の更新に時間がかかるおそれがあります": "Việc cập nhật ảnh thu nhỏ tư thế có thể mất nhiều thời gian",
+    "VRCFury {0} と Avatar Optimizer を併用すると、大量の一時ファイルが作られ、Unity を長時間操作できなくなることがあります。\n先に ALCOM または VCC で VRCFury を 1.1562.0 以降に更新してください。": "Khi bạn dùng VRCFury {0} cùng với Avatar Optimizer, rất nhiều tệp tạm có thể được tạo ra, khiến Unity không phản hồi trong thời gian dài.\nTrước tiên, hãy dùng ALCOM hoặc VCC để cập nhật VRCFury lên phiên bản 1.1562.0 trở lên.",
+    "このまま続行": "Vẫn tiếp tục"
+  },
+  "zh-Hans": {
+    "ポーズ画像の更新に時間がかかるおそれがあります": "更新姿势缩略图可能需要很长时间",
+    "VRCFury {0} と Avatar Optimizer を併用すると、大量の一時ファイルが作られ、Unity を長時間操作できなくなることがあります。\n先に ALCOM または VCC で VRCFury を 1.1562.0 以降に更新してください。": "同时使用 VRCFury {0} 和 Avatar Optimizer 时，可能会生成大量临时文件，导致 Unity 长时间无响应。\n请先在 ALCOM 或 VCC 中将 VRCFury 更新到 1.1562.0 或更高版本。",
+    "このまま続行": "仍要继续"
+  },
+  "zh-Hant": {
+    "ポーズ画像の更新に時間がかかるおそれがあります": "更新姿勢縮圖可能需要很長時間",
+    "VRCFury {0} と Avatar Optimizer を併用すると、大量の一時ファイルが作られ、Unity を長時間操作できなくなることがあります。\n先に ALCOM または VCC で VRCFury を 1.1562.0 以降に更新してください。": "同時使用 VRCFury {0} 和 Avatar Optimizer 時，可能會產生大量暫存檔，導致 Unity 長時間沒有回應。\n請先在 ALCOM 或 VCC 中將 VRCFury 更新至 1.1562.0 或更新版本。",
+    "このまま続行": "仍要繼續"
+  }
+}

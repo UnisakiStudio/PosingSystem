@@ -1,5 +1,9 @@
 # Ändringshistorik
 
+## [3.3.7] - Unreleased
+
+- Om du använder VRCFury version 1.1559.0 till och med 1.1561.0 tillsammans med Avatar Optimizer visas nu ett meddelande före förberäkning eller uppdatering av poseminiatyrer. Det varnar för att bearbetningen kan ta längre tid och visar hur du uppdaterar VRCFury.
+
 ## [3.3.6] - 2026-12-23
 
 - Det automatiska huvudlåset släpper nu när du reser dig från ryggläge, stänger av automatisk låsning eller när villkoren för upplåsning vid rullning är uppfyllda. Manuell låsning behålls.

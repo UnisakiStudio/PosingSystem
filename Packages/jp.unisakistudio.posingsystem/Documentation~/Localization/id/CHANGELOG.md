@@ -1,5 +1,9 @@
 # Riwayat perubahan
 
+## [3.3.7] - Unreleased
+
+- Jika Anda menggunakan VRCFury versi 1.1559.0 hingga 1.1561.0 bersama Avatar Optimizer, kini ada peringatan sebelum prabuild atau pembaruan gambar mini pose. Peringatan ini menjelaskan bahwa proses mungkin memakan waktu lebih lama dan menunjukkan cara memperbarui VRCFury.
+
 ## [3.3.6] - 2026-12-23
 
 - Kunci kepala otomatis kini dilepas saat Anda bangun dari posisi telentang, menonaktifkan penguncian otomatis, atau memenuhi syarat untuk mengakhiri gerakan berguling. Kunci manual tetap aktif.

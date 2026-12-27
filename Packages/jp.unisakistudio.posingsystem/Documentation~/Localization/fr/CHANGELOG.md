@@ -1,5 +1,9 @@
 # Historique des modifications
 
+## [3.3.7] - Unreleased
+
+- Si vous utilisez VRCFury 1.1559.0 à 1.1561.0 avec Avatar Optimizer, un message vous avertit désormais que le traitement risque de prendre plus de temps et vous indique comment mettre à jour VRCFury. Il s’affiche avant le précalcul ou l’actualisation des vignettes des poses.
+
 ## [3.3.6] - 2026-12-23
 
 - Le verrouillage automatique de la tête se désactive désormais lorsque vous vous redressez après avoir été allongé sur le dos, lorsque vous désactivez le verrouillage automatique ou lorsque les conditions de déverrouillage liées au retournement sont remplies. Le verrouillage manuel reste actif.

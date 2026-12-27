@@ -1,5 +1,9 @@
 # Historie změn
 
+## [3.3.7] - Unreleased
+
+- Pokud používáte VRCFury ve verzi 1.1559.0 až 1.1561.0 společně s Avatar Optimizer, před předgenerováním nebo aktualizací obrázků póz se nyní zobrazí upozornění, že zpracování může trvat déle. Obsahuje také návod k aktualizaci VRCFury.
+
 ## [3.3.6] - 2026-12-23
 
 - Automatické uzamčení hlavy se nyní uvolní, když se zvednete z lehu na zádech, vypnete automatické uzamčení nebo se splní podmínky pro odemčení při přetáčení. Ruční uzamčení zůstává aktivní.

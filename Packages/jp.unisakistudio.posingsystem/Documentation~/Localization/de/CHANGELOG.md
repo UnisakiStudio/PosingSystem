@@ -1,5 +1,9 @@
 # Änderungsverlauf
 
+## [3.3.7] - Unreleased
+
+- Wenn du VRCFury 1.1559.0 bis 1.1561.0 zusammen mit Avatar Optimizer verwendest, erscheint vor der Vorberechnung oder der Aktualisierung der Posenvorschaubilder ein Hinweis. Er warnt vor einer möglicherweise längeren Verarbeitungszeit und erklärt, wie du VRCFury aktualisierst.
+
 ## [3.3.6] - 2026-12-23
 
 - Die automatische Kopffixierung wird jetzt aufgehoben, wenn du dich aus der Rückenlage aufrichtest, die automatische Fixierung ausschaltest oder die Bedingungen zum Lösen der Fixierung beim Umdrehen erfüllt sind. Die manuelle Fixierung bleibt erhalten.

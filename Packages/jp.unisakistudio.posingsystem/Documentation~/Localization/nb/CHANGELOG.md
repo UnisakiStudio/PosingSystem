@@ -1,5 +1,9 @@
 # Endringslogg
 
+## [3.3.7] - Unreleased
+
+- Hvis du bruker VRCFury fra versjon 1.1559.0 til og med 1.1561.0 sammen med Avatar Optimizer, vises det nå en melding før forhåndsbygging eller oppdatering av positurminiatyrer. Meldingen varsler om at behandlingen kan ta lengre tid og forklarer hvordan du oppdaterer VRCFury.
+
 ## [3.3.6] - 2026-12-23
 
 - Den automatiske hodelåsen slipper nå når du reiser deg fra ryggleie, slår av automatisk låsing eller når vilkårene for å låse opp ved rulling er oppfylt. Manuell låsing beholdes.

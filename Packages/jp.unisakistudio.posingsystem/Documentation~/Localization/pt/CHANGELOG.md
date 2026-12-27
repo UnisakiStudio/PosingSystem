@@ -1,5 +1,9 @@
 # Histórico de alterações
 
+## [3.3.7] - Unreleased
+
+- Se utilizar o VRCFury da versão 1.1559.0 à 1.1561.0 em conjunto com o Avatar Optimizer, passa a ver um aviso antes do pré-cálculo ou da atualização das miniaturas das poses. O aviso indica que o processamento pode demorar mais e explica como atualizar o VRCFury.
+
 ## [3.3.6] - 2026-12-23
 
 - A cabeça já não fica presa pela fixação automática quando se ergue depois de estar deitado de costas, quando desliga a fixação automática ou quando se verificam as condições para terminar a rotação. A fixação manual mantém-se.

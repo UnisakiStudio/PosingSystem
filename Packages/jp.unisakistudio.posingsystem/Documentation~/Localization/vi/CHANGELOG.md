@@ -1,5 +1,9 @@
 # Lịch sử thay đổi
 
+## [3.3.7] - Unreleased
+
+- Khi bạn dùng VRCFury từ phiên bản 1.1559.0 đến 1.1561.0 cùng với Avatar Optimizer, trước khi tạo trước hoặc cập nhật ảnh thu nhỏ tư thế, bạn sẽ thấy cảnh báo rằng quá trình xử lý có thể mất nhiều thời gian hơn, kèm theo hướng dẫn cập nhật VRCFury.
+
 ## [3.3.6] - 2026-12-23
 
 - Đầu không còn bị khóa tự động khi bạn ngồi dậy từ tư thế nằm ngửa, tắt khóa tự động hoặc đáp ứng điều kiện kết thúc lật người. Khóa thủ công vẫn được giữ nguyên.

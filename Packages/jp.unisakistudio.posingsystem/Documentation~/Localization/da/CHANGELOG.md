@@ -1,5 +1,9 @@
 # Ændringshistorik
 
+## [3.3.7] - Unreleased
+
+- Hvis du bruger VRCFury fra version 1.1559.0 til og med 1.1561.0 sammen med Avatar Optimizer, vises der nu en besked før forberegning eller opdatering af positurminiaturer. Beskeden advarer om, at behandlingen kan tage længere tid, og forklarer, hvordan du opdaterer VRCFury.
+
 ## [3.3.6] - 2026-12-23
 
 - Den automatiske låsning af hovedet ophæves nu, når du rejser dig fra rygliggende stilling, slår automatisk låsning fra, eller når betingelserne for oplåsning ved rulning er opfyldt. Manuel låsning bevares.

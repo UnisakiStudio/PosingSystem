@@ -1,5 +1,9 @@
 # Wijzigingsgeschiedenis
 
+## [3.3.7] - Unreleased
+
+- Als je VRCFury versie 1.1559.0 tot en met 1.1561.0 samen met Avatar Optimizer gebruikt, verschijnt er nu een melding vóór de voorberekening of het bijwerken van de poseminiaturen. De melding waarschuwt dat de verwerking langer kan duren en legt uit hoe je VRCFury bijwerkt.
+
 ## [3.3.6] - 2026-12-23
 
 - De automatische hoofdvergrendeling wordt nu opgeheven als je vanuit rugligging overeind komt, de automatische vergrendeling uitzet of aan de voorwaarden voor ontgrendeling bij het omrollen is voldaan. De handmatige vergrendeling blijft actief.

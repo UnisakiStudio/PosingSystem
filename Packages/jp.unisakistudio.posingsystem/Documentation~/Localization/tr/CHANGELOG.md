@@ -1,5 +1,9 @@
 # Değişiklik geçmişi
 
+## [3.3.7] - Unreleased
+
+- VRCFury’nin 1.1559.0 ile 1.1561.0 arasındaki sürümlerini (bu sürümler dâhil) Avatar Optimizer ile birlikte kullanıyorsanız ön oluşturma veya poz küçük resimlerini güncelleme öncesinde artık bir uyarı gösterilir. Uyarıda işlemin daha uzun sürebileceği belirtilir ve VRCFury’nin nasıl güncelleneceği açıklanır.
+
 ## [3.3.6] - 2026-12-23
 
 - Sırtüstü yatarken doğrulduğunuzda, otomatik kilidi kapattığınızda veya dönüşü sonlandırma koşulları sağlandığında başın otomatik kilidi artık açılır. Elle koyduğunuz kilit korunur.

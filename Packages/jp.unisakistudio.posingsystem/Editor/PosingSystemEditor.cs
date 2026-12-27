@@ -501,8 +501,11 @@ namespace jp.unisakistudio.posingsystemeditor
         public static bool TryRenewAvatar(PosingSystem posingSystem)
             => TryBuildOrRenew(posingSystem, false);
 
-        private static bool TryBuildOrRenew(PosingSystem posingSystem, bool prebuild)
+        internal static bool TryBuildOrRenew(PosingSystem posingSystem, bool prebuild, Func<string, bool> confirm = null)
         {
+            // Cancel before clearing an earlier failure, updating settings or touching image assets.
+            var warning = PosingSystemToolWarning.Detect(posingSystem);
+            if (warning != null && !(confirm ?? PosingSystemToolWarning.Confirm)(warning)) return false;
             var stage = prebuild ? "プレビルド" : "アイコンの更新";
             PosingSystemDiagnosticsInspector.SetFailure(posingSystem, null);
             try

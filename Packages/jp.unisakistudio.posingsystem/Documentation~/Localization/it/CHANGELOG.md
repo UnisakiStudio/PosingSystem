@@ -1,5 +1,9 @@
 # Cronologia delle modifiche
 
+## [3.3.7] - Unreleased
+
+- Se usi VRCFury dalla versione 1.1559.0 alla 1.1561.0 insieme ad Avatar Optimizer, prima del precalcolo o dell’aggiornamento delle miniature delle pose compare un avviso che segnala possibili rallentamenti e spiega come aggiornare VRCFury.
+
 ## [3.3.6] - 2026-12-23
 
 - Il blocco automatico della testa ora si disattiva quando ti sollevi dalla posizione supina, disattivi il blocco automatico o si verificano le condizioni di sblocco previste per il cambio di lato. Il blocco manuale rimane attivo.

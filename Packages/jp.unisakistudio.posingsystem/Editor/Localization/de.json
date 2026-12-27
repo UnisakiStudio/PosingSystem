@@ -281,6 +281,10 @@
       "value": "Die Anzahl der VRC Head Chop-Komponenten hat das VRChat-Limit erreicht."
     },
     {
+      "key": "VRCFury {0} と Avatar Optimizer を併用すると、大量の一時ファイルが作られ、Unity を長時間操作できなくなることがあります。\n先に ALCOM または VCC で VRCFury を 1.1562.0 以降に更新してください。",
+      "value": "Wenn du VRCFury {0} zusammen mit Avatar Optimizer verwendest, können sehr viele temporäre Dateien entstehen und Unity kann längere Zeit nicht mehr reagieren.\nAktualisiere VRCFury zuerst in ALCOM oder VCC auf Version 1.1562.0 oder neuer."
+    },
+    {
       "key": "VRChatのメニューで呼吸をつけたり止めたりできます。ON/OFFは他の人にも反映されます。",
       "value": "Schaltet die Atmung im VRChat-Menü ein oder aus. Andere sehen die Änderung ebenfalls."
     },
@@ -1081,6 +1085,10 @@
       "value": "Das Produkt, das diese IK-Einstellungen verwendet."
     },
     {
+      "key": "このまま続行",
+      "value": "Trotzdem fortfahren"
+    },
+    {
       "key": "このアバターでポーズを使用する場合は、「対象を選択」で該当オブジェクトのタグと有効状態を確認してください。",
       "value": "Wähle zum Verwenden von Posen auf diesem Avatar Objekt auswählen und prüfe Tag und Aktivzustand."
     },
@@ -1859,6 +1867,10 @@
     {
       "key": "ポーズ生成の再入を検出しました。",
       "value": "Die Posengenerierung wurde während der laufenden Generierung erneut aufgerufen."
+    },
+    {
+      "key": "ポーズ画像の更新に時間がかかるおそれがあります",
+      "value": "Die Aktualisierung der Posenvorschaubilder kann lange dauern"
     },
     {
       "key": "ポーズ画像を更新",
