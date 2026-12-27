@@ -1,6 +1,6 @@
 # Changelog
 
-## [3.3.7] - Unreleased
+## [3.3.7] - 2026-12-27
 
 - Fixed a brief return to standing when moving quickly from crouching to lying down in desktop mode.
 - Fixed an issue where certain height threshold settings could leave the avatar crouching instead of lying down.

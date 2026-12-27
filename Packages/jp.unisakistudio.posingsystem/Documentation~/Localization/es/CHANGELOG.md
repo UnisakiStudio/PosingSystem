@@ -1,6 +1,6 @@
 # Historial de cambios
 
-## [3.3.7] - Unreleased
+## [3.3.7] - 2026-12-27
 
 - Se corrigió el problema por el que el avatar se ponía de pie un instante al pasar rápidamente de estar agachado a estar tumbado en modo escritorio.
 - Se corrigió un problema que impedía tumbarse desde la posición agachada con ciertos ajustes de los umbrales de altura.

@@ -1,6 +1,6 @@
 # Ändringshistorik
 
-## [3.3.7] - Unreleased
+## [3.3.7] - 2026-12-27
 
 - I skrivbordsläget reser sig avataren inte längre ett ögonblick vid snabba byten från hukande till liggande.
 - Åtgärdade ett fel som gjorde att avataren satt kvar på huk i stället för att lägga sig vid vissa höjdgränser.

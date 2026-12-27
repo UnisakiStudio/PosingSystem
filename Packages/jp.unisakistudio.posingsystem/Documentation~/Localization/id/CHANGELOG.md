@@ -1,6 +1,6 @@
 # Riwayat perubahan
 
-## [3.3.7] - Unreleased
+## [3.3.7] - 2026-12-27
 
 - Avatar tidak lagi berdiri sesaat ketika beralih cepat dari jongkok ke berbaring dalam mode desktop.
 - Masalah yang membuat avatar tetap jongkok dan tidak bisa berbaring pada pengaturan ambang tinggi tertentu telah diperbaiki.

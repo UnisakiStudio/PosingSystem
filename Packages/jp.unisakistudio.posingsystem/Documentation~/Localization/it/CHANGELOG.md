@@ -1,6 +1,6 @@
 # Cronologia delle modifiche
 
-## [3.3.7] - Unreleased
+## [3.3.7] - 2026-12-27
 
 - In modalità desktop, passando rapidamente dalla posizione accovacciata a quella sdraiata, l’avatar non torna più per un attimo in piedi.
 - Corretta la mancata transizione dalla posizione accovacciata a quella sdraiata con alcune impostazioni delle soglie di altezza.

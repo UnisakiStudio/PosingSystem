@@ -1,6 +1,6 @@
 # Histórico de alterações
 
-## [3.3.7] - Unreleased
+## [3.3.7] - 2026-12-27
 
 - No modo desktop, o avatar não volta mais a ficar de pé por um instante ao passar rapidamente de agachado para deitado.
 - Corrigimos um problema que impedia o avatar agachado de se deitar com certas configurações dos limites de altura.

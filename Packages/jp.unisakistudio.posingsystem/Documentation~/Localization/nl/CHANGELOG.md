@@ -1,6 +1,6 @@
 # Wijzigingsgeschiedenis
 
-## [3.3.7] - Unreleased
+## [3.3.7] - 2026-12-27
 
 - In de desktopmodus gaat de avatar niet meer even staan bij een snelle overgang van hurken naar liggen.
 - Een probleem waardoor de avatar bij bepaalde hoogtedrempels bleef hurken in plaats van te gaan liggen, is opgelost.

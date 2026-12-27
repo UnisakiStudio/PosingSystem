@@ -1,6 +1,6 @@
 # Ændringshistorik
 
-## [3.3.7] - Unreleased
+## [3.3.7] - 2026-12-27
 
 - I skrivebordstilstand rejser avataren sig ikke længere kortvarigt ved hurtige skift fra hugstilling til liggende stilling.
 - Rettede en fejl, der ved visse højdegrænser fik avataren til at blive siddende på hug i stedet for at lægge sig.

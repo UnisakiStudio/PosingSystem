@@ -1,6 +1,6 @@
 # Historia zmian
 
-## [3.3.7] - Unreleased
+## [3.3.7] - 2026-12-27
 
 - W trybie pulpitu awatar nie wstaje już na chwilę przy szybkim przejściu z kucania do leżenia.
 - Naprawiono błąd, który przy niektórych ustawieniach progów wysokości uniemożliwiał przejście z kucania do leżenia.

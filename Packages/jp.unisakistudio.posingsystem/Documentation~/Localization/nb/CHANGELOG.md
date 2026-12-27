@@ -1,6 +1,6 @@
 # Endringslogg
 
-## [3.3.7] - Unreleased
+## [3.3.7] - 2026-12-27
 
 - I skrivebordsmodus reiser ikke avataren seg lenger et øyeblikk når den går raskt fra huk til liggende stilling.
 - Rettet en feil som gjorde at avataren ble sittende på huk i stedet for å legge seg ved enkelte høydegrenser.

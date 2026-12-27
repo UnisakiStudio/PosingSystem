@@ -1,6 +1,6 @@
 # Änderungsverlauf
 
-## [3.3.7] - Unreleased
+## [3.3.7] - 2026-12-27
 
 - Im Desktopmodus richtet sich der Avatar beim schnellen Wechsel vom Hocken ins Liegen nicht mehr kurz auf.
 - Bei bestimmten Höhenschwellen blieb der Avatar in der Hocke, statt sich hinzulegen. Dies wurde behoben.

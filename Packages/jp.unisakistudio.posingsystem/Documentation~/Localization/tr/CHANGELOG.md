@@ -1,6 +1,6 @@
 # Değişiklik geçmişi
 
-## [3.3.7] - Unreleased
+## [3.3.7] - 2026-12-27
 
 - Masaüstü modunda çömelme konumundan hızla yatışa geçerken avatarın kısa süreliğine ayağa kalkması düzeltildi.
 - Bazı yükseklik eşiği ayarlarında avatarın yatmak yerine çömelmiş durumda kalmasına yol açan sorun düzeltildi.

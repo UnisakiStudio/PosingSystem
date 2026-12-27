@@ -1,6 +1,6 @@
 # Historie změn
 
-## [3.3.7] - Unreleased
+## [3.3.7] - 2026-12-27
 
 - Při rychlém přechodu z přikrčení do lehu v režimu plochy se avatar už na okamžik nepostaví.
 - Opravena chyba, kvůli které při určitém nastavení výškových prahů zůstal avatar přikrčený, místo aby si lehl.

@@ -1,6 +1,6 @@
 # Historique des modifications
 
-## [3.3.7] - Unreleased
+## [3.3.7] - 2026-12-27
 
 - En mode bureau, passer rapidement de la position accroupie à la position allongée ne fait plus brièvement repasser l’avatar debout.
 - Certains réglages des seuils de hauteur empêchaient l’avatar de s’allonger depuis la position accroupie. Ce problème est corrigé.

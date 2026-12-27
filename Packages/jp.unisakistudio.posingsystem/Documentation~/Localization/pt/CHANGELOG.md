@@ -1,6 +1,6 @@
 # Histórico de alterações
 
-## [3.3.7] - Unreleased
+## [3.3.7] - 2026-12-27
 
 - No modo de computador, o avatar já não se levanta por instantes ao passar rapidamente de agachado a deitado.
 - Foi corrigido um problema que impedia o avatar de se deitar a partir da posição agachada com certos limites de altura.

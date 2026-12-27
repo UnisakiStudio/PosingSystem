@@ -1,6 +1,6 @@
 # Lịch sử thay đổi
 
-## [3.3.7] - Unreleased
+## [3.3.7] - 2026-12-27
 
 - Đã sửa lỗi nhân vật đứng dậy trong thoáng chốc khi chuyển nhanh từ ngồi xổm sang nằm ở chế độ máy tính để bàn.
 - Đã sửa lỗi khiến nhân vật vẫn ngồi xổm thay vì nằm xuống khi đặt một số ngưỡng chiều cao nhất định.

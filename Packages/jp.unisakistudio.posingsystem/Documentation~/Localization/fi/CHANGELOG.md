@@ -1,6 +1,6 @@
 # Muutosloki
 
-## [3.3.7] - Unreleased
+## [3.3.7] - 2026-12-27
 
 - Työpöytätilassa avatar ei enää nouse hetkeksi seisomaan siirtyessään nopeasti kyykystä makuulle.
 - Korjattu virhe, jonka vuoksi avatar jäi tietyillä korkeusrajoilla kyykkyyn eikä siirtynyt makuulle.
