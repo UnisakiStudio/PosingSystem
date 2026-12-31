@@ -1,6 +1,6 @@
 # Histórico de alterações
 
-## [3.3.8] - Unreleased
+## [3.3.8] - 2026-12-31
 
 - Em VR, o avatar já não se levanta por instantes ao mudar de posição se continuar selecionada uma pose que já não aparece no menu, por exemplo, por ter sido desativada.
 - Se não for possível determinar o destino dos ficheiros gerados, o pré-cálculo já não tenta guardá-los nem movê-los com um caminho vazio.

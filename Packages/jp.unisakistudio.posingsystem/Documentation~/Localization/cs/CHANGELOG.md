@@ -1,6 +1,6 @@
 # Historie změn
 
-## [3.3.8] - Unreleased
+## [3.3.8] - 2026-12-31
 
 - Ve VR se avatar při změně polohy už na okamžik nepostaví, pokud zůstane vybraná póza, která již není v nabídce, například po jejím vypnutí.
 - Pokud se nepodaří zjistit cílové umístění vytvořených souborů, při předgenerování se už program nepokouší uložit ani přesunout soubory pomocí prázdné cesty.

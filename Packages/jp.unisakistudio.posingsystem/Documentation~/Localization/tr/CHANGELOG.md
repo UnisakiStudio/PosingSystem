@@ -1,6 +1,6 @@
 # Değişiklik geçmişi
 
-## [3.3.8] - Unreleased
+## [3.3.8] - 2026-12-31
 
 - Daha önce seçilen bir poz devre dışı bırakıldığı için veya başka bir nedenle menüden kaldırıldığında, VR modunda duruş değiştirirken avatarın kısa süreliğine ayağa kalkması düzeltildi.
 - Ön oluşturma sırasında üretilen dosyaların hedefi belirlenemediğinde dosyaların boş bir yol kullanılarak kaydedilmeye veya taşınmaya çalışılması düzeltildi.

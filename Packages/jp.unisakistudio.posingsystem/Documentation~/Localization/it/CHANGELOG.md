@@ -1,6 +1,6 @@
 # Cronologia delle modifiche
 
-## [3.3.8] - Unreleased
+## [3.3.8] - 2026-12-31
 
 - In VR, l’avatar non si alza più per un attimo durante il cambio di postura se una posa selezionata in precedenza non è più nel menu, ad esempio perché è stata disattivata.
 - Se non è possibile determinare la destinazione dei file generati, il precalcolo non tenta più di salvarli o spostarli usando un percorso vuoto.

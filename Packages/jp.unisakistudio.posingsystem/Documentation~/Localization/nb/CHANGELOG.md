@@ -1,6 +1,6 @@
 # Endringslogg
 
-## [3.3.8] - Unreleased
+## [3.3.8] - 2026-12-31
 
 - I VR reiser ikke avataren seg lenger et øyeblikk ved bytte av stilling hvis en tidligere valgt positur ikke lenger finnes i menyen, for eksempel etter at den ble deaktivert.
 - Hvis det ikke er mulig å finne ut hvor de genererte filene skal lagres, prøver ikke forhåndsbygget lenger å lagre eller flytte dem med en tom filbane.

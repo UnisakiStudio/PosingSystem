@@ -1,6 +1,6 @@
 # Lịch sử thay đổi
 
-## [3.3.8] - Unreleased
+## [3.3.8] - 2026-12-31
 
 - Đã sửa lỗi nhân vật đứng dậy trong thoáng chốc khi đổi tư thế trong VR nếu tư thế đã chọn trước đó không còn trong menu, chẳng hạn sau khi bị tắt.
 - Đã sửa lỗi quá trình tạo trước vẫn cố lưu hoặc di chuyển các tệp đã tạo bằng đường dẫn trống khi không xác định được nơi lưu.

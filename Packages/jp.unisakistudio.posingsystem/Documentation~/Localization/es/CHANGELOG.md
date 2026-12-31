@@ -1,6 +1,6 @@
 # Historial de cambios
 
-## [3.3.8] - Unreleased
+## [3.3.8] - 2026-12-31
 
 - En VR, el avatar ya no se pone de pie un instante al cambiar de postura si sigue seleccionada una pose que ya no aparece en el menú, por ejemplo, tras desactivarla.
 - Si no se puede determinar el destino de los archivos generados, el precálculo ya no intenta guardarlos ni moverlos con una ruta vacía.

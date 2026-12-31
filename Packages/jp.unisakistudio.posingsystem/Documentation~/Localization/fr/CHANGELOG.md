@@ -1,6 +1,6 @@
 # Historique des modifications
 
-## [3.3.8] - Unreleased
+## [3.3.8] - 2026-12-31
 
 - En VR, l’avatar ne se redresse plus brièvement lors d’un changement de posture si une pose sélectionnée auparavant ne figure plus dans le menu, par exemple après sa désactivation.
 - Si le dossier de destination des fichiers générés est introuvable, le précalcul ne tente plus de les enregistrer ou de les déplacer avec un chemin vide.
