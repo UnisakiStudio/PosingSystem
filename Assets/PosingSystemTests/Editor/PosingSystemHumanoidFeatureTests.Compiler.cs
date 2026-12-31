@@ -73,6 +73,39 @@ namespace jp.unisakistudio.posingsystemeditor.tests
             finally { context.DeactivateAllExtensionContexts(); }
         }
 
+        [TestCase("SitShallow", .64f, 1)]
+        [TestCase("SitDeep", .42f, 2)]
+        [TestCase("SitSleepUp", .13f, 2)]
+        [TestCase("SitSleepDown", .13f, 2)]
+        public void Compiler_VR01_MissingChoiceUsesOffUntilReselected(string menu, float height, int off)
+        {
+            var ps = CompilerSettings();
+            var graph = CompileSettings(ps, true);
+            PosingSystemOneFrameSelection.Apply(graph, assets.Add);
+            var binding = CompilerBinding(graph, menu);
+            using var rig = new ControllerCompilerRuntimeProbe(animator, graph, true, true);
+            rig.Set("USSPS_ShallowThreshold", .80f);
+            rig.Set("USSPS_DeepThreshold", .59f);
+            rig.Set("USSPS_SleepThreshold", .34f);
+            rig.Set("KawaiiPosing_IsDown", menu == "SitSleepDown" ? 1 : 0);
+            rig.Set("Upright", height);
+            int missing = binding.select + 1;
+            rig.Set(menu, missing);
+            rig.Tick(180, 60);
+            Assert.AreEqual(off, rig.Playable.GetInteger("USSPS_Pose"));
+            Assert.AreEqual(missing, rig.Playable.GetInteger(menu), "Do not overwrite the saved menu");
+            foreach (int choice in new[] { binding.select, missing, 0, missing, binding.select })
+            {
+                rig.Set(menu, choice);
+                for (int i = 0; i < 90; ++i)
+                {
+                    rig.Tick(1, 60);
+                    Assert.AreNotEqual(0, rig.Playable.GetInteger("USSPS_Pose"), $"choice={choice}, frame={i}");
+                }
+                Assert.AreEqual(choice == binding.select ? binding.sync : off, rig.Playable.GetInteger("USSPS_Pose"));
+            }
+        }
+
         [TestCase(false, false, false)]
         [TestCase(false, true, false)]
         [TestCase(false, false, true)]

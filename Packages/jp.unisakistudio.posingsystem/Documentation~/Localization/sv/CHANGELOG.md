@@ -1,5 +1,10 @@
 # Ändringshistorik
 
+## [3.3.8] - Unreleased
+
+- I VR reser sig avataren inte längre ett ögonblick vid byte av ställning om en tidigare vald pose inte längre finns i menyn, till exempel efter att den inaktiverats.
+- Om det inte går att avgöra var de genererade filerna ska sparas försöker förberäkningen inte längre spara eller flytta dem med en tom sökväg.
+
 ## [3.3.7] - 2026-12-27
 
 - I skrivbordsläget reser sig avataren inte längre ett ögonblick vid snabba byten från hukande till liggande.

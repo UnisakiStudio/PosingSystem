@@ -15,6 +15,90 @@ namespace jp.unisakistudio.posingsystemeditor
 {
     internal static class PosingSystemGeneratedControllers
     {
+        const string MissingSelection = "USSPS_VR_MissingSelection_";
+        internal static bool IsMissingSelection(AnimatorTransition transition) =>
+            transition && transition.name.StartsWith(MissingSelection, StringComparison.Ordinal);
+
+        // Do this on the temporary copy, before rebuilding the ordinary menu/desktop lookups.
+        // The marker identifies our entry even if a state was renamed in the saved controller.
+        static void RemoveMissingSelections(AnimatorController controller)
+        {
+            var machine = controller.layers.FirstOrDefault(l => l.name == "USSPS_LocomotionType")?.stateMachine;
+            if (!machine) return;
+            var entries = machine.entryTransitions;
+            var old = entries.Where(IsMissingSelection).Select(t => t.destinationState).ToHashSet();
+            if (old.Count == 0) return;
+            machine.entryTransitions = entries.Where(t => !IsMissingSelection(t)).ToArray();
+            machine.states = machine.states.Where(s => !old.Contains(s.state)).ToArray();
+        }
+
+        // A saved local menu number can outlive the pose that supplied it. Keep the
+        // original number, but encode the same motion as OFF instead of defaulting
+        // to Standing. Do not take over remote playback or desktop selection.
+        static void AddMissingSelections(AnimatorController controller, GameObject avatar)
+        {
+            var machine = controller.layers.FirstOrDefault(l => l.name == "USSPS_LocomotionType")?.stateMachine;
+            if (!machine) return;
+            var entries = machine.entryTransitions;
+            var valid = avatar.GetComponentsInChildren<PosingSystem>(true)
+                .Where(p => p.defines != null && BelongsTo(p, avatar) && PosingSystemHierarchy.BlockingParent(p.transform, avatar.transform) == null)
+                .SelectMany(p => p.defines).Where(d => d?.animations != null)
+                .SelectMany(d => d.animations.Where(a => a != null && a.enabled && a.typeParameterValue > 0)
+                    .Select(a => (d.paramName, d.locomotionTypeValue, a.typeParameterValue)))
+                .ToLookup(x => (x.paramName, x.locomotionTypeValue), x => x.typeParameterValue);
+            var guards = new List<AnimatorTransition>();
+            foreach (var (menu, type, off) in new[] { ("SitShallow", 12, 11), ("SitDeep", 22, 21),
+                         ("SitSleepUp", 32, 21), ("SitSleepDown", 33, 21) })
+            {
+                var original = entries.FirstOrDefault(t => t.conditions.Any(c => c.parameter == "LocomotionType" &&
+                    c.mode == AnimatorConditionMode.Equals && c.threshold == off))?.destinationState;
+                if (!original) continue;
+                var encoded = entries.Where(t => t && t.destinationState).Select(t => t.conditions)
+                    .Where(cs => cs.Any(c => c.parameter == "LocomotionType" && c.mode == AnimatorConditionMode.Equals && c.threshold == type))
+                    .SelectMany(cs => cs.Where(c => c.parameter == menu && c.mode == AnimatorConditionMode.Equals))
+                    .Select(c => (int)c.threshold);
+                var values = valid[(menu, type)].Intersect(encoded).OrderBy(v => v).ToArray();
+                var state = machine.AddState(MissingSelection + menu);
+                state.writeDefaultValues = original.writeDefaultValues;
+                state.motion = original.motion;
+                // Reuse every sync byte and the local standing flag, including 8-bit variants.
+                state.behaviours = original.behaviours;
+                var entry = new AnimatorTransition { name = MissingSelection + menu, destinationState = state };
+                entry.AddCondition(AnimatorConditionMode.If, 0, "IsLocal");
+                entry.AddCondition(AnimatorConditionMode.Equals, 1, "VRMode");
+                entry.AddCondition(AnimatorConditionMode.Equals, type, "LocomotionType");
+                entry.AddCondition(AnimatorConditionMode.NotEqual, 0, menu);
+                entry.conditions = entry.conditions.Concat(values.Select(value => new AnimatorCondition {
+                    mode = AnimatorConditionMode.NotEqual, threshold = value, parameter = menu
+                })).ToArray();
+                guards.Add(entry);
+
+                void Leave(string key, int value)
+                {
+                    var exit = state.AddExitTransition(false);
+                    exit.hasExitTime = false;
+                    exit.duration = 0;
+                    exit.AddCondition(AnimatorConditionMode.NotEqual, value, key);
+                }
+                Leave("LocomotionType", type);
+                Leave("VRMode", 1);
+                // Clearing the menu is handled by the type change. A real selection
+                // must work immediately, even if multiple products leave gaps.
+                for (int i = 0; i < values.Length; ++i)
+                {
+                    int first = values[i];
+                    while (i + 1 < values.Length && values[i + 1] == values[i] + 1) ++i;
+                    var exit = state.AddExitTransition(false);
+                    exit.hasExitTime = false;
+                    exit.duration = 0;
+                    exit.AddCondition(AnimatorConditionMode.Greater, first - 1, menu);
+                    exit.AddCondition(AnimatorConditionMode.Less, values[i] + 1, menu);
+                }
+            }
+            // An old prebuild may still have an entry for the removed pose.
+            machine.entryTransitions = guards.Concat(entries).ToArray();
+        }
+
         // The three thresholds are independently editable (and may already be saved
         // in VRChat). A deeper group can be active even when the next one is not.
         // Re-enter the existing dispatcher so lock, VirtualLove, fix and sleep keep
@@ -299,6 +383,7 @@ namespace jp.unisakistudio.posingsystemeditor
                 }
                 foreach (var source in sources) roots.Add((AnimatorController)copies[source]);
                 main = (AnimatorController)copies[mainSource];
+                RemoveMissingSelections(main);
                 oneFrameSelection = PosingSystemOneFrameSelection.Restore(main) ||
                     PosingSystemControllerGeneration.ShouldUseOneFrame(avatar, mainMerges);
                 optimizeDesktopSelection = PosingSystemDesktopSelection.Restore(main) ||
@@ -332,7 +417,10 @@ namespace jp.unisakistudio.posingsystemeditor
                 // After the desktop passes, which restore the conditions they saved before rebuilding their own.
                 PosingSystemSleepSwitchExit.Apply(main);
                 if (!preserveCustomController || optimizeDesktopSelection || oneFrameSelection)
+                {
                     AddMissingHeightExits(main);
+                    AddMissingSelections(main, avatar);
+                }
                 var merges = avatar.GetComponentsInChildren<ModularAvatarMergeAnimator>(true)
                     .Where(m => BelongsTo(m, avatar) && m.animator is AnimatorController c && (temporary.Contains(c) || roots.Contains(c))).ToArray();
                 var controllers = merges.Select(m => (AnimatorController)m.animator).Distinct().ToArray();
@@ -390,6 +478,8 @@ namespace jp.unisakistudio.posingsystemeditor
                         targets.Clear();
                     }
                 var path = reusable ? AssetDatabase.GetAssetPath(existing) : NewPath(owner, avatar.name);
+                if (string.IsNullOrWhiteSpace(path))
+                    throw new InvalidOperationException(PosingSystemLocalization.Text("[PosingSystem] 生成Motionの保存先AnimatorControllerが永続アセットではありません。"));
                 var backups = remap.Values.ToDictionary(o => o, o => EditorJsonUtility.ToJson(o));
                 var metadataBackup = reusable ? EditorJsonUtility.ToJson(existing) : null;
                 var added = new List<Object>();
@@ -401,6 +491,8 @@ namespace jp.unisakistudio.posingsystemeditor
                     {
                         main.name = PosingSystemEditor.SanitizeAssetFileName(avatar.name, "Avatar");
                         AssetDatabase.CreateAsset(main, path);
+                        if (AssetDatabase.GetAssetPath(main) != path)
+                            throw new InvalidOperationException(PosingSystemLocalization.Text("[PosingSystem] 生成Motionの保存先AnimatorControllerが永続アセットではありません。"));
                         added.Add(main);
                         metadata = ScriptableObject.CreateInstance<PosingSystemGeneratedAsset>();
                         metadata.name = "Posing System ownership";
@@ -462,7 +554,7 @@ namespace jp.unisakistudio.posingsystemeditor
                 {
                     foreach (var backup in backups) { EditorJsonUtility.FromJsonOverwrite(backup.Value, backup.Key); EditorUtility.SetDirty(backup.Key); }
                     if (metadataBackup != null) EditorJsonUtility.FromJsonOverwrite(metadataBackup, existing);
-                    if (isNew && AssetDatabase.LoadMainAssetAtPath(path) != null) AssetDatabase.DeleteAsset(path);
+                    if (isNew && main != null && AssetDatabase.LoadMainAssetAtPath(path) == main) AssetDatabase.DeleteAsset(path);
                     else foreach (var obj in added.AsEnumerable().Reverse())
                         if (obj != null) { AssetDatabase.RemoveObjectFromAsset(obj); Object.DestroyImmediate(obj, true); }
                     if (!isNew)
@@ -491,12 +583,25 @@ namespace jp.unisakistudio.posingsystemeditor
             }
         }
 
-        internal static string NewPath(Owner owner, string name)
+        internal static string NewPath(Owner owner, string name, bool forMove = false)
         {
-            var folder = (OutputRootOverride ?? PosingSystemEditor.GetGeneratedFolderPath()) + "/" + owner.Kind + "/" + owner.Guid;
-            PosingSystemEditor.EnsureAssetFolderExists(folder);
-            return AssetDatabase.GenerateUniqueAssetPath(folder + "/" +
-                PosingSystemEditor.SanitizeAssetFileName(name, "Avatar") + "_" + Guid.NewGuid().ToString("N") + ".controller");
+            var root = OutputRootOverride ?? PosingSystemEditor.GetGeneratedFolderPath();
+            var folder = root + "/" + owner.Kind + "/" + owner.Guid;
+            if (root == "Assets" || root?.StartsWith("Assets/", StringComparison.Ordinal) == true)
+            {
+                PosingSystemEditor.EnsureAssetFolderExists(folder);
+                if (AssetDatabase.IsValidFolder(folder))
+                {
+                    var path = AssetDatabase.GenerateUniqueAssetPath(folder + "/" +
+                        PosingSystemEditor.SanitizeAssetFileName(name, "Avatar") + "_" + Guid.NewGuid().ToString("N") + ".controller");
+                    if (!string.IsNullOrWhiteSpace(path)) return path;
+                }
+            }
+            var message = PosingSystemLocalization.Format("保存先フォルダのパスを生成できませんでした。フォルダ「{0}」がプロジェクトに認識されているか確認してください。", folder);
+            if (!forMove) throw new InvalidOperationException(message);
+            // Saving the scene can still succeed. Leave this owner untouched and try again on the next save.
+            Debug.LogWarning("[PosingSystem] " + PosingSystemLocalization.Format("生成物の移動を保留しました: {0}", message));
+            return null;
         }
 
         internal static bool HasLoadedUsers(string path, GameObject avatar)

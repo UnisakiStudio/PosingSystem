@@ -1,5 +1,10 @@
 # Cronologia delle modifiche
 
+## [3.3.8] - Unreleased
+
+- In VR, l’avatar non si alza più per un attimo durante il cambio di postura se una posa selezionata in precedenza non è più nel menu, ad esempio perché è stata disattivata.
+- Se non è possibile determinare la destinazione dei file generati, il precalcolo non tenta più di salvarli o spostarli usando un percorso vuoto.
+
 ## [3.3.7] - 2026-12-27
 
 - In modalità desktop, passando rapidamente dalla posizione accovacciata a quella sdraiata, l’avatar non torna più per un attimo in piedi.

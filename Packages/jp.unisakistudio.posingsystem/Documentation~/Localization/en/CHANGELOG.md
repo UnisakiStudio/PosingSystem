@@ -1,5 +1,10 @@
 # Changelog
 
+## [3.3.8] - Unreleased
+
+- Fixed an issue in VR where the avatar could briefly stand up while changing poses if a previously selected pose was no longer in the menu, for example after it was disabled.
+- Fixed an issue where the prebuild process tried to save or move generated files using an empty path when it could not determine their destination.
+
 ## [3.3.7] - 2026-12-27
 
 - Fixed a brief return to standing when moving quickly from crouching to lying down in desktop mode.

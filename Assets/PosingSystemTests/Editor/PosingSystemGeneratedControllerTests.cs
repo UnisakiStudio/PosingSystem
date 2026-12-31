@@ -408,6 +408,70 @@ namespace jp.unisakistudio.posingsystemeditor.tests
         }
 
         [Test]
+        public void InvalidSaveRoot_PreservesPreviousControllerAndAllowsRetry()
+        {
+            var first = Generate(marker: "BeforeFailure");
+            var before = EditorJsonUtility.ToJson(first);
+            var files = GeneratedFiles();
+            var secondScene = NewScene("Other");
+            SceneManager.MoveGameObjectToScene(avatar, secondScene);
+            var root = PosingSystemGeneratedControllers.OutputRootOverride;
+            PosingSystemGeneratedControllers.OutputRootOverride = "";
+            try
+            {
+                var error = Assert.Throws<InvalidOperationException>(() => Generate(marker: "Failed"));
+                Assert.That(error.Message, Does.Contain(AssetDatabase.AssetPathToGUID(secondScene.path)));
+                Assert.That(merge.animator, Is.SameAs(first));
+                Assert.That(EditorJsonUtility.ToJson(first), Is.EqualTo(before));
+                Assert.That(GeneratedFiles(), Is.EquivalentTo(files));
+                Assert.That(PosingSystemGeneratedControllers.Current, Is.Null);
+            }
+            finally { PosingSystemGeneratedControllers.OutputRootOverride = root; }
+            var retry = Generate(marker: "Retry");
+            Assert.That(retry, Is.Not.SameAs(first));
+            Assert.That(retry.parameters.Any(p => p.name == "Retry"), Is.True);
+            Assert.That(retry.parameters.Any(p => p.name == "Failed"), Is.False);
+        }
+
+        [Test]
+        public void InvalidSaveRoot_DefersFirstMoveAndPreservesIdentityOnRetry()
+        {
+            var unsaved = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Additive);
+            scenes.Add(unsaved);
+            SceneManager.MoveGameObjectToScene(avatar, unsaved);
+            var first = Generate();
+            var oldPath = AssetDatabase.GetAssetPath(first);
+            var before = EditorJsonUtility.ToJson(PosingSystemGeneratedControllers.Metadata(first));
+            Assert.IsTrue(AssetDatabase.TryGetGUIDAndLocalFileIdentifier(first, out string guid, out long id));
+            // Keep the automatic handler suspended until the scene has its final GUID.
+            Assert.IsTrue(EditorSceneManager.SaveScene(unsaved, folder + "/Retry.unity"));
+            var sceneGuid = AssetDatabase.AssetPathToGUID(unsaved.path);
+            var root = PosingSystemGeneratedControllers.OutputRootOverride;
+            PosingSystemGeneratedCleanup.Suspend = false;
+            try
+            {
+                PosingSystemGeneratedControllers.OutputRootOverride = "";
+                UnityEngine.TestTools.LogAssert.Expect(LogType.Warning, new System.Text.RegularExpressions.Regex(sceneGuid));
+                PosingSystemGeneratedCleanup.OnSaved(unsaved);
+                Assert.That(merge.animator, Is.SameAs(first));
+                Assert.That(AssetDatabase.GetAssetPath(first), Is.EqualTo(oldPath));
+                Assert.That(EditorJsonUtility.ToJson(PosingSystemGeneratedControllers.Metadata(first)), Is.EqualTo(before));
+                PosingSystemGeneratedControllers.OutputRootOverride = root;
+                PosingSystemGeneratedCleanup.OnSaved(unsaved);
+            }
+            finally
+            {
+                PosingSystemGeneratedCleanup.Suspend = true;
+                PosingSystemGeneratedControllers.OutputRootOverride = root;
+            }
+            Assert.That(AssetDatabase.GetAssetPath(first), Does.Contain("/Scenes/" + sceneGuid + "/"));
+            Assert.That(PosingSystemGeneratedControllers.Metadata(first).ownerKind, Is.EqualTo("Scenes"));
+            Assert.IsTrue(AssetDatabase.TryGetGUIDAndLocalFileIdentifier(first, out string finalGuid, out long finalId));
+            Assert.That(finalGuid, Is.EqualTo(guid));
+            Assert.That(finalId, Is.EqualTo(id));
+        }
+
+        [Test]
         public void FirstSceneSave_MovesFileAndPreservesAllObjectReferences()
         {
             var unsaved=EditorSceneManager.NewScene(NewSceneSetup.EmptyScene,NewSceneMode.Additive);scenes.Add(unsaved);

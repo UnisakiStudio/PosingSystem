@@ -242,7 +242,8 @@ namespace jp.unisakistudio.posingsystemeditor
                         !path.Contains("/Unsaved/" + item.ownerGuid + "/") || string.IsNullOrEmpty(item.assetId) ||
                         !PosingSystemGraphReuse.OwnsControllers(item, AssetDatabase.LoadMainAssetAtPath(path) as UnityEditor.Animations.AnimatorController) ||
                         PosingSystemGeneratedControllers.HasLoadedUsers(path, avatar)) continue;
-                    var newPath = PosingSystemGeneratedControllers.NewPath(owner, avatar.name);
+                    var newPath = PosingSystemGeneratedControllers.NewPath(owner, avatar.name, forMove: true);
+                    if (string.IsNullOrWhiteSpace(newPath)) continue;
                     var error = AssetDatabase.MoveAsset(path, newPath);
                     if (!string.IsNullOrEmpty(error)) { Debug.LogWarning("[PosingSystem] " + PosingSystemLocalization.Format("生成物の移動を保留しました: {0}", PosingSystemLocalization.TextMessage(error))); continue; }
                 }

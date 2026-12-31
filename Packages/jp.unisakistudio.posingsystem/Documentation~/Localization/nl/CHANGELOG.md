@@ -1,5 +1,10 @@
 # Wijzigingsgeschiedenis
 
+## [3.3.8] - Unreleased
+
+- In VR gaat de avatar bij het wisselen van houding niet meer even staan als een eerder gekozen pose niet meer in het menu staat, bijvoorbeeld nadat deze is uitgeschakeld.
+- Als de bestemming van de gegenereerde bestanden niet kan worden bepaald, probeert de voorberekening ze niet meer met een leeg pad op te slaan of te verplaatsen.
+
 ## [3.3.7] - 2026-12-27
 
 - In de desktopmodus gaat de avatar niet meer even staan bij een snelle overgang van hurken naar liggen.

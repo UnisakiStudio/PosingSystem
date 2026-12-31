@@ -37,9 +37,11 @@
       "product": "PosingSystem",
       "kind": "changelog",
       "source": "PosingSystem/Packages/jp.unisakistudio.posingsystem/CHANGELOG.md",
-      "source_sha256": "37a3e5e95d69e91bf8cb5e8f9324576e6d80944b57c3d661ff87a562ef63b384",
+      "source_sha256": "a6ac8b8955279288c479b28939864b2d0e9a1317dc16b8ae82a6ff5f95035657",
       "blocks": [
         "3e9e4ae5e303de21",
+        "c5cb8c7418d7dfa6",
+        "32dcac6040e47a18",
         "904e2fb8f7b8f5b3",
         "0309b5dbdfa7e9f7",
         "2debf8e4a601d31d",
@@ -3224,7 +3226,23 @@
       "contexts": [
         "PosingSystem/changelog"
       ]
+    },
+    "c5cb8c7418d7dfa6": {
+      "language": "ja",
+      "text": "## [3.3.8] - Unreleased",
+      "invariant": true,
+      "contexts": [
+        "PosingSystem/changelog"
+      ]
+    },
+    "32dcac6040e47a18": {
+      "language": "ja",
+      "text": "- 以前選んだポーズを無効にした後など、メニューから消えたポーズが選択されたままだと、VRで姿勢を変える途中で一瞬立ち姿になる問題を修正しました。\n- プレビルドで生成したファイルの保存先を取得できないときに、空のパスでファイルを保存または移動しようとする問題を修正しました。",
+      "invariant": false,
+      "contexts": [
+        "PosingSystem/changelog"
+      ]
     }
   },
-  "source_sha256": "98f0cdc4fbea038e9ca84108dbd3c1a795e8736a30e1927b1a76e65be3196947"
+  "source_sha256": "710e5d6d0c64c3282c2127b260af7dbfd29a9cd8b998bf1f3e06a815ea20b154"
 }

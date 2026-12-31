@@ -148,7 +148,7 @@ namespace jp.unisakistudio.posingsystemeditor
             for(var g=0;g<3;g++)
             {
                 var group=g;var types=group==0?new[]{0,1}:group==1?new[]{11,12}:new[]{21,22};
-                groupStates[g]=encoder.entryTransitions.Where(t=>t.destinationState!=null && t.conditions.Any(c=>c.parameter=="LocomotionType" && types.Contains((int)c.threshold)))
+                groupStates[g]=encoder.entryTransitions.Where(t=>t.destinationState!=null && !PosingSystemGeneratedControllers.IsMissingSelection(t) && t.conditions.Any(c=>c.parameter=="LocomotionType" && types.Contains((int)c.threshold)))
                     .Select(t=>(t.conditions.Where(c=>c.parameter==Menus[group] && c.mode==AnimatorConditionMode.Equals).Select(c=>(int)c.threshold).DefaultIfEmpty(0).Single(),playback[DriverKey(t.destinationState)]))
                     .Distinct().ToList();
             }

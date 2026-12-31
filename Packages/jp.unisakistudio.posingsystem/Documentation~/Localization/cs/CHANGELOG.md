@@ -1,5 +1,10 @@
 # Historie změn
 
+## [3.3.8] - Unreleased
+
+- Ve VR se avatar při změně polohy už na okamžik nepostaví, pokud zůstane vybraná póza, která již není v nabídce, například po jejím vypnutí.
+- Pokud se nepodaří zjistit cílové umístění vytvořených souborů, při předgenerování se už program nepokouší uložit ani přesunout soubory pomocí prázdné cesty.
+
 ## [3.3.7] - 2026-12-27
 
 - Při rychlém přechodu z přikrčení do lehu v režimu plochy se avatar už na okamžik nepostaví.

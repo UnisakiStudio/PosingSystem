@@ -1,5 +1,10 @@
 # Riwayat perubahan
 
+## [3.3.8] - Unreleased
+
+- Di VR, avatar tidak lagi berdiri sesaat saat berganti posisi jika pose yang sebelumnya dipilih sudah tidak ada di menu, misalnya setelah dinonaktifkan.
+- Jika tujuan file yang dihasilkan tidak dapat ditentukan, prabuild tidak lagi mencoba menyimpan atau memindahkan file dengan jalur kosong.
+
 ## [3.3.7] - 2026-12-27
 
 - Avatar tidak lagi berdiri sesaat ketika beralih cepat dari jongkok ke berbaring dalam mode desktop.

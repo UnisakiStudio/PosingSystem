@@ -1,5 +1,10 @@
 # Historia zmian
 
+## [3.3.8] - Unreleased
+
+- W trybie VR awatar nie wstaje już na chwilę przy zmianie pozycji, gdy nadal wybrana jest poza, której nie ma już w menu, na przykład po jej wyłączeniu.
+- Jeśli nie można ustalić miejsca docelowego wygenerowanych plików, podczas budowania wstępnego program nie próbuje już ich zapisywać ani przenosić przy użyciu pustej ścieżki.
+
 ## [3.3.7] - 2026-12-27
 
 - W trybie pulpitu awatar nie wstaje już na chwilę przy szybkim przejściu z kucania do leżenia.

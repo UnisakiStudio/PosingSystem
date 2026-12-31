@@ -1,5 +1,10 @@
 # Ændringshistorik
 
+## [3.3.8] - Unreleased
+
+- I VR rejser avataren sig ikke længere kortvarigt ved skift af stilling, hvis en tidligere valgt positur ikke længere findes i menuen, f.eks. efter at den er blevet deaktiveret.
+- Hvis det ikke er muligt at finde ud af, hvor de genererede filer skal gemmes, forsøger forberegningen ikke længere at gemme eller flytte dem med en tom sti.
+
 ## [3.3.7] - 2026-12-27
 
 - I skrivebordstilstand rejser avataren sig ikke længere kortvarigt ved hurtige skift fra hugstilling til liggende stilling.

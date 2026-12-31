@@ -1,5 +1,10 @@
 # Muutosloki
 
+## [3.3.8] - Unreleased
+
+- VR-tilassa avatar ei enää nouse hetkeksi seisomaan asentoa vaihdettaessa, jos aiemmin valittu asento on poistunut valikosta esimerkiksi käytöstä poistamisen jälkeen.
+- Jos luotujen tiedostojen tallennussijaintia ei saada selville, esikoonti ei enää yritä tallentaa tai siirtää niitä käyttäen tyhjää tiedostopolkua.
+
 ## [3.3.7] - 2026-12-27
 
 - Työpöytätilassa avatar ei enää nouse hetkeksi seisomaan siirtyessään nopeasti kyykystä makuulle.

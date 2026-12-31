@@ -1,0 +1,100 @@
+using System;
+using System.IO;
+using System.Linq;
+using System.Collections.Generic;
+
+namespace SCOPE {
+// No filesystem writes. Provide a synthetic scene owner and mock Unity APIs.
+static class AssetDatabase {
+    public static string Scenario, Requested, Saved;
+    public static int Writes, FolderAttempts, PathAttempts;
+    public const string Root = "Assets/Generated";
+    public const string Id = "11111111111111111111111111111111";
+    public const string Folder = Root + "/Scenes/" + Id;
+    public static string GetAssetPath(object asset) => "Assets/Existing.controller";
+    public static bool IsValidFolder(string folder) => folder != Folder || Scenario != "FolderFailure";
+    public static string CreateFolder(string parent, string leaf) {
+        FolderAttempts++;
+        return Scenario == "FolderFailure" ? "" : Id;
+    }
+    public static string GenerateUniqueAssetPath(string requested) {
+        PathAttempts++;
+        Requested = requested;
+        return Scenario == "EmptyPath" || Scenario == "FolderFailure" ? "" : requested;
+    }
+    public static void CreateAsset(object main, string path) { Writes++; Saved=path; }
+    public static string MoveAsset(string source, string target) { Writes++; Saved=target; return ""; }
+}
+static class PosingSystemEditor {
+    public static string GetGeneratedFolderPath() => AssetDatabase.Root;
+    /*ENSURE*/
+    /*SANITIZE*/
+}
+class PosingSystemGeneratedAsset {}
+static class EditorJsonUtility { public static string ToJson(object data) => "{}"; }
+static class PosingSystemLocalization {
+    public static string Text(string text) => text;
+    public static string Format(string text, params object[] args) => string.Format(text,args);
+}
+static class Debug { public static void LogWarning(string text) {} }
+class Owner { public string Kind="Scenes", Guid=AssetDatabase.Id; }
+class Model { public string name; }
+static class PosingSystemGeneratedControllers {
+    static string OutputRootOverride = null;
+    /*NEW_PATH*/
+    public static void TryCommit(string name) {
+        bool reusable = false;
+        var avatar = new Model { name=name };
+        var owner = new Owner();
+        var main = new Model();
+        var remap = new Dictionary<object,object>();
+        PosingSystemGeneratedAsset existing = null;
+        /*COMMIT*/
+    }
+    public static void TryMove(string name) {
+        var avatar = new Model { name=name };
+        var owner = new Owner();
+        string path = "Assets/Existing.controller";
+        do {
+            /*MOVE*/
+        } while (false);
+    }
+}
+public class Result {
+    public string Operation, Scenario, Error;
+    public bool Exercised, Passed, EmptyWrite;
+    public int Writes;
+}
+public static class Probe {
+    public static Result Run(string op, string scenario) {
+        AssetDatabase.Scenario=scenario;
+        AssetDatabase.PathAttempts=AssetDatabase.FolderAttempts=AssetDatabase.Writes=0;
+        AssetDatabase.Saved=AssetDatabase.Requested=null;
+        string name=scenario=="EmptyName" ? "" : "Valid";
+        var result = new Result { Operation=op, Scenario=scenario };
+        bool diagnostic=false;
+        try {
+            if (op=="Create") PosingSystemGeneratedControllers.TryCommit(name);
+            else PosingSystemGeneratedControllers.TryMove(name);
+        } catch (Exception e) {
+            result.Error=e.GetType().Name;
+            diagnostic=e is InvalidOperationException || e is IOException || result.Error=="DiagnosticException";
+        }
+        result.Writes=AssetDatabase.Writes;
+        result.EmptyWrite=result.Writes>0 && String.IsNullOrWhiteSpace(AssetDatabase.Saved);
+        result.Exercised=scenario=="FolderFailure" ? AssetDatabase.FolderAttempts>0 : AssetDatabase.PathAttempts>0;
+        if (scenario=="FolderFailure" || scenario=="EmptyPath") {
+            // Returning normally from Commit would let the caller report success.
+            result.Passed=result.Exercised && result.Writes==0 &&
+                (op=="Create" ? diagnostic : result.Error==null);
+        } else {
+            string prefix=AssetDatabase.Folder+"/"+(name=="" ? "Avatar" : name)+"_";
+            result.Passed=result.Exercised && result.Error==null && result.Writes==1 &&
+                !result.EmptyWrite && AssetDatabase.Saved==AssetDatabase.Requested &&
+                AssetDatabase.Saved.StartsWith(prefix,StringComparison.Ordinal) &&
+                AssetDatabase.Saved.EndsWith(".controller",StringComparison.Ordinal);
+        }
+        return result;
+    }
+}
+}

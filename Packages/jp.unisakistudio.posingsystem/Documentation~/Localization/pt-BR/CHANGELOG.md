@@ -1,5 +1,10 @@
 # Histórico de alterações
 
+## [3.3.8] - Unreleased
+
+- Em VR, o avatar não fica mais de pé por um instante ao mudar de postura quando uma pose que saiu do menu continua selecionada, por exemplo, depois de ser desativada.
+- Quando não é possível determinar o destino dos arquivos gerados, o pré-cálculo não tenta mais salvá-los ou movê-los usando um caminho vazio.
+
 ## [3.3.7] - 2026-12-27
 
 - No modo desktop, o avatar não volta mais a ficar de pé por um instante ao passar rapidamente de agachado para deitado.

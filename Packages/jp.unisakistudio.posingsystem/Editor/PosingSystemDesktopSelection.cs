@@ -59,7 +59,7 @@ namespace jp.unisakistudio.posingsystemeditor
                 c.mode == AnimatorConditionMode.Equals && c.threshold == 0)).ToArray();
             var plans = new Dictionary<AnimatorState, List<AnimatorCondition[]>>();
             // Build the lookup once. Scanning every encoder for every pose is quadratic.
-            var encoders = selector.entryTransitions.Where(t => t.destinationState != null)
+            var encoders = selector.entryTransitions.Where(t => t.destinationState != null && !PosingSystemGeneratedControllers.IsMissingSelection(t))
                 .GroupBy(t => EncodingKey(t.destinationState.behaviours.OfType<VRCAvatarParameterDriver>()
                     .SelectMany(d => d.parameters).GroupBy(p => p.name).ToDictionary(g => g.Key, g => g.Last().value)))
                 .ToDictionary(g => g.Key, g => g.ToArray());

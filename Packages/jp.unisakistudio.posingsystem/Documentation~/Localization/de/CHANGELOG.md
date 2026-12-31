@@ -1,5 +1,10 @@
 # Änderungsverlauf
 
+## [3.3.8] - Unreleased
+
+- In VR richtet sich der Avatar beim Haltungswechsel nicht mehr kurz auf, wenn eine zuvor gewählte Pose nicht mehr im Menü verfügbar ist, etwa weil sie deaktiviert wurde.
+- Wenn das Ziel für die erzeugten Dateien nicht ermittelt werden kann, versucht die Vorberechnung nicht mehr, die Dateien mit einem leeren Pfad zu speichern oder zu verschieben.
+
 ## [3.3.7] - 2026-12-27
 
 - Im Desktopmodus richtet sich der Avatar beim schnellen Wechsel vom Hocken ins Liegen nicht mehr kurz auf.

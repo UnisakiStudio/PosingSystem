@@ -163,7 +163,7 @@ namespace jp.unisakistudio.posingsystemeditor
         /// </summary>
         public override string QualifiedName => "jp.unisakistudio.posingsystemeditor.posingsystemconverter";
 
-        internal const int ControllerLogicVersion = 5;
+        internal const int ControllerLogicVersion = 6;
         public static string VersionName => PosingSystemPackageInfo.SystemVersion;
 
         /// <summary>

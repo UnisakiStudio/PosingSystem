@@ -424,6 +424,48 @@ namespace jp.unisakistudio.posingsystemeditor.tests
             finally {PosingSystemGeneratedControllers.OutputRootOverride=null;if(copy!=null)UnityEngine.Object.DestroyImmediate(copy);}
         }
 
+        [Test]
+        public void Compiler_VR02_RebuildAfterDisablingSavedPose()
+        {
+            CompilerSettings(10);
+            testFolder = "Assets/USSPS_Rebuild_" + Guid.NewGuid().ToString("N");
+            AssetDatabase.CreateFolder("Assets", testFolder.Substring(7));
+            PosingSystemGeneratedControllers.OutputRootOverride = testFolder + "/Generated";
+            GameObject copy = null;
+            try
+            {
+                copy = PosingSystemControllerGeneration.CreateComparisonCopy(root, true);
+                var ps = copy.GetComponentInChildren<jp.unisakistudio.posingsystem.PosingSystem>();
+                var merge = PosingSystemConverter.GetCommonMergeAnimator(ps);
+                var path = AssetDatabase.GetAssetPath(merge.animator);
+                var row = ps.defines.Single(d => d.paramName == "SitDeep");
+                int old = row.animations.Last().typeParameterValue;
+                Assert.Greater(old, 0);
+                row.animations.Last().enabled = false;
+                ps.data = "";
+                PosingSystemConverter.ConvertToModularAvatarComponents(ps);
+                var graph = (AnimatorController)merge.animator;
+                Assert.That(AssetDatabase.GetAssetPath(graph), Is.EqualTo(path));
+                Assert.AreEqual(4, graph.layers.Single(l => l.name == "USSPS_LocomotionType")
+                    .stateMachine.entryTransitions.Count(PosingSystemGeneratedControllers.IsMissingSelection));
+                using var rig = new ControllerCompilerRuntimeProbe(copy.GetComponent<Animator>(), graph, true, true);
+                rig.Set("SitDeep", old);
+                rig.Set("USSPS_DeepThreshold", .59f);
+                rig.Set("USSPS_SleepThreshold", .34f);
+                rig.Set("Upright", .42f);
+                rig.Tick(180, 60);
+                Assert.AreEqual(2, rig.Playable.GetInteger("USSPS_Pose"));
+                rig.Set("SitDeep", row.animations.First().typeParameterValue);
+                rig.Tick(90, 60);
+                Assert.AreEqual(row.animations.First().syncdParameterValue, rig.Playable.GetInteger("USSPS_Pose"));
+            }
+            finally
+            {
+                PosingSystemGeneratedControllers.OutputRootOverride = null;
+                if (copy) UnityEngine.Object.DestroyImmediate(copy);
+            }
+        }
+
         [TestCase(false,false)] [TestCase(true,false)] [TestCase(true,true)]
         public void Compiler_ONE09_PersistedNdmfBuildRetainsOneFrameAndFeatures(bool prebuild,bool regenerate)
         {

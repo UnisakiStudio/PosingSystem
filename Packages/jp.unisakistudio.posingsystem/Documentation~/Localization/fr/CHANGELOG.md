@@ -1,5 +1,10 @@
 # Historique des modifications
 
+## [3.3.8] - Unreleased
+
+- En VR, l’avatar ne se redresse plus brièvement lors d’un changement de posture si une pose sélectionnée auparavant ne figure plus dans le menu, par exemple après sa désactivation.
+- Si le dossier de destination des fichiers générés est introuvable, le précalcul ne tente plus de les enregistrer ou de les déplacer avec un chemin vide.
+
 ## [3.3.7] - 2026-12-27
 
 - En mode bureau, passer rapidement de la position accroupie à la position allongée ne fait plus brièvement repasser l’avatar debout.
